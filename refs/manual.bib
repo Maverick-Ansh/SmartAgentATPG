@@ -1,0 +1,266 @@
+% ---------------------------------------------------------------------------
+% manual.bib - entries NOT retrievable from Crossref.
+%
+% Two groups:
+%   (a) pre-~1995 conference papers. IEEE/ACM never registered DOIs for most
+%       of these. Venue, year and page range below were verified by hand
+%       against IEEE Xplore / ACM DL / dblp on 2026-08-22.
+%   (b) ICLR / NeurIPS / ICML / workshop papers. These venues do not deposit
+%       to Crossref at all, so `fetchbib.py audit` will report "no DOI".
+%       That is expected, not an error - they are still conference papers.
+%
+% IMPORTANT: PODEM and FAN each have BOTH a conference and a journal version.
+% Cite the conference ones (FTCS-10 1980, FTCS-13 1983), not the IEEE Trans.
+% Computers reprints (1981, 1983), or the conference-only rule is violated.
+% ---------------------------------------------------------------------------
+
+% --- (a) classical ATPG, hand-verified -------------------------------------
+
+@article{roth1966,
+  author  = {Roth, J. Paul},
+  title   = {Diagnosis of Automata Failures: A Calculus and a Method},
+  journal = {IBM Journal of Research and Development},
+  volume  = {10}, number = {4}, pages = {278--291}, year = {1966},
+  month   = jul,
+  note    = {THE ONLY JOURNAL REFERENCE. The D-algorithm has no conference
+             version; a survey of ATPG cannot omit it.}
+}
+
+@inproceedings{goel1980,
+  author    = {Goel, Prabhakar},
+  title     = {An Implicit Enumeration Algorithm to Generate Tests for
+               Combinational Logic Circuits},
+  booktitle = {Proc. 10th IEEE Int. Symp. Fault-Tolerant Computing (FTCS-10)},
+  address   = {Kyoto, Japan}, month = oct, year = {1980}, pages = {145--151},
+  note      = {PODEM. Conference version; the IEEE Trans. Computers C-30(3)
+               1981 reprint is the journal one - do not cite that.}
+}
+
+@inproceedings{fujiwara1983,
+  author    = {Fujiwara, Hideo and Shimono, Takeshi},
+  title     = {On the Acceleration of Test Generation Algorithms},
+  booktitle = {Proc. 13th IEEE Int. Symp. Fault-Tolerant Computing (FTCS-13)},
+  address   = {Milan, Italy}, month = jun, year = {1983}, pages = {98--105},
+  note      = {FAN. Conference version; IEEE Trans. Computers C-32(12) 1983
+               is the journal reprint.}
+}
+
+@inproceedings{brglez1985,
+  author    = {Brglez, Franc and Fujiwara, Hideo},
+  title     = {A Neutral Netlist of 10 Combinational Benchmark Circuits and a
+               Target Translator in {F}ortran},
+  booktitle = {Proc. IEEE Int. Symp. Circuits and Systems (ISCAS)},
+  address   = {Kyoto, Japan}, month = jun, year = {1985}, pages = {695--698},
+  note      = {ISCAS-85 benchmarks: c17, c432, c7552, ...}
+}
+
+@inproceedings{schulz1987,
+  author    = {Schulz, Michael H. and Trischler, Erwin and Sarfert, Thomas M.},
+  title     = {{SOCRATES}: A Highly Efficient Automatic Test Pattern
+               Generation System},
+  booktitle = {Proc. IEEE Int. Test Conf. (ITC)},
+  address   = {Washington, DC, USA}, month = sep, year = {1987},
+  pages     = {1016--1026}
+}
+
+@inproceedings{chakradhar1988,
+  author    = {Chakradhar, Srimat T. and Bushnell, Michael L. and
+               Agrawal, Vishwani D.},
+  title     = {Automatic Test Generation Using Neural Networks},
+  booktitle = {Proc. IEEE Int. Conf. Computer-Aided Design (ICCAD)},
+  address   = {Santa Clara, CA, USA}, month = nov, year = {1988},
+  pages     = {416--419}
+}
+
+@inproceedings{brglez1989,
+  author    = {Brglez, Franc and Bryan, David and Kozminski, Krzysztof},
+  title     = {Combinational Profiles of Sequential Benchmark Circuits},
+  booktitle = {Proc. IEEE Int. Symp. Circuits and Systems (ISCAS)},
+  address   = {Portland, OR, USA}, month = may, year = {1989},
+  pages     = {1929--1934},
+  note      = {ISCAS-89 benchmarks.}
+}
+
+@inproceedings{larrabee1989,
+  author    = {Larrabee, Tracy},
+  title     = {Efficient Generation of Test Patterns Using {B}oolean
+               Difference},
+  booktitle = {Proc. IEEE Int. Test Conf. (ITC)},
+  address   = {Washington, DC, USA}, month = aug, year = {1989},
+  pages     = {795--801},
+  note      = {Origin of SAT-based ATPG.}
+}
+
+@inproceedings{giraldi1990,
+  author    = {Giraldi, John and Bushnell, Michael L.},
+  title     = {{EST}: The New Frontier in Automatic Test-Pattern Generation},
+  booktitle = {Proc. 27th ACM/IEEE Design Automation Conf. (DAC)},
+  address   = {Orlando, FL, USA}, month = jun, year = {1990},
+  pages     = {667--672}
+}
+
+@inproceedings{kunz1992,
+  author    = {Kunz, Wolfgang and Pradhan, Dhiraj K.},
+  title     = {Recursive Learning: An Attractive Alternative to the Decision
+               Tree for Test Generation in Digital Circuits},
+  booktitle = {Proc. IEEE Int. Test Conf. (ITC)},
+  address   = {Baltimore, MD, USA}, month = sep, year = {1992},
+  pages     = {816--825}
+}
+
+@inproceedings{silva1996,
+  author    = {Marques-Silva, Jo{\~a}o P. and Sakallah, Karem A.},
+  title     = {{GRASP} --- A New Search Algorithm for Satisfiability},
+  booktitle = {Proc. IEEE/ACM Int. Conf. Computer-Aided Design (ICCAD)},
+  address   = {San Jose, CA, USA}, month = nov, year = {1996},
+  pages     = {220--227},
+  note      = {Conflict-driven clause learning.}
+}
+
+@inproceedings{tafertshofer1997,
+  author    = {Tafertshofer, Paul and Ganz, Andreas and Henftling, Michael},
+  title     = {A {SAT}-Based Implication Engine for Efficient {ATPG},
+               Equivalence Checking, and Optimization of Netlists},
+  booktitle = {Proc. IEEE/ACM Int. Conf. Computer-Aided Design (ICCAD)},
+  address   = {San Jose, CA, USA}, month = nov, year = {1997},
+  pages     = {648--655}
+}
+
+@inproceedings{een2003,
+  author    = {E{\'e}n, Niklas and S{\"o}rensson, Niklas},
+  title     = {An Extensible {SAT}-Solver},
+  booktitle = {Proc. 6th Int. Conf. Theory and Applications of Satisfiability
+               Testing (SAT)},
+  address   = {Santa Margherita Ligure, Italy}, month = may, year = {2003},
+  pages     = {502--518},
+  note      = {MiniSat.}
+}
+
+@inproceedings{eggersgluss2007,
+  author    = {Eggersgl{\"u}{\ss}, Stephan and Drechsler, Rolf},
+  title     = {Improving Test Pattern Compactness in {SAT}-Based {ATPG}},
+  booktitle = {Proc. 16th IEEE Asian Test Symp. (ATS)},
+  address   = {Beijing, China}, month = oct, year = {2007}, pages = {445--452}
+}
+
+@inproceedings{czutro2009,
+  author    = {Czutro, Alexander and Polian, Ilia and Lewis, Matthew and
+               Engelke, Piet and Reddy, Sudhakar M. and Becker, Bernd},
+  title     = {{TIGUAN}: Thread-Parallel Integrated Test Pattern Generator
+               Utilizing Satisfiability Analysis},
+  booktitle = {Proc. 22nd Int. Conf. VLSI Design},
+  address   = {New Delhi, India}, month = jan, year = {2009},
+  pages     = {227--232}
+}
+
+@inproceedings{amaru2015,
+  author    = {Amar{\'u}, Luca and Gaillardon, Pierre-Emmanuel and
+               De Micheli, Giovanni},
+  title     = {The {EPFL} Combinational Benchmark Suite},
+  booktitle = {Proc. 24th Int. Workshop on Logic \& Synthesis (IWLS)},
+  address   = {Mountain View, CA, USA}, month = jun, year = {2015}
+}
+
+@inproceedings{wolf2013,
+  author    = {Wolf, Clifford and Glaser, Johann and Kepler, Johannes},
+  title     = {{Yosys} --- A Free {V}erilog Synthesis Suite},
+  booktitle = {Proc. 21st Austrian Workshop on Microelectronics (Austrochip)},
+  address   = {Linz, Austria}, month = oct, year = {2013}
+}
+
+% --- (b) ML venues: no Crossref deposits -----------------------------------
+
+@inproceedings{velickovic2018,
+  author    = {Veli{\v c}kovi{\'c}, Petar and Cucurull, Guillem and
+               Casanova, Arantxa and Romero, Adriana and Li{\`o}, Pietro and
+               Bengio, Yoshua},
+  title     = {Graph Attention Networks},
+  booktitle = {Proc. 6th Int. Conf. Learning Representations (ICLR)},
+  address   = {Vancouver, BC, Canada}, month = apr, year = {2018}
+}
+
+@inproceedings{vinyals2015,
+  author    = {Vinyals, Oriol and Fortunato, Meire and Jaitly, Navdeep},
+  title     = {Pointer Networks},
+  booktitle = {Proc. Advances in Neural Information Processing Systems
+               (NeurIPS)},
+  address   = {Montreal, QC, Canada}, month = dec, year = {2015},
+  pages     = {2692--2700}
+}
+
+@inproceedings{jang2017,
+  author    = {Jang, Eric and Gu, Shixiang and Poole, Ben},
+  title     = {Categorical Reparameterization with {G}umbel-{S}oftmax},
+  booktitle = {Proc. 5th Int. Conf. Learning Representations (ICLR)},
+  address   = {Toulon, France}, month = apr, year = {2017}
+}
+
+@inproceedings{schulman2015,
+  author    = {Schulman, John and Levine, Sergey and Abbeel, Pieter and
+               Jordan, Michael and Moritz, Philipp},
+  title     = {Trust Region Policy Optimization},
+  booktitle = {Proc. 32nd Int. Conf. Machine Learning (ICML)},
+  address   = {Lille, France}, month = jul, year = {2015},
+  pages     = {1889--1897}
+}
+
+@inproceedings{engstrom2020,
+  author    = {Engstrom, Logan and Ilyas, Andrew and Santurkar, Shibani and
+               Tsipras, Dimitris and Janoos, Firdaus and Rudolph, Larry and
+               Madry, Aleksander},
+  title     = {Implementation Matters in Deep Policy Gradients: A Case Study
+               on {PPO} and {TRPO}},
+  booktitle = {Proc. 8th Int. Conf. Learning Representations (ICLR)},
+  address   = {Addis Ababa, Ethiopia}, month = apr, year = {2020},
+  note      = {Cite this for PPO. Schulman et al.'s PPO paper (arXiv
+               1707.06347) was never published at a conference and therefore
+               violates the conference-only rule.}
+}
+
+@inproceedings{christiano2017,
+  author    = {Christiano, Paul F. and Leike, Jan and Brown, Tom B. and
+               Martic, Miljan and Legg, Shane and Amodei, Dario},
+  title     = {Deep Reinforcement Learning from Human Preferences},
+  booktitle = {Proc. Advances in Neural Information Processing Systems
+               (NeurIPS)},
+  address   = {Long Beach, CA, USA}, month = dec, year = {2017},
+  pages     = {4299--4307}
+}
+
+@inproceedings{selsam2019,
+  author    = {Selsam, Daniel and Lamm, Matthew and B{\"u}nz, Benedikt and
+               Liang, Percy and de Moura, Leonardo and Dill, David L.},
+  title     = {Learning a {SAT} Solver from Single-Bit Supervision},
+  booktitle = {Proc. 7th Int. Conf. Learning Representations (ICLR)},
+  address   = {New Orleans, LA, USA}, month = may, year = {2019}
+}
+
+@inproceedings{khalil2017,
+  author    = {Khalil, Elias B. and Dai, Hanjun and Zhang, Yuyu and
+               Dilkina, Bistra and Song, Le},
+  title     = {Learning Combinatorial Optimization Algorithms over Graphs},
+  booktitle = {Proc. Advances in Neural Information Processing Systems
+               (NeurIPS)},
+  address   = {Long Beach, CA, USA}, month = dec, year = {2017},
+  pages     = {6348--6358}
+}
+
+@inproceedings{fey2019,
+  author    = {Fey, Matthias and Lenssen, Jan E.},
+  title     = {Fast Graph Representation Learning with {P}y{T}orch
+               {G}eometric},
+  booktitle = {Proc. ICLR Workshop on Representation Learning on Graphs and
+               Manifolds},
+  address   = {New Orleans, LA, USA}, month = may, year = {2019}
+}
+
+@inproceedings{firouzi2026,
+  author    = {Firouzi, Farshad and Sharma, Pragya and Seth, Agastya and
+               Domanski, Peter and Farahani, Bahar and Banerjee, Sanmitra and
+               Talukdar, Jonti and Chakrabarty, Krishnendu},
+  title     = {Focus Session: Do Agentic {LLM}s Change the Paradigm of
+               Hardware Test Generation?},
+  booktitle = {Proc. Design, Automation \& Test in Europe Conf. (DATE)},
+  year      = {2026},
+  note      = {Too recent for a Crossref deposit at time of writing.}
+}

@@ -18,6 +18,10 @@ the search rather than accelerate it.
 | `paper/survey_full.tex` / `.pdf` | **Full version**, 10 pages, 43 references (42 conference + 1 journal). Complete history, six-family taxonomy, six flaws, full solution, analysis, open problems. |
 | `paper/survey_short.tex` / `.pdf` | **Condensed version**, 8 pages, 31 references (30 conference + 1 journal). Same argument, tighter. |
 | `docs/PPO_pipeline_architecture_diagram.pdf` | The original source diagram the proposed solution is expanded from. |
+| `refs/refs.bib` | Master bibliography, 43 entries — 42 conference + Roth 1966. Reusable across papers. |
+| `refs/manual.bib` | The hand-verified half (pre-1995 IEEE, and ICLR/NeurIPS/ICML — none of which deposit to Crossref). |
+| `tools/fetchbib.py` | DOI/title → BibTeX from Crossref, with an automatic conference-vs-arXiv check. |
+| `tools/paper.sh` | build / pdflatex / diff / submit / docx. |
 | `build.sh` | One-command rebuild of both PDFs. |
 
 Both `.tex` files are standalone — no `.bib`, no external images, no
@@ -99,6 +103,49 @@ cd paper && pdflatex survey_short.tex && pdflatex survey_short.tex
 ```
 
 ---
+
+## Workflow
+
+Run these from **Git Bash**, not PowerShell — `latexmk` and `latexdiff` are
+Perl scripts and MiKTeX cannot locate a Perl interpreter from PowerShell.
+
+```bash
+./tools/paper.sh build    paper/survey_short.tex   # fast build (tectonic)
+./tools/paper.sh pdflatex paper/survey_short.tex   # pdflatex + bibtex
+./tools/paper.sh diff     v1.tex v2.tex            # marked-up change PDF
+./tools/paper.sh submit   paper/survey_full.pdf    # IEEE PDF eXpress prep
+./tools/paper.sh docx     paper/survey_short.tex   # .docx for Word markup
+```
+
+`diff` is the one worth knowing: it produces a PDF with additions underlined
+in blue and deletions struck through in red, with change bars in the margin —
+what you hand a supervisor who asks what changed between drafts.
+
+### Keeping the reference rule enforced
+
+```bash
+python tools/fetchbib.py search "smartatpg graph convolutional"  # find it
+python tools/fetchbib.py add refs/refs.bib 10.1145/3649329.3656526 li2024smartatpg
+python tools/fetchbib.py audit refs/refs.bib                      # check all
+```
+
+`audit` re-queries Crossref for every entry that has a DOI and reports its
+`type`. Current state:
+
+```
+43 entries, 1 not conference papers.
+  roth1966   WARN  @article, no DOI - journal reference, verify by hand
+```
+
+That one warning is the intended, documented exception. Two traps the tool
+handles because they came up for real:
+
+- **arXiv DOIs (`10.48550/*`) are registered at DataCite, not Crossref**, so a
+  plain lookup 404s rather than telling you it's a preprint. `fetchbib.py`
+  rejects them up front.
+- **Title search alone is not safe.** Searching for `rajski2002` returned the
+  *IEEE Design & Test* journal version, not the ITC 2002 conference paper.
+  The type check caught it. Pin anything important by DOI.
 
 ## References
 

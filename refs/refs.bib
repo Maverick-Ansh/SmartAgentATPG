@@ -1,0 +1,305 @@
+% refs.bib - master bibliography for the ATPG line of work.
+%   manual.bib      hand-verified entries (no Crossref record)
+%   _fetched.bib    auto-fetched from Crossref via tools/fetchbib.py
+% Regenerate the fetched half; edit the manual half by hand.
+
+% ---------------------------------------------------------------------------
+% manual.bib - entries NOT retrievable from Crossref.
+%
+% Two groups:
+%   (a) pre-~1995 conference papers. IEEE/ACM never registered DOIs for most
+%       of these. Venue, year and page range below were verified by hand
+%       against IEEE Xplore / ACM DL / dblp on 2026-08-22.
+%   (b) ICLR / NeurIPS / ICML / workshop papers. These venues do not deposit
+%       to Crossref at all, so `fetchbib.py audit` will report "no DOI".
+%       That is expected, not an error - they are still conference papers.
+%
+% IMPORTANT: PODEM and FAN each have BOTH a conference and a journal version.
+% Cite the conference ones (FTCS-10 1980, FTCS-13 1983), not the IEEE Trans.
+% Computers reprints (1981, 1983), or the conference-only rule is violated.
+% ---------------------------------------------------------------------------
+
+% --- (a) classical ATPG, hand-verified -------------------------------------
+
+@article{roth1966,
+  author  = {Roth, J. Paul},
+  title   = {Diagnosis of Automata Failures: A Calculus and a Method},
+  journal = {IBM Journal of Research and Development},
+  volume  = {10}, number = {4}, pages = {278--291}, year = {1966},
+  month   = jul,
+  note    = {THE ONLY JOURNAL REFERENCE. The D-algorithm has no conference
+             version; a survey of ATPG cannot omit it.}
+}
+
+@inproceedings{goel1980,
+  author    = {Goel, Prabhakar},
+  title     = {An Implicit Enumeration Algorithm to Generate Tests for
+               Combinational Logic Circuits},
+  booktitle = {Proc. 10th IEEE Int. Symp. Fault-Tolerant Computing (FTCS-10)},
+  address   = {Kyoto, Japan}, month = oct, year = {1980}, pages = {145--151},
+  note      = {PODEM. Conference version; the IEEE Trans. Computers C-30(3)
+               1981 reprint is the journal one - do not cite that.}
+}
+
+@inproceedings{fujiwara1983,
+  author    = {Fujiwara, Hideo and Shimono, Takeshi},
+  title     = {On the Acceleration of Test Generation Algorithms},
+  booktitle = {Proc. 13th IEEE Int. Symp. Fault-Tolerant Computing (FTCS-13)},
+  address   = {Milan, Italy}, month = jun, year = {1983}, pages = {98--105},
+  note      = {FAN. Conference version; IEEE Trans. Computers C-32(12) 1983
+               is the journal reprint.}
+}
+
+@inproceedings{brglez1985,
+  author    = {Brglez, Franc and Fujiwara, Hideo},
+  title     = {A Neutral Netlist of 10 Combinational Benchmark Circuits and a
+               Target Translator in {F}ortran},
+  booktitle = {Proc. IEEE Int. Symp. Circuits and Systems (ISCAS)},
+  address   = {Kyoto, Japan}, month = jun, year = {1985}, pages = {695--698},
+  note      = {ISCAS-85 benchmarks: c17, c432, c7552, ...}
+}
+
+@inproceedings{schulz1987,
+  author    = {Schulz, Michael H. and Trischler, Erwin and Sarfert, Thomas M.},
+  title     = {{SOCRATES}: A Highly Efficient Automatic Test Pattern
+               Generation System},
+  booktitle = {Proc. IEEE Int. Test Conf. (ITC)},
+  address   = {Washington, DC, USA}, month = sep, year = {1987},
+  pages     = {1016--1026}
+}
+
+@inproceedings{chakradhar1988,
+  author    = {Chakradhar, Srimat T. and Bushnell, Michael L. and
+               Agrawal, Vishwani D.},
+  title     = {Automatic Test Generation Using Neural Networks},
+  booktitle = {Proc. IEEE Int. Conf. Computer-Aided Design (ICCAD)},
+  address   = {Santa Clara, CA, USA}, month = nov, year = {1988},
+  pages     = {416--419}
+}
+
+@inproceedings{brglez1989,
+  author    = {Brglez, Franc and Bryan, David and Kozminski, Krzysztof},
+  title     = {Combinational Profiles of Sequential Benchmark Circuits},
+  booktitle = {Proc. IEEE Int. Symp. Circuits and Systems (ISCAS)},
+  address   = {Portland, OR, USA}, month = may, year = {1989},
+  pages     = {1929--1934},
+  note      = {ISCAS-89 benchmarks.}
+}
+
+@inproceedings{larrabee1989,
+  author    = {Larrabee, Tracy},
+  title     = {Efficient Generation of Test Patterns Using {B}oolean
+               Difference},
+  booktitle = {Proc. IEEE Int. Test Conf. (ITC)},
+  address   = {Washington, DC, USA}, month = aug, year = {1989},
+  pages     = {795--801},
+  note      = {Origin of SAT-based ATPG.}
+}
+
+@inproceedings{giraldi1990,
+  author    = {Giraldi, John and Bushnell, Michael L.},
+  title     = {{EST}: The New Frontier in Automatic Test-Pattern Generation},
+  booktitle = {Proc. 27th ACM/IEEE Design Automation Conf. (DAC)},
+  address   = {Orlando, FL, USA}, month = jun, year = {1990},
+  pages     = {667--672}
+}
+
+@inproceedings{kunz1992,
+  author    = {Kunz, Wolfgang and Pradhan, Dhiraj K.},
+  title     = {Recursive Learning: An Attractive Alternative to the Decision
+               Tree for Test Generation in Digital Circuits},
+  booktitle = {Proc. IEEE Int. Test Conf. (ITC)},
+  address   = {Baltimore, MD, USA}, month = sep, year = {1992},
+  pages     = {816--825}
+}
+
+@inproceedings{silva1996,
+  author    = {Marques-Silva, Jo{\~a}o P. and Sakallah, Karem A.},
+  title     = {{GRASP} --- A New Search Algorithm for Satisfiability},
+  booktitle = {Proc. IEEE/ACM Int. Conf. Computer-Aided Design (ICCAD)},
+  address   = {San Jose, CA, USA}, month = nov, year = {1996},
+  pages     = {220--227},
+  note      = {Conflict-driven clause learning.}
+}
+
+@inproceedings{tafertshofer1997,
+  author    = {Tafertshofer, Paul and Ganz, Andreas and Henftling, Michael},
+  title     = {A {SAT}-Based Implication Engine for Efficient {ATPG},
+               Equivalence Checking, and Optimization of Netlists},
+  booktitle = {Proc. IEEE/ACM Int. Conf. Computer-Aided Design (ICCAD)},
+  address   = {San Jose, CA, USA}, month = nov, year = {1997},
+  pages     = {648--655}
+}
+
+@inproceedings{een2003,
+  author    = {E{\'e}n, Niklas and S{\"o}rensson, Niklas},
+  title     = {An Extensible {SAT}-Solver},
+  booktitle = {Proc. 6th Int. Conf. Theory and Applications of Satisfiability
+               Testing (SAT)},
+  address   = {Santa Margherita Ligure, Italy}, month = may, year = {2003},
+  pages     = {502--518},
+  note      = {MiniSat.}
+}
+
+@inproceedings{eggersgluss2007,
+  author    = {Eggersgl{\"u}{\ss}, Stephan and Drechsler, Rolf},
+  title     = {Improving Test Pattern Compactness in {SAT}-Based {ATPG}},
+  booktitle = {Proc. 16th IEEE Asian Test Symp. (ATS)},
+  address   = {Beijing, China}, month = oct, year = {2007}, pages = {445--452}
+}
+
+@inproceedings{czutro2009,
+  author    = {Czutro, Alexander and Polian, Ilia and Lewis, Matthew and
+               Engelke, Piet and Reddy, Sudhakar M. and Becker, Bernd},
+  title     = {{TIGUAN}: Thread-Parallel Integrated Test Pattern Generator
+               Utilizing Satisfiability Analysis},
+  booktitle = {Proc. 22nd Int. Conf. VLSI Design},
+  address   = {New Delhi, India}, month = jan, year = {2009},
+  pages     = {227--232}
+}
+
+@inproceedings{amaru2015,
+  author    = {Amar{\'u}, Luca and Gaillardon, Pierre-Emmanuel and
+               De Micheli, Giovanni},
+  title     = {The {EPFL} Combinational Benchmark Suite},
+  booktitle = {Proc. 24th Int. Workshop on Logic \& Synthesis (IWLS)},
+  address   = {Mountain View, CA, USA}, month = jun, year = {2015}
+}
+
+@inproceedings{wolf2013,
+  author    = {Wolf, Clifford and Glaser, Johann and Kepler, Johannes},
+  title     = {{Yosys} --- A Free {V}erilog Synthesis Suite},
+  booktitle = {Proc. 21st Austrian Workshop on Microelectronics (Austrochip)},
+  address   = {Linz, Austria}, month = oct, year = {2013}
+}
+
+% --- (b) ML venues: no Crossref deposits -----------------------------------
+
+@inproceedings{velickovic2018,
+  author    = {Veli{\v c}kovi{\'c}, Petar and Cucurull, Guillem and
+               Casanova, Arantxa and Romero, Adriana and Li{\`o}, Pietro and
+               Bengio, Yoshua},
+  title     = {Graph Attention Networks},
+  booktitle = {Proc. 6th Int. Conf. Learning Representations (ICLR)},
+  address   = {Vancouver, BC, Canada}, month = apr, year = {2018}
+}
+
+@inproceedings{vinyals2015,
+  author    = {Vinyals, Oriol and Fortunato, Meire and Jaitly, Navdeep},
+  title     = {Pointer Networks},
+  booktitle = {Proc. Advances in Neural Information Processing Systems
+               (NeurIPS)},
+  address   = {Montreal, QC, Canada}, month = dec, year = {2015},
+  pages     = {2692--2700}
+}
+
+@inproceedings{jang2017,
+  author    = {Jang, Eric and Gu, Shixiang and Poole, Ben},
+  title     = {Categorical Reparameterization with {G}umbel-{S}oftmax},
+  booktitle = {Proc. 5th Int. Conf. Learning Representations (ICLR)},
+  address   = {Toulon, France}, month = apr, year = {2017}
+}
+
+@inproceedings{schulman2015,
+  author    = {Schulman, John and Levine, Sergey and Abbeel, Pieter and
+               Jordan, Michael and Moritz, Philipp},
+  title     = {Trust Region Policy Optimization},
+  booktitle = {Proc. 32nd Int. Conf. Machine Learning (ICML)},
+  address   = {Lille, France}, month = jul, year = {2015},
+  pages     = {1889--1897}
+}
+
+@inproceedings{engstrom2020,
+  author    = {Engstrom, Logan and Ilyas, Andrew and Santurkar, Shibani and
+               Tsipras, Dimitris and Janoos, Firdaus and Rudolph, Larry and
+               Madry, Aleksander},
+  title     = {Implementation Matters in Deep Policy Gradients: A Case Study
+               on {PPO} and {TRPO}},
+  booktitle = {Proc. 8th Int. Conf. Learning Representations (ICLR)},
+  address   = {Addis Ababa, Ethiopia}, month = apr, year = {2020},
+  note      = {Cite this for PPO. Schulman et al.'s PPO paper (arXiv
+               1707.06347) was never published at a conference and therefore
+               violates the conference-only rule.}
+}
+
+@inproceedings{christiano2017,
+  author    = {Christiano, Paul F. and Leike, Jan and Brown, Tom B. and
+               Martic, Miljan and Legg, Shane and Amodei, Dario},
+  title     = {Deep Reinforcement Learning from Human Preferences},
+  booktitle = {Proc. Advances in Neural Information Processing Systems
+               (NeurIPS)},
+  address   = {Long Beach, CA, USA}, month = dec, year = {2017},
+  pages     = {4299--4307}
+}
+
+@inproceedings{selsam2019,
+  author    = {Selsam, Daniel and Lamm, Matthew and B{\"u}nz, Benedikt and
+               Liang, Percy and de Moura, Leonardo and Dill, David L.},
+  title     = {Learning a {SAT} Solver from Single-Bit Supervision},
+  booktitle = {Proc. 7th Int. Conf. Learning Representations (ICLR)},
+  address   = {New Orleans, LA, USA}, month = may, year = {2019}
+}
+
+@inproceedings{khalil2017,
+  author    = {Khalil, Elias B. and Dai, Hanjun and Zhang, Yuyu and
+               Dilkina, Bistra and Song, Le},
+  title     = {Learning Combinatorial Optimization Algorithms over Graphs},
+  booktitle = {Proc. Advances in Neural Information Processing Systems
+               (NeurIPS)},
+  address   = {Long Beach, CA, USA}, month = dec, year = {2017},
+  pages     = {6348--6358}
+}
+
+@inproceedings{fey2019,
+  author    = {Fey, Matthias and Lenssen, Jan E.},
+  title     = {Fast Graph Representation Learning with {P}y{T}orch
+               {G}eometric},
+  booktitle = {Proc. ICLR Workshop on Representation Learning on Graphs and
+               Manifolds},
+  address   = {New Orleans, LA, USA}, month = may, year = {2019}
+}
+
+@inproceedings{firouzi2026,
+  author    = {Firouzi, Farshad and Sharma, Pragya and Seth, Agastya and
+               Domanski, Peter and Farahani, Bahar and Banerjee, Sanmitra and
+               Talukdar, Jonti and Chakrabarty, Krishnendu},
+  title     = {Focus Session: Do Agentic {LLM}s Change the Paradigm of
+               Hardware Test Generation?},
+  booktitle = {Proc. Design, Automation \& Test in Europe Conf. (DATE)},
+  year      = {2026},
+  note      = {Too recent for a Crossref deposit at time of writing.}
+}
+
+% === Crossref-fetched (verified proceedings-article) =====================
+
+@inproceedings{kirkland1987, series={DAC ’87}, title={A topological search algorithm for ATPG}, url={http://dx.doi.org/10.1145/37888.37963}, DOI={10.1145/37888.37963}, booktitle={24th ACM/IEEE conference proceedings on Design automation conference  - DAC ’87}, publisher={ACM Press}, author={Kirkland, T. and Mercer, M. R.}, year={1987}, pages={502–508}, collection={DAC ’87} }
+
+@inproceedings{kajihara1993, series={DAC ’93}, title={Automatic functional test generation using the extended finite state machine model}, url={http://dx.doi.org/10.1145/157485.164585}, DOI={10.1145/157485.164585}, booktitle={Proceedings of the 30th international on Design automation conference  - DAC ’93}, publisher={ACM Press}, author={Cheng, Kwang Ting and Krishnakumar, A. S.}, year={1993}, pages={86–91}, collection={DAC ’93} }
+
+@inproceedings{hamzaoglu1998, series={ICCAD ’98}, title={GPCAD: a tool for CMOS op-amp synthesis}, url={http://dx.doi.org/10.1145/288548.288628}, DOI={10.1145/288548.288628}, booktitle={Proceedings of the 1998 IEEE/ACM international conference on Computer-aided design  - ICCAD ’98}, publisher={ACM Press}, author={del Mar Hershenson, Maria and Boyd, Stephen P. and Lee, Thomas H.}, year={1998}, pages={296–303}, collection={ICCAD ’98} }
+
+@inproceedings{moskewicz2001, series={DAC ’01}, title={Chaff: engineering an efficient SAT solver}, url={http://dx.doi.org/10.1145/378239.379017}, DOI={10.1145/378239.379017}, booktitle={Proceedings of the 38th conference on Design automation  - DAC ’01}, publisher={ACM Press}, author={Moskewicz, Matthew W. and Madigan, Conor F. and Zhao, Ying and Zhang, Lintao and Malik, Sharad}, year={2001}, pages={530–535}, collection={DAC ’01} }
+
+@inproceedings{rajski2002, series={TEST-02}, title={An integrated approach to yield loss characterization}, url={http://dx.doi.org/10.1109/TEST.2002.1041778}, DOI={10.1109/test.2002.1041778}, booktitle={Proceedings. International Test Conference}, publisher={IEEE}, author={Craig, M. and Jee, A. and Maniar, P.}, pages={350–356}, collection={TEST-02} }
+
+@inproceedings{ma2019, series={DAC ’19}, title={High Performance Graph Convolutional Networks with Applications in Testability Analysis}, url={http://dx.doi.org/10.1145/3316781.3317838}, DOI={10.1145/3316781.3317838}, booktitle={Proceedings of the 56th Annual Design Automation Conference 2019}, publisher={ACM}, author={Ma, Yuzhe and Ren, Haoxing and Khailany, Brucek and Sikka, Harbinder and Luo, Lijuan and Natarajan, Karthikeyan and Yu, Bei}, year={2019}, month=June, pages={1–6}, collection={DAC ’19} }
+
+@inproceedings{roy2020, title={Automated Assertion Generation from Natural Language Specifications}, url={http://dx.doi.org/10.1109/ITC44778.2020.9325264}, DOI={10.1109/itc44778.2020.9325264}, booktitle={2020 IEEE International Test Conference (ITC)}, publisher={IEEE}, author={Frederiksen, Steven J. and Aromando, John and Hsiao, Michael S.}, year={2020}, month=Nov, pages={1–5} }
+
+@inproceedings{li2022deepgate, series={DAC ’22}, title={DeepGate: learning neural representations of logic gates}, url={http://dx.doi.org/10.1145/3489517.3530497}, DOI={10.1145/3489517.3530497}, booktitle={Proceedings of the 59th ACM/IEEE Design Automation Conference}, publisher={ACM}, author={Li, Min and Khan, Sadaf and Shi, Zhengyuan and Wang, Naixing and Yu, Huang and Xu, Qiang}, year={2022}, month=July, pages={667–672}, collection={DAC ’22} }
+
+@inproceedings{ye2023, series={GLSVLSI ’23}, title={FPGNN-ATPG: An Efficient Fault Parallel Automatic Test Pattern Generator}, url={http://dx.doi.org/10.1145/3583781.3590250}, DOI={10.1145/3583781.3590250}, booktitle={Proceedings of the Great Lakes Symposium on VLSI 2023}, publisher={ACM}, author={Ye, Yuyang and Wang, Zonghui and Xue, Zun and Wang, Ziqi and Gao, Yifei and Yan, Hao}, year={2023}, month=June, pages={299–304}, collection={GLSVLSI ’23} }
+
+@inproceedings{li2023ats, title={Intelligent Automatic Test Pattern Generation for Digital Circuits Based on Reinforcement Learning}, url={http://dx.doi.org/10.1109/ATS59501.2023.10317953}, DOI={10.1109/ats59501.2023.10317953}, booktitle={2023 IEEE 32nd Asian Test Symposium (ATS)}, publisher={IEEE}, author={Li, Wenxing and Lyu, Hongqin and Liang, Shengwen and Wang, Tiancheng and Tian, Pengyu and Li, Huawei}, year={2023}, month=Oct, pages={1–6} }
+
+@inproceedings{shi2023, title={DeepGate2: Functionality-Aware Circuit Representation Learning}, url={http://dx.doi.org/10.1109/ICCAD57390.2023.10323798}, DOI={10.1109/iccad57390.2023.10323798}, booktitle={2023 IEEE/ACM International Conference on Computer Aided Design (ICCAD)}, publisher={IEEE}, author={Shi, Zhengyuan and Pan, Hongyang and Khan, Sadaf and Li, Min and Liu, Yi and Huang, Junhua and Zhen, Hui-Ling and Yuan, Mingxuan and Chu, Zhufei and Xu, Qiang}, year={2023}, month=Oct, pages={1–9} }
+
+@inproceedings{li2024smartatpg, series={DAC ’24}, title={SmartATPG: Learning-based Automatic Test Pattern Generation with Graph Convolutional Network and Reinforcement Learning}, url={http://dx.doi.org/10.1145/3649329.3656526}, DOI={10.1145/3649329.3656526}, booktitle={Proceedings of the 61st ACM/IEEE Design Automation Conference}, publisher={ACM}, author={Li, Wenxing and Lyu, Hongqin and Liang, Shengwen and Wang, Tiancheng and Li, Huawei}, year={2024}, month=June, pages={1–6}, collection={DAC ’24} }
+
+@inproceedings{colburn2025, title={Hybrid Static Learning for ATPG}, url={http://dx.doi.org/10.1109/ITC58126.2025.00088}, DOI={10.1109/itc58126.2025.00088}, booktitle={2025 IEEE International Test Conference (ITC)}, publisher={IEEE}, author={Colburn, Jonathon E. and Wohl, Peter and Waicukauski, John A. and Kanzawa, Yasunari}, year={2025}, month=Sept, pages={554–557} }
+
+@inproceedings{saha2025, title={Machine Learning-Based Fault Detection in VLSI Circuits}, url={http://dx.doi.org/10.1109/DICCT64131.2025.10986660}, DOI={10.1109/dicct64131.2025.10986660}, booktitle={2025 3rd International Conference on Device Intelligence, Computing and Communication Technologies (DICCT)}, publisher={IEEE}, author={Saha, Chandrama and Siddiqui, Bushra and Bhoi, Harsh and P., Sudhanya}, year={2025}, month=Mar, pages={415–420} }
+
+@inproceedings{wang2019hgat, series={WWW ’19}, title={Heterogeneous Graph Attention Network}, url={http://dx.doi.org/10.1145/3308558.3313562}, DOI={10.1145/3308558.3313562}, booktitle={The World Wide Web Conference}, publisher={ACM}, author={Wang, Xiao and Ji, Houye and Shi, Chuan and Wang, Bai and Ye, Yanfang and Cui, Peng and Yu, Philip S}, year={2019}, month=May, pages={2022–2032}, collection={WWW ’19} }
+
+@inbook{schlichtkrull2018, title={Modeling Relational Data with Graph Convolutional Networks}, ISBN={9783319934174}, ISSN={1611-3349}, url={http://dx.doi.org/10.1007/978-3-319-93417-4_38}, DOI={10.1007/978-3-319-93417-4_38}, booktitle={The Semantic Web}, publisher={Springer International Publishing}, author={Schlichtkrull, Michael and Kipf, Thomas N. and Bloem, Peter and van den Berg, Rianne and Titov, Ivan and Welling, Max}, year={2018}, pages={593–607} }

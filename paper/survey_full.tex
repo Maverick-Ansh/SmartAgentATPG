@@ -1,0 +1,1296 @@
+%=====================================================================
+%  A Survey of Automatic Test Pattern Generation, and a Multi-Agent
+%  Reinforcement Learning Path Beyond the Solver
+%  IEEE Conference format (IEEEtran, two-column, 10pt, A4/letter)
+%=====================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}   % Times face, as IEEE requires
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{balance}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% compact tables
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\title{From the D-Algorithm to Self-Play: A Survey of Automatic Test
+Pattern Generation and a Multi-Agent Reinforcement Learning Path
+Beyond the Solver}
+
+\author{\IEEEauthorblockN{Ansh Vivek}
+\IEEEauthorblockA{\textit{School of Electronics Engineering} \\
+\textit{Vellore Institute of Technology}\\
+Chennai, India \\
+anshvivek2003@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Automatic Test Pattern Generation (ATPG) decides whether a manufactured
+chip is sold or scrapped. For sixty years the field has been built on one
+idea: search the space of input assignments with a clever branch-and-bound
+procedure, and make the branching cheaper. The D-algorithm searched signal
+values, PODEM narrowed the search to primary inputs, FAN made the backtrace
+smarter, SOCRATES precomputed implications, and SAT solvers replaced the
+hand-written search with conflict-driven clause learning. Recent work adds
+machine learning, but almost always in the same place: as a better heuristic
+inside the same backtracking loop. This paper does two things. First, it
+surveys that history from first principles, deriving the problem before
+citing the solutions, and organises fifty-nine years of ATPG into a single
+taxonomy. Second, it argues that the field has a structural flaw --- every
+learned method to date accelerates a search whose worst case remains
+exponential, encodes discrete Boolean constraints with isotropic
+neighbourhood averaging that destroys them, treats the fault list as a fixed
+input, and optimises coverage while ignoring the physics of silicon. We then
+present and analyse in detail a proposed alternative, MARL--HGAT: a
+heterogeneous graph attention encoder driving two adversarial agents ---
+a fault-injecting adversary and a vector-synthesising detector --- trained
+by Proximal Policy Optimization with a differentiable discrete output head,
+bootstrapped by behavioural cloning on PODEM, and shaped by expert human
+preference. The aim is to replace tree search with a single forward pass.
+We give the mechanism, the equations, the training schedule, and --- with
+equal care --- the reasons it may fail.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Automatic test pattern generation, VLSI testing, stuck-at faults,
+reinforcement learning, graph neural networks, heterogeneous graph
+attention, self-play, Boolean satisfiability, design for testability.
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+A modern processor holds on the order of $10^{10}$ transistors. When it comes
+off the fabrication line, some of them are wrong. A metal line did not etch
+cleanly; a via did not fill; a gate oxide has a pinhole. The chip has perhaps
+a thousand pins. The question the test engineer must answer is uncomfortably
+simple to state and very hard to solve:
+
+\begin{quote}
+\emph{Given only the pins, what values do I apply so that a defect buried
+ten million gates deep changes something I can see?}
+\end{quote}
+
+That is the whole of ATPG. Everything else --- the D-calculus, backtracing,
+implication graphs, conflict clauses, scan chains, graph neural networks ---
+is machinery built to answer that one question at industrial scale.
+
+This paper is a survey, and it is written in a deliberate style: nothing is
+assumed. Section~\ref{sec:scratch} builds the problem from the ground up ---
+what a fault is, why three separate conditions must hold simultaneously for a
+test to work, and where the exponent comes from. Only after the problem is
+constructed do we look at how people have attacked it.
+Section~\ref{sec:history} is the history, from Roth's 1966 D-algorithm to
+agentic large language models in 2026. Section~\ref{sec:existing} organises
+that history into a taxonomy of six families and compares them.
+Section~\ref{sec:flaw} is the critical core of the paper: six specific,
+structural flaws that the entire body of existing work shares.
+Section~\ref{sec:motivation} asks what a method that did \emph{not} inherit
+those flaws would have to look like. Section~\ref{sec:solution} presents
+MARL--HGAT, our proposed architecture, in full mechanical detail.
+Section~\ref{sec:analysis} attacks our own proposal as hard as we attacked
+everyone else's. Sections~\ref{sec:open} and \ref{sec:conclusion} close.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item A first-principles reconstruction of the ATPG problem and a
+      chronological survey of its major algorithmic milestones, 1966--2026,
+      drawn from thirty peer-reviewed conference papers.
+\item A six-family taxonomy of existing techniques with an explicit
+      comparison of representation, search paradigm, and failure mode.
+\item An articulation of six structural flaws shared by the current
+      learning-based ATPG literature --- in particular the observation that
+      such work accelerates the branching heuristic while leaving the
+      exponential search skeleton intact.
+\item A detailed architecture, MARL--HGAT, that removes the search skeleton
+      rather than accelerating it, together with its equations, its
+      bootstrap and reward-shaping strategy, a five-phase implementation
+      roadmap, and an honest account of its risks.
+\end{enumerate}
+
+%=====================================================================
+\section{The Problem, Built From Scratch}
+\label{sec:scratch}
+%=====================================================================
+
+\subsection{A defect is not a fault}
+A physical defect is a piece of broken silicon. It has a shape, a location,
+and an electrical behaviour that depends on temperature and voltage. We
+cannot enumerate defects; there are too many kinds. So we do what physicists
+do with a hard system: replace it with a model that is wrong but useful.
+
+The model that has survived since the 1960s is the \emph{single stuck-at
+fault}. We pretend that exactly one wire in the circuit is permanently
+welded to logic~0 (SA0) or logic~1 (SA1), and that everything else works.
+A circuit with $|W|$ wires therefore has $2|W|$ possible faults. The model is
+not physically accurate --- real defects cause bridges, opens and delay
+shifts --- but it is cheap to enumerate, and decades of silicon data show
+that a pattern set which catches stuck-at faults incidentally catches most of
+the rest. That empirical bargain is the foundation of the industry.
+
+\subsection{Three things must happen at once}
+Let $f$ be an SA0 fault on an internal wire $w$. For an input vector $v$ to
+detect $f$, three separate conditions must hold \emph{simultaneously}:
+
+\begin{enumerate}
+\item \textbf{Excitation.} $v$ must force $w$ to the value opposite the
+      fault. For SA0 we must justify $w=1$. If $w$ can never be 1, the fault
+      is invisible.
+\item \textbf{Propagation.} The difference between good and faulty value must
+      travel from $w$ to an observable output. At every gate on the path the
+      \emph{other} inputs must be held at their non-controlling value --- 1
+      for an AND, 0 for an OR --- or the gate blocks the difference.
+\item \textbf{Observation.} That output must actually be measured: a primary
+      output, or a scan flip-flop that is later shifted out.
+\end{enumerate}
+
+Fig.~\ref{fig:three} shows all three on a small circuit. Notice the tension.
+Excitation is a \emph{backward} requirement --- justify a value from the
+inputs. Propagation is a \emph{forward} requirement --- sensitise a path to
+the outputs. The two fight over the same input bits. This forward/backward
+duality is the most important structural fact about ATPG, and it returns in
+Section~\ref{sec:solution} as two distinct edge types in a graph.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.74, transform shape,
+  gate/.style={draw, minimum width=8mm, minimum height=7mm,
+               inner sep=1pt, font=\scriptsize, rounded corners=1pt},
+  every node/.style={font=\scriptsize}]
+  % primary inputs
+  \node (a) at (0,1.70) {$a$};
+  \node (b) at (0,1.00) {$b$};
+  \node (c) at (0,-0.55) {$c$};
+  \node (d) at (0,-1.25) {$d$};
+  % gates
+  \node[gate] (g1) at (1.70,1.35) {AND};
+  \node[gate] (g2) at (1.70,-0.90) {OR};
+  \node[gate] (g3) at (4.05,0.25) {AND};
+  \node[gate] (g4) at (6.15,0.25) {OR};
+  \node (y)  at (7.55,0.25) {$Y$};
+  \node (e)  at (5.15,-1.25) {$e$};
+  % wiring
+  \draw[->] (a) -- (g1); \draw[->] (b) -- (g1);
+  \draw[->] (c) -- (g2); \draw[->] (d) -- (g2);
+  \draw[->] (g1) -- node[above,pos=0.14] {$w$} (3.62,1.35) |- ($(g3.west)+(0,0.16)$);
+  \draw[->] (g2) -- (3.62,-0.90) |- ($(g3.west)-(0,0.16)$);
+  \draw[->] (g3) -- node[above,pos=0.5] {$D$} (g4);
+  \draw[->] (e)  -- (5.72,-1.25) |- ($(g4.west)-(0,0.16)$);
+  \draw[->] (g4) -- (y);
+  % fault marker
+  \draw[dashed,red,thick] (3.05,1.35) circle (2.6mm);
+  \node[red] at (3.28,2.10) {SA0 on $w$};
+  % 1. excite
+  \node[blue] at (0.55,2.65) {\textbf{1.\ excite:} justify $w{=}1$};
+  \draw[<-,blue,thick] (2.20,1.62) -- (1.60,2.35);
+  % 2. propagate
+  \node[teal] at (2.75,-2.15)
+      {\textbf{2.\ propagate:} hold off-path $g_2{=}1$ and $e{=}0$};
+  \draw[->,teal,thick] (2.10,-1.85) -- (1.70,-1.28);
+  \draw[->,teal,thick] (4.55,-1.90) -- (5.05,-1.52);
+  % 3. observe
+  \node[violet] at (7.05,1.45) {\textbf{3.\ observe}};
+  \draw[->,violet,thick] (7.05,1.18) -- (7.45,0.52);
+\end{tikzpicture}
+\caption{The three simultaneous conditions for detecting a stuck-at-0 fault
+on wire $w$. Excitation pushes a requirement \emph{backwards} to the inputs;
+sensitisation pushes a difference \emph{forwards} to the output; off-path
+inputs ($g_2$, $e$) must be held at non-controlling values. Both requirements
+compete for the same four input bits.}
+\label{fig:three}
+\end{figure}
+
+\subsection{Where the exponent comes from}
+With $N$ primary inputs there are $2^N$ candidate vectors. For $N=200$ ---
+a small block by modern standards --- that is more vectors than there are
+atoms in the observable universe. Combinational test generation is
+NP-complete, so no algorithm is known that avoids the exponent in the worst
+case. Every practical engine is therefore a search that is complete in
+principle and truncated in practice by a \emph{backtrack limit}. When the
+limit is hit the fault is \emph{aborted}: neither tested nor proven
+untestable. Aborted faults are the industry's real enemy, because they are
+pure lost coverage on a shipped part.
+
+\subsection{The five-valued algebra}
+Roth's insight in 1966 was that the good circuit and the faulty circuit can be
+tracked \emph{at the same time} with one symbol per wire \cite{roth1966}.
+Define $D = 1/0$ (good value 1, faulty value 0) and $\bar{D} = 0/1$. With
+$\{0,1,X\}$ this gives a five-valued algebra closed under the usual gates. A
+test exists exactly when some primary output carries $D$ or $\bar{D}$. The
+gates holding a $D$ at an input but $X$ at the output form the
+\emph{D-frontier}; advancing it towards an output is what propagation means
+operationally. Every structural ATPG algorithm since is, at bottom, a policy
+for choosing which D-frontier gate to advance and which unjustified line to
+justify next.
+
+\subsection{How an ATPG engine is scored}
+Four numbers matter and they trade against each other: \emph{fault coverage}
+(the quality metric), \emph{pattern count} (tester time and memory),
+\emph{CPU time} (time to market), and \emph{aborted faults} (how often the
+heuristic gave up). Much of the machine-learning ATPG literature reports a
+fifth, internal number --- backtrack count --- which Section~\ref{sec:flaw}
+argues is a proxy that can improve while the four that matter do not.
+
+%=====================================================================
+\section{Fifty-Nine Years of ATPG}
+\label{sec:history}
+%=====================================================================
+
+\subsection{1966: search the signals}
+Roth's D-algorithm \cite{roth1966} is the first complete algorithm. It assigns
+values to \emph{internal} signals, propagating the $D$ forward and justifying
+requirements backward, backtracking whenever a contradiction appears. It is
+complete: if a test exists, D-ALG finds it. Its flaw is the size of its
+decision space. It branches on every internal line, so a circuit with $10^4$
+gates yields a decision tree over $10^4$ variables, most of which are not
+independent of one another.
+
+\subsection{1980: search only what is free}
+Goel's PODEM \cite{goel1980} is the field's first great simplification. The
+observation: internal signals are not free variables at all. Fix the primary
+inputs and every internal value is \emph{implied} by simulation. So branch
+only on the $N$ primary inputs, and reach them by \emph{backtracing} an
+objective through the circuit. The decision tree shrinks from
+$3^{|L|}$ to $2^{N}$, and every node in the tree corresponds to a consistent
+circuit state, so no effort is spent discovering contradictions that
+simulation would have prevented. PODEM made redundancy-heavy circuits
+tractable for the first time.
+
+\subsection{1983: backtrace smarter}
+Fujiwara and Shimono's FAN \cite{fujiwara1983} keeps PODEM's skeleton and
+attacks its inefficiency with three ideas. \emph{Multiple backtrace} carries
+several objectives at once rather than one path at a time, so conflicts
+surface earlier. \emph{Headlines} are fanout-free points whose justification
+can be deferred, because it can never conflict with anything. \emph{Unique
+sensitisation} immediately assigns any value implied by the fact that only
+one propagation path remains. FAN was the fastest ATPG of its day and became
+the industrial default; the ATALANTA tool used in much of the recent ML
+literature \cite{saha2025} is a FAN implementation.
+
+\subsection{1987--1992: learn before you search}
+The next decade's theme is to spend time up front deducing facts about the
+circuit so that the search backtracks less. TOPS \cite{kirkland1987} computes
+graph \emph{dominators} --- gates every propagation path must cross --- and
+assigns their off-path inputs immediately. SOCRATES \cite{schulz1987}
+introduces \emph{static learning}: exhaustively simulate single-value
+assignments, record the non-local implications, and exploit the contrapositive
+$(a{=}v_1 \Rightarrow b{=}v_2) \Leftrightarrow
+ (b{=}\bar{v}_2 \Rightarrow a{=}\bar{v}_1)$.
+EST \cite{giraldi1990} memoises search states so an equivalent sub-problem met
+on a later fault is answered from a table instead of re-searched. Kunz and
+Pradhan's \emph{recursive learning} \cite{kunz1992} generalises static
+learning to arbitrary depth: recursively assume each justification of an
+unjustified line and intersect the implications common to all of them; those
+are logically necessary. It is complete but exponential in recursion depth,
+so it is used at depth one or two.
+
+Nearly forty years later, Synopsys reported the first effective static
+learning results on true industrial designs, combining structural ATPG with a
+SAT solver and pruning tens of millions of learned ties and equivalences down
+to the ``worthwhile'' ones \cite{colburn2025}. The idea did not die; it was
+waiting for the machines.
+
+\subsection{1989--2003: hand the search to a SAT solver}
+Larrabee \cite{larrabee1989} reframed the problem. Instead of searching the
+circuit, construct the \emph{Boolean difference} between good and faulty
+circuit, apply the Tseitin transform to obtain a CNF formula, and hand it to
+a general satisfiability solver. Any satisfying assignment is a test; UNSAT is
+a proof of redundancy. This decoupled ATPG progress from ATPG research: every
+advance in SAT became an advance in test generation, and SAT advanced
+enormously. GRASP \cite{silva1996} introduced conflict-driven clause learning
+and non-chronological backjumping, so the solver learns from each dead end
+instead of merely undoing it. Chaff \cite{moskewicz2001} added watched
+literals and the VSIDS activity heuristic, making propagation nearly free.
+MiniSat \cite{een2003} distilled the result into a few hundred lines that
+everyone could extend. Circuit-aware implication engines closed the gap
+between the CNF view and the structural view \cite{tafertshofer1997}, and
+SAT-specific compaction \cite{eggersgluss2007} and thread-parallel SAT ATPG
+\cite{czutro2009} carried it into production. Today's industrial flow is
+typically a FAN-based engine for easy faults with a SAT engine behind it for
+the hard residue \cite{ye2023}.
+
+\subsection{The constraints nobody can ignore}
+Two parallel lines shaped what ATPG had to deliver. Static and dynamic
+\emph{compaction} cut pattern count directly \cite{hamzaoglu1998,
+kajihara1993}, and \emph{embedded deterministic test} \cite{rajski2002}
+compresses the pattern set by one to two orders of magnitude by storing a seed
+on chip and expanding it through a decompressor. Alongside these, the
+benchmark suites that make comparison possible were standardised: ISCAS-85
+\cite{brglez1985}, ISCAS-89 \cite{brglez1989}, and later the EPFL suite
+\cite{amaru2015}.
+
+\subsection{1988, then 2019--2026: learning}
+Machine learning entered early and then left. Chakradhar, Bushnell and Agrawal
+modelled a circuit as a bidirectional network of neurons in 1988, coding the
+logic function into firing thresholds and link weights and solving by energy
+relaxation \cite{chakradhar1988}. The idea was correct and thirty years
+premature; the hardware did not exist.
+
+It returned with graph neural networks. Ma \emph{et al.} showed a
+high-performance GCN outperforming commercial testability analysis
+\cite{ma2019}. Roy, Millican and Agrawal used machine intelligence to generate
+the backtrace heuristic itself, reporting fewer total backtracks than earlier
+ANN guidance on ISCAS-85 and ITC-99 \cite{roy2020}. DeepGate
+\cite{li2022deepgate} asked the more general question --- what is a
+\emph{good} vector representation of a logic gate? --- by converting designs
+to and-inverter graphs and supervising on signal probability; DeepGate2
+\cite{shi2023} added functional supervision from pairwise truth-table
+differences. FPGNN-ATPG \cite{ye2023} used a GNN classifier to predict in
+advance which faults will need the SAT engine, enabling fault-parallel
+dispatch, and reported $7.56\times$ speedup with 14.13\% fewer patterns at
+100\% coverage on ten industrial instances.
+
+Then reinforcement learning. Li \emph{et al.} cast PODEM's backtrace path
+selection as a Markov decision process and learned it offline with Q-learning
+\cite{li2023ats}, then replaced the tabular value function with a GCN encoder
+and added random network distillation for exploration in SmartATPG
+\cite{li2024smartatpg}. Both reduce backtracks relative to FAN-style
+heuristics and ANN guidance. Most recently, agentic large language models have
+been proposed to write ATPG scripts and functional workloads, with RL and
+Tree-structured Parzen Estimators steering the prompts under user-defined
+coverage, power and area constraints \cite{firouzi2026}, while
+autoencoder-based classifiers detect faulty responses directly from
+ATALANTA-generated data \cite{saha2025}. Table~\ref{tab:history} summarises
+the arc.
+
+\begin{table*}[t]
+\centering
+\caption{Milestones in ATPG, 1966--2026. Every entry before 2019 attacks the
+same object: the cost of a branching decision.}
+\label{tab:history}
+\footnotesize
+\begin{tabular}{@{}l L{2.05cm} l L{4.75cm} L{5.1cm}@{}}
+\toprule
+\textbf{Year} & \textbf{Work} & \textbf{Venue} & \textbf{Central idea} & \textbf{What it fixed / left broken} \\
+\midrule
+1966 & D-algorithm \cite{roth1966} & IBM J.\ R\&D & Five-valued algebra; track good and faulty circuit at once & Complete, but branches on every internal line \\
+1980 & PODEM \cite{goel1980} & FTCS-10 & Branch only on primary inputs; imply the rest & Tree $3^{|L|}\!\rightarrow\!2^{N}$; backtrace still one path at a time \\
+1983 & FAN \cite{fujiwara1983} & FTCS-13 & Multiple backtrace, headlines, unique sensitisation & Far fewer backtracks; heuristics still hand-written \\
+1987 & TOPS \cite{kirkland1987} & DAC & Dominator gates prune propagation choices & Cheap structural pruning; no functional learning \\
+1987 & SOCRATES \cite{schulz1987} & ITC & Static learning of non-local implications & Learns facts once; scaled poorly past millions of gates \\
+1988 & Neural ATPG \cite{chakradhar1988} & ICCAD & Circuit as a neuron network, solved by relaxation & Right idea, no hardware; dormant for 30 years \\
+1989 & Boolean difference \cite{larrabee1989} & ITC & Build the CNF, call a SAT solver & Decouples ATPG from search research; encoding now dominates \\
+1990 & EST \cite{giraldi1990} & DAC & Memoise equivalent search states & Reuse across faults; memory bound \\
+1992 & Recursive learning \cite{kunz1992} & ITC & Intersect implications over all justifications & Complete implication; exponential in depth \\
+1996--2003 & GRASP, Chaff, MiniSat \cite{silva1996,moskewicz2001,een2003} & ICCAD, DAC, SAT & Clause learning, VSIDS, watched literals & Industrial-strength SAT; still worst-case exponential \\
+2002 & EDT \cite{rajski2002} & ITC & On-chip decompression of a stored seed & 10--100$\times$ less test data; orthogonal to generation \\
+2019 & GCN testability \cite{ma2019} & DAC & Learn observability from the netlist graph & Beats commercial analysis; analysis only, not generation \\
+2020 & Machine intelligence \cite{roy2020} & ITC & Learn the backtrace heuristic & Fewer backtracks; PODEM loop untouched \\
+2022 & DeepGate \cite{li2022deepgate} & DAC & Pre-trained AIG embeddings from signal probability & General representation; isotropic aggregation \\
+2023 & FPGNN-ATPG \cite{ye2023} & GLSVLSI & Predict hard faults, dispatch them in parallel & $7.56\times$ speedup; the engines themselves unchanged \\
+2023--24 & RL-PODEM, SmartATPG \cite{li2023ats,li2024smartatpg} & ATS, DAC & MDP over backtrace choice; GCN state, RND exploration & Fewer backtracks; still a heuristic inside branch-and-bound \\
+2025 & Hybrid static learning \cite{colburn2025} & ITC & Structural $+$ SAT learning at industrial scale & First industrial static-learning results; classical pipeline \\
+2026 & Agentic LLM test \cite{firouzi2026} & DATE & An LLM writes ATPG scripts; RL/TPE steers it & Automates the expert's knobs, not the algorithm \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+%=====================================================================
+\section{Existing Techniques: A Taxonomy}
+\label{sec:existing}
+%=====================================================================
+
+Six decades of work sort into six families. What separates them is not the
+programming language or the benchmark, but the answer to one question:
+\emph{what object does the method actually manipulate?}
+
+\subsubsection*{F1 --- Structural, path-oriented search}
+D-ALG, PODEM, FAN, TOPS \cite{roth1966,goel1980,fujiwara1983,kirkland1987}.
+The object is the netlist itself. The method walks it, assigning values and
+backtracking. Strength: every intermediate state is a real circuit state, so
+the algorithm can explain itself and prove redundancy. Weakness: the
+branching order is decided by a hand-written heuristic tuned by human
+intuition.
+
+\subsubsection*{F2 --- Implication learning}
+SOCRATES, recursive learning, hybrid static learning
+\cite{schulz1987,kunz1992,colburn2025}. The object is the set of logical
+consequences of the netlist. Facts are deduced once and reused for every
+fault. Strength: amortised cost. Weakness: the number of learnable
+relationships explodes --- Colburn \emph{et al.} report tens of millions on
+industrial designs \cite{colburn2025} --- so the hard problem becomes
+deciding which facts are \emph{worth} keeping.
+
+\subsubsection*{F3 --- Satisfiability-based}
+Larrabee, GRASP, Chaff, MiniSat, implication engines, SAT compaction
+\cite{larrabee1989,silva1996,moskewicz2001,een2003,tafertshofer1997,eggersgluss2007}.
+The object is a CNF formula. Strength: forty years of solver engineering
+arrive for free, and UNSAT is a real proof. Weakness: the circuit's structure
+is destroyed by the encoding and must be partially reconstructed by
+circuit-aware pre-processing; performance depends heavily on encoding
+quality.
+
+\subsubsection*{F4 --- Parallel and industrial engineering}
+Compaction, EDT, thread-parallel SAT, fault-parallel dispatch
+\cite{hamzaoglu1998,kajihara1993,rajski2002,czutro2009,ye2023}. The object is
+throughput. These do not change what is computed, only how fast and how
+compactly. They are the reason ATPG works today at all, and they are
+orthogonal to the algorithmic question.
+
+\subsubsection*{F5 --- Supervised learning as a heuristic}
+Neural ATPG, GCN testability, ANN backtrace guidance, DeepGate
+\cite{chakradhar1988,ma2019,roy2020,li2022deepgate,shi2023,saha2025}. The
+object is a \emph{prediction}: which line to backtrace, how observable a node
+is, what the signal probability is. The prediction is consumed by a classical
+engine.
+
+\subsubsection*{F6 --- Reinforcement and agentic learning}
+RL-PODEM, SmartATPG, agentic LLM test
+\cite{li2023ats,li2024smartatpg,firouzi2026}. The object is a \emph{policy}
+over decisions inside the classical engine, or over the engine's
+configuration knobs. This is the current frontier --- and, we argue next,
+still one step short.
+
+Table~\ref{tab:taxonomy} compares the families directly.
+
+\begin{table}[t]
+\centering
+\caption{The six families. Note the last column: no existing family removes
+the exponential search skeleton.}
+\label{tab:taxonomy}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l L{1.5cm} L{1.9cm} L{2.6cm}@{}}
+\toprule
+& \textbf{Object manipulated} & \textbf{Learning} & \textbf{Search skeleton} \\
+\midrule
+F1 Structural & Netlist values & None & Branch-and-bound, $O(2^N)$ \\
+F2 Implication & Logical facts & Deductive & Branch-and-bound, pruned \\
+F3 SAT & CNF formula & Clause learning & CDCL, $O(2^N)$ \\
+F4 Parallel & Throughput & None & Unchanged, $p$-way split \\
+F5 Supervised & A prediction & Offline, static & Unchanged; heuristic replaced \\
+F6 RL / agentic & A decision policy & Online, adaptive & Unchanged; heuristic replaced \\
+\midrule
+\textbf{Proposed} & \textbf{The vector} & \textbf{Online, adversarial} & \textbf{None; one forward pass} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{The Flaw}
+\label{sec:flaw}
+%=====================================================================
+
+This section is the reason the survey was written. We identify six flaws.
+The first is structural and, in our reading, fatal to the current research
+programme; the rest follow from it or compound it.
+
+\subsection{Flaw 1: every learned method accelerates a search it does not replace}
+Look carefully at where the learning sits in F5 and F6. In Roy \emph{et al.}
+\cite{roy2020} a learned model chooses the backtrace line \emph{inside}
+PODEM. In Li \emph{et al.} \cite{li2023ats} a Q-function chooses the
+backtrace path \emph{inside} PODEM. In SmartATPG \cite{li2024smartatpg} a
+GCN-conditioned policy chooses the backtrace path \emph{inside} PODEM. In
+FPGNN-ATPG \cite{ye2023} a classifier chooses \emph{which engine} to send a
+fault to. In the agentic LLM work \cite{firouzi2026} the model writes the
+\emph{script} that configures the engine.
+
+In every case the branch-and-bound loop survives untouched. The consequence
+is an Amdahl's-law ceiling. If the classical engine spends fraction $\beta$
+of its time on decisions the model improves, and the model improves them by
+factor $s$, the best achievable speedup is
+\begin{equation}
+S_{\max} \;=\; \frac{1}{(1-\beta) + \beta/s}\;\;\xrightarrow[s\to\infty]{}\;\;\frac{1}{1-\beta}.
+\label{eq:amdahl}
+\end{equation}
+A perfect oracle for the branching decision does not give an unbounded win;
+it gives $1/(1-\beta)$. More importantly, the \emph{worst case does not
+move at all}. A hard fault that requires exponentially many backtracks under
+a hand-written heuristic requires exponentially many under a learned one,
+because the number of leaves in the tree is a property of the Boolean
+function, not of the order in which you visit them. This is why the
+literature reports \emph{backtrack reduction} rather than \emph{aborted-fault
+elimination}: the metric that can move is being reported, and the metric that
+matters is not.
+
+\subsection{Flaw 2: isotropic aggregation destroys Boolean structure}
+The graph encoders in current ML-ATPG are drawn from the graph convolution
+family \cite{ma2019,li2022deepgate,li2024smartatpg}, whose update rule is,
+in essence,
+\begin{equation}
+h_i' \;=\; \sigma\!\Big( W \cdot \tfrac{1}{|\mathcal{N}(i)|}\textstyle\sum_{j \in \mathcal{N}(i)} h_j \Big).
+\label{eq:gcn}
+\end{equation}
+This is an average --- an isotropic low-pass filter over the neighbourhood.
+It is an excellent prior for citation graphs and social networks, where a
+node resembles its neighbours and direction carries little meaning. It is the
+wrong prior for a logic netlist, for two reasons that are specific to Boolean
+circuits:
+
+\emph{Direction is semantics.} A forward edge means ``this gate drives that
+one'' --- the propagation relation. A backward edge means ``that gate must be
+justified from this one'' --- the excitation relation. These are the two
+requirements of Section~\ref{sec:scratch}, and they are not the same
+relation. Averaging over an undirected or untyped neighbourhood mixes them.
+
+\emph{The values are not interchangeable.} For an AND gate, 0 is controlling
+and 1 is non-controlling; for an OR gate it is the reverse. The whole content
+of propagation is ``hold the off-path input at the \emph{non-controlling}
+value.'' An average over neighbours cannot express a constraint that applies
+asymmetrically to one specific neighbour under one specific gate type. The
+information the encoder most needs is precisely the information the mean
+discards. This is a representational mismatch, not a hyperparameter that has
+not yet been tuned.
+
+\subsection{Flaw 3: the fault list is treated as a fixed input}
+In every framework surveyed, the fault list arrives from outside, already
+collapsed, and is processed in an order chosen by a static heuristic. Nothing
+in the loop asks \emph{which fault is worth attacking next}, or --- more
+interestingly --- \emph{which fault would most improve the model if it were
+attempted}. The hard faults are found by spending the backtrack budget on
+them and failing. A system that could propose its own targets would obtain
+a curriculum for free.
+
+\subsection{Flaw 4: the reward is blind to the physics}
+Fault coverage is the objective; everything else is a post-hoc design-rule
+filter. But silicon does not only care about coverage. High switching
+activity during scan capture causes IR drop, which slows paths and produces
+false failures on good parts, discarding yield. Excessive toggle rate during
+shift burns power the package cannot dissipate. Unknown ($X$) values from
+uninitialised memories corrupt the response signature. A pattern set at
+99.9\% coverage that browns out the chip is a bad pattern set, and today the
+generator is not told so until after it has finished. The agentic LLM work
+\cite{firouzi2026} is the first in this survey to place power and area
+\emph{into} the optimisation objective, and it does so by tuning tool knobs,
+not by generating constraint-aware vectors.
+
+\subsection{Flaw 5: an evaluation gap of six orders of magnitude}
+Learned ATPG results are reported on ISCAS-85 and ISCAS-89
+\cite{brglez1985,brglez1989} --- hundreds to a few thousand gates --- and
+occasionally ITC-99. Colburn \emph{et al.} \cite{colburn2025} state the
+industrial reality plainly: millions of gates, billions of faults, dozens of
+logic levels between scan cells. That is a gap of roughly $10^6$ in size.
+Nothing in the published learned-ATPG literature demonstrates that a learned
+policy survives it. Worse, the per-design training cost is rarely compared
+against the ATPG run it is supposed to replace; if a model must be retrained
+per netlist, and training costs more than the run, the method is a loss even
+when the reported metric improves.
+
+\subsection{Flaw 6: learned policies cannot prove a negative}
+A complete ATPG engine must do two things: find a test when one exists, and
+\emph{prove} that no test exists when one does not. Roughly 1--3\% of faults
+in a typical design are redundant, and calling a redundant fault ``aborted''
+silently depresses reported coverage. A neural policy is a proposal
+distribution. It can find; it cannot prove. Any learned system must therefore
+either retain a complete oracle for the residue or accept incompleteness
+explicitly. Most of the surveyed work sidesteps this by remaining inside a
+complete classical engine --- which is consistent, but is also exactly
+Flaw~1.
+
+%=====================================================================
+\section{Motivation: What Would Have to Change}
+\label{sec:motivation}
+%=====================================================================
+
+The six flaws share a root. The field has spent sixty years improving the
+\emph{order in which a tree is explored}, and machine learning has been
+absorbed into that same project.
+
+There is a precedent for escaping it. Deep Blue played chess by searching
+$10^8$ positions per second and scoring them with a hand-written evaluation
+function --- exactly the ATPG architecture: search plus heuristic. AlphaGo and
+its successors changed the shape of the answer: a network trained by
+self-play \emph{proposes the move directly}, and search became a refinement
+on top of a policy rather than the policy itself. The lesson transfers if we
+ask the corresponding question for test generation:
+
+\begin{quote}
+Can a model map $(\text{circuit},\ \text{fault}) \mapsto \text{test vector}$
+in a single forward pass, with no tree at all?
+\end{quote}
+
+If yes, the cost profile changes qualitatively. Search is $O(2^N)$ in the
+worst case and pays that cost \emph{per fault, per run, forever}. Inference is
+$O(|V| \cdot d^2)$ for a fixed number of message-passing rounds --- linear in
+circuit size, constant in the number of faults --- and the exponential cost is
+paid once, at training time, and amortised over every design the model ever
+sees. That is the trade a learned generator can offer and a learned heuristic
+cannot.
+
+Four requirements follow directly from the flaws:
+
+\begin{enumerate}
+\item \textbf{Synthesise, do not search} (Flaw 1). The network's output must
+      be the vector itself, which means the discrete $\{0,1\}^N$ output must
+      remain differentiable.
+\item \textbf{Encode direction and relation, not the mean} (Flaw 2). Forward
+      drive edges and backward justify edges must be separate relations with
+      separate learned attention, so the encoder can place weight on one
+      specific off-path input of one specific gate.
+\item \textbf{Choose your own targets} (Flaw 3). A second agent should
+      propose faults adversarially, generating a curriculum instead of
+      consuming one.
+\item \textbf{Put the physics in the reward} (Flaw 4). Toggle rate, IR-drop
+      risk and $X$-tolerance belong in the objective, and the people who know
+      what those cost are test engineers, not the model designer.
+\end{enumerate}
+
+Section~\ref{sec:solution} is an architecture built to satisfy all four.
+
+%=====================================================================
+\section{Proposed Solution: MARL--HGAT}
+\label{sec:solution}
+%=====================================================================
+
+We propose \textbf{MARL--HGAT}: an end-to-end multi-agent reinforcement
+learning framework that replaces deterministic branch-and-bound search with
+direct vector synthesis. Fig.~\ref{fig:pipeline} shows the pipeline. It has
+five stages --- represent, encode, act, evaluate, learn --- wrapped by two
+outer loops: a behavioural-cloning bootstrap that feeds the encoder and the
+actor before reinforcement begins, and a human-preference loop that shapes
+the reward.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[scale=0.92, transform shape,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              minimum height=13mm, text width=27mm, inner sep=3pt},
+  agent/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              minimum height=8mm, text width=27mm, inner sep=3pt, fill=black!4},
+  lbl/.style={font=\scriptsize\bfseries},
+  ar/.style={-{Latex[length=2mm]}, thick}]
+
+  \node[box] (rep) at (0,0)
+    {\textbf{01 REPRESENT}\\[1pt] Yosys $\rightarrow$ PyG\\ heterogeneous DAG\\ cone-of-influence\\ hierarchical pooling};
+  \node[box] (enc) at (3.6,0)
+    {\textbf{02 ENCODE}\\[1pt] HGAT, per-relation\\ attention over\\ \emph{drive} and \emph{justify}\\ edge types};
+  \node[agent] (adv) at (7.3,0.85)
+    {\textbf{03a ADVERSARY}\\ pointer net $\rightarrow (v_i,\,\text{SA0/SA1})$};
+  \node[agent] (det) at (7.3,-0.85)
+    {\textbf{03b DETECTOR}\\ actor MLP $\rightarrow$ ST-Gumbel\\ $\rightarrow \mathbf{v}\in\{0,1\}^N$};
+  \node[box] (sim) at (11.0,0)
+    {\textbf{04 EVALUATE}\\[1pt] batched GPU\\ logic simulation\\ $Y_{\text{good}} \oplus Y_{\text{faulty}}$\\ reward $R$};
+  \node[box] (ppo) at (14.6,0)
+    {\textbf{05 LEARN}\\[1pt] PPO clipped\\ surrogate; update\\ $\theta_{\text{actor}}$ and\\ $W_r,\mathbf{a}_r$};
+
+  \draw[ar] (rep) -- (enc);
+  \draw[ar] (enc.east) -- ++(0.35,0) |- (adv.west);
+  \draw[ar] (enc.east) -- ++(0.35,0) |- (det.west);
+  \draw[ar] (adv.east) -| ($(sim.west)+(-0.35,0)$) -- (sim.west);
+  \draw[ar] (det.east) -| ($(sim.west)+(-0.35,0)$) -- (sim.west);
+  \draw[ar] (sim) -- (ppo);
+
+  % return path
+  \draw[ar, dashed] (ppo.south) -- ++(0,-1.55) -| node[pos=0.25,below,font=\scriptsize]
+      {gradient return path: straight-through estimator, full pipeline width} (enc.south);
+
+  % bootstrap
+  \node[box, fill=black!3] (bc) at (3.6,2.35)
+    {\textbf{BOOTSTRAP}\\ behavioural cloning on\\ 100k PODEM trajectories};
+  \draw[ar] (bc.east) -- ++(0.4,0) -- ++(0,-1.0) node[midway,right,font=\scriptsize]{} -| (5.9,0.85);
+  \draw[ar] (bc.south) -- (enc.north);
+
+  % rlhf
+  \node[box, fill=black!3] (hf) at (11.0,2.35)
+    {\textbf{RLHF}\\ expert ranking $\rightarrow$ reward\\ model $r_\phi$ (IR drop,\\ toggle rate, $X$-tolerance)};
+  \draw[ar] (hf.south) -- (sim.north);
+
+  \node[lbl] at (0,-1.35) {$O(2^N)$ search removed};
+  \node[lbl] at (14.6,-1.35) {$O(1)$ amortised inference};
+\end{tikzpicture}
+\caption{The MARL--HGAT pipeline. The classical branch-and-bound loop is
+absent: the vector is emitted by a single forward pass through the encoder
+and the detector's actor head. The dashed return path is the point of the
+architecture --- gradients from the simulated reward reach the attention
+matrices of the encoder, so the circuit representation is learned
+\emph{for the purpose of generating tests}, not for a proxy task.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Stage 01 --- Represent: the circuit as a typed graph}
+Gate-level netlists are elaborated by Yosys \cite{wolf2013} and converted to
+PyTorch Geometric \cite{fey2019} heterogeneous graphs $G=(V,E,\mathcal{T},
+\mathcal{R})$, where $\mathcal{T}$ is the set of node types (AND, OR, NAND,
+NOR, XOR, INV, BUF, primary input, primary output) and $\mathcal{R}$ the set
+of edge relations. Two design decisions matter.
+
+\emph{Cone-of-influence truncation.} For a fault at site $s$, only two
+regions of the circuit can affect detection: the fan-in cone that drives $s$
+(needed for excitation) and the fan-out cone from $s$ to an observable output
+(needed for propagation). Everything else is irrelevant by construction.
+Slicing to $\text{FI}(s) \cup \text{FO}(s)$ reduces the graph the encoder must
+process by orders of magnitude on large designs and, unlike a learned
+attention mask, the reduction is exact --- it discards nothing that could have
+mattered.
+
+\emph{Hierarchical pooling.} Non-critical background logic is collapsed into
+single macro-nodes whose embeddings summarise their aggregate controllability
+and observability. This is the intended route past $10^9$ gates and is the
+component of the design with the least evidence behind it
+(Section~\ref{sec:analysis}).
+
+Initial development targets ISCAS-85 \cite{brglez1985} --- \texttt{c17},
+\texttt{c432}, \texttt{c7552} --- because these are small enough to admit an
+exhaustive ground truth.
+
+\subsection{Stage 02 --- Encode: heterogeneous graph attention}
+This stage is the direct answer to Flaw~2. We define two edge relations with
+opposite meaning:
+\begin{itemize}
+\item $r = \textsf{drive}$, the forward relation $(i,j)$ when gate $i$ feeds
+      gate $j$. Message passing along \textsf{drive} traces the D-frontier:
+      fault excitation and signal propagation toward the primary outputs.
+\item $r = \textsf{justify}$, the backward relation $(j,i)$. Message passing
+      along \textsf{justify} carries off-path controllability --- the
+      requirement that an off-path input be held at its non-controlling
+      value.
+\end{itemize}
+
+Each relation gets its own projection $W_r$ and its own attention vector
+$\mathbf{a}_r$ \cite{velickovic2018,wang2019hgat,schlichtkrull2018}. For node
+$i$,
+\begin{align}
+e^{r}_{ij} &= \mathrm{LeakyReLU}\!\left(\mathbf{a}_r^{\top}
+              \left[\, W_r h_i \,\Vert\, W_r h_j \,\Vert\, \phi(t_i,t_j)\,\right]\right),
+\label{eq:att-logit}\\[2pt]
+\alpha^{r}_{ij} &= \frac{\exp\!\left(e^{r}_{ij}\right)}
+                        {\sum_{k \in \mathcal{N}_r(i)} \exp\!\left(e^{r}_{ik}\right)},
+\label{eq:att}\\[2pt]
+h_i' &= \Big\Vert_{r \in \mathcal{R}} \; \sigma\!\Big(
+        \sum_{j \in \mathcal{N}_r(i)} \alpha^{r}_{ij}\, W_r h_j \Big),
+\label{eq:hgat}
+\end{align}
+where $\phi(t_i,t_j)$ embeds the gate-type pair and $\Vert$ denotes
+concatenation across relations.
+
+Compare \eqref{eq:hgat} with the graph convolution of \eqref{eq:gcn}. The
+mean has become a learned, per-relation, per-neighbour weight. This is what
+lets the encoder do the thing a GCN cannot: place heavy attention on
+\emph{one specific} off-path input of an AND gate --- the one that must be
+held at 1 --- while attending weakly to the on-path input whose value is
+already determined. The node embedding then \emph{carries the constraint}
+rather than an average of its neighbourhood. Anisotropy is not a
+refinement here; it is the entire reason the encoder can represent a
+propagation condition at all.
+
+\subsection{Stage 03 --- Act: two agents, zero sum}
+Two policies share the encoder and oppose each other.
+
+\textbf{The Adversary (fault injector).} A pointer network
+\cite{vinyals2015} attends over the node embeddings $\{h_i'\}$ and emits a
+distribution over $|V| \times 2$ actions: which node to fault, and whether
+SA0 or SA1. A pointer network is used rather than a fixed-size softmax head
+precisely because $|V|$ changes with the design; the head must generalise
+across netlists of different sizes.
+
+\textbf{The Detector (vector synthesiser).} An actor MLP maps the embeddings
+of the primary-input nodes to continuous preference logits
+$\ell \in \mathbb{R}^{N \times 2}$. The problem is that the environment needs
+a hard bit vector while gradients need a continuous one. We resolve this with
+a Straight-Through Gumbel-Softmax \cite{jang2017}. In the forward pass,
+\begin{equation}
+y_{n} = \arg\max_{c \in \{0,1\}} \left( \ell_{nc} + g_{nc} \right),
+\qquad g_{nc} \sim \mathrm{Gumbel}(0,1),
+\label{eq:hard}
+\end{equation}
+producing a genuine $\mathbf{v} \in \{0,1\}^N$. In the backward pass the
+$\arg\max$ is replaced by its soft relaxation
+\begin{equation}
+\tilde{y}_{nc} = \frac{\exp\!\big((\ell_{nc}+g_{nc})/\tau\big)}
+                      {\sum_{c'} \exp\!\big((\ell_{nc'}+g_{nc'})/\tau\big)},
+\label{eq:soft}
+\end{equation}
+so $\partial \mathcal{L} / \partial \ell$ exists. The temperature $\tau$ is
+annealed from 1.0 towards 0.1 during training: early on the head explores a
+soft, high-entropy vector space; late on it commits to hard assignments. This
+single mechanism is what makes ``synthesise, do not search'' possible --- the
+discrete output stays discrete, and the network still learns.
+
+\textbf{Action masking.} Deterministic VLSI rules --- tied pins, constrained
+scan cells, illegal or reserved pin assignments, clock and reset pins that
+must not be toggled --- are applied as additive $-\infty$ masks on $\ell$
+before sampling. The vector is therefore legal by construction and the agent
+never wastes a rollout learning a rule an engineer already knows. Expert
+knowledge enters as a hard constraint on the action space, not as a soft
+penalty in the reward.
+
+\subsection{Stage 04 --- Evaluate: the environment}
+The environment is a tensor-based logic simulator written directly in
+PyTorch. Golden and faulty circuits are simulated together as batched
+tensors: no event queue, no serial solve, no C++ ATPG kernel in the loop.
+Gate evaluation is a levelised sequence of elementwise Boolean operations
+over a batch dimension that holds $B$ candidate vectors and $F$ injected
+faults at once, so a single kernel launch evaluates $B \times F$
+fault-vector pairs. Detection is the Boolean difference,
+\begin{equation}
+\text{detect}(\mathbf{v}, f) \;=\; \bigvee_{o \in \text{PO}}
+\Big( Y^{\text{good}}_{o}(\mathbf{v}) \oplus Y^{\text{faulty}}_{o}(\mathbf{v}, f) \Big).
+\label{eq:bd}
+\end{equation}
+The reward combines detection with the physical terms of Flaw~4,
+\begin{equation}
+R \;=\; \lambda_d\,\text{detect}(\mathbf{v},f)
+      \;-\; \lambda_p\,c_{\text{pat}}
+      \;-\; \lambda_s\,\text{toggle}(\mathbf{v})
+      \;+\; \lambda_h\, r_\phi(\mathbf{v}),
+\label{eq:reward}
+\end{equation}
+where $c_{\text{pat}}$ charges for pattern count, $\text{toggle}(\mathbf{v})$
+is measured switching activity, and $r_\phi$ is the learned human-preference
+model of Section~\ref{sec:rlhf}. The game is zero-sum in the detection term:
+$R_{\text{adv}} = -\lambda_d\,\text{detect}(\mathbf{v},f)$, so the Adversary
+is rewarded exactly for proposing faults the Detector misses.
+
+\subsection{Stage 05 --- Learn: PPO through the discrete head}
+Both policies are trained with Proximal Policy Optimization, the clipped
+first-order successor to trust-region methods \cite{schulman2015,
+engstrom2020}. With advantage $\hat{A}_t$ and probability ratio
+$\rho_t(\theta) = \pi_\theta(a_t|s_t) / \pi_{\theta_{\text{old}}}(a_t|s_t)$,
+\begin{equation}
+\mathcal{L}^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \Big[
+\min\big( \rho_t \hat{A}_t,\;
+\mathrm{clip}(\rho_t, 1-\epsilon, 1+\epsilon)\,\hat{A}_t \big) \Big].
+\label{eq:ppo}
+\end{equation}
+The important detail is the path the gradient takes. It leaves
+\eqref{eq:ppo}, passes \emph{through} the hard discrete snap of
+\eqref{eq:hard} by way of the straight-through estimator \eqref{eq:soft},
+updates the actor MLP, and continues into the HGAT attention parameters
+$W_r$ and $\mathbf{a}_r$. The return path runs the full width of the
+pipeline. Consequently the circuit representation is not learned on a proxy
+task such as signal probability \cite{li2022deepgate} and then frozen; it is
+shaped by whether the vectors it produced actually exposed faults.
+
+\subsection{Bootstrap: behavioural cloning on PODEM}
+In a $2^N$ action space an uninitialised agent starves for gradient. The
+probability that a random vector detects a specific hard fault is
+vanishingly small, so the reward in \eqref{eq:reward} is zero almost
+everywhere and PPO has nothing to climb. This is the same cold-start problem
+AlphaGo solved with supervised pre-training, and we solve it the same way:
+$10^5$ expert PODEM trajectories on small circuits are collected, and the
+HGAT encoder and Detector head are pre-trained by behavioural cloning to
+imitate PODEM's input assignments. The agent therefore begins reinforcement
+learning already understanding Boolean satisfiability in the shallow sense of
+``what kinds of assignments tend to justify objectives.'' Sixty years of
+hand-written search theory enter the network as a prior, and are then
+improved upon rather than obeyed.
+
+\subsection{RLHF: putting silicon back in the objective}
+\label{sec:rlhf}
+Non-AI electronics experts --- test engineers, not machine-learning
+researchers --- rank pairs of candidate vectors in a lightweight Gradio
+dashboard on physical grounds: minimal toggle rate, avoided peak IR drop,
+maximum $X$-tolerance. These rankings train a Bradley--Terry preference model
+$r_\phi$ under the standard human-feedback objective \cite{christiano2017}:
+\begin{equation}
+\mathcal{L}(\phi) = -\,\mathbb{E}_{(\mathbf{v}^+,\mathbf{v}^-)}
+\Big[ \log \sigma\big( r_\phi(\mathbf{v}^+) - r_\phi(\mathbf{v}^-) \big) \Big].
+\label{eq:bt}
+\end{equation}
+$r_\phi$ then enters the reward \eqref{eq:reward}. This is how a constraint
+that nobody can write down as a closed-form penalty --- ``this pattern feels
+like it will cause a droop failure on the tester'' --- is carried back into
+the generator's objective. It is a direct attack on Flaw~4, and it is the
+component that would be hardest to replicate with any purely analytical
+formulation.
+
+\subsection{Implementation roadmap}
+Table~\ref{tab:roadmap} gives the five-phase build order. The ordering is
+deliberate: the environment is built and validated to 100\% logic accuracy
+\emph{before} any agent exists, because a reinforcement learner trained
+against a wrong simulator will learn the simulator's bugs perfectly.
+Table~\ref{tab:answers} maps each component to the flaw it addresses.
+
+\begin{table}[t]
+\centering
+\caption{Five-phase implementation roadmap.}
+\label{tab:roadmap}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l L{1.75cm} L{4.4cm}@{}}
+\toprule
+\textbf{Phase} & \textbf{Deliverable} & \textbf{Exit criterion} \\
+\midrule
+1 (wk 1--3) & GPU logic simulator & 100\% logic accuracy vs.\ golden model on \texttt{c17}, \texttt{c432} \\
+2 (wk 4--6) & Parser and pre-training & Yosys-to-PyG converter; 100k PODEM trajectories cloned into HGAT and policy head \\
+3 (wk 7--9) & Single-agent exploration & Pre-trained Detector under PPO with a \emph{fixed} fault injector; vector compression improves \\
+4 (wk 10--12) & Zero-sum co-evolution & Adversary unfrozen; self-play under a curriculum \texttt{c17} $\rightarrow$ \texttt{c432} $\rightarrow$ \texttt{c7552} \\
+5 (wk 13+) & RLHF and physical constraints & Human preference ranking deploys IR-drop and power masks into the final reward model \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Which component answers which flaw.}
+\label{tab:answers}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.9cm} L{3.0cm} L{3.3cm}@{}}
+\toprule
+\textbf{Flaw} & \textbf{Mechanism} & \textbf{Why it works} \\
+\midrule
+1 Search & ST-Gumbel vector head, Eq.~\eqref{eq:hard}--\eqref{eq:soft} & Output is the vector; no tree to explore \\
+2 Isotropy & Per-relation attention, Eq.~\eqref{eq:hgat} & Weights one off-path pin, not the mean \\
+3 Static list & Adversarial pointer network & Faults are proposed, giving a curriculum \\
+4 Physics & RLHF reward $r_\phi$, Eq.~\eqref{eq:bt} & Expert ranking enters the objective \\
+5 Scale & Cone truncation, hierarchical pooling & Exact slice first, then approximation \\
+6 Proof & \emph{unresolved} --- see \S\ref{sec:analysis} & Requires a retained SAT oracle \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Analysis: How This Could Fail}
+\label{sec:analysis}
+%=====================================================================
+
+A proposal that only lists its strengths is advertising. We attack our own
+architecture with the same instrument used in Section~\ref{sec:flaw}.
+
+\textbf{Sparse terminal reward.} \eqref{eq:reward} pays out once, at the end
+of an episode, for a single bit of information: detected or not. On a hard
+fault, that bit is almost always zero. Behavioural cloning mitigates the
+cold start but does not solve credit assignment over the horizon. Dense
+intermediate shaping --- rewarding D-frontier advancement, or the number of
+justified objectives --- is likely to be necessary, and shaping terms are
+exactly where reward hacking appears.
+
+\textbf{Zero-sum collapse.} The Adversary's optimal strategy against a good
+Detector is to propose \emph{redundant} faults, which no vector can detect.
+It then earns maximum reward for proposing problems that are impossible, the
+Detector earns nothing, and the game degenerates. Mitigation requires
+redundancy pre-screening of the fault list, an explicit penalty on the
+Adversary for proposing provably untestable faults, or a bounded advantage.
+This is the single most likely failure mode of the design and it must be
+instrumented from Phase~4 onward.
+
+\textbf{Bias in the straight-through estimator.} \eqref{eq:soft} is a biased
+gradient of \eqref{eq:hard}. The bias grows as $\tau \to 0$, which is
+precisely when the vector becomes usefully discrete. The annealing schedule
+is therefore not a hyperparameter detail but a stability question.
+
+\textbf{Simulation fidelity.} A batched combinational simulator does not model
+scan shift, multi-cycle capture, clock domains, or $X$-propagation through
+uninitialised state. A policy trained against it will generalise only to the
+class of faults the simulator represents faithfully. Transition and
+small-delay fault models are out of scope for the first system.
+
+\textbf{The scale claim is a hypothesis.} Cone-of-influence truncation is
+exact and will work. Hierarchical pooling is an approximation, and its
+error is not currently bounded. Until a result exists on a design of $10^6$
+gates or more, MARL--HGAT is subject to Flaw~5 like everything else in
+Section~\ref{sec:existing}, and it would be dishonest to claim otherwise.
+
+\textbf{Completeness (Flaw 6) is unresolved.} A policy cannot prove
+untestability. The realistic deployment is therefore hybrid: MARL--HGAT as a
+high-throughput front end for testable faults, with a SAT engine
+\cite{een2003,larrabee1989} retained as the completeness oracle for the
+residue the policy fails to detect within a fixed budget. This is a weaker
+claim than ``replace the solver,'' and it is the honest one.
+
+\textbf{Evaluation protocol we commit to.} To avoid Flaw~5 in our own work we
+will report end-to-end fault coverage, pattern count, aborted faults and
+wall-clock time --- not backtrack count --- against an ATALANTA/FAN baseline
+and a MiniSat-based engine, on ISCAS-85, ISCAS-89, ITC-99 and the EPFL suite
+\cite{brglez1985,brglez1989,amaru2015}, with training cost reported
+separately and included in any total-cost comparison.
+
+%=====================================================================
+\section{Open Problems}
+\label{sec:open}
+%=====================================================================
+
+\begin{enumerate}
+\item \textbf{Proof of untestability by a learned system.} Can a network
+      produce a certificate --- an UNSAT core, an implication chain --- that
+      an independent checker can verify cheaply? Learned SAT solvers
+      \cite{selsam2019} and learned combinatorial optimisers
+      \cite{khalil2017} face the same question.
+\item \textbf{Transfer across netlists.} Does an encoder trained on ISCAS-85
+      transfer to an unseen industrial block without retraining, and how is
+      that measured?
+\item \textbf{Bounded hierarchical abstraction.} What is the coverage loss
+      induced by collapsing a sub-circuit into a macro-node, and can it be
+      bounded rather than measured empirically?
+\item \textbf{Beyond stuck-at.} Transition, small-delay and bridging faults
+      require sequential, timing-aware environments. The RL formulation
+      extends naturally; the simulator does not.
+\item \textbf{Reward specification.} How much of a test engineer's judgement
+      can a preference model actually capture, and how many comparisons does
+      it take?
+\end{enumerate}
+
+%=====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%=====================================================================
+
+Sixty years of ATPG research is a single, coherent story: make the branching
+decision cheaper. Roth searched signals; Goel searched only free inputs;
+Fujiwara backtraced several objectives at once; Schulz and Kunz deduced facts
+before searching; Larrabee handed the search to SAT, and SAT got very good.
+Machine learning arrived and was absorbed into the same story --- as a better
+heuristic inside the same loop. This survey traced that arc across thirty
+peer-reviewed conference papers and argued that the absorption is the
+problem: an Amdahl ceiling bounds what a learned heuristic can win, isotropic
+graph aggregation discards the very asymmetries that define Boolean
+propagation, the fault list is never questioned, the reward ignores the
+physics of the die, and the evaluation gap to industrial scale is six orders
+of magnitude wide.
+
+MARL--HGAT is our attempt to leave the story rather than extend it: an
+anisotropic, relation-aware encoder feeding two adversarial agents that
+synthesise a test vector in one differentiable forward pass, bootstrapped
+from PODEM and shaped by the judgement of the engineers who will have to run
+the resulting patterns on a tester. Whether it works is an empirical
+question, and Section~\ref{sec:analysis} lists the ways it may not. But the
+question worth asking is no longer how to search the tree faster. It is
+whether the tree needs to be searched at all.
+
+\balance
+%=====================================================================
+\begin{thebibliography}{99}
+\footnotesize
+\itemsep 0pt
+
+\bibitem{roth1966}
+J. P. Roth, ``Diagnosis of automata failures: A calculus and a method,''
+\emph{IBM J. Res. Develop.}, vol.~10, no.~4, pp.~278--291, Jul.~1966.
+
+\bibitem{goel1980}
+P. Goel, ``An implicit enumeration algorithm to generate tests for
+combinational logic circuits,'' in \emph{Proc. 10th IEEE Int. Symp.
+Fault-Tolerant Computing (FTCS-10)}, Kyoto, Japan, Oct.~1980, pp.~145--151.
+
+\bibitem{fujiwara1983}
+H. Fujiwara and T. Shimono, ``On the acceleration of test generation
+algorithms,'' in \emph{Proc. 13th IEEE Int. Symp. Fault-Tolerant Computing
+(FTCS-13)}, Milan, Italy, Jun.~1983, pp.~98--105.
+
+\bibitem{brglez1985}
+F. Brglez and H. Fujiwara, ``A neutral netlist of 10 combinational benchmark
+circuits and a target translator in Fortran,'' in \emph{Proc. IEEE Int. Symp.
+Circuits and Systems (ISCAS)}, Kyoto, Japan, Jun.~1985, pp.~695--698.
+
+\bibitem{kirkland1987}
+T. Kirkland and M. R. Mercer, ``A topological search algorithm for ATPG,'' in
+\emph{Proc. 24th ACM/IEEE Design Automation Conf. (DAC)}, Miami Beach, FL,
+USA, Jun.~1987, pp.~502--508.
+
+\bibitem{schulz1987}
+M. H. Schulz, E. Trischler, and T. M. Sarfert, ``SOCRATES: A highly efficient
+automatic test pattern generation system,'' in \emph{Proc. IEEE Int. Test
+Conf. (ITC)}, Washington, DC, USA, Sep.~1987, pp.~1016--1026.
+
+\bibitem{chakradhar1988}
+S. T. Chakradhar, M. L. Bushnell, and V. D. Agrawal, ``Automatic test
+generation using neural networks,'' in \emph{Proc. IEEE Int. Conf.
+Computer-Aided Design (ICCAD)}, Santa Clara, CA, USA, Nov.~1988,
+pp.~416--419.
+
+\bibitem{brglez1989}
+F. Brglez, D. Bryan, and K. Kozminski, ``Combinational profiles of sequential
+benchmark circuits,'' in \emph{Proc. IEEE Int. Symp. Circuits and Systems
+(ISCAS)}, Portland, OR, USA, May~1989, pp.~1929--1934.
+
+\bibitem{larrabee1989}
+T. Larrabee, ``Efficient generation of test patterns using Boolean
+difference,'' in \emph{Proc. IEEE Int. Test Conf. (ITC)}, Washington, DC,
+USA, Aug.~1989, pp.~795--801.
+
+\bibitem{giraldi1990}
+J. Giraldi and M. L. Bushnell, ``EST: The new frontier in automatic
+test-pattern generation,'' in \emph{Proc. 27th ACM/IEEE Design Automation
+Conf. (DAC)}, Orlando, FL, USA, Jun.~1990, pp.~667--672.
+
+\bibitem{kunz1992}
+W. Kunz and D. K. Pradhan, ``Recursive learning: An attractive alternative to
+the decision tree for test generation in digital circuits,'' in \emph{Proc.
+IEEE Int. Test Conf. (ITC)}, Baltimore, MD, USA, Sep.~1992, pp.~816--825.
+
+\bibitem{kajihara1993}
+S. Kajihara, I. Pomeranz, K. Kinoshita, and S. M. Reddy, ``Cost-effective
+generation of minimal test sets for stuck-at faults in combinational logic
+circuits,'' in \emph{Proc. 30th ACM/IEEE Design Automation Conf. (DAC)},
+Dallas, TX, USA, Jun.~1993, pp.~102--106.
+
+\bibitem{silva1996}
+J. P. Marques-Silva and K. A. Sakallah, ``GRASP---a new search algorithm for
+satisfiability,'' in \emph{Proc. IEEE/ACM Int. Conf. Computer-Aided Design
+(ICCAD)}, San Jose, CA, USA, Nov.~1996, pp.~220--227.
+
+\bibitem{tafertshofer1997}
+P. Tafertshofer, A. Ganz, and M. Henftling, ``A SAT-based implication engine
+for efficient ATPG, equivalence checking, and optimization of netlists,'' in
+\emph{Proc. IEEE/ACM Int. Conf. Computer-Aided Design (ICCAD)}, San Jose, CA,
+USA, Nov.~1997, pp.~648--655.
+
+\bibitem{hamzaoglu1998}
+I. Hamzaoglu and J. H. Patel, ``Test set compaction algorithms for
+combinational circuits,'' in \emph{Proc. IEEE/ACM Int. Conf. Computer-Aided
+Design (ICCAD)}, San Jose, CA, USA, Nov.~1998, pp.~283--289.
+
+\bibitem{moskewicz2001}
+M. W. Moskewicz, C. F. Madigan, Y. Zhao, L. Zhang, and S. Malik, ``Chaff:
+Engineering an efficient SAT solver,'' in \emph{Proc. 38th ACM/IEEE Design
+Automation Conf. (DAC)}, Las Vegas, NV, USA, Jun.~2001, pp.~530--535.
+
+\bibitem{rajski2002}
+J. Rajski, J. Tyszer, M. Kassab, N. Mukherjee, R. Thompson, N. Tamarapalli,
+and J. Qian, ``Embedded deterministic test for low cost manufacturing test,''
+in \emph{Proc. IEEE Int. Test Conf. (ITC)}, Baltimore, MD, USA, Oct.~2002,
+pp.~301--310.
+
+\bibitem{een2003}
+N. E\'{e}n and N. S\"{o}rensson, ``An extensible SAT-solver,'' in \emph{Proc.
+6th Int. Conf. Theory and Applications of Satisfiability Testing (SAT)},
+Santa Margherita Ligure, Italy, May~2003, pp.~502--518.
+
+\bibitem{eggersgluss2007}
+S. Eggersgl\"{u}\ss{} and R. Drechsler, ``Improving test pattern compactness
+in SAT-based ATPG,'' in \emph{Proc. 16th IEEE Asian Test Symp. (ATS)},
+Beijing, China, Oct.~2007, pp.~445--452.
+
+\bibitem{czutro2009}
+A. Czutro, I. Polian, M. Lewis, P. Engelke, S. M. Reddy, and B. Becker,
+``TIGUAN: Thread-parallel integrated test pattern generator utilizing
+satisfiability analysis,'' in \emph{Proc. 22nd Int. Conf. VLSI Design},
+New Delhi, India, Jan.~2009, pp.~227--232.
+
+\bibitem{amaru2015}
+L. Amar\'{u}, P.-E. Gaillardon, and G. De Micheli, ``The EPFL combinational
+benchmark suite,'' in \emph{Proc. 24th Int. Workshop on Logic \& Synthesis
+(IWLS)}, Mountain View, CA, USA, Jun.~2015.
+
+\bibitem{ma2019}
+Y. Ma, H. Ren, B. Khailany, H. Sikka, L. Luo, K. Natarajan, and B. Yu,
+``High performance graph convolutional networks with applications in
+testability analysis,'' in \emph{Proc. 56th ACM/IEEE Design Automation Conf.
+(DAC)}, Las Vegas, NV, USA, Jun.~2019, pp.~1--6.
+
+\bibitem{roy2020}
+S. Roy, S. K. Millican, and V. D. Agrawal, ``Machine intelligence for
+efficient test pattern generation,'' in \emph{Proc. IEEE Int. Test Conf.
+(ITC)}, Washington, DC, USA, Nov.~2020, pp.~1--5.
+
+\bibitem{li2022deepgate}
+M. Li, S. Khan, Z. Shi, N. Wang, H. Yu, and Q. Xu, ``DeepGate: Learning
+neural representations of logic gates,'' in \emph{Proc. 59th ACM/IEEE Design
+Automation Conf. (DAC)}, San Francisco, CA, USA, Jul.~2022, pp.~1--6.
+
+\bibitem{shi2023}
+Z. Shi, H. Pan, S. Khan, M. Li, Y. Liu, J. Huang, H.-L. Zhen, M. Yuan,
+Z. Chu, and Q. Xu, ``DeepGate2: Functionality-aware circuit representation
+learning,'' in \emph{Proc. IEEE/ACM Int. Conf. Computer-Aided Design
+(ICCAD)}, San Francisco, CA, USA, Oct.~2023, pp.~1--9.
+
+\bibitem{ye2023}
+Y. Ye, Z. Wang, Z. Xue, Z. Wang, Y. Gao, and H. Yan, ``FPGNN-ATPG: An
+efficient fault parallel automatic test pattern generator,'' in \emph{Proc.
+Great Lakes Symp. VLSI (GLSVLSI)}, Knoxville, TN, USA, Jun.~2023, pp.~1--6.
+
+\bibitem{li2023ats}
+W. Li, H. Lyu, S. Liang, T. Wang, P. Tian, and H. Li, ``Intelligent automatic
+test pattern generation for digital circuits based on reinforcement
+learning,'' in \emph{Proc. IEEE 32nd Asian Test Symp. (ATS)}, Beijing, China,
+Oct.~2023, pp.~1--6.
+
+\bibitem{li2024smartatpg}
+W. Li, H. Lyu, S. Liang, T. Wang, and H. Li, ``SmartATPG: Learning-based
+automatic test pattern generation with graph convolutional network and
+reinforcement learning,'' in \emph{Proc. 61st ACM/IEEE Design Automation
+Conf. (DAC)}, San Francisco, CA, USA, Jun.~2024, pp.~1--6.
+
+\bibitem{colburn2025}
+J. E. Colburn, P. Wohl, J. A. Waicukauski, and Y. Kanzawa, ``Hybrid static
+learning for ATPG,'' in \emph{Proc. IEEE Int. Test Conf. (ITC)}, 2025,
+pp.~1--10.
+
+\bibitem{saha2025}
+C. Saha, B. Siddiqui, H. Bhoi, and P. Sudhanya, ``Machine learning-based
+fault detection in VLSI circuits,'' in \emph{Proc. 3rd Int. Conf. Device
+Intelligence, Computing and Communication Technologies (DICCT)}, Dehradun,
+India, Mar.~2025, pp.~1--6.
+
+\bibitem{firouzi2026}
+F. Firouzi, P. Sharma, A. Seth, P. Domanski, B. Farahani, S. Banerjee,
+J. Talukdar, and K. Chakrabarty, ``Focus session: Do agentic LLMs change the
+paradigm of hardware test generation?,'' in \emph{Proc. Design, Automation \&
+Test in Europe Conf. (DATE)}, 2026, pp.~1--6.
+
+\bibitem{wolf2013}
+C. Wolf, J. Glaser, and J. Kepler, ``Yosys---a free Verilog synthesis
+suite,'' in \emph{Proc. 21st Austrian Workshop on Microelectronics
+(Austrochip)}, Linz, Austria, Oct.~2013.
+
+\bibitem{fey2019}
+M. Fey and J. E. Lenssen, ``Fast graph representation learning with PyTorch
+Geometric,'' in \emph{Proc. ICLR Workshop on Representation Learning on
+Graphs and Manifolds}, New Orleans, LA, USA, May~2019.
+
+\bibitem{velickovic2018}
+P. Veli\v{c}kovi\'{c}, G. Cucurull, A. Casanova, A. Romero, P. Li\`{o}, and
+Y. Bengio, ``Graph attention networks,'' in \emph{Proc. 6th Int. Conf.
+Learning Representations (ICLR)}, Vancouver, BC, Canada, Apr.~2018.
+
+\bibitem{wang2019hgat}
+X. Wang, H. Ji, C. Shi, B. Wang, Y. Ye, P. Cui, and P. S. Yu, ``Heterogeneous
+graph attention network,'' in \emph{Proc. World Wide Web Conf. (WWW)},
+San Francisco, CA, USA, May~2019, pp.~2022--2032.
+
+\bibitem{schlichtkrull2018}
+M. Schlichtkrull, T. N. Kipf, P. Bloem, R. van den Berg, I. Titov, and
+M. Welling, ``Modeling relational data with graph convolutional networks,''
+in \emph{Proc. 15th Extended Semantic Web Conf. (ESWC)}, Heraklion, Greece,
+Jun.~2018, pp.~593--607.
+
+\bibitem{vinyals2015}
+O. Vinyals, M. Fortunato, and N. Jaitly, ``Pointer networks,'' in
+\emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)},
+Montreal, QC, Canada, Dec.~2015, pp.~2692--2700.
+
+\bibitem{jang2017}
+E. Jang, S. Gu, and B. Poole, ``Categorical reparameterization with
+Gumbel-Softmax,'' in \emph{Proc. 5th Int. Conf. Learning Representations
+(ICLR)}, Toulon, France, Apr.~2017.
+
+\bibitem{schulman2015}
+J. Schulman, S. Levine, P. Abbeel, M. Jordan, and P. Moritz, ``Trust region
+policy optimization,'' in \emph{Proc. 32nd Int. Conf. Machine Learning
+(ICML)}, Lille, France, Jul.~2015, pp.~1889--1897.
+
+\bibitem{engstrom2020}
+L. Engstrom, A. Ilyas, S. Santurkar, D. Tsipras, F. Janoos, L. Rudolph, and
+A. Madry, ``Implementation matters in deep policy gradients: A case study on
+PPO and TRPO,'' in \emph{Proc. 8th Int. Conf. Learning Representations
+(ICLR)}, Addis Ababa, Ethiopia, Apr.~2020.
+
+\bibitem{christiano2017}
+P. F. Christiano, J. Leike, T. B. Brown, M. Martic, S. Legg, and D. Amodei,
+``Deep reinforcement learning from human preferences,'' in \emph{Proc.
+Advances in Neural Information Processing Systems (NeurIPS)}, Long Beach, CA,
+USA, Dec.~2017, pp.~4299--4307.
+
+\bibitem{selsam2019}
+D. Selsam, M. Lamm, B. B\"{u}nz, P. Liang, L. de Moura, and D. L. Dill,
+``Learning a SAT solver from single-bit supervision,'' in \emph{Proc. 7th
+Int. Conf. Learning Representations (ICLR)}, New Orleans, LA, USA, May~2019.
+
+\bibitem{khalil2017}
+E. B. Khalil, H. Dai, Y. Zhang, B. Dilkina, and L. Song, ``Learning
+combinatorial optimization algorithms over graphs,'' in \emph{Proc. Advances
+in Neural Information Processing Systems (NeurIPS)}, Long Beach, CA, USA,
+Dec.~2017, pp.~6348--6358.
+
+\end{thebibliography}
+
+\end{document}

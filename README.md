@@ -23,6 +23,7 @@ the search rather than accelerate it.
 | `tools/fetchbib.py` | DOI/title → BibTeX from Crossref, with an automatic conference-vs-arXiv check. |
 | `tools/paper.sh` | build / pdflatex / diff / submit / docx. |
 | `build.sh` | One-command rebuild of both PDFs. |
+| `prototype/` | **Stage 01 of MARL–HGAT, implemented.** Verilog → Yosys → circuit graph → fault-conditioned PyG `HeteroData`. See `prototype/README.md`. |
 
 Both `.tex` files are standalone — no `.bib`, no external images, no
 `\input`. Everything (including both figures, drawn in TikZ) lives in the one
@@ -160,8 +161,33 @@ other reference is a conference publication.
 
 ---
 
+## Implementation
+
+`prototype/` is Stage 01 (**Represent**) of the pipeline in §VII, built and
+validated on c17:
+
+```
+Verilog -> Yosys -> JSON netlist -> CircuitGraph -> DRIVE/JUSTIFY relations
+        -> fault conditioning -> PyG HeteroData
+```
+
+No neural network, no PPO, no adversary. The deliverable is the structured
+object `HeteroData(G, fault)` that the HGAT of §VII-B consumes, plus the
+fan-in / fan-out cones the cone-of-influence truncation needs. 342 tests,
+including exhaustive equivalence of the graph against the source Verilog under
+four different synthesis flows.
+
+```bash
+cd prototype
+python -m src.inspect_graph --verilog circuits/c17.v --fault G11:SA1
+python -m pytest tests -q
+```
+
+---
+
 ## Status
 
-Survey paper: **drafted, not submitted.** MARL–HGAT: **proposed, not yet
-implemented** — §VIII states plainly which claims are hypotheses and what the
-evaluation protocol will be.
+Survey paper: **drafted, not submitted.** MARL–HGAT: Stage 01 (represent)
+**implemented and validated**; Stages 02 (encode) and 03 (act) **proposed, not
+yet implemented** — §VIII states plainly which claims are hypotheses and what
+the evaluation protocol will be.

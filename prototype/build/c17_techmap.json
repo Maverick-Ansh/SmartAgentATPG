@@ -1,0 +1,380 @@
+{
+  "creator": "Yosys 0.68+120 (git sha1 a34d3baae-dirty, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "modules": {
+    "c17": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:12.1-24.10"
+      },
+      "ports": {
+        "G1": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "G2": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "G3": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "G6": {
+          "direction": "input",
+          "bits": [ 5 ]
+        },
+        "G7": {
+          "direction": "input",
+          "bits": [ 6 ]
+        },
+        "G22": {
+          "direction": "output",
+          "bits": [ 7 ]
+        },
+        "G23": {
+          "direction": "output",
+          "bits": [ 8 ]
+        }
+      },
+      "cells": {
+        "$auto$simplemap.cc:106:simplemap_bitop$84": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:18.20-18.28"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "B": [ 4 ],
+            "Y": [ 9 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$86": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:19.20-19.28"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 5 ],
+            "Y": [ 10 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$88": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:20.20-20.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 11 ],
+            "Y": [ 12 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$90": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:21.20-21.28"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11 ],
+            "B": [ 6 ],
+            "Y": [ 13 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$92": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:22.20-22.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14 ],
+            "B": [ 15 ],
+            "Y": [ 16 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$94": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:23.20-23.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 15 ],
+            "B": [ 17 ],
+            "Y": [ 18 ]
+          }
+        },
+        "$auto$simplemap.cc:46:simplemap_not$85": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:18.18-18.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 9 ],
+            "Y": [ 14 ]
+          }
+        },
+        "$auto$simplemap.cc:46:simplemap_not$87": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:19.18-19.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 10 ],
+            "Y": [ 11 ]
+          }
+        },
+        "$auto$simplemap.cc:46:simplemap_not$89": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:20.18-20.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 12 ],
+            "Y": [ 15 ]
+          }
+        },
+        "$auto$simplemap.cc:46:simplemap_not$91": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:21.18-21.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13 ],
+            "Y": [ 17 ]
+          }
+        },
+        "$auto$simplemap.cc:46:simplemap_not$93": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:22.18-22.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16 ],
+            "Y": [ 7 ]
+          }
+        },
+        "$auto$simplemap.cc:46:simplemap_not$95": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:23.18-23.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 18 ],
+            "Y": [ 8 ]
+          }
+        }
+      },
+      "netnames": {
+        "$and$C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:18$1_Y": {
+          "hide_name": 1,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:18.20-18.28"
+          }
+        },
+        "$and$C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:19$3_Y": {
+          "hide_name": 1,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:19.20-19.28"
+          }
+        },
+        "$and$C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:20$5_Y": {
+          "hide_name": 1,
+          "bits": [ 12 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:20.20-20.29"
+          }
+        },
+        "$and$C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:21$7_Y": {
+          "hide_name": 1,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:21.20-21.28"
+          }
+        },
+        "$and$C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:22$9_Y": {
+          "hide_name": 1,
+          "bits": [ 16 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:22.20-22.29"
+          }
+        },
+        "$and$C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:23$11_Y": {
+          "hide_name": 1,
+          "bits": [ 18 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:23.20-23.29"
+          }
+        },
+        "G1": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:13.17-13.19"
+          }
+        },
+        "G10": {
+          "hide_name": 0,
+          "bits": [ 14 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:16.10-16.13"
+          }
+        },
+        "G11": {
+          "hide_name": 0,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:16.15-16.18"
+          }
+        },
+        "G16": {
+          "hide_name": 0,
+          "bits": [ 15 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:16.20-16.23"
+          }
+        },
+        "G19": {
+          "hide_name": 0,
+          "bits": [ 17 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:16.25-16.28"
+          }
+        },
+        "G2": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:13.21-13.23"
+          }
+        },
+        "G22": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:14.17-14.20"
+          }
+        },
+        "G23": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:14.22-14.25"
+          }
+        },
+        "G3": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:13.25-13.27"
+          }
+        },
+        "G6": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:13.29-13.31"
+          }
+        },
+        "G7": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v:13.33-13.35"
+          }
+        }
+      }
+    }
+  }
+}

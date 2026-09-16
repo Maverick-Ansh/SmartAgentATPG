@@ -1,0 +1,161 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.5em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\pagestyle{empty}
+
+\definecolor{drivecol}{RGB}{0,90,160}
+\definecolor{justcol}{RGB}{170,60,20}
+\definecolor{boxcol}{RGB}{245,247,250}
+
+\begin{document}
+
+{\LARGE\bfseries MARL--HGAT --- Stage 01 (Represent)}\\[2pt]
+{\large Verilog $\to$ Yosys $\to$ Fault-Conditioned PyG \texttt{HeteroData}}\\[2pt]
+{\small SmartAgentATPG prototype, validated on ISCAS-85 \texttt{c17} \quad
+\href{https://github.com/Maverick-Ansh/SmartAgentATPG}{\texttt{github.com/Maverick-Ansh/SmartAgentATPG}} (private) \quad commit \texttt{a3236aa}}
+
+\vspace{4pt}
+\hrule
+\vspace{6pt}
+
+\begin{minipage}[t]{0.53\textwidth}
+
+\section*{What this is}
+The paper's proposed architecture (\S VII) has three stages: \textbf{Represent},
+\textbf{Encode}, \textbf{Act}. This prototype implements and validates
+\emph{only} Stage 01: given a Verilog netlist and a stuck-at fault, produce
+the exact graph object an HGAT would consume. No neural network, no PPO, no
+adversary, no test-vector generator --- correctness of the representation is
+the entire deliverable.
+
+\section*{Pipeline}
+\begin{center}
+\begin{tikzpicture}[
+  node distance=3pt,
+  every node/.style={font=\scriptsize},
+  box/.style={draw, rounded corners, fill=boxcol, align=center,
+              minimum width=3.7cm, minimum height=0.42cm, inner sep=2pt}
+]
+  \node[box] (v)  {Verilog netlist};
+  \node[box, below=of v] (y)  {Yosys JSON netlist};
+  \node[box, below=of y] (g)  {\texttt{CircuitGraph} (signal-flow DAG)};
+  \node[box, below=of g] (r)  {DRIVE / JUSTIFY relations + fault site};
+  \node[box, below=of r] (h)  {PyG \texttt{HeteroData(G, fault)}};
+  \foreach \a/\b in {v/y, y/g, g/r, r/h}
+    \draw[-{Stealth[length=1.6mm]}] (\a) -- (\b);
+\end{tikzpicture}
+\end{center}
+
+\section*{Three design decisions}
+\begin{enumerate}[leftmargin=1.1em, itemsep=2pt, topsep=2pt]
+\item \textbf{Synthesis flow is a named variable.} \texttt{abc} restructures
+  logic (c17's 6 NAND $\to$ 1 AND+4 NAND+1 OR), which changes the fault
+  universe. Four flows are exposed (\texttt{techmap} default, \texttt{gates},
+  \texttt{nand}, \texttt{aig}); all four are proven functionally identical to
+  the source Verilog by exhaustive simulation.
+\item \textbf{One node type, two relations.} Gate type is a node
+  \emph{feature}, not a node \emph{type} --- this matches Eq.~1's $W_r,a_r$
+  indexed by relation and $\phi(t_i,t_j)$ carrying the type pair. A
+  per-gate-type schema is implemented too (\texttt{schema="typed"}) for
+  ablation, but on 6-gate c17 it already needs 6 relation triples instead of 2.
+\item \textbf{Faults live on wires, not gates.} A stem fault (whole net) and a
+  branch fault (one fanout branch) are distinct: c17 has \textbf{34 stuck-at
+  faults over 17 sites}, the standard uncollapsed ISCAS-85 total.
+\end{enumerate}
+
+\section*{Why one node type wins here}
+The alternative --- a node type per gate --- gives every (src type, relation,
+dst type) triple its own weight block, a different and larger model than
+Eq.~1 specifies, and attention over a size-1 neighbourhood degenerates to a
+constant. A new cell type should widen a one-hot, not change the
+architecture. Stage 03's pointer-network adversary also wants node $i$ to be
+row $i$ of a flat tensor.
+
+\section*{Files}
+{\scriptsize
+\texttt{src/yosys\_parser.py} Verilog$\to$JSON$\to$\texttt{Netlist} \\
+\texttt{src/graph\_builder.py} \texttt{Netlist}$\to$\texttt{CircuitGraph}, features \\
+\texttt{src/fault.py} \texttt{Fault}, fault lists, cones \\
+\texttt{src/dataset.py} \texttt{HeteroData} builder, both schemas \\
+\texttt{src/simulate.py} good/faulty simulator --- the test oracle \\
+\texttt{src/inspect\_graph.py} the CLI shown above}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.44\textwidth}
+
+\section*{DRIVE vs.\ JUSTIFY}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \node (a) {G11};
+  \node (b) [right=1.6cm of a] {n12};
+  \draw[-{Stealth[length=1.8mm]}, drivecol, thick]
+    ([yshift=2.5pt]a.east) -- node[above]{\textcolor{drivecol}{drive}} ([yshift=2.5pt]b.west);
+  \draw[-{Stealth[length=1.8mm]}, justcol, thick]
+    ([yshift=-2.5pt]b.west) -- node[below]{\textcolor{justcol}{justify}} ([yshift=-2.5pt]a.east);
+\end{tikzpicture}
+\end{center}
+DRIVE = forward signal propagation (the D-frontier). JUSTIFY = the exact
+reversal, backward requirement. Kept as separate learnable relations, never
+one undirected edge; enforced by \texttt{check\_heterodata()}.
+
+\section*{Fault cones}
+For fault site $s$: $\mathrm{FI}(s)$ = fan-in cone (excitation, backward),
+$\mathrm{FO}(s)$ = fan-out cone (propagation, forward). Only
+$\mathrm{FI}(s)\cup\mathrm{FO}(s)$ matters for that fault --- verified by
+exhaustively simulating every fault $\times$ every pattern and checking no
+node outside $\mathrm{FO}(s)$ ever changes.
+
+\section*{Example: \texttt{G11} stuck-at-1}
+\begin{center}
+{\scriptsize
+\begin{tabular}{lp{4.3cm}}
+target & \texttt{G11} (NOT gate), stem fault\\
+FI (excite) & \{G11, G3, G6, n10\} --- 4 nodes\\
+FO (propagate) & 11 nodes, reaches both outputs\\
+observable at & G22, G23 (TESTABLE)\\
+\end{tabular}}
+\end{center}
+
+\section*{Validation --- 342 tests, all passing}
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt]
+\item \textbf{Equivalence:} every graph, under every flow, simulated against
+  a hand-written reference derived independently from the ISCAS-85 equations.
+\item \textbf{Connectivity:} wiring re-derived straight from raw Yosys JSON,
+  never touching our own graph builder --- agreement is evidence, not
+  circularity.
+\item \textbf{Cones:} checked against \texttt{networkx} ancestors/descendants,
+  and against exhaustive good/faulty simulation.
+\item \textbf{Relations:} JUSTIFY proven column-for-column reversal of DRIVE
+  in both node-type schemas.
+\end{itemize}
+
+\section*{Run it}
+{\scriptsize\ttfamily
+cd prototype\\
+python -m src.inspect\_graph --verilog circuits/c17.v \textbackslash\\
+\hspace*{1em}--fault G11:SA1 --exhaustive\\
+python -m pytest tests -q}
+
+\section*{Not yet built}
+Stage 02 (HGAT encoder), Stage 03 (PPO adversary + detector agents),
+hierarchical pooling, cone slicing, logic-depth / SCOAP features --- all
+identified as seams in the code, none implemented.
+
+\end{minipage}
+
+\end{document}

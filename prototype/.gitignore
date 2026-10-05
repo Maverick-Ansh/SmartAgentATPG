@@ -3,3 +3,9 @@ __pycache__/
 .pytest_cache/
 build/*.log
 build/mux_xor_*
+build/iscas85/
+build/c17_gates_*
+!build/c17_gates_techmap.json
+!build/c17_gates_techmap.ys
+build/*_coarse.*
+results/*.log

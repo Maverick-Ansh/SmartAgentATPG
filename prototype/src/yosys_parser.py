@@ -110,12 +110,19 @@ def yosys_version() -> str:
 #   nand     abc maps to NAND only. On c17 this reproduces the published
 #            ISCAS-85 netlist exactly (6 NANDs), at the cost of net names.
 #   aig      abc maps to a two-input AND / inverter graph.
+#   coarse   No techmap either: the JSON keeps Yosys's word-level cells
+#            ($and, $not, $mux, $reduce_xor, ...), some of them many bits
+#            wide. Exists to prove the graph builder normalises and bit-splits
+#            those itself, i.e. that it accepts a JSON nobody prepared for it.
+
+_TECHMAP = ["techmap", "opt -purge"]   # coarse cells -> single-bit gate cells
 
 SYNTH_FLOWS: Dict[str, List[str]] = {
-    "techmap": [],
-    "gates": ["abc -g AND,OR,NAND,NOR,XOR,XNOR"],
-    "nand": ["abc -g NAND"],
-    "aig": ["abc -g AND"],
+    "techmap": _TECHMAP,
+    "gates": _TECHMAP + ["abc -g AND,OR,NAND,NOR,XOR,XNOR"],
+    "nand": _TECHMAP + ["abc -g NAND"],
+    "aig": _TECHMAP + ["abc -g AND"],
+    "coarse": [],
 }
 
 DEFAULT_FLOW = "techmap"
@@ -131,13 +138,13 @@ def build_script(
     if flow not in SYNTH_FLOWS:
         raise ValueError(f"unknown flow {flow!r}; choose from {sorted(SYNTH_FLOWS)}")
 
-    lines = [f"read_verilog {Path(v).as_posix()}" for v in verilog]
+    # -icells: a gate-level source may instantiate Yosys primitives such as
+    # $_NAND_ directly; without it they read as unknown user modules.
+    lines = [f"read_verilog -icells {Path(v).as_posix()}" for v in verilog]
     lines.append("hierarchy -check" + (f" -top {top}" if top else " -auto-top"))
     lines += [
         "proc",             # behavioural processes -> netlist cells
         "flatten",          # one module, no hierarchy boundaries
-        "opt -purge",
-        "techmap",          # coarse cells -> single-bit gate cells
         "opt -purge",
     ]
     lines += SYNTH_FLOWS[flow]
@@ -243,6 +250,11 @@ class Cell:
     type: str                                   # raw yosys type, e.g. "$_NAND_"
     connections: Dict[str, List[Bit]]
     port_directions: Dict[str, str]
+    parameters: Dict[str, str] = field(default_factory=dict)
+    # Set only on the single-bit slices `normalize.lower_coarse_cells` cuts out
+    # of a word-level cell: the original Yosys cell name and the bit index.
+    source: Optional[str] = None
+    bit: Optional[int] = None
 
     @property
     def input_ports(self) -> List[str]:
@@ -341,6 +353,7 @@ def load_netlist(json_path: Union[Path, str], top: Optional[str] = None) -> Netl
             type=ctype,
             connections={p: list(b) for p, b in c["connections"].items()},
             port_directions=_direction_table(cname, c),
+            parameters=dict(c.get("parameters") or {}),
         )
 
     for net, n in mod.get("netnames", {}).items():

@@ -1,0 +1,236 @@
+{
+  "creator": "Yosys 0.68+120 (git sha1 a34d3baae-dirty, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "modules": {
+    "c17_gates": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:15.1-27.10"
+      },
+      "ports": {
+        "G1": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "G2": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "G3": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "G6": {
+          "direction": "input",
+          "bits": [ 5 ]
+        },
+        "G7": {
+          "direction": "input",
+          "bits": [ 6 ]
+        },
+        "G22": {
+          "direction": "output",
+          "bits": [ 7 ]
+        },
+        "G23": {
+          "direction": "output",
+          "bits": [ 8 ]
+        }
+      },
+      "cells": {
+        "g10": {
+          "hide_name": 0,
+          "type": "$_NAND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:21.14-21.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "B": [ 4 ],
+            "Y": [ 9 ]
+          }
+        },
+        "g11": {
+          "hide_name": 0,
+          "type": "$_NAND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:22.14-22.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 5 ],
+            "Y": [ 10 ]
+          }
+        },
+        "g16": {
+          "hide_name": 0,
+          "type": "$_NAND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:23.14-23.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 10 ],
+            "Y": [ 11 ]
+          }
+        },
+        "g19": {
+          "hide_name": 0,
+          "type": "$_NAND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:24.14-24.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 10 ],
+            "B": [ 6 ],
+            "Y": [ 12 ]
+          }
+        },
+        "g22": {
+          "hide_name": 0,
+          "type": "$_NAND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:25.14-25.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 9 ],
+            "B": [ 11 ],
+            "Y": [ 7 ]
+          }
+        },
+        "g23": {
+          "hide_name": 0,
+          "type": "$_NAND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:26.14-26.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11 ],
+            "B": [ 12 ],
+            "Y": [ 8 ]
+          }
+        }
+      },
+      "netnames": {
+        "G1": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:16.17-16.19"
+          }
+        },
+        "G10": {
+          "hide_name": 0,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:19.10-19.13"
+          }
+        },
+        "G11": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:19.15-19.18"
+          }
+        },
+        "G16": {
+          "hide_name": 0,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:19.20-19.23"
+          }
+        },
+        "G19": {
+          "hide_name": 0,
+          "bits": [ 12 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:19.25-19.28"
+          }
+        },
+        "G2": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:16.21-16.23"
+          }
+        },
+        "G22": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:17.17-17.20"
+          }
+        },
+        "G23": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:17.22-17.25"
+          }
+        },
+        "G3": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:16.25-16.27"
+          }
+        },
+        "G6": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:16.29-16.31"
+          }
+        },
+        "G7": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v:16.33-16.35"
+          }
+        }
+      }
+    }
+  }
+}

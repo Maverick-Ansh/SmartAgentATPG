@@ -36,7 +36,7 @@ def mux_xor_golden(p):
     }
 
 
-GOLDEN = {"c17": c17_golden, "mux_xor": mux_xor_golden}
+GOLDEN = {"c17": c17_golden, "c17_gates": c17_golden, "mux_xor": mux_xor_golden}
 
 
 def strip_po(d):
@@ -54,7 +54,7 @@ def test_graph_computes_the_source_function(synth, circuit, flow):
 def test_every_flow_yields_the_same_circuit(synth, circuit):
     """Yosys restructures logic. It must never change what the circuit means."""
     tables = {f: truth_table(synth(circuit, f)[0])
-              for f in ("techmap", "gates", "nand", "aig")}
+              for f in ("techmap", "gates", "nand", "aig", "coarse")}
     reference = tables["techmap"]
     for flow, table in tables.items():
         assert table == reference, f"flow {flow} changed the function"

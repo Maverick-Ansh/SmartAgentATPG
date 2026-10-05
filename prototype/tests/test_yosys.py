@@ -126,4 +126,11 @@ def test_unknown_cell_without_port_directions_is_refused(tmp_path):
 
 
 def test_flow_table_covers_the_documented_flows():
-    assert set(SYNTH_FLOWS) == {"techmap", "gates", "nand", "aig"}
+    assert set(SYNTH_FLOWS) == {"techmap", "gates", "nand", "aig", "coarse"}
+
+
+def test_only_the_coarse_flow_skips_techmap(tmp_path):
+    src = [ROOT / "circuits" / "c17.v"]
+    for flow in SYNTH_FLOWS:
+        script = build_script(src, None, tmp_path / "x.json", flow)
+        assert ("techmap" in script) == (flow != "coarse"), flow

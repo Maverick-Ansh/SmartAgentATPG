@@ -163,8 +163,8 @@ other reference is a conference publication.
 
 ## Implementation
 
-`prototype/` is Stage 01 (**Represent**) of the pipeline in §VII, built and
-validated on c17:
+`prototype/` is Stage 01 (**Represent**) of the pipeline in §VII, built on c17
+and validated on all eleven ISCAS-85 circuits:
 
 ```
 Verilog -> Yosys -> JSON netlist -> CircuitGraph -> DRIVE/JUSTIFY relations
@@ -173,13 +173,16 @@ Verilog -> Yosys -> JSON netlist -> CircuitGraph -> DRIVE/JUSTIFY relations
 
 No neural network, no PPO, no adversary. The deliverable is the structured
 object `HeteroData(G, fault)` that the HGAT of §VII-B consumes, plus the
-fan-in / fan-out cones the cone-of-influence truncation needs. 342 tests,
-including exhaustive equivalence of the graph against the source Verilog under
-four different synthesis flows.
+fan-in / fan-out cones the cone-of-influence truncation needs. It accepts any
+combinational Yosys JSON, including word-level cells, which it splits per bit.
+674 tests, including exhaustive equivalence of the graph against the source
+Verilog under five synthesis flows, and an ISCAS-85 sweep (55 graphs, up to
+4,496 nodes) checked against the `.bench` files at every named internal net.
 
 ```bash
 cd prototype
-python -m src.inspect_graph --verilog circuits/c17.v --fault G11:SA1
+python inspect_graph.py                       # canonical c17, fault G16 SA0
+python scripts/iscas85_sweep.py               # all of ISCAS-85
 python -m pytest tests -q
 ```
 

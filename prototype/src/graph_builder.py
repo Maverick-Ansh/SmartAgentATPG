@@ -17,56 +17,21 @@ from typing import Callable, Dict, Iterable, List, Optional, Sequence, Set, Tupl
 
 import numpy as np
 
-from .yosys_parser import Bit, Cell, Netlist
+from .yosys_parser import Bit, Netlist
 
-# --------------------------------------------------------------------------
-# Node type vocabulary
-# --------------------------------------------------------------------------
-#
-# Ordered, and treated as fixed: the index into this list is the one-hot column
-# and later the embedding row, so appending is safe but reordering is not.
-
-GATE_TYPES: List[str] = [
-    "PI", "PO",                       # circuit boundary
-    "CONST0", "CONST1", "CONSTX",     # tied nets
-    "BUF", "NOT",
-    "AND", "NAND", "OR", "NOR", "XOR", "XNOR",
-    "ANDNOT", "ORNOT",
-    "MUX", "NMUX",
-    "AOI3", "OAI3", "AOI4", "OAI4",
-    "UNKNOWN",
-]
-GATE_TYPE_INDEX: Dict[str, int] = {t: i for i, t in enumerate(GATE_TYPES)}
-
-# The gate set the paper's node-type set T names explicitly.
-CORE_GATE_TYPES = ["AND", "OR", "NAND", "NOR", "XOR", "XNOR", "NOT", "BUF"]
-
-# Yosys single-bit gate primitives. Anything else falls through the
-# normaliser below and, failing that, lands on UNKNOWN rather than crashing.
-YOSYS_TYPE_MAP: Dict[str, str] = {
-    "$_BUF_": "BUF", "$_NOT_": "NOT",
-    "$_AND_": "AND", "$_NAND_": "NAND",
-    "$_OR_": "OR", "$_NOR_": "NOR",
-    "$_XOR_": "XOR", "$_XNOR_": "XNOR",
-    "$_ANDNOT_": "ANDNOT", "$_ORNOT_": "ORNOT",
-    "$_MUX_": "MUX", "$_NMUX_": "NMUX",
-    "$_AOI3_": "AOI3", "$_OAI3_": "OAI3",
-    "$_AOI4_": "AOI4", "$_OAI4_": "OAI4",
-}
-
-
-def normalise_gate_type(yosys_type: str) -> str:
-    """Map a raw cell type onto the vocabulary. Never raises."""
-    if yosys_type in YOSYS_TYPE_MAP:
-        return YOSYS_TYPE_MAP[yosys_type]
-    stripped = yosys_type.strip("$_").upper()
-    if stripped in GATE_TYPE_INDEX:
-        return stripped
-    # Liberty cells are conventionally named like NAND2X1, INVX2, XOR2_A.
-    for cand in ("XNOR", "NAND", "NOR", "XOR", "AND", "OR", "BUF", "INV", "NOT"):
-        if stripped.startswith(cand):
-            return "NOT" if cand in ("INV", "NOT") else cand
-    return "UNKNOWN"
+# The gate vocabulary and the Yosys-to-vocabulary mapping live in
+# normalize.py. They are re-exported here because this is where callers have
+# always imported them from.
+from .normalize import (  # noqa: E402,F401
+    CORE_GATE_TYPES,
+    GATE_TYPE_INDEX,
+    GATE_TYPES,
+    YOSYS_TYPE_MAP,
+    lower_coarse_cells,
+    normalise_cell,
+    normalise_gate_type,
+    original_cell_name,
+)
 
 
 # --------------------------------------------------------------------------
@@ -78,16 +43,32 @@ PI, PO, GATE, CONST = "PI", "PO", "GATE", "CONST"
 
 @dataclass
 class Node:
+    """One circuit object: a primary input, a gate, a primary output or a tied
+    constant. `kind` is the node category, `gate_type` the normalised cell type.
+    """
+
     id: int
     name: str                      # display name, unique within the graph
     gate_type: str                 # entry of GATE_TYPES
-    kind: str                      # PI | PO | GATE | CONST
-    yosys_name: Optional[str] = None   # original cell or port name
+    kind: str                      # category: PI | PO | GATE | CONST
+    yosys_name: Optional[str] = None   # original Yosys cell or port name
     out_bit: Optional[Bit] = None      # net this node drives (None for PO)
+    yosys_type: Optional[str] = None   # raw cell type, e.g. "$_NAND_", "$and"
+    yosys_bit: Optional[int] = None    # bit index, when cut from a wide cell
+    fanin_count: int = 0           # filled in by build_graph
+    fanout_count: int = 0
 
     @property
     def type_index(self) -> int:
         return GATE_TYPE_INDEX[self.gate_type]
+
+    @property
+    def is_primary_input(self) -> bool:
+        return self.kind == PI
+
+    @property
+    def is_primary_output(self) -> bool:
+        return self.kind == PO
 
 
 @dataclass
@@ -125,9 +106,20 @@ class CircuitGraph:
         return self.nodes[self.id_of(ref)]
 
     def id_of(self, name: str) -> int:
+        """Display name first; failing that, a unique original Yosys name, so
+        a gate can be found by its instance name (`g10`) or by the net it
+        drives (`G10`)."""
         for n in self.nodes:
             if n.name == name:
                 return n.id
+        hits = [n.id for n in self.nodes if n.yosys_name == name]
+        if len(hits) == 1:
+            return hits[0]
+        if len(hits) > 1:
+            raise KeyError(
+                f"{name!r} names {len(hits)} nodes in {self.name} (a word-level "
+                "cell split per bit); use the display name of the bit you mean"
+            )
         raise KeyError(f"no node named {name!r} in {self.name}")
 
     def predecessors(self, nid: int) -> List[int]:
@@ -214,7 +206,14 @@ class NetlistStructureError(ValueError):
 
 
 def build_graph(netlist: Netlist, flow: Optional[str] = None) -> CircuitGraph:
-    """Turn a parsed `Netlist` into a `CircuitGraph`."""
+    """Turn a parsed `Netlist` into a `CircuitGraph`.
+
+    Connectivity is resolved through net *bits*, never through cells that
+    happen to share a wire: each bit has exactly one driver, and every pin
+    that reads the bit gets one edge from that driver. Two consumers of the
+    same net are therefore siblings, never connected to each other.
+    """
+    netlist = lower_coarse_cells(netlist)
     g = CircuitGraph(name=netlist.name, flow=flow)
     bit_names = netlist.bit_names()
     driver: Dict[Bit, int] = {}          # net bit -> node that drives it
@@ -222,13 +221,14 @@ def build_graph(netlist: Netlist, flow: Optional[str] = None) -> CircuitGraph:
 
     def add_node(name: str, gate_type: str, kind: str,
                  yosys_name: Optional[str] = None,
-                 out_bit: Optional[Bit] = None) -> int:
+                 out_bit: Optional[Bit] = None, **extra) -> int:
         unique, k = name, 2
         while unique in used_names:
             unique, k = f"{name}#{k}", k + 1
         used_names.add(unique)
         nid = len(g.nodes)
-        g.nodes.append(Node(nid, unique, gate_type, kind, yosys_name, out_bit))
+        g.nodes.append(Node(nid, unique, gate_type, kind, yosys_name, out_bit,
+                            **extra))
         g.fanin[nid] = []
         g.fanout[nid] = []
         return nid
@@ -261,9 +261,11 @@ def build_graph(netlist: Netlist, flow: Optional[str] = None) -> CircuitGraph:
                 "Stage 01 supports single-output combinational cells only"
             )
         out_bit = outs[0]
-        gate_type = normalise_gate_type(cell.type)
+        gate_type = normalise_cell(cell)
         display = bit_names.get(out_bit) or f"n{out_bit}"
-        nid = add_node(display, gate_type, GATE, yosys_name=cname, out_bit=out_bit)
+        nid = add_node(display, gate_type, GATE,
+                       yosys_name=original_cell_name(cell), out_bit=out_bit,
+                       yosys_type=cell.type, yosys_bit=cell.bit)
         cell_nodes[cname] = nid
         claim(out_bit, nid, display)
 
@@ -316,7 +318,28 @@ def build_graph(netlist: Netlist, flow: Optional[str] = None) -> CircuitGraph:
             add_edge(src, nid, "PO", 0)
 
     g.topo_order()   # fail here, loudly, if the netlist is not a DAG
+    for n in g.nodes:
+        n.fanin_count = g.fanin_count(n.id)
+        n.fanout_count = g.fanout_count(n.id)
     return g
+
+
+def _node_id(g: CircuitGraph, ref) -> int:
+    if isinstance(ref, (int, np.integer)):
+        if not 0 <= int(ref) < g.num_nodes:
+            raise KeyError(f"node id {int(ref)} out of range")
+        return int(ref)
+    return g.id_of(ref)
+
+
+def get_fanin_cone(g: CircuitGraph, target_node, inclusive: bool = True) -> Set[int]:
+    """FI(s): every node that can influence `target_node` (id or name)."""
+    return g.fanin_cone(_node_id(g, target_node), inclusive)
+
+
+def get_fanout_cone(g: CircuitGraph, target_node, inclusive: bool = True) -> Set[int]:
+    """FO(s): every node `target_node` can influence, down to the outputs."""
+    return g.fanout_cone(_node_id(g, target_node), inclusive)
 
 
 def circuit_from_verilog(verilog, json_out, top=None, flow=None) -> CircuitGraph:
@@ -370,16 +393,22 @@ def _role(g: CircuitGraph) -> np.ndarray:
 
 
 def _degree(g: CircuitGraph) -> np.ndarray:
+    """log(1 + degree). Fan-in sits in 0..4 after techmap but fan-out is
+    heavy-tailed (a stem in c7552 feeds dozens of gates), and raw counts would
+    let one column dominate a dot product. Dividing by the graph's maximum
+    would make the same gate look different in two circuits, so the scaling
+    is a fixed function instead. Raw integers stay on the HeteroData as
+    `fanin` / `fanout` for anything that needs exact counts."""
     x = np.zeros((g.num_nodes, 2), dtype=np.float32)
     for n in g.nodes:
         x[n.id] = (g.fanin_count(n.id), g.fanout_count(n.id))
-    return x
+    return np.log1p(x)
 
 
 STRUCTURAL_FEATURES: List[FeatureBlock] = [
     FeatureBlock(tuple(f"type={t}" for t in GATE_TYPES), _type_one_hot),
     FeatureBlock(("is_primary_input", "is_primary_output"), _role),
-    FeatureBlock(("fanin_count", "fanout_count"), _degree),
+    FeatureBlock(("fanin_log1p", "fanout_log1p"), _degree),
 ]
 
 

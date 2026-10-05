@@ -134,6 +134,9 @@ def to_heterodata(
     is_pi[g.pis] = True
     is_po = torch.zeros(g.num_nodes, dtype=torch.bool)
     is_po[g.pos] = True
+    # exact integer degrees; the feature matrix only carries them log-scaled
+    fanin = torch.tensor([g.fanin_count(n.id) for n in g.nodes], dtype=torch.long)
+    fanout = torch.tensor([g.fanout_count(n.id) for n in g.nodes], dtype=torch.long)
 
     data = HeteroData()
 
@@ -144,6 +147,8 @@ def to_heterodata(
         store.global_id = torch.arange(g.num_nodes, dtype=torch.long)
         store.is_pi = is_pi
         store.is_po = is_po
+        store.fanin = fanin
+        store.fanout = fanout
         store.name = [n.name for n in g.nodes]
 
         ei = torch.from_numpy(np.stack([src, dst]))
@@ -165,6 +170,8 @@ def to_heterodata(
             store.global_id = torch.tensor(members, dtype=torch.long)
             store.is_pi = is_pi[members]
             store.is_po = is_po[members]
+            store.fanin = fanin[members]
+            store.fanout = fanout[members]
             store.name = [g.nodes[i].name for i in members]
 
         buckets: Dict[Tuple[str, str], List[int]] = {}
@@ -181,7 +188,7 @@ def to_heterodata(
 
     # Graph-level bookkeeping, so a HeteroData is self-describing.
     data.circuit = g.name
-    data.flow = g.flow
+    data.flow = g.flow or ""          # "" not None: PyG drops None attributes
     data.schema = schema
     data.gate_types = list(GATE_TYPES)
     data.feature_names = names

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import IntEnum
-from typing import Dict, List, Optional, Sequence, Set, Tuple
+from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
 
 import numpy as np
 
@@ -28,6 +28,21 @@ class StuckAt(IntEnum):
 
     def __str__(self) -> str:      # pragma: no cover - cosmetic
         return self.name
+
+    @classmethod
+    def parse(cls, value: Union["StuckAt", str, int]) -> "StuckAt":
+        """Accept StuckAt.SA0, "SA0", "sa0", "0" or 0."""
+        if isinstance(value, StuckAt):
+            return value
+        if isinstance(value, str):
+            key = value.strip().upper()
+            if key in cls.__members__:
+                return cls[key]
+            if key in ("0", "1"):
+                return cls(int(key))
+        elif isinstance(value, int) and value in (0, 1):
+            return cls(value)
+        raise ValueError(f"fault type must be SA0 or SA1, got {value!r}")
 
 
 @dataclass(frozen=True)
@@ -43,6 +58,32 @@ class Fault:
     node: int
     stuck_at: StuckAt
     branch_to: Optional[int] = None
+
+    @classmethod
+    def on(cls, g: CircuitGraph, target_node, fault_type,
+           branch_to=None) -> "Fault":
+        """Build and validate a fault by name or id.
+
+            Fault.on(g, target_node="G16", fault_type="SA0")
+            Fault.on(g, "G11", "SA1", branch_to="G16")     # one branch only
+
+        Names resolve through `CircuitGraph.id_of`, so a gate can be named by
+        the net it drives (`G16`) or by its Yosys instance name.
+        """
+        def nid(ref):
+            return int(ref) if isinstance(ref, (int, np.integer)) else g.id_of(ref)
+
+        return cls(nid(target_node), StuckAt.parse(fault_type),
+                   None if branch_to is None else nid(branch_to)).validate(g)
+
+    # The names the Stage 02 spec uses, as read-only aliases.
+    @property
+    def target_node(self) -> int:
+        return self.node
+
+    @property
+    def fault_type(self) -> StuckAt:
+        return self.stuck_at
 
     @property
     def is_branch(self) -> bool:

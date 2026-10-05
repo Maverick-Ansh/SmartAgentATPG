@@ -1,0 +1,12 @@
+read_verilog -icells C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17_gates.v
+hierarchy -check -auto-top
+proc
+flatten
+opt -purge
+techmap
+opt -purge
+opt -purge
+splitnets -ports
+clean
+check -assert
+write_json C:/Users/ANSH/SmartAgentATPG/prototype/build/c17_gates_techmap.json

@@ -154,3 +154,104 @@ def is_testable(g: CircuitGraph, fault: Fault, max_inputs: int = 20) -> bool:
     eventually be scored against, and here it is the oracle the cone tests use.
     """
     return any(detects(g, fault, p) for p in all_patterns(g, max_inputs))
+
+
+# --------------------------------------------------------------------------
+# Bit-parallel simulation
+# --------------------------------------------------------------------------
+#
+# Same semantics as `simulate`, but every value is a Python int whose bit k is
+# the node's value under pattern k, so one pass evaluates `width` patterns.
+# This is what makes random-pattern checks of c7552-sized graphs cheap; it is
+# still a validation oracle, not part of the model.
+
+
+def _eval_words(gate_type: str, pins: Dict[str, int], mask: int) -> int:
+    vals = [pins[k] for k in sorted(pins)]
+    if gate_type == "CONST0":
+        return 0
+    if gate_type == "CONST1":
+        return mask
+    if gate_type in ("BUF", "PO"):
+        return vals[0]
+    if gate_type == "NOT":
+        return ~vals[0] & mask
+    if gate_type in ("AND", "NAND"):
+        r = mask
+        for v in vals:
+            r &= v
+        return r if gate_type == "AND" else ~r & mask
+    if gate_type in ("OR", "NOR"):
+        r = 0
+        for v in vals:
+            r |= v
+        return r if gate_type == "OR" else ~r & mask
+    if gate_type in ("XOR", "XNOR"):
+        r = 0
+        for v in vals:
+            r ^= v
+        return r if gate_type == "XOR" else ~r & mask
+    a, b = pins.get("A", 0), pins.get("B", 0)
+    if gate_type == "ANDNOT":
+        return a & ~b & mask
+    if gate_type == "ORNOT":
+        return (a | ~b) & mask
+    if gate_type in ("MUX", "NMUX"):
+        s = pins["S"]
+        r = (s & b) | (~s & a)
+        return r & mask if gate_type == "MUX" else ~r & mask
+    c, d = pins.get("C", 0), pins.get("D", 0)
+    if gate_type == "AOI3":
+        return ~((a & b) | c) & mask
+    if gate_type == "OAI3":
+        return ~((a | b) & c) & mask
+    if gate_type == "AOI4":
+        return ~((a & b) | (c & d)) & mask
+    if gate_type == "OAI4":
+        return ~((a | b) & (c | d)) & mask
+    raise UnsimulatableGate(
+        f"no evaluation rule for gate type {gate_type!r}; add one to _eval_words()"
+    )
+
+
+def simulate_words(
+    g: CircuitGraph,
+    pi_words: Dict[str, int],
+    width: int,
+    fault: Optional[Fault] = None,
+    order: Optional[Sequence[int]] = None,
+) -> Dict[int, int]:
+    """Every node's value under `width` patterns at once.
+
+    `pi_words` maps primary-input name -> int (bit k = that input in pattern
+    k). Pass a precomputed `order` (g.topo_order()) when simulating many
+    faults on one graph.
+    """
+    mask = (1 << width) - 1
+    bad_edges = faulted_edges(g, fault)
+    stuck = 0 if fault is None or int(fault.stuck_at) == 0 else mask
+    values: Dict[int, int] = {}
+    for nid in (order if order is not None else g.topo_order()):
+        node = g.nodes[nid]
+        if node.kind == PI:
+            values[nid] = pi_words[node.name] & mask
+            continue
+        pins: Dict[str, int] = {}
+        for eid in g.fanin[nid]:
+            e = g.edges[eid]
+            pins[e.dst_port] = stuck if eid in bad_edges else values[e.src]
+        values[nid] = _eval_words(node.gate_type, pins, mask)
+    return values
+
+
+def exhaustive_words(g: CircuitGraph, max_inputs: int = 20) -> Tuple[Dict[str, int], int]:
+    """All 2^n patterns packed into one word per input, in `all_patterns` order."""
+    names = [g.nodes[i].name for i in g.pis]
+    if len(names) > max_inputs:
+        raise ValueError(f"{g.name} has {len(names)} primary inputs; capped at {max_inputs}")
+    width = 1 << len(names)
+    words = {n: 0 for n in names}
+    for k, bits in enumerate(itertools.product((0, 1), repeat=len(names))):
+        for n, b in zip(names, bits):
+            words[n] |= b << k
+    return words, width

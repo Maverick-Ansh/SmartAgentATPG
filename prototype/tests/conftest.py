@@ -15,7 +15,7 @@ from src.graph_builder import build_graph                       # noqa: E402
 from src.yosys_parser import SYNTH_FLOWS, load_netlist, synthesize  # noqa: E402
 
 FLOWS = sorted(SYNTH_FLOWS)
-CIRCUITS = ["c17", "mux_xor"]
+CIRCUITS = ["c17", "c17_gates", "mux_xor"]
 
 
 @pytest.fixture(scope="session")
@@ -50,6 +50,12 @@ def c17(synth):
 def c17_nand(synth):
     """c17 mapped to NAND only: the canonical published ISCAS-85 netlist."""
     return synth("c17", "nand")[0]
+
+
+@pytest.fixture(scope="session")
+def c17_gates(synth):
+    """The published 6-NAND c17 instantiated gate by gate: structure AND names."""
+    return synth("c17_gates", "techmap")[0]
 
 
 @pytest.fixture(params=FLOWS, scope="session")

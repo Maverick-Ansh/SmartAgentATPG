@@ -1,4 +1,4 @@
-read_verilog C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v
+read_verilog -icells C:/Users/ANSH/SmartAgentATPG/prototype/circuits/c17.v
 hierarchy -check -auto-top
 proc
 flatten

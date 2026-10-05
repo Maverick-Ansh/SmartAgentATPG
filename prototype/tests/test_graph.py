@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 
+import numpy as np
 import pytest
 
 from src.graph_builder import (
@@ -22,9 +23,11 @@ from src.yosys_parser import load_netlist
 def independent_edges(json_path, top=None):
     """Re-derive the wiring straight from the JSON, without using our builder.
 
-    A tuple is (driver net bit, consuming cell or port name, pin label). It
+    A tuple is (driver net bit, consuming cell or port name, pin name). It
     depends on nothing in graph_builder.py, so agreeing with it is evidence and
-    not a tautology.
+    not a tautology. The pin is compared without its bit index: a word-level
+    cell is split per bit, so bit i of port A lands on slice i as plain "A",
+    and the net bit already says which one it is.
     """
     doc = json.loads(json_path.read_text())
     mod = doc["modules"][top or next(iter(doc["modules"]))]
@@ -33,9 +36,8 @@ def independent_edges(json_path, top=None):
         for port, bits in cell["connections"].items():
             if cell["port_directions"][port] != "input":
                 continue
-            for i, bit in enumerate(bits):
-                label = port if len(bits) == 1 else f"{port}[{i}]"
-                edges.add((str(bit), cname, label))
+            for bit in bits:
+                edges.add((str(bit), cname, port))
     for pname, port in mod["ports"].items():
         if port["direction"] != "output":
             continue
@@ -49,11 +51,13 @@ def independent_edges(json_path, top=None):
 # --------------------------------------------------------------------------
 
 
-def test_every_cell_becomes_exactly_one_gate_node(synth, circuit, flow):
+def test_every_cell_output_bit_becomes_exactly_one_gate_node(synth, circuit, flow):
+    """One node per driven bit: a 2-bit $and is two AND gates, not one."""
     g, netlist, _ = synth(circuit, flow)
     gates = [g.nodes[i] for i in g.gates()]
-    assert len(gates) == len(netlist.cells)
+    assert len(gates) == sum(len(c.output_bits()) for c in netlist.cells.values())
     assert {n.yosys_name for n in gates} == set(netlist.cells)
+    assert len({n.out_bit for n in gates}) == len(gates)
 
 
 def test_every_port_bit_becomes_a_boundary_node(synth, circuit, flow):
@@ -97,7 +101,8 @@ def test_node_ids_are_dense_and_self_consistent(synth, circuit, flow):
 def test_connectivity_matches_the_netlist(synth, circuit, flow):
     g, _, path = synth(circuit, flow)
     ours = {
-        (str(g.nodes[e.src].out_bit), g.nodes[e.dst].yosys_name, e.dst_port)
+        (str(g.nodes[e.src].out_bit), g.nodes[e.dst].yosys_name,
+         e.dst_port.split("[")[0])
         for e in g.edges
     }
     assert ours == independent_edges(path)
@@ -280,8 +285,8 @@ def test_features_say_what_they_mean(c17):
         assert x[n.id, col[f"type={n.gate_type}"]] == 1.0
         assert x[n.id, col["is_primary_input"]] == float(n.id in c17.pis)
         assert x[n.id, col["is_primary_output"]] == float(n.id in c17.pos)
-        assert x[n.id, col["fanin_count"]] == c17.fanin_count(n.id)
-        assert x[n.id, col["fanout_count"]] == c17.fanout_count(n.id)
+        assert x[n.id, col["fanin_log1p"]] == pytest.approx(np.log1p(n.fanin_count))
+        assert x[n.id, col["fanout_log1p"]] == pytest.approx(np.log1p(n.fanout_count))
     # exactly one type is hot per node
     type_cols = [i for n, i in col.items() if n.startswith("type=")]
     assert (x[:, type_cols].sum(axis=1) == 1).all()

@@ -1,0 +1,691 @@
+<!-- ======================================================= 10^6 -->
+<section id="r6" class="rung">
+<div class="rung-head">
+  <div class="rung-exp">10<sup>6</sup></div>
+  <div class="rung-kick">Rung 5 &middot; a million gates</div>
+  <h2>Too much data: test compression</h2>
+</div>
+<div class="prose">
+  <p>Here is the observation that makes modern test possible. A pattern that targets one fault needs only the bits in that fault's input cone. ATPG packs several faults into each pattern (this is <b>dynamic compaction</b>), and still only a small share of the bits matter. Those are the <b>care bits</b>. All the other bits are <b>don't-care</b>, written X. On large industrial designs, care bits are usually 1 to 5 percent of the scan cells. In the lab above, PODEM's vectors on c2670 set about 17 percent of the inputs. The share falls as designs grow, because a fault's cone stays local while the chip gets bigger.</p>
+  <p><b>Embedded deterministic test</b> (EDT), published by Rajski and colleagues at ITC 2002, turns this into a large saving. A small <b>decompressor</b> sits on the chip between a few tester pins and thousands of short internal chains. It is a ring generator (a shift register with XOR feedback, similar to an LFSR) followed by a phase shifter (a network of XOR gates that spreads its bits over many chains). Every bit that lands in a scan cell is a fixed XOR of bits the tester sent in. So every care bit becomes one linear equation over the tester's bits. ATPG solves those equations, and the tester stores only the solution, roughly one stored bit per care bit plus a small margin. The don't-care bits come out as whatever the decompressor happens to produce.</p>
+  <p>On the way out, a <b>compactor</b> (a tree of XOR gates, sometimes ending in a MISR, a multiple-input signature register) squeezes thousands of chain outputs into a few pins. Unknown values (X) from uninitialised memories or analog blocks would corrupt the compacted result, so the compactor has <b>X-masking</b> logic that blocks chains known to carry an X on a given cycle.</p>
+</div>
+<div class="fig">
+  <p class="fig-title">Compression around the scan chains</p>
+  <div class="scroll-x">
+  <svg viewBox="0 0 900 300" role="img" aria-label="Tester pins feed a decompressor that drives thousands of short scan chains, which feed a compactor back to a few tester pins">
+    <defs>
+      <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker>
+    </defs>
+    <text x="450" y="30" text-anchor="middle" class="lbl">thousands of short internal chains, a few hundred cells each</text>
+    <rect x="8" y="95" width="104" height="110" rx="6" class="box-m"/>
+    <text x="60" y="144" text-anchor="middle" class="lbl-b">Tester</text>
+    <text x="60" y="162" text-anchor="middle" class="lbl-s">8 scan-in pins</text>
+    <g class="arrow">
+      <line x1="112" y1="112" x2="158" y2="112" marker-end="url(#ah1)"/><line x1="112" y1="123" x2="158" y2="123" marker-end="url(#ah1)"/>
+      <line x1="112" y1="134" x2="158" y2="134" marker-end="url(#ah1)"/><line x1="112" y1="145" x2="158" y2="145" marker-end="url(#ah1)"/>
+      <line x1="112" y1="156" x2="158" y2="156" marker-end="url(#ah1)"/><line x1="112" y1="167" x2="158" y2="167" marker-end="url(#ah1)"/>
+      <line x1="112" y1="178" x2="158" y2="178" marker-end="url(#ah1)"/><line x1="112" y1="189" x2="158" y2="189" marker-end="url(#ah1)"/>
+    </g>
+    <rect x="160" y="60" width="130" height="180" rx="6" class="box-c"/>
+    <text x="225" y="138" text-anchor="middle" class="lbl-b">Decompressor</text>
+    <text x="225" y="157" text-anchor="middle" class="lbl-s">ring generator</text>
+    <text x="225" y="172" text-anchor="middle" class="lbl-s">and phase shifter</text>
+    <g id="chains">
+      <line x1="290" y1="68" x2="612" y2="68" class="arrow"/><line x1="290" y1="86" x2="612" y2="86" class="arrow"/>
+      <line x1="290" y1="104" x2="612" y2="104" class="arrow"/><line x1="290" y1="122" x2="612" y2="122" class="arrow"/>
+      <line x1="290" y1="140" x2="612" y2="140" class="arrow"/><line x1="290" y1="158" x2="612" y2="158" class="arrow"/>
+      <line x1="290" y1="176" x2="612" y2="176" class="arrow"/><line x1="290" y1="194" x2="612" y2="194" class="arrow"/>
+      <line x1="290" y1="212" x2="612" y2="212" class="arrow"/><line x1="290" y1="230" x2="612" y2="230" class="arrow"/>
+    </g>
+    <g class="box">
+      <rect x="306" y="63" width="16" height="10"/><rect x="340" y="63" width="16" height="10"/><rect x="374" y="63" width="16" height="10"/><rect x="408" y="63" width="16" height="10"/><rect x="442" y="63" width="16" height="10"/><rect x="476" y="63" width="16" height="10"/><rect x="510" y="63" width="16" height="10"/><rect x="544" y="63" width="16" height="10"/><rect x="578" y="63" width="16" height="10"/>
+      <rect x="306" y="81" width="16" height="10"/><rect x="340" y="81" width="16" height="10"/><rect x="374" y="81" width="16" height="10"/><rect x="408" y="81" width="16" height="10"/><rect x="442" y="81" width="16" height="10"/><rect x="476" y="81" width="16" height="10"/><rect x="510" y="81" width="16" height="10"/><rect x="544" y="81" width="16" height="10"/><rect x="578" y="81" width="16" height="10"/>
+      <rect x="306" y="99" width="16" height="10"/><rect x="340" y="99" width="16" height="10"/><rect x="374" y="99" width="16" height="10"/><rect x="408" y="99" width="16" height="10"/><rect x="442" y="99" width="16" height="10"/><rect x="476" y="99" width="16" height="10"/><rect x="510" y="99" width="16" height="10"/><rect x="544" y="99" width="16" height="10"/><rect x="578" y="99" width="16" height="10"/>
+      <rect x="306" y="117" width="16" height="10"/><rect x="340" y="117" width="16" height="10"/><rect x="374" y="117" width="16" height="10"/><rect x="408" y="117" width="16" height="10"/><rect x="442" y="117" width="16" height="10"/><rect x="476" y="117" width="16" height="10"/><rect x="510" y="117" width="16" height="10"/><rect x="544" y="117" width="16" height="10"/><rect x="578" y="117" width="16" height="10"/>
+      <rect x="306" y="135" width="16" height="10"/><rect x="340" y="135" width="16" height="10"/><rect x="374" y="135" width="16" height="10"/><rect x="408" y="135" width="16" height="10"/><rect x="442" y="135" width="16" height="10"/><rect x="476" y="135" width="16" height="10"/><rect x="510" y="135" width="16" height="10"/><rect x="544" y="135" width="16" height="10"/><rect x="578" y="135" width="16" height="10"/>
+      <rect x="306" y="153" width="16" height="10"/><rect x="340" y="153" width="16" height="10"/><rect x="374" y="153" width="16" height="10"/><rect x="408" y="153" width="16" height="10"/><rect x="442" y="153" width="16" height="10"/><rect x="476" y="153" width="16" height="10"/><rect x="510" y="153" width="16" height="10"/><rect x="544" y="153" width="16" height="10"/><rect x="578" y="153" width="16" height="10"/>
+      <rect x="306" y="171" width="16" height="10"/><rect x="340" y="171" width="16" height="10"/><rect x="374" y="171" width="16" height="10"/><rect x="408" y="171" width="16" height="10"/><rect x="442" y="171" width="16" height="10"/><rect x="476" y="171" width="16" height="10"/><rect x="510" y="171" width="16" height="10"/><rect x="544" y="171" width="16" height="10"/><rect x="578" y="171" width="16" height="10"/>
+      <rect x="306" y="189" width="16" height="10"/><rect x="340" y="189" width="16" height="10"/><rect x="374" y="189" width="16" height="10"/><rect x="408" y="189" width="16" height="10"/><rect x="442" y="189" width="16" height="10"/><rect x="476" y="189" width="16" height="10"/><rect x="510" y="189" width="16" height="10"/><rect x="544" y="189" width="16" height="10"/><rect x="578" y="189" width="16" height="10"/>
+      <rect x="306" y="207" width="16" height="10"/><rect x="340" y="207" width="16" height="10"/><rect x="374" y="207" width="16" height="10"/><rect x="408" y="207" width="16" height="10"/><rect x="442" y="207" width="16" height="10"/><rect x="476" y="207" width="16" height="10"/><rect x="510" y="207" width="16" height="10"/><rect x="544" y="207" width="16" height="10"/><rect x="578" y="207" width="16" height="10"/>
+      <rect x="306" y="225" width="16" height="10"/><rect x="340" y="225" width="16" height="10"/><rect x="374" y="225" width="16" height="10"/><rect x="408" y="225" width="16" height="10"/><rect x="442" y="225" width="16" height="10"/><rect x="476" y="225" width="16" height="10"/><rect x="510" y="225" width="16" height="10"/><rect x="544" y="225" width="16" height="10"/><rect x="578" y="225" width="16" height="10"/>
+    </g>
+    <rect x="612" y="60" width="130" height="180" rx="6" class="box-c"/>
+    <text x="677" y="138" text-anchor="middle" class="lbl-b">Compactor</text>
+    <text x="677" y="157" text-anchor="middle" class="lbl-s">XOR tree</text>
+    <text x="677" y="172" text-anchor="middle" class="lbl-s">and X-masking</text>
+    <g class="arrow">
+      <line x1="742" y1="112" x2="788" y2="112" marker-end="url(#ah1)"/><line x1="742" y1="123" x2="788" y2="123" marker-end="url(#ah1)"/>
+      <line x1="742" y1="134" x2="788" y2="134" marker-end="url(#ah1)"/><line x1="742" y1="145" x2="788" y2="145" marker-end="url(#ah1)"/>
+      <line x1="742" y1="156" x2="788" y2="156" marker-end="url(#ah1)"/><line x1="742" y1="167" x2="788" y2="167" marker-end="url(#ah1)"/>
+      <line x1="742" y1="178" x2="788" y2="178" marker-end="url(#ah1)"/><line x1="742" y1="189" x2="788" y2="189" marker-end="url(#ah1)"/>
+    </g>
+    <rect x="790" y="95" width="102" height="110" rx="6" class="box-m"/>
+    <text x="841" y="144" text-anchor="middle" class="lbl-b">Tester</text>
+    <text x="841" y="162" text-anchor="middle" class="lbl-s">8 scan-out pins</text>
+    <text x="225" y="275" text-anchor="middle" class="lbl-s">tester stores about one bit per care bit</text>
+    <text x="451" y="275" text-anchor="middle" class="lbl-s">every cell is filled on chip</text>
+    <text x="677" y="275" text-anchor="middle" class="lbl-s">thousands of outputs become a few</text>
+  </svg>
+  </div>
+  <p class="cap">Every major tool flow works this way: Siemens Tessent TestKompress (the descendant of EDT), Synopsys DFTMAX and TestMAX, and Cadence Modus. Compression ratios of 100 times and more are routine on large designs. The ratio is roughly the number of internal chains divided by the number of tester channels, and it is limited by how many care bits the equations can satisfy.</p>
+</div>
+
+<div class="prose">
+  <p>The don't-care bits are free, and that freedom has a second use. During shift, every time two neighbouring bits in a chain differ, a flop toggles. Toggles draw current. How you <b>fill</b> the don't-cares decides how many toggles a pattern causes. The grid below is one pattern on 24 internal chains of 64 cells.</p>
+</div>
+<div class="fig">
+  <p class="fig-title">Care bits and fill</p>
+  <div class="controls">
+    <label class="ctl" style="max-width:320px"><span class="row"><span>Care-bit density</span><output id="fill-d-v"></output></span><input type="range" id="fill-d" min="1" max="20" step="1" value="3"></label>
+    <div class="segs" role="group" aria-label="Fill rule">
+      <button class="seg" data-fill="random" aria-pressed="true" type="button">Random fill</button>
+      <button class="seg" data-fill="zero" aria-pressed="false" type="button">Fill with 0</button>
+      <button class="seg" data-fill="adjacent" aria-pressed="false" type="button">Repeat last care bit</button>
+    </div>
+    <button class="btn ghost" id="fill-new" type="button">New pattern</button>
+  </div>
+  <canvas id="fill-canvas" aria-label="A grid of scan cells showing care bits and filled bits"></canvas>
+  <div id="fill-bars" style="margin-top:12px"></div>
+  <dl class="kv" id="fill-stats"></dl>
+  <p class="cap">Blue cells are care bits: solid for 1, hollow for 0. Grey cells are filled don't-cares, darker for 1. The bars count shift toggles for each fill rule on this same pattern. The care bits sit in clusters, as they do in real patterns, because they come from the input cones of a few target faults. Compression-friendly fill is limited by the decompressor, which decides the don't-cares itself, so real tools add hold logic or special low-power modes to get the same effect.</p>
+</div>
+</section>
+
+<!-- ======================================================= 10^7 -->
+<section id="r7" class="rung">
+<div class="rung-head">
+  <div class="rung-exp">10<sup>7</sup></div>
+  <div class="rung-kick">Rung 6 &middot; ten million gates</div>
+  <h2>Slow defects, more fault models, and power</h2>
+</div>
+<div class="prose">
+  <p>A stuck-at test is slow on purpose: shift, then one capture clock with plenty of time to settle. But many defects at modern process nodes do not stop a wire switching. They only slow it down. A resistive via or a weak transistor might add 50 picoseconds. At low speed the chip passes. At full speed it computes a wrong answer. So today's flows run several fault models, each with its own ATPG run and its own pattern set.</p>
+</div>
+<div class="models">
+  <div class="model">
+    <div class="when">Static &middot; the base number</div>
+    <h4>Stuck-at</h4>
+    <svg viewBox="0 0 260 70" role="img" aria-label="Good waveform toggles, faulty waveform stays at 0">
+      <path d="M10 50 H50 V20 H100 V50 H150 V20 H200 V50 H250" class="wave"/>
+      <path d="M10 56 H250" class="wave-f"/>
+      <text x="252" y="18" text-anchor="end" class="lbl-s">good</text>
+      <text x="252" y="68" text-anchor="end" class="lbl-s" style="fill:var(--fault)">faulty, stuck at 0</text>
+    </svg>
+    <p>One wire fixed at 0 or 1. One capture clock at low speed. Still the first coverage number on every sign-off sheet.</p>
+  </div>
+  <div class="model">
+    <div class="when">At speed &middot; two vectors</div>
+    <h4>Transition delay</h4>
+    <svg viewBox="0 0 260 70" role="img" aria-label="Faulty rising edge arrives after the capture clock">
+      <line x1="95" y1="8" x2="95" y2="62" class="wave-ref"/><line x1="170" y1="8" x2="170" y2="62" class="wave-ref"/>
+      <path d="M10 50 H105 V20 H250" class="wave"/>
+      <path d="M10 54 H190 V24 H250" class="wave-f"/>
+      <text x="95" y="8" text-anchor="middle" class="lbl-s">launch</text>
+      <text x="170" y="8" text-anchor="middle" class="lbl-s">capture</text>
+    </svg>
+    <p>A wire is slow to rise or slow to fall. The first vector sets it up, a launch clock starts the transition, and a capture clock one real cycle later checks it arrived. Launch-on-capture uses a functional clock to launch. Launch-on-shift uses the last shift clock. The fast clock pulses come from an <b>on-chip clock controller</b> (OCC) that gates the chip's own PLL, because a tester cannot deliver gigahertz clocks through scan pins.</p>
+  </div>
+  <div class="model">
+    <div class="when">At speed &middot; timing-aware</div>
+    <h4>Small delay</h4>
+    <svg viewBox="0 0 260 70" role="img" aria-label="A small delay pushes the edge just past capture on a long path">
+      <line x1="170" y1="8" x2="170" y2="62" class="wave-ref"/>
+      <path d="M10 50 H155 V20 H250" class="wave"/>
+      <path d="M10 54 H178 V24 H250" class="wave-f"/>
+      <text x="170" y="8" text-anchor="middle" class="lbl-s">capture</text>
+      <text x="120" y="68" text-anchor="middle" class="lbl-s">long path, little slack</text>
+    </svg>
+    <p>A transition test tends to use the easiest, shortest path, which hides a small extra delay. <b>Timing-aware ATPG</b> reads the chip's timing data (an SDF file, standard delay format) and launches transitions through the longest paths, where the <b>slack</b> (spare time before the clock edge) is smallest.</p>
+  </div>
+  <div class="model">
+    <div class="when">Layout-driven</div>
+    <h4>Bridging</h4>
+    <svg viewBox="0 0 260 70" role="img" aria-label="Two neighbouring wires joined by a resistive short">
+      <path d="M10 20 H250" class="wave"/><path d="M10 52 H250" class="wave"/>
+      <path d="M130 20 V26 L124 29 L136 34 L124 39 L136 44 L130 47 V52" class="wave-f" style="stroke-dasharray:none"/>
+      <text x="14" y="14" class="lbl-s">net A</text><text x="14" y="66" class="lbl-s">net B</text>
+    </svg>
+    <p>Two neighbouring wires shorted together, so one drags the other. The fault list comes from the layout: only nets that actually run side by side for some distance are listed.</p>
+  </div>
+  <div class="model">
+    <div class="when">Inside the cell</div>
+    <h4>Cell-aware</h4>
+    <svg viewBox="0 0 260 70" role="img" aria-label="A standard cell with an open contact inside">
+      <rect x="60" y="8" width="140" height="54" rx="4" class="box"/>
+      <path d="M90 16 V54 M120 16 V54 M150 16 V54 M80 24 H170 M80 46 H170" class="wave" style="stroke-width:1.2"/>
+      <circle cx="150" cy="35" r="7" class="fmark"/>
+      <text x="210" y="38" class="lbl-s">open</text>
+      <text x="30" y="38" text-anchor="middle" class="lbl-s">NAND2</text>
+    </svg>
+    <p>Defects inside a standard cell, such as an open contact or a short between transistor terminals. Each cell's layout is simulated in SPICE (a transistor-level circuit simulator) against every likely defect, giving a table of which input combinations expose which defect. Hapke and colleagues introduced this at ITC 2009. It catches defects that stuck-at faults on cell pins miss.</p>
+  </div>
+  <div class="model">
+    <div class="when">Current &middot; fading</div>
+    <h4>IDDQ</h4>
+    <svg viewBox="0 0 260 70" role="img" aria-label="Quiescent current is higher with a defect">
+      <path d="M10 52 H250" class="wave"/><path d="M10 28 H250" class="wave-f"/>
+      <text x="252" y="64" text-anchor="end" class="lbl-s">good chip current</text>
+      <text x="252" y="22" text-anchor="end" class="lbl-s" style="fill:var(--fault)">with a bridge</text>
+    </svg>
+    <p>Measure the supply current while the chip sits still. A short draws extra current. This worked well into the 1990s. At modern nodes normal leakage is so large and so variable that the extra current is hard to see, so its use has shrunk.</p>
+  </div>
+</div>
+
+<h3>Test power and false fails</h3>
+<div class="prose">
+  <p>During scan, far more flops toggle at once than in normal use. That pulls a burst of current, and the voltage on the chip's power grid sags. The sag is called <b>IR drop</b>, current I times grid resistance R. Lower voltage makes gates slower, so a perfectly good chip can fail an at-speed test. That is a <b>false fail</b>, and every one of them is a good part thrown away. High shift power can also overheat the die or the probe card.</p>
+  <p>Tools fight this three ways. They fill don't-cares to cut toggles, as the fill widget shows. They gate clocks or split capture into groups so fewer flops switch together. And they let the engineer set a switching budget per pattern, which ATPG respects while generating, at the price of more patterns. Choosing the budget well still depends on engineers and on silicon results from the tester.</p>
+</div>
+</section>
+
+<!-- ======================================================= 10^8 -->
+<section id="r8" class="rung">
+<div class="rung-head">
+  <div class="rung-exp">10<sup>8</sup></div>
+  <div class="rung-kick">Rung 7 &middot; a hundred million gates</div>
+  <h2>Memories, and chips that test themselves</h2>
+</div>
+<div class="prose">
+  <p>On a large SoC, embedded SRAM takes a big share of the die area, and memory cells are the densest structures on it, so they collect a big share of the defects. Memories are not tested with scan ATPG. Each memory gets a small on-chip test engine, <b>MBIST</b> (memory built-in self-test), that writes and reads patterns at full speed.</p>
+  <p>MBIST runs <b>March algorithms</b>. A march walks through the addresses, up or down, and does a fixed list of reads and writes at each one. March C-, from van de Goor's work, is written</p>
+  <p class="march"><span>&#8661;(w0)</span><i>;</i><span>&#8657;(r0,w1)</span><i>;</i><span>&#8657;(r1,w0)</span><i>;</i><span>&#8659;(r0,w1)</span><i>;</i><span>&#8659;(r1,w0)</span><i>;</i><span>&#8661;(r0)</span></p>
+  <p>where &#8657; means ascending addresses, &#8659; descending, and &#8661; either. "r0" reads and expects 0, "w1" writes 1. That is 10 operations per cell, so 10N in total for N cells. It detects every stuck-at cell, every transition fault (a cell that cannot change one way), and the common coupling faults, where writing one cell disturbs another.</p>
+</div>
+<div class="fig">
+  <p class="fig-title">March C- on an 8 &times; 8 memory</p>
+  <div class="controls">
+    <label class="ctl" style="max-width:340px">Inject
+      <select id="mb-fault">
+        <option value="none">No fault</option>
+        <option value="saf0">Stuck-at-0 cell</option>
+        <option value="saf1">Stuck-at-1 cell</option>
+        <option value="tf" selected>Transition fault (cell cannot rise)</option>
+        <option value="cf">Coupling fault (writing 1 to one cell flips another)</option>
+      </select>
+    </label>
+    <button class="btn" id="mb-run" type="button">Run March C-</button>
+  </div>
+  <div class="mb-wrap">
+    <div id="mb-grid" aria-label="Memory cells"></div>
+    <div>
+      <div class="march" id="mb-elems"></div>
+      <p class="readout" id="mb-read"></p>
+      <ol class="log" id="mb-log"></ol>
+    </div>
+  </div>
+  <p class="cap">Blue cells hold 1, white cells hold 0. The fault is placed at a random address on each run. Failing reads turn the cell orange. After the run, the faulty cell is outlined (and for a coupling fault, the cell that disturbs it is outlined in amber).</p>
+</div>
+<div class="prose">
+  <p>Memories also get <b>repair</b>. They are built with spare rows and columns. When MBIST finds a bad cell, repair analysis chooses spares to replace it, and the choice is burned into on-chip fuses (<b>eFuses</b>) at wafer sort. Without repair, large memories would ruin yield.</p>
+  <p><b>Logic BIST</b> (LBIST) does a similar job for logic. A pseudo-random generator, an <b>LFSR</b> (linear feedback shift register), fills the scan chains, and a MISR folds all the responses into one signature that is compared with the known good value. The standard architecture is called STUMPS (Bardell and McAnney, 1982). LBIST needs no tester, so it can run inside a finished product. Cars run it at every power-on to meet ISO 26262, the functional safety standard for road vehicles. Random patterns stall, as the lab showed, so LBIST designs add <b>test points</b>: extra gates that make hard-to-set nodes easier to control and hard-to-see nodes easier to observe.</p>
+</div>
+</section>
+
+<!-- ======================================================= 10^9 -->
+<section id="r9" class="rung">
+<div class="rung-head">
+  <div class="rung-exp">10<sup>9</sup></div>
+  <div class="rung-kick">Rung 8 &middot; a billion gates</div>
+  <h2>The whole SoC, tested in blocks</h2>
+</div>
+<div class="prose">
+  <p>A billion-gate system on chip cannot be tested as one flat circuit. Flat ATPG would take too long and need too much memory, and the tester would need every core's scan data through the same few pins at once. So the chip is tested the way it was designed, in blocks.</p>
+  <ul>
+    <li><b>Core wrappers</b> (IEEE 1500, 2005). Each core gets a ring of wrapper cells on its boundary. In internal test the wrapper isolates the core, so the core's patterns are made once, for the core alone. In external test the wrapper drives and checks the wires between cores.</li>
+    <li><b>Pattern retargeting.</b> Patterns are generated at core level and then mapped up to the chip pins. A CPU core used eight times is analysed once.</li>
+    <li><b>JTAG</b> (IEEE 1149.1, 1990). The 4 or 5 pin test access port (TAP) on almost every chip, first made to test the solder joints between chips on a board (boundary scan).</li>
+    <li><b>IJTAG</b> (IEEE 1687, 2014). A network that can reconfigure itself, built from segment insertion bits (SIBs), that opens a path from the TAP to any on-chip instrument: MBIST controllers, temperature and voltage sensors, PLL tests, repair registers.</li>
+    <li><b>Packetized scan.</b> Siemens' Streaming Scan Network (SSN, introduced in 2020) carries scan data as packets on one fixed-width bus that runs through the cores. The number of chip pins no longer limits which cores can be tested at the same time. IEEE 1149.10 (2017) defines test access over high-speed serial links.</li>
+    <li><b>Chiplets and 3D stacks.</b> Each die must be a <b>known good die</b> before it is stacked, because one bad die scraps the whole stack. IEEE 1838 (2019) defines test access through stacked dies.</li>
+  </ul>
+</div>
+<div class="fig">
+  <p class="fig-title">Test infrastructure on a large SoC (schematic)</p>
+  <div class="scroll-x">
+  <svg viewBox="0 0 900 470" role="img" aria-label="An SoC floorplan with wrapped cores, a streaming scan bus and an IJTAG network">
+    <rect x="16" y="16" width="868" height="438" rx="8" class="box"/>
+    <rect x="44" y="44" width="340" height="176" rx="5" class="box-m"/>
+    <text x="56" y="64" class="lbl-b">CPU cluster</text>
+    <g>
+      <rect x="60" y="80" width="68" height="120" rx="3" fill="none" stroke="var(--cobalt)" stroke-dasharray="4 3" stroke-width="1.4"/><rect x="66" y="86" width="56" height="108" rx="2" class="box"/><text x="94" y="144" text-anchor="middle" class="lbl-s">core</text>
+      <rect x="140" y="80" width="68" height="120" rx="3" fill="none" stroke="var(--cobalt)" stroke-dasharray="4 3" stroke-width="1.4"/><rect x="146" y="86" width="56" height="108" rx="2" class="box"/><text x="174" y="144" text-anchor="middle" class="lbl-s">core</text>
+      <rect x="220" y="80" width="68" height="120" rx="3" fill="none" stroke="var(--cobalt)" stroke-dasharray="4 3" stroke-width="1.4"/><rect x="226" y="86" width="56" height="108" rx="2" class="box"/><text x="254" y="144" text-anchor="middle" class="lbl-s">core</text>
+      <rect x="300" y="80" width="68" height="120" rx="3" fill="none" stroke="var(--cobalt)" stroke-dasharray="4 3" stroke-width="1.4"/><rect x="306" y="86" width="56" height="108" rx="2" class="box"/><text x="334" y="144" text-anchor="middle" class="lbl-s">core</text>
+    </g>
+    <rect x="404" y="44" width="250" height="176" rx="5" class="box-m"/>
+    <rect x="416" y="72" width="226" height="134" rx="3" fill="none" stroke="var(--cobalt)" stroke-dasharray="4 3" stroke-width="1.4"/>
+    <text x="529" y="144" text-anchor="middle" class="lbl-b">GPU</text>
+    <rect x="674" y="44" width="186" height="176" rx="5" class="box-m"/>
+    <rect x="686" y="72" width="162" height="134" rx="3" fill="none" stroke="var(--cobalt)" stroke-dasharray="4 3" stroke-width="1.4"/>
+    <text x="767" y="144" text-anchor="middle" class="lbl-b">NPU</text>
+    <path d="M30 236 H870" stroke="var(--cobalt)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M94 236 V200 M174 236 V200 M254 236 V200 M334 236 V200 M529 236 V206 M767 236 V206 M310 236 V372" stroke="var(--cobalt)" stroke-width="2.4" fill="none"/>
+    <text x="870" y="230" text-anchor="end" class="lbl-s" style="fill:var(--cobalt)">streaming scan bus</text>
+    <rect x="44" y="252" width="340" height="88" rx="5" class="box-m"/>
+    <text x="56" y="272" class="lbl-b">SRAM banks</text>
+    <g class="box">
+      <rect x="60" y="282" width="44" height="40" rx="2"/><rect x="114" y="282" width="44" height="40" rx="2"/><rect x="168" y="282" width="44" height="40" rx="2"/><rect x="222" y="282" width="44" height="40" rx="2"/>
+    </g>
+    <rect x="282" y="282" width="86" height="40" rx="3" class="box-c"/><text x="325" y="306" text-anchor="middle" class="lbl-s">MBIST + repair</text>
+    <rect x="404" y="252" width="170" height="88" rx="5" class="box-m"/>
+    <text x="489" y="300" text-anchor="middle" class="lbl-b">DDR PHY</text>
+    <rect x="594" y="252" width="266" height="88" rx="5" class="box-m"/>
+    <text x="727" y="300" text-anchor="middle" class="lbl-b">SerDes, PCIe</text>
+    <path d="M118 372 V356 H780 M325 356 V322 M489 356 V340 M727 356 V340 M780 356 V372" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="5 3" fill="none"/>
+    <g class="box-c"><path d="M325 350 l6 6 l-6 6 l-6 -6 z"/><path d="M489 350 l6 6 l-6 6 l-6 -6 z"/><path d="M727 350 l6 6 l-6 6 l-6 -6 z"/><path d="M780 350 l6 6 l-6 6 l-6 -6 z"/></g>
+    <text x="640" y="350" class="lbl-s">IJTAG network, SIBs</text>
+    <rect x="44" y="372" width="148" height="62" rx="5" class="box"/>
+    <text x="118" y="398" text-anchor="middle" class="lbl-b">JTAG TAP</text>
+    <text x="118" y="416" text-anchor="middle" class="lbl-s">IEEE 1149.1</text>
+    <rect x="216" y="372" width="188" height="62" rx="5" class="box-c"/>
+    <text x="310" y="398" text-anchor="middle" class="lbl-b">SSN host</text>
+    <text x="310" y="416" text-anchor="middle" class="lbl-s">a few dozen scan pins</text>
+    <rect x="428" y="372" width="200" height="62" rx="5" class="box"/>
+    <text x="528" y="398" text-anchor="middle" class="lbl-b">LBIST, safety monitor</text>
+    <text x="528" y="416" text-anchor="middle" class="lbl-s">runs in the field</text>
+    <rect x="652" y="372" width="208" height="62" rx="5" class="box"/>
+    <text x="756" y="398" text-anchor="middle" class="lbl-b">eFuses, sensors, PLL test</text>
+    <text x="756" y="416" text-anchor="middle" class="lbl-s">reached through IJTAG</text>
+  </svg>
+  </div>
+  <p class="cap">Dashed blue rings are IEEE 1500 core wrappers. The thick blue line is a packetized scan bus that reaches every wrapped core. The dashed black line is an IJTAG network that reaches each instrument through SIBs (diamonds). This is a schematic, not a real floorplan.</p>
+</div>
+</section>
+
+<!-- ======================================================= LIFE -->
+<section id="life" class="rung">
+<div class="rung-head">
+  <div class="rung-exp" style="font-size:clamp(34px,5vw,52px)">life</div>
+  <div class="rung-kick">After design &middot; the test floor</div>
+  <h2>From wafer to the field</h2>
+</div>
+<div class="prose">
+  <p>All of the above is built into the chip before it is made. Then the chip meets the test floor. A large processor is tested several times, at different stages, and each stage catches defects the others miss. The order below is the real order.</p>
+</div>
+<ol class="flow">
+  <li><div><div class="where">Fab, before dicing</div><h4>Wafer sort</h4><p>A probe card with thousands of fine needles touches each die while it is still on the wafer. Scan tests, MBIST with repair, and basic electrical checks run here. Repairs are fused. Bad dies are mapped so they are never packaged.</p></div></li>
+  <li><div><div class="where">After packaging</div><h4>Final test</h4><p>Packaged parts are tested again on <b>ATE</b>, automatic test equipment such as the Advantest V93000 or the Teradyne UltraFLEX. At-speed scan, functional tests and <b>speed binning</b>, which sorts chips by the highest frequency each one passes.</p></div></li>
+  <li><div><div class="where">High-reliability parts</div><h4>Burn-in</h4><p>Chips run hot, at raised voltage, for hours. Weak parts that would fail early in life (infant mortality) fail here instead.</p></div></li>
+  <li><div><div class="where">Large CPUs, GPUs and SoCs</div><h4>System-level test</h4><p>The chip goes into a socket on a real system board and runs real software: booting an operating system, running workloads. <b>SLT</b> catches defects that structural tests miss, mostly timing problems that only appear under real traffic. It is now a standard step for large processors.</p></div></li>
+  <li><div><div class="where">In the product</div><h4>In-field test</h4><p>Cars run LBIST at power-on. Data centers screen their fleets. Meta and Google both reported in 2021 that a small fraction of server CPUs produce <b>silent data corruptions</b>, wrong results with no error raised, and both now run periodic test programs on machines already in service.</p></div></li>
+  <li><div><div class="where">Feedback to the fab</div><h4>Diagnosis and yield learning</h4><p>Failing patterns go to diagnosis software, which names the likely defect location, down to a net or a transistor with cell-aware diagnosis. Failure-analysis labs cut those spots open, and the findings go back to fix the process. This loop is how yield climbs over a process node's life.</p></div></li>
+</ol>
+
+<h3>A large SoC, in orders of magnitude</h3>
+<div class="tbl-wrap">
+<table class="data">
+  <thead><tr><th>Quantity</th><th>Typical order of magnitude</th></tr></thead>
+  <tbody>
+    <tr><td>Transistors</td><td>10<sup>10</sup> to 10<sup>11</sup></td></tr>
+    <tr><td>Logic, in 2-input NAND equivalents</td><td>10<sup>8</sup> to 10<sup>10</sup></td></tr>
+    <tr><td>Scan flops</td><td>millions to tens of millions</td></tr>
+    <tr><td>Stuck-at faults before collapsing</td><td>10<sup>8</sup> and up, billions on the largest designs</td></tr>
+    <tr><td>Internal scan chains, with compression</td><td>thousands, each a few hundred cells long</td></tr>
+    <tr><td>Scan pins on the tester</td><td>a few dozen</td></tr>
+    <tr><td>Patterns per fault model</td><td>thousands to tens of thousands</td></tr>
+    <tr><td>Fault models at sign-off</td><td>stuck-at, transition, cell-aware, often small-delay and bridging</td></tr>
+    <tr><td>Commonly quoted coverage targets</td><td>above 99% stuck-at, above 90% transition, stricter for automotive</td></tr>
+    <tr><td>ATPG compute</td><td>hours to days, spread over many CPU cores</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">These are typical ranges from public sources, not figures for one particular chip.</p>
+
+<h3>Where machine learning sits today</h3>
+<div class="prose">
+  <p>In production tools, machine learning mostly tunes the flow from outside. Synopsys TSO.ai (2023) searches the ATPG tool settings to cut pattern count and runtime. In research, learned models sit inside the classical search or beside it: a learned backtrace heuristic (Roy and colleagues, ITC 2020), Q-learning and then a GCN policy for PODEM's backtrace choice (Li and colleagues, ATS 2023, and SmartATPG at DAC 2024), a graph neural network that predicts which faults are hard and sends them to parallel workers (FPGNN-ATPG, GLSVLSI 2023), pre-trained gate embeddings (DeepGate, DAC 2022), and LLM agents that write and tune ATPG scripts (DATE 2026). In every one of them, the branch-and-bound search is still there underneath. Our survey starts from this observation.</p>
+</div>
+</section>
+
+<!-- ======================================================= HURTS -->
+<section id="hurts" class="rung">
+<p class="part">Part 3 &middot; Where it still hurts</p>
+<h2 class="sec">The open costs in 2026</h2>
+<div class="prose">
+  <p>Put the ladder together and the remaining costs are easy to name. Each one below is something a better generator could, in principle, reduce.</p>
+</div>
+<ol class="pains">
+  <li><b>The search keeps its worst case.</b> PODEM, FAN and SAT are all exponential in the worst case. A learned heuristic inside the loop speeds up the average decision, but Amdahl's law caps the total gain, and the worst case does not move at all, because the number of leaves in the search tree belongs to the Boolean function and not to the order of visiting them.</li>
+  <li><b>Proofs, not tests, are the hard residue.</b> The lab table showed it on c2670 and c7552. Unproven redundant faults stay "aborted" and lower the reported coverage.</li>
+  <li><b>Pattern count is tester time.</b> Every pattern costs shift cycles on every chip, and each extra fault model adds a whole pattern set.</li>
+  <li><b>Power causes false fails.</b> Switching limits are set by people and checked against silicon after the fact. Every false fail is a good part thrown away.</li>
+  <li><b>Scale.</b> ATPG compute runs to days on the largest designs, and learned methods in research are shown on circuits of 10<sup>3</sup> gates, about six orders of magnitude smaller.</li>
+  <li><b>Defects outside the models</b> escape to system-level test or to the field, where they are most expensive.</li>
+</ol>
+<div class="fig">
+  <p class="fig-title">The Amdahl ceiling on a learned heuristic</p>
+  <div class="cols">
+    <div>
+      <div class="prose" style="font-size:16px">
+        <p>Suppose a classical engine spends a fraction \(\beta\) of its time on the decisions a model improves, and the model makes them \(s\) times faster. The total speedup is</p>
+        <div class="math-block">\[ S = \frac{1}{(1-\beta) + \beta/s} \;\longrightarrow\; \frac{1}{1-\beta} \text{ as } s \to \infty \]</div>
+      </div>
+      <label class="ctl" style="max-width:320px"><span class="row"><span>Share of time in improved decisions, &beta;</span><output id="am-b-v"></output></span><input type="range" id="am-b" min="50" max="99" step="1" value="80"></label>
+      <div class="big" id="am-out" style="color:var(--cobalt);margin-top:14px"></div>
+      <div class="big-sub">best possible speedup, even with a perfect model</div>
+    </div>
+    <div class="scroll-x"><svg id="am-chart" role="img" aria-label="Speedup against model speed, flattening at the Amdahl ceiling"></svg></div>
+  </div>
+</div>
+<div class="prose">
+  <p>Our survey states six flaws shared by the learned-ATPG literature. In short: (1) the search is accelerated, not removed, (2) graph encoders average over neighbours, which throws away the direction and the controlling values that Boolean propagation depends on, (3) the fault list is a fixed input, (4) the objective is coverage alone, blind to power and IR drop, (5) results stop at benchmark scale, and (6) a learned policy cannot prove that no test exists. The proposal below is built to answer the first five and keeps a classical solver for the sixth.</p>
+</div>
+</section>
+
+<!-- ======================================================= OURS -->
+<section id="ours" class="ours">
+<p class="part">Part 4 &middot; Our way</p>
+<h2 class="sec">MARL-HGAT</h2>
+<div class="prose">
+  <p>The question our survey ends on is this. Can a model map a circuit and a fault directly to a test vector in one forward pass, with no search tree at all? If it can, the exponential cost is paid once, during training, and shared across every design the model ever sees. Inference then grows only linearly with circuit size: a fixed number of message-passing rounds over the graph, costing about \(O(|V|\,d^2)\) for \(|V|\) nodes and embedding width \(d\).</p>
+  <p><b>MARL-HGAT</b> is the architecture built to try. MARL stands for multi-agent reinforcement learning, HGAT for heterogeneous graph attention network. It has five stages in a loop, plus two outer loops: a bootstrap that pre-trains the network on PODEM, and a human-preference loop that shapes the reward.</p>
+</div>
+<div class="fig" style="background:var(--paper)">
+  <p class="fig-title">The pipeline</p>
+  <div class="scroll-x">
+  <svg viewBox="0 0 980 370" role="img" aria-label="Five stages: represent, encode, act with two agents, evaluate, learn, with bootstrap and RLHF loops and a gradient return path">
+    <defs>
+      <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker>
+      <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-c"/></marker>
+    </defs>
+    <rect x="10" y="140" width="150" height="110" rx="6" class="box"/>
+    <text x="85" y="166" text-anchor="middle" class="lbl-b">01 Represent</text>
+    <text x="85" y="188" text-anchor="middle" class="lbl-s">Yosys netlist to</text>
+    <text x="85" y="203" text-anchor="middle" class="lbl-s">typed graph, DRIVE</text>
+    <text x="85" y="218" text-anchor="middle" class="lbl-s">and JUSTIFY edges,</text>
+    <text x="85" y="233" text-anchor="middle" class="lbl-s">fault cones</text>
+    <rect x="195" y="140" width="150" height="110" rx="6" class="box-c"/>
+    <text x="270" y="166" text-anchor="middle" class="lbl-b">02 Encode</text>
+    <text x="270" y="188" text-anchor="middle" class="lbl-s">HGAT: separate</text>
+    <text x="270" y="203" text-anchor="middle" class="lbl-s">attention per edge</text>
+    <text x="270" y="218" text-anchor="middle" class="lbl-s">relation</text>
+    <rect x="380" y="118" width="190" height="66" rx="6" class="box-f"/>
+    <text x="475" y="143" text-anchor="middle" class="lbl-b">03a Adversary</text>
+    <text x="475" y="163" text-anchor="middle" class="lbl-s">pointer network picks</text>
+    <text x="475" y="177" text-anchor="middle" class="lbl-s">a node and SA0 or SA1</text>
+    <rect x="380" y="204" width="190" height="66" rx="6" class="box-c"/>
+    <text x="475" y="229" text-anchor="middle" class="lbl-b">03b Detector</text>
+    <text x="475" y="249" text-anchor="middle" class="lbl-s">actor MLP, straight-through</text>
+    <text x="475" y="263" text-anchor="middle" class="lbl-s">Gumbel-Softmax, a vector</text>
+    <rect x="605" y="140" width="160" height="110" rx="6" class="box"/>
+    <text x="685" y="166" text-anchor="middle" class="lbl-b">04 Evaluate</text>
+    <text x="685" y="188" text-anchor="middle" class="lbl-s">batched GPU logic</text>
+    <text x="685" y="203" text-anchor="middle" class="lbl-s">simulation, good XOR</text>
+    <text x="685" y="218" text-anchor="middle" class="lbl-s">faulty, reward R</text>
+    <rect x="800" y="140" width="170" height="110" rx="6" class="box"/>
+    <text x="885" y="166" text-anchor="middle" class="lbl-b">05 Learn</text>
+    <text x="885" y="188" text-anchor="middle" class="lbl-s">PPO clipped objective,</text>
+    <text x="885" y="203" text-anchor="middle" class="lbl-s">updates actor heads</text>
+    <text x="885" y="218" text-anchor="middle" class="lbl-s">and attention weights</text>
+    <g class="arrow">
+      <path d="M160 195 H192" marker-end="url(#ah2)"/>
+      <path d="M345 195 H362 V151 H377" marker-end="url(#ah2)"/>
+      <path d="M362 195 V237 H377" marker-end="url(#ah2)"/>
+      <path d="M570 151 H586 V195 H602" marker-end="url(#ah2)"/>
+      <path d="M570 237 H586 V195"/>
+      <path d="M765 195 H797" marker-end="url(#ah2)"/>
+    </g>
+    <rect x="195" y="16" width="190" height="66" rx="6" class="box-m"/>
+    <text x="290" y="42" text-anchor="middle" class="lbl-b">Bootstrap</text>
+    <text x="290" y="62" text-anchor="middle" class="lbl-s">behavioural cloning on</text>
+    <text x="290" y="76" text-anchor="middle" class="lbl-s">100k PODEM trajectories</text>
+    <path d="M270 82 V137" class="arrow" marker-end="url(#ah2)"/>
+    <path d="M385 49 H475 V115" class="arrow" marker-end="url(#ah2)"/>
+    <rect x="590" y="16" width="190" height="66" rx="6" class="box-m"/>
+    <text x="685" y="42" text-anchor="middle" class="lbl-b">RLHF</text>
+    <text x="685" y="62" text-anchor="middle" class="lbl-s">engineers rank vectors,</text>
+    <text x="685" y="76" text-anchor="middle" class="lbl-s">reward model r&#966;</text>
+    <path d="M685 82 V137" class="arrow" marker-end="url(#ah2)"/>
+    <path d="M885 250 V318 H270 V253" class="arrow-dash" marker-end="url(#ah3)"/>
+    <text x="578" y="340" text-anchor="middle" class="lbl-s" style="fill:var(--cobalt)">gradient return path: through the straight-through estimator, into the encoder's attention weights</text>
+  </svg>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="sn"><span>01</span>Represent</div>
+  <div class="body">
+    <h3>The circuit as a typed graph</h3>
+    <p>Yosys reads the Verilog and writes a gate-level netlist. That becomes a PyTorch Geometric heterogeneous graph. Nodes are gates, primary inputs and outputs, each with its gate type. Edges come in two relations with opposite meaning. <b>DRIVE</b> points forward, from a gate to the gates it feeds. Messages along DRIVE trace propagation toward the outputs. <b>JUSTIFY</b> points backward. Messages along JUSTIFY carry requirements toward the inputs, such as "this side input must be held at 1". These are the excite and propagate directions from the c17 rung, made into graph structure. For a fault at site \(s\), only the fan-in cone of \(s\) (for excitation) and the fan-out cone of \(s\) (for propagation) can matter, so the graph is cut to those cones. That cut is exact. It discards nothing that could have mattered.</p>
+    <span class="status built">Built</span>
+    <p class="cap" style="margin-top:8px">Commits a3236aa and c1dbe1c. Any combinational Yosys JSON to a fault-conditioned HeteroData object. 674 tests, 8 of 8 planted mutants killed, and all 11 ISCAS-85 circuits under 5 synthesis flows (55 of 55) matched against an independent .bench evaluator at every named net. One finding from the build: the synthesis flow changes the fault universe (c499 has 1,002 faults under one flow and 2,968 under another), so the flow is a named variable in every experiment.</p>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="sn"><span>02</span>Encode</div>
+  <div class="body">
+    <h3>Attention with one set of weights per relation</h3>
+    <p>A GCN, the encoder in most current ML-ATPG work, updates a node with the <i>mean</i> of its neighbours. On a netlist that is the wrong prior. It mixes the forward and backward relations, and it cannot single out the one side input of one AND gate that must be held at 1. The HGAT gives each relation \(r\) its own projection \(W_r\) and attention vector \(\mathbf{a}_r\):</p>
+    <div class="math-block">\[ e^{r}_{ij} = \mathrm{LeakyReLU}\!\left(\mathbf{a}_r^{\top}\left[\, W_r h_i \,\Vert\, W_r h_j \,\Vert\, \phi(t_i,t_j)\,\right]\right), \qquad \alpha^{r}_{ij} = \frac{\exp(e^{r}_{ij})}{\sum_{k \in \mathcal{N}_r(i)} \exp(e^{r}_{ik})} \]</div>
+    <div class="math-block">\[ h_i' = \Big\Vert_{r \in \{\text{DRIVE},\,\text{JUSTIFY}\}} \sigma\Big( \sum_{j \in \mathcal{N}_r(i)} \alpha^{r}_{ij}\, W_r h_j \Big) \]</div>
+    <p>Here \(h_i\) is node \(i\)'s embedding, \(\phi(t_i,t_j)\) embeds the pair of gate types, \(\Vert\) means concatenation, and \(\alpha^r_{ij}\) is how much node \(i\) listens to neighbour \(j\) along relation \(r\). The mean has become a learned weight per neighbour.</p>
+  </div>
+</div>
+<div class="fig">
+  <p class="fig-title">One AND gate on the propagation path</p>
+  <div class="scroll-x">
+  <svg viewBox="0 0 900 250" role="img" aria-label="Left: a GCN gives every neighbour of the AND gate the same weight. Right: HGAT puts most weight on the off-path input that must be 1.">
+    <text x="215" y="22" text-anchor="middle" class="lbl-b">GCN: the mean of all neighbours</text>
+    <text x="665" y="22" text-anchor="middle" class="lbl-b">HGAT: a learned weight per neighbour</text>
+    <line x1="450" y1="36" x2="450" y2="236" class="grid"/>
+    <g>
+      <line x1="90" y1="80" x2="200" y2="125" stroke="var(--ink-2)" stroke-width="3"/>
+      <line x1="90" y1="175" x2="200" y2="125" stroke="var(--ink-2)" stroke-width="3"/>
+      <line x1="230" y1="125" x2="350" y2="125" stroke="var(--ink-2)" stroke-width="3"/>
+      <circle cx="80" cy="78" r="16" class="box"/><text x="80" y="83" text-anchor="middle" class="gname">a</text>
+      <circle cx="80" cy="177" r="16" class="box"/><text x="80" y="182" text-anchor="middle" class="gname">b</text>
+      <circle cx="360" cy="125" r="16" class="box"/><text x="360" y="130" text-anchor="middle" class="gname">z</text>
+      <rect x="192" y="105" width="44" height="40" rx="6" class="box"/><text x="214" y="130" text-anchor="middle" class="gname">AND</text>
+      <text x="135" y="88" class="tick">1/3</text><text x="135" y="178" class="tick">1/3</text><text x="285" y="116" class="tick">1/3</text>
+      <text x="80" y="214" text-anchor="middle" class="lbl-s">a carries D</text>
+      <text x="215" y="214" text-anchor="middle" class="lbl-s">b must be 1, but gets the same weight as everything else</text>
+    </g>
+    <g>
+      <line x1="540" y1="80" x2="650" y2="125" stroke="var(--cobalt)" stroke-width="1.5"/>
+      <line x1="540" y1="175" x2="650" y2="125" stroke="var(--cobalt)" stroke-width="7"/>
+      <line x1="680" y1="125" x2="800" y2="125" stroke="var(--fault)" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <circle cx="530" cy="78" r="16" class="box"/><text x="530" y="83" text-anchor="middle" class="gname">a</text>
+      <circle cx="530" cy="177" r="16" class="box-c"/><text x="530" y="182" text-anchor="middle" class="gname">b</text>
+      <circle cx="810" cy="125" r="16" class="box"/><text x="810" y="130" text-anchor="middle" class="gname">z</text>
+      <rect x="642" y="105" width="44" height="40" rx="6" class="box"/><text x="664" y="130" text-anchor="middle" class="gname">AND</text>
+      <text x="585" y="88" class="tick">0.14</text><text x="585" y="178" class="tick strong cob">0.78</text><text x="735" y="116" class="tick">0.08</text>
+      <text x="665" y="214" text-anchor="middle" class="lbl-s">DRIVE edges in blue, the JUSTIFY edge dashed</text>
+    </g>
+  </svg>
+  </div>
+  <p class="cap">An illustration of the mechanism, with made-up weights, not the output of a trained model. To push D from a through the AND gate, the side input b must be 1. The mean gives b one third of the vote. Per-relation attention lets the embedding of the gate carry that one constraint.</p>
+</div>
+
+<div class="stage">
+  <div class="sn"><span>03</span>Act</div>
+  <div class="body">
+    <h3>Two agents that share the encoder</h3>
+    <p><b>The Adversary</b> is a pointer network: it attends over all node embeddings and picks a node and a stuck value. A pointer network works for any number of nodes, so one head serves circuits of every size. Its job is to propose the faults the Detector is worst at, which gives the Detector a training curriculum for free.</p>
+    <p><b>The Detector</b> maps the embeddings of the input nodes to two logits per input, \(\ell \in \mathbb{R}^{N\times 2}\). The simulator needs a hard bit vector, but gradients need something smooth. The straight-through Gumbel-Softmax gives both. The forward pass takes a hard choice,</p>
+    <div class="math-block">\[ y_n = \arg\max_{c\in\{0,1\}} \big(\ell_{nc} + g_{nc}\big), \qquad g_{nc} \sim \mathrm{Gumbel}(0,1) \]</div>
+    <p>and the backward pass uses the smooth version \(\tilde y_{nc} = \mathrm{softmax}_c\big((\ell_{nc}+g_{nc})/\tau\big)\) in its place, so gradients exist. The temperature \(\tau\) starts near 1.0 (soft, exploring) and is lowered toward 0.1 (hard, committed). Fixed rules from test engineering, such as tied pins, clock and reset pins that must not toggle, and constrained scan cells, are applied as \(-\infty\) masks on the logits before sampling, so every vector is legal by construction.</p>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="sn"><span>04</span>Evaluate</div>
+  <div class="body">
+    <h3>A simulator as the environment</h3>
+    <p>The environment is a logic simulator written in PyTorch. Good and faulty circuits run together as batched tensors, so one pass evaluates many candidate vectors against many faults. Detection is the Boolean difference at the outputs, and the reward adds the physics:</p>
+    <div class="math-block">\[ \text{detect}(\mathbf v,f) = \bigvee_{o\in\text{PO}} \Big(Y^{\text{good}}_o(\mathbf v) \oplus Y^{\text{faulty}}_o(\mathbf v,f)\Big) \]</div>
+    <div class="math-block">\[ R = \lambda_d\,\text{detect}(\mathbf v,f) - \lambda_p\,c_{\text{pat}} - \lambda_s\,\text{toggle}(\mathbf v) + \lambda_h\,r_\phi(\mathbf v) \]</div>
+    <p>\(c_{\text{pat}}\) charges for each pattern, \(\text{toggle}(\mathbf v)\) counts switching, and \(r_\phi\) is the learned preference model from engineers. The Adversary gets \(-\lambda_d\,\text{detect}\), so the game is zero-sum on detection. The simulator in this page's lab is the same idea in JavaScript: 32 patterns per word, fault dropping, and it already agrees with an independent evaluator on all of ISCAS-85.</p>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="sn"><span>05</span>Learn</div>
+  <div class="body">
+    <h3>PPO, with the gradient going all the way back</h3>
+    <p>Both agents train with Proximal Policy Optimization. With advantage \(\hat A_t\) and probability ratio \(\rho_t = \pi_\theta(a_t\mid s_t)/\pi_{\theta_{\text{old}}}(a_t\mid s_t)\),</p>
+    <div class="math-block">\[ \mathcal L^{\text{CLIP}}(\theta) = \hat{\mathbb E}_t\Big[\min\big(\rho_t \hat A_t,\; \mathrm{clip}(\rho_t, 1-\epsilon, 1+\epsilon)\,\hat A_t\big)\Big] \]</div>
+    <p>The point is where the gradient goes. It passes through the hard snap by way of the straight-through estimator, updates the actor, and continues into the HGAT's \(W_r\) and \(\mathbf a_r\). The circuit representation is shaped by whether its vectors actually exposed faults, instead of being trained on a side task and frozen.</p>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="sn"><span>+</span>Outer loops</div>
+  <div class="body">
+    <h3>Bootstrap from PODEM, shape with engineers</h3>
+    <p>A random vector almost never detects a hard fault, so at the start the reward is zero nearly everywhere and PPO has nothing to climb. The fix is the one AlphaGo used: imitate an expert first. Collect about 100,000 PODEM trajectories on small circuits and pre-train the encoder and Detector by <b>behavioural cloning</b> to copy PODEM's input choices. The PODEM in this page's c17 explorer already records each objective, backtrace and decision in trace mode, which is the format such a dataset needs.</p>
+    <p>Then <b>RLHF</b>. Test engineers rank pairs of vectors in a small dashboard on physical grounds (lower toggle rate, less peak IR drop, more tolerance to X). A Bradley-Terry model learns their preference,</p>
+    <div class="math-block">\[ \mathcal L(\phi) = -\,\mathbb E_{(\mathbf v^+,\mathbf v^-)}\Big[\log \sigma\big(r_\phi(\mathbf v^+) - r_\phi(\mathbf v^-)\big)\Big] \]</div>
+    <p>and \(r_\phi\) enters the reward. This is how a judgement that nobody can write as a formula ("this pattern looks like it will cause a droop on the tester") gets into the generator's objective.</p>
+  </div>
+</div>
+
+<h3 style="margin-top:46px">Where it plugs into today's flow</h3>
+<div class="prose">
+  <p>MARL-HGAT does not replace the whole flow. It replaces the per-fault search in the middle. Random patterns stay at the front, because they are nearly free and catch most faults. A SAT engine stays at the back, because only a complete solver can prove a fault untestable.</p>
+</div>
+<div class="fig" style="background:var(--paper)">
+  <div class="scroll-x">
+  <svg viewBox="0 0 980 240" role="img" aria-label="Two flows compared. Today: random patterns, PODEM or FAN search, SAT, compaction. Planned: random patterns, Detector forward pass, simulation check, SAT, compaction.">
+    <defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>
+    <text x="10" y="24" class="lbl-b">Today</text>
+    <rect x="10" y="36" width="170" height="64" rx="6" class="box"/><text x="95" y="63" text-anchor="middle" class="lbl">Random patterns</text><text x="95" y="80" text-anchor="middle" class="lbl-s">with fault simulation</text>
+    <rect x="202" y="36" width="170" height="64" rx="6" class="box"/><text x="287" y="63" text-anchor="middle" class="lbl">PODEM or FAN search</text><text x="287" y="80" text-anchor="middle" class="lbl-s">one fault at a time</text>
+    <rect x="394" y="36" width="170" height="64" rx="6" class="box"/><text x="479" y="63" text-anchor="middle" class="lbl">SAT engine</text><text x="479" y="80" text-anchor="middle" class="lbl-s">hard faults and proofs</text>
+    <rect x="586" y="36" width="170" height="64" rx="6" class="box"/><text x="671" y="63" text-anchor="middle" class="lbl">Compaction</text><text x="671" y="80" text-anchor="middle" class="lbl-s">merge and drop patterns</text>
+    <rect x="778" y="36" width="190" height="64" rx="6" class="box-m"/><text x="873" y="63" text-anchor="middle" class="lbl">Pattern set</text><text x="873" y="80" text-anchor="middle" class="lbl-s">to the tester</text>
+    <g class="arrow"><path d="M180 68 H199" marker-end="url(#ah4)"/><path d="M372 68 H391" marker-end="url(#ah4)"/><path d="M564 68 H583" marker-end="url(#ah4)"/><path d="M756 68 H775" marker-end="url(#ah4)"/></g>
+    <text x="10" y="144" class="lbl-b" style="fill:var(--cobalt)">MARL-HGAT plan</text>
+    <rect x="10" y="156" width="170" height="64" rx="6" class="box"/><text x="95" y="183" text-anchor="middle" class="lbl">Random patterns</text><text x="95" y="200" text-anchor="middle" class="lbl-s">with fault simulation</text>
+    <rect x="202" y="156" width="170" height="64" rx="6" class="box-c"/><text x="287" y="183" text-anchor="middle" class="lbl">Detector forward pass</text><text x="287" y="200" text-anchor="middle" class="lbl-s">a vector, no search tree</text>
+    <rect x="394" y="156" width="170" height="64" rx="6" class="box"/><text x="479" y="183" text-anchor="middle" class="lbl">Simulation check</text><text x="479" y="200" text-anchor="middle" class="lbl-s">keep it if it detects</text>
+    <rect x="586" y="156" width="170" height="64" rx="6" class="box"/><text x="671" y="183" text-anchor="middle" class="lbl">SAT engine</text><text x="671" y="200" text-anchor="middle" class="lbl-s">residue and proofs</text>
+    <rect x="778" y="156" width="190" height="64" rx="6" class="box"/><text x="873" y="183" text-anchor="middle" class="lbl">Compaction</text><text x="873" y="200" text-anchor="middle" class="lbl-s">then to the tester</text>
+    <g class="arrow"><path d="M180 188 H199" marker-end="url(#ah4)"/><path d="M372 188 H391" marker-end="url(#ah4)"/><path d="M564 188 H583" marker-end="url(#ah4)"/><path d="M756 188 H775" marker-end="url(#ah4)"/></g>
+  </svg>
+  </div>
+</div>
+
+<h3>What our own measurements on this page say about the plan</h3>
+<ul class="evidence">
+  <li><b>The residue on ISCAS-85 is small and mostly a proof problem.</b> After 32,768 random patterns, c2670 has 606 faults left. Plain PODEM tests 414 of them at a backtrack limit of 10, and more search adds nothing. The rest are almost certainly redundant. So a fast Detector will not beat PODEM on these benchmarks by finding tests PODEM cannot find. The gain has to come from somewhere else: fewer patterns, fewer toggles, lower cost per fault on large designs, or better choice of targets.</li>
+  <li><b>Real patterns are mostly don't-care.</b> PODEM's vectors set 17 percent of c2670's inputs and 20 percent of c7552's. Industrial patterns set 1 to 5 percent, and compression depends on that. A Detector that always outputs a full 0/1 vector over every input works against the decompressor.</li>
+  <li><b>One forward pass per fault means one pattern per fault.</b> PODEM's 65 vectors on c2670 covered 414 faults because each vector caught others by chance and the rest were filled randomly. A one-fault-one-vector generator needs merging (compaction) after it, or it must target several compatible faults at once.</li>
+  <li><b>On real designs the inputs are scan cells.</b> With scan, the Detector's \(N\) inputs are pseudo-primary inputs, and \(N\) runs into the millions. The output head has to work per fault cone, which Stage 01's cone cut already supports.</li>
+</ul>
+</section>
+
+<!-- ======================================================= TWEAK -->
+<section id="tweak" class="rung">
+<p class="part">Part 5 &middot; Open decisions</p>
+<h2 class="sec">The knobs to set</h2>
+<div class="prose">
+  <p>Each row is a decision the paper fixes one way today. The third column is an option suggested by the measurements and the industry practice above. None of these are settled.</p>
+</div>
+<div class="tbl-wrap">
+<table class="data tweak">
+  <thead><tr><th>Decision</th><th>Plan in the survey</th><th>Option to consider</th><th>Why it matters</th></tr></thead>
+  <tbody>
+    <tr><td>Detector output alphabet</td><td>Hard \(\{0,1\}^N\) through straight-through Gumbel-Softmax</td><td>Three classes per input, \(\{0,1,X\}\), with a reward charge per care bit</td><td>Compression needs sparse care bits. X also lets fill reduce toggles.</td></tr>
+    <tr><td>Faults per forward pass</td><td>One (circuit, fault) to one vector</td><td>Condition on a small set of compatible faults, or add static compaction after</td><td>Pattern count is tester time on every chip.</td></tr>
+    <tr><td>What the Adversary may choose</td><td>Any node, SA0 or SA1</td><td>Only faults not yet proven redundant. SAT pre-screen, penalty for untestable picks</td><td>Redundant faults are the Adversary's winning move. This is the main collapse risk.</td></tr>
+    <tr><td>Which faults to target</td><td>The whole fault list</td><td>Only the residue after random patterns and fault simulation</td><td>Random patterns caught 89 percent of c2670 almost for free.</td></tr>
+    <tr><td>Input space</td><td>Primary inputs</td><td>Scan cells as pseudo-primary inputs, graph cut at flops</td><td>This is how every real design is tested.</td></tr>
+    <tr><td>Reward density</td><td>Detect, minus pattern and toggle cost, plus \(r_\phi\)</td><td>Add a term for D-frontier progress, guard it against reward hacking</td><td>The detect bit is almost always 0 on hard faults.</td></tr>
+    <tr><td>Weights and schedule</td><td>\(\lambda_d, \lambda_p, \lambda_s, \lambda_h\) open, \(\tau\) from 1.0 to 0.1</td><td>Sweep \(\tau\) schedules first, since straight-through bias grows as \(\tau \to 0\)</td><td>Stability of the discrete head.</td></tr>
+    <tr><td>Fault models</td><td>Stuck-at only</td><td>Transition next: the Detector emits a launch and capture vector pair</td><td>At-speed models are part of every modern sign-off.</td></tr>
+    <tr><td>Baselines</td><td>ATALANTA (FAN) and a MiniSat engine</td><td>Add this page's engine as a floor. ATALANTA currently crashes on c17 locally</td><td>Report fault coverage, test coverage, patterns, aborts, wall clock and training cost together.</td></tr>
+    <tr><td>Benchmarks</td><td>ISCAS-85, then ISCAS-89, ITC-99, EPFL</td><td>Use the scan view (flops cut) for ISCAS-89 and ITC-99</td><td>Matches how sequential designs are tested.</td></tr>
+    <tr><td>Completeness</td><td>Unresolved</td><td>Keep a SAT engine for the residue and report proofs separately</td><td>A policy can find tests but cannot prove their absence.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Build order</h3>
+<div class="tbl-wrap">
+<table class="data">
+  <thead><tr><th>Phase</th><th>Deliverable</th><th>Exit criterion</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td>Represent</td><td>Verilog to Yosys JSON to fault-conditioned HeteroData</td><td>Exact against an independent evaluator on all of ISCAS-85</td><td>Done, 5 October 2026</td></tr>
+    <tr><td>1</td><td>GPU logic simulator</td><td>100 percent logic accuracy against a golden model on c17 and c432</td><td>Next</td></tr>
+    <tr><td>2</td><td>HGAT encoder and pre-training</td><td>100k PODEM trajectories cloned into the HGAT and Detector head</td><td>Waiting for go</td></tr>
+    <tr><td>3</td><td>Single-agent exploration</td><td>Pre-trained Detector under PPO with a fixed fault injector, fewer patterns than the baseline</td><td>Planned</td></tr>
+    <tr><td>4</td><td>Zero-sum co-evolution</td><td>Adversary unfrozen, curriculum c17 to c432 to c7552, collapse instrumented</td><td>Planned</td></tr>
+    <tr><td>5</td><td>RLHF and physical constraints</td><td>Engineer rankings train \(r_\phi\), power masks in the final reward</td><td>Planned</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>How it could fail</h3>
+<div class="prose">
+  <ul>
+    <li><b>Sparse reward.</b> One bit at the end of an episode, almost always 0 on a hard fault. Cloning helps the cold start but does not solve credit assignment. Shaping terms are where reward hacking appears.</li>
+    <li><b>Zero-sum collapse.</b> Against a good Detector, the Adversary's best move is a redundant fault that no vector can detect. It wins every round and the game stops teaching anything.</li>
+    <li><b>Bias in the straight-through estimator.</b> The bias grows as \(\tau\) falls, which is exactly when the vector becomes usefully discrete.</li>
+    <li><b>Simulator fidelity.</b> A combinational simulator does not model scan shift, multi-cycle capture, clock domains or X from uninitialised state. The policy can only be as good as what the simulator represents.</li>
+    <li><b>Scale is a hypothesis.</b> The cone cut is exact and will work. Hierarchical pooling past 10<sup>6</sup> gates is an approximation with no error bound yet.</li>
+    <li><b>Completeness.</b> A policy cannot prove untestability, so the realistic deployment is hybrid: MARL-HGAT in front for testable faults, SAT behind it for the residue.</li>
+  </ul>
+</div>
+</section>
+
+<section id="gloss" class="rung">
+<h2 class="sec" style="font-size:30px">Terms used on this page</h2>
+<dl class="gloss">
+  <div><dt>ATE.</dt><dd>Automatic test equipment, the tester that applies patterns to a chip.</dd></div>
+  <div><dt>ATPG.</dt><dd>Automatic test pattern generation, software that builds test vectors for modelled faults.</dd></div>
+  <div><dt>Backtrace.</dt><dd>Walking from a goal on an internal wire back to a primary input to decide which input to set.</dd></div>
+  <div><dt>Care bit.</dt><dd>A bit in a pattern that must have a specific value for the target faults.</dd></div>
+  <div><dt>Controlling value.</dt><dd>An input value that fixes a gate's output alone, 0 for AND and NAND, 1 for OR and NOR.</dd></div>
+  <div><dt>D, D&#773;.</dt><dd>A wire that is 1 in the good circuit and 0 in the faulty one (D), or the reverse.</dd></div>
+  <div><dt>D-frontier.</dt><dd>Gates with a D on an input and an unknown output, where the difference can still advance.</dd></div>
+  <div><dt>DPPM.</dt><dd>Defective parts per million shipped.</dd></div>
+  <div><dt>EDT.</dt><dd>Embedded deterministic test, on-chip decompression of stored care-bit data.</dd></div>
+  <div><dt>Fault coverage.</dt><dd>Detected faults divided by all modelled faults.</dd></div>
+  <div><dt>Fault dropping.</dt><dd>Removing a fault from simulation once a pattern detects it.</dd></div>
+  <div><dt>LFSR, MISR.</dt><dd>Shift registers with XOR feedback that generate pseudo-random patterns or fold responses into a signature.</dd></div>
+  <div><dt>OCC.</dt><dd>On-chip clock controller that delivers fast launch and capture pulses from the chip's PLL.</dd></div>
+  <div><dt>PODEM.</dt><dd>A complete ATPG search that branches only on primary inputs.</dd></div>
+  <div><dt>Redundant fault.</dt><dd>A fault no input vector can detect, usually a sign of logic that does nothing.</dd></div>
+  <div><dt>Scan chain.</dt><dd>Flip-flops joined into a shift register in test mode, so the tester can set and read every one.</dd></div>
+  <div><dt>SCOAP.</dt><dd>A cheap estimate of how hard each wire is to control (CC0, CC1) and observe (CO).</dd></div>
+  <div><dt>Stuck-at fault.</dt><dd>A model defect that fixes one wire permanently at 0 or at 1.</dd></div>
+  <div><dt>Test coverage.</dt><dd>Detected faults divided by all faults except those proven untestable.</dd></div>
+  <div><dt>Yield.</dt><dd>The fraction of dies on a wafer that work.</dd></div>
+</dl>
+</section>
+
+<section id="refs" class="rung">
+<h2 class="sec" style="font-size:30px">Sources</h2>
+<ol class="refs">
+  <li>J. P. Roth, "Diagnosis of automata failures: a calculus and a method," IBM J. Res. Develop., 1966.</li>
+  <li>P. Goel, "An implicit enumeration algorithm to generate tests for combinational logic circuits," FTCS-10, 1980.</li>
+  <li>H. Fujiwara and T. Shimono, "On the acceleration of test generation algorithms," FTCS-13, 1983.</li>
+  <li>T. Larrabee, "Efficient generation of test patterns using Boolean difference," ITC, 1989.</li>
+  <li>L. H. Goldstein, "Controllability/observability analysis of digital circuits," IEEE Trans. Circuits and Systems, 1979.</li>
+  <li>E. B. Eichelberger and T. W. Williams, "A logic design structure for LSI testability," DAC, 1977.</li>
+  <li>T. W. Williams and N. C. Brown, "Defect level as a function of fault coverage," IEEE Trans. Computers, 1981.</li>
+  <li>F. Brglez and H. Fujiwara, "A neutral netlist of 10 combinational benchmark circuits," ISCAS, 1985.</li>
+  <li>J. Rajski et al., "Embedded deterministic test for low cost manufacturing test," ITC, 2002.</li>
+  <li>F. Hapke et al., "Defect-oriented cell-aware ATPG and fault simulation for industrial cell libraries and designs," ITC, 2009.</li>
+  <li>P. H. Bardell and W. H. McAnney, "Self-testing of multichip logic modules," ITC, 1982.</li>
+  <li>A. J. van de Goor, Testing Semiconductor Memories: Theory and Practice, Wiley, 1991.</li>
+  <li>IEEE Std 1149.1, 1500, 1687, 1149.10 and 1838 (test access, core wrappers, IJTAG, high-speed TAP, 3D test).</li>
+  <li>H. D. Dixit et al., "Silent data corruptions at scale," Meta, 2021. P. H. Hochschild et al., "Cores that don't count," HotOS, 2021.</li>
+  <li>S. Roy, S. K. Millican and V. D. Agrawal, "Machine intelligence for efficient test pattern generation," ITC, 2020.</li>
+  <li>W. Li, H. Lyu, S. Liang, T. Wang, P. Tian and H. Li, "Intelligent automatic test pattern generation for digital circuits based on reinforcement learning," ATS, 2023.</li>
+  <li>W. Li, H. Lyu, S. Liang, T. Wang and H. Li, "SmartATPG: learning-based automatic test pattern generation with graph convolutional network and reinforcement learning," DAC, 2024.</li>
+  <li>Y. Ye et al., "FPGNN-ATPG: an efficient fault parallel automatic test pattern generator," GLSVLSI, 2023.</li>
+  <li>M. Li et al., "DeepGate: learning neural representations of logic gates," DAC, 2022.</li>
+  <li>F. Firouzi et al., "Focus session: do agentic LLMs change the paradigm of hardware test generation?" DATE, 2026.</li>
+  <li>J. E. Colburn, P. Wohl, J. A. Waicukauski and Y. Kanzawa, "Hybrid static learning for ATPG," ITC, 2025.</li>
+  <li>Our survey: A. Vivek, K. Mohta and P. M. Kumar, "From the D-Algorithm to Self-Play: A Survey of Automatic Test Pattern Generation and a Multi-Agent Reinforcement Learning Path Beyond the Solver," draft, SmartAgentATPG repository.</li>
+</ol>
+</section>
+
+<footer>
+  Built 6 October 2026. The lab engine (parser, bit-parallel fault simulator, SCOAP, PODEM) was checked in Node.js against the SmartAgentATPG prototype's independent .bench evaluator on all eleven ISCAS-85 circuits: zero output mismatches, zero disagreements between the bit-parallel and the scalar simulator on 9,600 sampled fault and pattern pairs per circuit, every PODEM vector re-verified, and no fault PODEM called untestable was ever detected by extra random patterns.
+</footer>
+</main>
+</div>

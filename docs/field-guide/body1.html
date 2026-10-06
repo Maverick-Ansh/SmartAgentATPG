@@ -1,0 +1,304 @@
+<div class="wrap">
+<nav class="rail" aria-label="Gate ruler">
+  <h2>Gate ruler</h2>
+  <ol class="ruler">
+    <li><a href="#why"><span class="ex">wafer</span><span>Why test</span></a></li>
+    <li><a href="#r0"><span class="ex">10<sup>0</sup></span><span>One gate</span></a></li>
+    <li><a href="#r1"><span class="ex">10<sup>1</sup></span><span>c17</span></a></li>
+    <li><a href="#r3"><span class="ex">10<sup>3</sup></span><span>Search</span></a></li>
+    <li><a href="#r4"><span class="ex">10<sup>4</sup></span><span>Scan</span></a></li>
+    <li><a href="#r6"><span class="ex">10<sup>6</sup></span><span>Compression</span></a></li>
+    <li><a href="#r7"><span class="ex">10<sup>7</sup></span><span>At speed</span></a></li>
+    <li><a href="#r8"><span class="ex">10<sup>8</sup></span><span>Memory, BIST</span></a></li>
+    <li><a href="#r9"><span class="ex">10<sup>9</sup></span><span>The SoC</span></a></li>
+    <li class="sep"><a href="#life"><span class="ex">life</span><span>Fab to field</span></a></li>
+    <li><a href="#hurts"><span class="ex">gaps</span><span>Where it hurts</span></a></li>
+    <li><a href="#ours"><span class="ex">ours</span><span>MARL-HGAT</span></a></li>
+    <li><a href="#tweak"><span class="ex">knobs</span><span>Open decisions</span></a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero" id="top">
+  <div>
+    <p class="eyebrow">SmartAgentATPG &middot; field guide</p>
+    <h1>Gate 1 to Gate 1&nbsp;Billion</h1>
+    <p class="deck">How a chip is tested today, built up one rung at a time, from a single NAND gate to a billion-gate system on chip. The last part sets out MARL-HGAT, the method we plan to build, with the decisions that are still open.</p>
+    <p class="byline">Prepared for the SmartAgentATPG project, 6 October 2026. Every widget on this page computes its answer live. The ATPG lab runs a real fault simulator and a real PODEM on ISCAS-85 circuits in your browser.</p>
+  </div>
+  <figure class="wafer-fig">
+    <canvas id="hero-wafer" aria-label="A simulated 300 mm wafer being probed die by die"></canvas>
+    <div class="wafer-read" id="hero-wafer-read"></div>
+    <figcaption>A simulated 300&nbsp;mm wafer at wafer sort. Dies of 100&nbsp;mm&sup2;, 0.1 random defects per cm&sup2;. Green dies pass. Orange dies hold at least one defect.</figcaption>
+  </figure>
+</header>
+
+<div class="prose" style="margin-top:28px">
+  <p>This page answers one question in order of scale. At each rung the circuit gets about ten or a hundred times bigger, a new problem appears, and the industry has a standard answer for it. By the top of the ladder you have the whole of a modern test flow, and every piece of it exists because some smaller piece stopped working.</p>
+</div>
+<ol class="toc">
+  <li><a href="#why"><span class="ex">wafer</span>Why chips are tested at all</a></li>
+  <li><a href="#r0"><span class="ex">10<sup>0</sup></span>One gate and the stuck-at fault</a></li>
+  <li><a href="#r1"><span class="ex">10<sup>1</sup></span>c17: excite, propagate, observe</a></li>
+  <li><a href="#r3"><span class="ex">10<sup>3</sup></span>Random patterns, then search</a></li>
+  <li><a href="#r4"><span class="ex">10<sup>4</sup></span>Flip-flops and scan chains</a></li>
+  <li><a href="#r6"><span class="ex">10<sup>6</sup></span>Too much data: compression</a></li>
+  <li><a href="#r7"><span class="ex">10<sup>7</sup></span>Slow defects, more fault models, power</a></li>
+  <li><a href="#r8"><span class="ex">10<sup>8</sup></span>Memories and built-in self-test</a></li>
+  <li><a href="#r9"><span class="ex">10<sup>9</sup></span>The whole SoC, in blocks</a></li>
+  <li><a href="#life"><span class="ex">life</span>From wafer to the field</a></li>
+  <li><a href="#hurts"><span class="ex">gaps</span>Where it still hurts</a></li>
+  <li><a href="#ours"><span class="ex">ours</span>MARL-HGAT and the open decisions</a></li>
+</ol>
+
+<!-- ======================================================= WHY -->
+<section id="why">
+<p class="part">Part 1 &middot; Why test</p>
+<h2 class="sec">Every wafer has defects</h2>
+<div class="prose">
+  <p>A chip is printed on a thin disc of silicon called a <b>wafer</b>, 300&nbsp;mm across. One wafer holds hundreds of copies of the same design. Each copy is a <b>die</b>. The factory is extremely clean, but it is not perfect. A particle of dust, a scratch in a resist layer, or a <b>via</b> (the tiny vertical plug that joins two metal layers) that did not fill can break a die. Engineers call these physical problems <b>defects</b>.</p>
+  <p>The simplest model of where defects land is random rain. Defects fall evenly over the wafer at an average density \(D_0\), counted per square centimetre. A die of area \(A\) works only if no defect lands on it. The chance of that is the Poisson yield model:</p>
+  <div class="math-block">\[ Y = e^{-A\,D_0} \]</div>
+  <p><b>Yield</b> \(Y\) is the fraction of dies that work. The widget throws real random defects at a wafer and counts the dies that escape them. Move the die size and watch the yield fall. A phone-sized chip near 100&nbsp;mm&sup2; keeps about nine dies in ten. A large AI accelerator near 800&nbsp;mm&sup2; loses more than half of them at the same defect density.</p>
+</div>
+<div class="fig">
+  <p class="fig-title">Yield on one wafer</p>
+  <div class="cols">
+    <div><canvas id="yield-wafer" aria-label="Wafer map with random defects"></canvas></div>
+    <div>
+      <div class="controls" style="display:grid;gap:14px">
+        <label class="ctl"><span class="row"><span>Die area</span><output id="y-area-v"></output></span><input type="range" id="y-area" min="10" max="800" step="10" value="100"></label>
+        <label class="ctl"><span class="row"><span>Defect density D&#8320;</span><output id="y-d0-v"></output></span><input type="range" id="y-d0" min="2" max="100" step="1" value="10"></label>
+        <div><button class="btn ghost" id="y-new" type="button">Throw a new wafer</button></div>
+      </div>
+      <dl class="kv" id="y-read"></dl>
+    </div>
+  </div>
+  <p class="cap">Black dots are defects. A die fails if one or more dots land on it. Real defects cluster, so real yield is a little higher than this model says. Fabs use clustered models such as the negative binomial model for planning. A mature process runs on the order of 0.1 defects per cm&sup2;, and a new process starts several times higher.</p>
+</div>
+<div class="prose">
+  <p>Yield tells you how many bad dies exist. It does not tell you which ones. Finding them is the job of <b>test</b>. Every single die is tested, and a die that fails any test is thrown away (or, for memories, repaired).</p>
+</div>
+
+<h3>What one escape costs</h3>
+<div class="prose">
+  <p>A bad die that passes every test is called an <b>escape</b>. It goes into a package, onto a board, into a phone or a car. Engineers use a rough rule of ten: the cost of catching a bad chip grows about ten times at each step it survives, from wafer to package to board to system to the field. In a car, the field means a recall.</p>
+  <p>The quality of shipped parts is measured in <b>DPPM</b>, defective parts per million shipped. Williams and Brown linked it to two numbers in 1981. \(Y\) is the yield. \(T\) is the <b>fault coverage</b>, the fraction of modelled faults that the test set detects. The <b>defect level</b>, the fraction of shipped parts that are bad, is</p>
+  <div class="math-block">\[ DL = 1 - Y^{\,1-T} \]</div>
+  <p>The formula says coverage must be extremely close to 100 percent. At 50 percent yield, 99 percent coverage still ships about 6,900 bad chips per million. 99.9 percent ships about 690. Automotive suppliers aim for single-digit DPPM or lower, so they push coverage into the last tenths of a percent and add extra fault models on top.</p>
+</div>
+<div class="fig">
+  <p class="fig-title">Defect level from yield and coverage</p>
+  <div class="cols">
+    <div>
+      <div class="controls" style="display:grid;gap:14px">
+        <label class="ctl"><span class="row"><span>Yield Y</span><output id="dl-y-v"></output></span><input type="range" id="dl-y" min="5" max="99" step="1" value="50"></label>
+        <label class="ctl"><span class="row"><span>Fault coverage T</span><output id="dl-t-v"></output></span><input type="range" id="dl-t" min="0" max="1000" step="1" value="333"></label>
+      </div>
+      <div class="big" id="dl-out" style="margin-top:18px"></div>
+      <div class="big-sub">defective parts per million shipped</div>
+      <div class="big-sub" id="dl-out-2"></div>
+    </div>
+    <div class="scroll-x"><svg id="dl-chart" role="img" aria-label="Defect level against fault coverage"></svg></div>
+  </div>
+  <p class="cap">The dashed curves are yields of 50 and 90 percent. The solid curve follows the yield slider. Both axes are logarithmic.</p>
+</div>
+</section>
+
+<!-- ======================================================= 10^0 -->
+<section id="r0" class="rung">
+<p class="part">Part 2 &middot; The ladder</p>
+<div class="rung-head">
+  <div class="rung-exp">10<sup>0</sup></div>
+  <div class="rung-kick">Rung 1 &middot; one gate</div>
+  <h2>One gate and the stuck-at fault</h2>
+</div>
+<div class="prose">
+  <p>Start with one 2-input NAND gate. Inputs A and B, output Z. Z is 0 only when both inputs are 1.</p>
+  <p>A real defect has a shape and an electrical behaviour that depends on voltage and temperature. Nobody can list every possible defect. So test engineers use a <b>fault model</b>, a simple, countable stand-in for real defects. The oldest one, and still the most used, is the <b>single stuck-at fault</b>. Pretend exactly one wire is welded to 0 (<b>stuck-at-0</b>, SA0) or to 1 (<b>stuck-at-1</b>, SA1), and everything else works. Each wire can be stuck two ways, so a NAND gate with three wires has six stuck-at faults.</p>
+  <p>A <b>test</b> is a pair: an input vector to apply, and the output a good chip must give. If the chip gives anything else, it fails. Click a row to apply a vector. Click a column head to inject a fault.</p>
+</div>
+<div class="fig">
+  <p class="fig-title">Six faults against four vectors</p>
+  <div class="cols">
+    <div class="scroll-x" style="min-width:0"><div id="nand-table" style="min-width:470px"></div></div>
+    <div><svg id="nand-svg" role="img" aria-label="NAND gate with the selected fault"></svg><div class="readout" id="nand-read"></div></div>
+  </div>
+</div>
+<div class="prose">
+  <p>Read down each column. Every fault is caught by at least one vector. Now read across the rows. Three vectors, 01, 10 and 11, catch all six faults. The fourth vector, 00, catches only Z&nbsp;stuck-at-0, which 01 and 10 already catch. So the smallest complete test set has three vectors.</p>
+  <p>Notice also that A&nbsp;SA0, B&nbsp;SA0 and Z&nbsp;SA1 are caught by exactly the same vector and give exactly the same wrong output. They are <b>equivalent faults</b>. No test can tell them apart, so a tool keeps one and drops the rest. This is <b>fault collapsing</b>, and on real designs it removes roughly a third to a half of the fault list before any work starts.</p>
+  <p>Why does a model this crude work? Because decades of silicon data show that a test set which catches nearly all stuck-at faults also catches most real defects along the way. Stuck-at is a cheap, countable target that pulls a lot of real coverage with it. Later rungs show where that bargain stops being enough.</p>
+</div>
+</section>
+
+<!-- ======================================================= 10^1 -->
+<section id="r1" class="rung">
+<div class="rung-head">
+  <div class="rung-exp">10<sup>1</sup></div>
+  <div class="rung-kick">Rung 2 &middot; six gates</div>
+  <h2>c17: excite, propagate, observe</h2>
+</div>
+<div class="prose">
+  <p><b>c17</b> is the smallest circuit in <b>ISCAS-85</b>, the benchmark set Brglez and Fujiwara published in 1985 that the field still uses. It has 5 inputs, 2 outputs and 6 NAND gates. Trying all 2<sup>5</sup>&nbsp;=&nbsp;32 input vectors is easy here, but c17 already shows the three things every test must do at the same time.</p>
+  <ol>
+    <li><b>Excite.</b> The vector must drive the faulty wire to the opposite of its stuck value. To see G16 stuck-at-0, the good circuit must put a 1 on G16.</li>
+    <li><b>Propagate.</b> The difference must travel to an output. Every gate on the way has other inputs, called <b>side inputs</b> or off-path inputs. Each one must sit at the gate's <b>non-controlling value</b>. A <b>controlling value</b> decides a gate's output by itself: 0 controls an AND or NAND, 1 controls an OR or NOR. If a side input holds the controlling value, the difference stops there.</li>
+    <li><b>Observe.</b> The difference must reach something the tester can measure. Here that is an output pin. Later it will be a scan flip-flop.</li>
+  </ol>
+  <p>In 1966 J. Paul Roth at IBM found a neat way to follow the good circuit and the faulty circuit together. Write each wire as good/faulty. A wire that is 1 in the good circuit and 0 in the faulty one is called <b>D</b>. The opposite, 0/1, is <b>D&#773;</b> (D-bar). Together with 0, 1 and X (unknown) this gives a five-valued algebra. A test exists exactly when a D or D&#773; reaches an output. In the explorer, D wires are drawn in orange.</p>
+</div>
+<div class="fig">
+  <p class="fig-title">c17 explorer</p>
+  <div class="controls">
+    <label class="ctl" style="flex:2 1 260px">Fault
+      <select id="c17-fault"></select>
+    </label>
+    <button class="btn" id="c17-podem" type="button">Let PODEM find a test</button>
+    <button class="btn ghost" id="c17-random" type="button">Random vector</button>
+  </div>
+  <div class="scroll-x"><svg id="c17-svg" role="img" aria-label="The c17 circuit with good and faulty values on every wire"></svg></div>
+  <div class="chips" id="c17-status"></div>
+  <div class="vec" id="c17-vec"></div>
+  <ol class="log" id="c17-log"></ol>
+  <p class="cap">Click an input box to flip it. Click a gate or a wire to put a fault there, and click again to switch between SA0 and SA1. After a fork, each branch is its own fault site, so G3&nbsp;into&nbsp;G10 and G3&nbsp;into&nbsp;G11 are different faults. Wire labels show good/faulty values. The PODEM button clears the inputs to X and shows each decision the algorithm makes.</p>
+</div>
+<div class="prose">
+  <p>Excitation pushes a requirement <i>backward</i>, toward the inputs. Propagation pushes a difference <i>forward</i>, toward the outputs. Both compete for the same few input bits. That forward and backward pull is the core of the test generation problem. It comes back at the end of this page as the two edge types, DRIVE and JUSTIFY, in our circuit graph.</p>
+  <p>Counting every wire and every branch after a fork, c17 has 34 stuck-at faults. After collapsing equivalent faults, the standard list has 22. All of them are testable.</p>
+</div>
+</section>
+
+<!-- ======================================================= 10^3 -->
+<section id="r3" class="rung">
+<div class="rung-head">
+  <div class="rung-exp">10<sup>3</sup></div>
+  <div class="rung-kick">Rung 3 &middot; a thousand gates</div>
+  <h2>Random patterns first, then search</h2>
+</div>
+<div class="prose">
+  <p>Now take <b>c2670</b> from the same benchmark set, a 12-bit ALU with its controller. It has 1,193 gates and 233 inputs. Trying every input vector means 2<sup>233</sup> vectors, a number with 71 digits. No computer will ever do that. So the industry does two things, in this order.</p>
+  <h4>Step one: random patterns and fault simulation</h4>
+  <p>Apply random vectors and use a <b>fault simulator</b> to see which faults each vector catches. A fault simulator runs the good circuit and each faulty circuit and compares the outputs. Fast ones pack 32 or 64 patterns into one machine word, so a single bitwise AND instruction evaluates a gate for 64 patterns at once. Once a fault is caught it is removed from the list. This is <b>fault dropping</b>, and it means the work shrinks as coverage grows.</p>
+  <p>Random patterns catch the easy faults quickly, then stall. The reason is plain probability. Take a 20-input AND gate. Its output is 1 only when all 20 inputs are 1. A random vector does that with probability</p>
+  <div class="math-block">\[ P = 2^{-20} \approx \frac{1}{1{,}000{,}000} \]</div>
+  <p>so any fault that needs that output at 1 is almost never excited. Faults like this are called <b>random-pattern-resistant</b>. Every real design has some.</p>
+  <h4>Step two: deterministic ATPG on what is left</h4>
+  <p><b>ATPG</b>, automatic test pattern generation, takes each fault the random patterns missed and builds a vector for it on purpose. It is a search over input assignments. The classic algorithms are a short history of making that search smaller:</p>
+  <ul>
+    <li><b>D-algorithm</b> (Roth, 1966). Assigns values to internal wires, pushes D forward and justifies values backward, and backtracks when two requirements contradict. Complete, but it branches on every wire in the circuit.</li>
+    <li><b>PODEM</b> (Goel, 1980). Branches only on primary inputs, because every internal value follows from the inputs by simulation. To pick an input, it takes a goal (an <b>objective</b>, such as "make G16 equal 1") and <b>backtraces</b> along unknown wires until it reaches an input.</li>
+    <li><b>FAN</b> (Fujiwara and Shimono, 1983). Backtraces several objectives at once, and stops at fanout-free points (<b>headlines</b>) whose values can be set at the end without conflict. FAN became the industrial default for decades.</li>
+    <li><b>SAT-based ATPG</b> (Larrabee, 1989 onward). Writes "the good output differs from the faulty output" as one Boolean formula and hands it to a SAT solver. A satisfying assignment is a test. An "unsatisfiable" answer is a proof that no test exists.</li>
+  </ul>
+  <p>Every search has a budget, the <b>backtrack limit</b>. When a fault uses it up, the fault is <b>aborted</b>: neither tested nor proven untestable. Aborted faults are pure lost coverage on a shipped part. A fault that no vector can ever detect is called <b>redundant</b> or untestable. It usually means the logic has a piece that does nothing, and a tool must <i>prove</i> that, or it counts against coverage.</p>
+  <p>PODEM needs a sense of which choices are easy. The standard measure is <b>SCOAP</b> (Goldstein, 1979). CC0 and CC1 estimate how many input assignments it takes to force a wire to 0 or to 1. CO estimates how hard it is to see the wire at an output. When one input is enough to reach a goal, PODEM picks the easiest one. When all inputs are needed, it picks the hardest one first, so a failure shows up early.</p>
+</div>
+
+<div class="fig" id="lab">
+  <p class="fig-title">ATPG lab &middot; real circuits, real algorithms, in your browser</p>
+  <div class="controls">
+    <label class="ctl">Circuit
+      <select id="lab-circuit">
+        <option value="c432">c432 &middot; 160 gates</option>
+        <option value="c880">c880 &middot; 383 gates</option>
+        <option value="c1908">c1908 &middot; 880 gates</option>
+        <option value="c2670" selected>c2670 &middot; 1,193 gates</option>
+        <option value="c7552">c7552 &middot; 3,512 gates (about 15 s)</option>
+      </select>
+    </label>
+    <label class="ctl">Backtrack limit for PODEM
+      <select id="lab-limit">
+        <option value="10">10</option>
+        <option value="100" selected>100</option>
+        <option value="1000">1,000 (slow: about 15 s on c2670)</option>
+      </select>
+    </label>
+    <button class="btn" id="lab-run" type="button">Run again</button>
+  </div>
+  <p class="cap" id="lab-desc" style="margin-top:0"></p>
+  <div class="scroll-x"><svg id="lab-chart" role="img" aria-label="Fault coverage against number of random patterns"></svg></div>
+  <div class="phase" id="lab-phase"></div>
+  <div id="lab-bar"></div>
+  <div class="lab-ab" id="lab-aborted"></div>
+  <dl class="kv" id="lab-stats"></dl>
+  <p class="cap">Phase 1 applies 32,768 random patterns, 32 at a time, with fault dropping. Phase 2 runs PODEM with SCOAP guidance on every fault left over. Each PODEM vector has its unassigned inputs filled at random, and is then fault-simulated against every remaining fault, so one vector usually catches several. The fault list counts every net and every fanout branch, both stuck values, without collapsing. This engine was checked offline against an independent .bench evaluator on all eleven ISCAS-85 circuits, and every PODEM vector is re-verified by simulation.</p>
+</div>
+
+<div class="prose">
+  <p>Watch the curve. On c2670, the first 100 random patterns reach about 79 percent coverage. The next 32,000 add only ten points more. The flat part is the random-pattern-resistant faults. PODEM then tests 414 of the 606 faults that are left, using only 65 vectors, because each vector it builds also catches other faults by chance.</p>
+  <p>The table below comes from the same engine, run offline in Node.js on this laptop, with three different backtrack limits.</p>
+</div>
+<div class="tbl-wrap">
+<table class="data">
+  <thead><tr><th>Circuit</th><th class="num">Backtrack limit</th><th class="num">Left after random</th><th class="num">Tested by PODEM</th><th class="num">Proved untestable</th><th class="num">Aborted</th><th class="num">PODEM time</th></tr></thead>
+  <tbody>
+    <tr><td>c2670</td><td class="num">10</td><td class="num">606</td><td class="num">414</td><td class="num">38</td><td class="num">154</td><td class="num">0.16 s</td></tr>
+    <tr><td>c2670</td><td class="num">100</td><td class="num">606</td><td class="num">414</td><td class="num">73</td><td class="num">119</td><td class="num">0.59 s</td></tr>
+    <tr><td>c2670</td><td class="num">1,000</td><td class="num">606</td><td class="num">414</td><td class="num">97</td><td class="num">95</td><td class="num">13.0 s</td></tr>
+    <tr><td>c7552</td><td class="num">10</td><td class="num">647</td><td class="num">415</td><td class="num">76</td><td class="num">156</td><td class="num">3.0 s</td></tr>
+    <tr><td>c7552</td><td class="num">100</td><td class="num">647</td><td class="num">415</td><td class="num">76</td><td class="num">156</td><td class="num">11.0 s</td></tr>
+    <tr><td>c7552</td><td class="num">1,000</td><td class="num">647</td><td class="num">415</td><td class="num">76</td><td class="num">156</td><td class="num">72.2 s</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="key">
+  <b>What this table says.</b> PODEM found every test it would ever find at a limit of 10. A hundred times more search found no new tests at all. The extra time went into trying to <i>prove</i> faults untestable. None of the aborted faults was caught by 262,144 further random patterns, and the size of what remains matches the redundant-fault counts usually reported for these circuits (117 for c2670 and 131 for c7552, on the collapsed lists). On these benchmarks the hard part is proof, not search. Commercial engines handle proof with SAT solvers and learned implications. A plain PODEM, and any learned policy, cannot.
+</div>
+<div class="prose">
+  <p>Tools report two coverage numbers. <b>Fault coverage</b> divides detected faults by all faults. <b>Test coverage</b> leaves out faults proven untestable, because no test could ever catch them. Sign-off usually quotes test coverage, which is one more reason proofs matter: an unproven redundant fault drags the reported number down.</p>
+</div>
+</section>
+
+<!-- ======================================================= 10^4 -->
+<section id="r4" class="rung">
+<div class="rung-head">
+  <div class="rung-exp">10<sup>4</sup></div>
+  <div class="rung-kick">Rung 4 &middot; ten thousand gates</div>
+  <h2>Flip-flops, and the trick called scan</h2>
+</div>
+<div class="prose">
+  <p>Real chips are not pure logic. They are full of <b>flip-flops</b> (flops), one-bit memories that load a new value on each clock edge. A flop's value now depends on what happened in earlier cycles. To excite a fault deep behind a counter, a test might first need hundreds of clock cycles of setup. ATPG that reasons over many cycles at once, by copying the circuit once per cycle, is called <b>sequential ATPG</b>. It exists, but it is slow and gives up on circuits of real size.</p>
+  <p>The fix came from IBM in 1977 (Eichelberger and Williams, as part of LSSD, level-sensitive scan design), and every digital chip still uses it. It is called <b>scan design</b>. Each flop gets a small multiplexer in front of it. In normal mode the flop loads from the logic. In test mode, with the signal <b>scan_enable</b> at 1, all flops are joined into one long shift register, a <b>scan chain</b>. A test then has three steps:</p>
+  <ol>
+    <li><b>Shift in.</b> Clock the pattern into every flop, one bit per clock.</li>
+    <li><b>Capture.</b> Set scan_enable to 0 for one clock. Every flop stores what the logic computed from the pattern.</li>
+    <li><b>Shift out.</b> Clock the result out to a tester pin, while the next pattern shifts in behind it.</li>
+  </ol>
+  <p>Every flop output is now an input the tester controls, called a <b>pseudo-primary input</b>. Every flop input is an output the tester can see, a <b>pseudo-primary output</b>. The hard sequential problem becomes the combinational problem from the rungs below. The price is a multiplexer per flop and a great many clock cycles spent shifting.</p>
+</div>
+<div class="fig">
+  <p class="fig-title">One scan chain, one pattern</p>
+  <div class="controls">
+    <button class="btn" id="scan-play" type="button">Play</button>
+    <button class="btn ghost" id="scan-step" type="button">Step one clock</button>
+    <button class="btn ghost" id="scan-reset" type="button">Reset</button>
+    <label class="check"><input type="checkbox" id="scan-fault"> Put a stuck-at-0 in the logic that feeds flop 4</label>
+  </div>
+  <div class="scroll-x"><svg id="scan-svg" role="img" aria-label="Six flip-flops in a scan chain below a block of logic"></svg></div>
+  <p class="readout" id="scan-msg"></p>
+  <div class="io" id="scan-io"></div>
+</div>
+<div class="prose">
+  <p>Shifting is where the time goes. With chains of length \(L\) and \(P\) patterns, the tester spends about</p>
+  <div class="math-block">\[ \text{cycles} = (P+1)\,L + P \]</div>
+  <p>clock cycles, because each pattern must travel the whole length of the chain, and unloading one pattern overlaps loading the next. Shift clocks run at tens of megahertz, far below the chip's real speed, because shifting toggles many flops at once and the power would be too high otherwise.</p>
+  <p>The obvious fix is to cut the flops into many short chains and shift them in parallel. But each chain needs its own tester pin at each end, and a tester can give a chip only a few dozen scan pins. Try the presets.</p>
+</div>
+<div class="fig">
+  <p class="fig-title">Scan test time</p>
+  <div class="preset-row">
+    <button class="btn ghost" data-tt="small" type="button">Small block</button>
+    <button class="btn ghost" data-tt="big" type="button">2 million flops, 16 chains</button>
+    <button class="btn ghost" data-tt="comp" type="button">Same, 3,200 internal chains</button>
+  </div>
+  <div class="tt-grid">
+    <label class="ctl">Scan flops<input type="number" id="tt-flops" value="10000" min="1"></label>
+    <label class="ctl">Chains<input type="number" id="tt-chains" value="1" min="1"></label>
+    <label class="ctl">Patterns<input type="number" id="tt-pats" value="2000" min="1"></label>
+    <label class="ctl">Shift clock (MHz)<input type="number" id="tt-mhz" value="50" min="1"></label>
+  </div>
+  <dl class="kv" id="tt-out"></dl>
+  <p class="cap">Tester time is paid on every chip, and a large design has several pattern sets (one per fault model). Sixteen chains for two million flops gives about 50 seconds of scan per chip. The third preset is what compression makes possible: thousands of short internal chains behind the same few pins.</p>
+</div>
+</section>

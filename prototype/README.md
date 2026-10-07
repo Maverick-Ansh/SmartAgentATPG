@@ -1,16 +1,20 @@
-# Stage 01 — REPRESENT
+# MARL–HGAT prototype: REPRESENT and ENCODE
 
-The circuit-to-encoder front end of **MARL–HGAT**, the architecture proposed in
-`../paper/survey_full.tex` (§ "Stage 01 — Represent"). It answers exactly one
-question:
+The circuit-to-embedding front end of **MARL–HGAT**, the architecture proposed
+in `../paper/survey_full.tex`. Two stages are built here:
 
-> given a Verilog netlist and a stuck-at fault, what is the structured object an
-> HGAT should consume?
+| build plan | paper | question it answers | deliverable |
+|---|---|---|---|
+| Stages 1–2 | Stage 01 Represent | given a Verilog netlist and a stuck-at fault, what is the structured object an HGAT should consume? | `HeteroData(G, fault)` |
+| Stage 3 | Stage 02 Encode | can a relation-aware attention encoder turn that object into node embeddings that carry the circuit and the fault? | `HGATEncoder(data) -> [N, d]` |
 
-Nothing here learns anything. There is no PPO, no adversary, no Gumbel-Softmax,
-no test-vector generator. Those are Stages 02 and 03 and they are deliberately
-absent. The deliverable is `HeteroData(G, fault)`, and the bar is correctness,
-not speed.
+**This README documents Stages 1–2. The encoder has its own write-up in
+[`HGAT.md`](HGAT.md)**: equations, design decisions, tests, the mutation check,
+the ISCAS-85 sweep and the probe experiment.
+
+There is no PPO, no adversary, no Gumbel-Softmax, no test-vector generator, no
+reward. Those are later stages and they are deliberately absent. The bar is
+correctness, not speed.
 
 ```
         circuits/c17.v                     Verilog
@@ -37,6 +41,10 @@ not speed.
           node.x                           DRIVE   src -> dst
           (node, drive,   node).edge_index JUSTIFY dst -> src
           (node, justify, node).edge_index
+              |
+              |  hgat.HGATEncoder()                 Stage 3, see HGAT.md:
+              v                                     per-relation W_r, a_r,
+        node embeddings [N, d]                      phi(t_i, t_j), residual
 ```
 
 ---
@@ -98,6 +106,13 @@ python -m src.inspect_graph --verilog circuits/mux_xor.v --fault sel:SA1
 
 # tests
 python -m pytest tests -q
+
+# Stage 3, the HGAT encoder (details in HGAT.md)
+#   from src.hgat import HGATEncoder
+#   enc = HGATEncoder.for_data(data); H = enc(data)      # [num nodes, 64]
+python scripts/hgat_sweep.py                 # -> results/hgat_sweep.md
+python scripts/hgat_mutants.py               # -> results/hgat_mutants.md
+python scripts/hgat_probe.py                 # -> results/hgat_probe.md (~45 min CPU)
 ```
 
 `--fault` takes `NODE:SA0` / `NODE:SA1` for a stem fault and `SRC->DST:SA1` for
@@ -380,18 +395,24 @@ constant, and an output wired straight from an input. c17 has none of these.
 | `inspect_graph.py` | prints nodes, DRIVE, JUSTIFY, fault, cones and HeteroData for one fault |
 | `src/inspect_graph.py` | the longer report: Yosys summary, logic levels, testability |
 | `scripts/iscas85_sweep.py` | every ISCAS-85 circuit x every flow, checked against its `.bench` |
-| `results/` | the sweep's output (`iscas85_sweep.md` is the table) |
+| `src/hgat.py` | **Stage 3**: `HGATLayer`, `HGATEncoder`, `segment_softmax` (see `HGAT.md`) |
+| `src/probes.py` | **Stage 3**: exact label oracles (levels, SCOAP, side inputs) — **probe labels only, never features** |
+| `scripts/hgat_sweep.py` | **Stage 3**: the encoder on every ISCAS-85 circuit x every flow |
+| `scripts/hgat_mutants.py` | **Stage 3**: plants bugs in a copy of `src/hgat.py`, checks the tests kill them |
+| `scripts/hgat_probe.py` | **Stage 3**: trains encoder + linear probes, scores held-out circuits, relation ablations |
+| `results/` | sweep, mutation and probe outputs (`*.md` are the tables) |
 | `build/` | generated JSON, `.ys` scripts and logs |
 
 ---
 
 ## Deliberately not here
 
-PPO, the adversary, Gumbel-Softmax, the test-vector generator, the HGAT itself,
+PPO, the adversary, Gumbel-Softmax, the test-vector generator, the reward,
 hierarchical pooling, cone slicing, logic depth and SCOAP controllability /
-observability features. The feature registry in `graph_builder.py`
-(`STRUCTURAL_FEATURES`) and the `FaultEncoder` interface are the two seams where
-those arrive.
+observability *features*. (SCOAP and logic levels now exist in `src/probes.py`,
+but only as probe labels; they are never fed to the encoder.) The feature
+registry in `graph_builder.py` (`STRUCTURAL_FEATURES`) and the `FaultEncoder`
+interface are the two seams where features arrive.
 
 ## Known limits
 

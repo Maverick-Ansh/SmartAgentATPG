@@ -43,8 +43,8 @@ half the detected faults are detected by vectors that are not PODEM's), partly
 the independent per-PI head, and the decay of accuracy with distance from the
 site. Not the receptive field as such: no needed PI is beyond K = 32 hops.
 
-Mean +- sd over seeds is in the tables below (seeds that finished before the
-deadline; each table row says how many).
+Mean +- sd over seeds is in the tables below (each row says how many seeds
+finished); the narrative numbers are seed 0 unless a seed is named.
 
 ## 1. Architecture
 
@@ -169,37 +169,37 @@ a uniform random vector (expected rate over 1,024 draws), all-0, all-1.
 | test-circuit | c7552 | 492 | 17.5 | 0.0 | 2.8 | 16.5 | 15.4 | 11.8 | 84.6 |
 | test-circuit | c6288 | 499 | 44.5 | 0.2 | 0.2 | 37.5 | 35.9 | 34.9 | 69.1 |
 
-**Per circuit: hgat, care loss (2 seed(s)), with model-free baselines**
+**Per circuit: hgat, care loss (3 seed(s)), with model-free baselines**
 
 | set | circuit | faults | detection | exact PODEM match | cube match | random | all-0 | all-1 | inference ms/fault |
 |---|---|---|---|---|---|---|---|---|---|
-| test-fault | c17 | 6 | 91.7 ± 11.8 | 58.3 ± 11.8 | 91.7 ± 11.8 | 38.8 | 50.0 | 33.3 | 73.3 |
-| test-fault | c432 | 106 | 83.5 ± 0.7 | 6.1 ± 6.0 | 76.4 ± 2.7 | 13.1 | 26.4 | 24.5 | 73.3 |
-| test-fault | c499 | 100 | 24.5 ± 3.5 | 3.5 ± 3.5 | 13.5 ± 0.7 | 19.0 | 7.0 | 15.0 | 73.3 |
-| test-fault | c880 | 194 | 74.0 ± 4.0 | 0.0 ± 0.0 | 59.8 ± 0.7 | 19.5 | 13.4 | 13.4 | 73.3 |
-| test-fault | c1355 | 299 | 32.6 ± 13.5 | 3.8 ± 4.0 | 17.9 ± 5.0 | 17.5 | 13.0 | 9.0 | 73.3 |
-| test-fault | c1908 | 279 | 47.3 ± 1.0 | 0.0 ± 0.0 | 21.0 ± 3.8 | 21.8 | 28.0 | 26.9 | 73.3 |
-| test-circuit | c2670 | 490 | 31.0 ± 1.7 | 0.0 ± 0.0 | 12.3 ± 0.7 | 18.9 | 21.8 | 17.1 | 75.1 |
-| test-circuit | c3540 | 480 | 16.2 ± 0.6 | 0.0 ± 0.0 | 1.7 ± 0.3 | 14.3 | 17.3 | 11.9 | 76.3 |
-| test-circuit | c5315 | 498 | 20.2 ± 7.0 | 0.0 ± 0.0 | 5.1 ± 1.0 | 14.2 | 15.7 | 11.4 | 68.3 |
-| test-circuit | c7552 | 492 | 18.8 ± 0.1 | 0.0 ± 0.0 | 2.8 ± 0.3 | 16.5 | 15.4 | 11.8 | 69.9 |
-| test-circuit | c6288 | 499 | 42.9 ± 2.8 | 0.0 ± 0.0 | 0.8 ± 0.6 | 37.5 | 35.9 | 34.9 | 71.4 |
+| test-fault | c17 | 6 | 88.9 ± 9.6 | 50.0 ± 16.7 | 88.9 ± 9.6 | 38.8 | 50.0 | 33.3 | 71.5 |
+| test-fault | c432 | 106 | 82.7 ± 1.4 | 6.3 ± 4.3 | 75.2 ± 2.9 | 13.1 | 26.4 | 24.5 | 71.5 |
+| test-fault | c499 | 100 | 23.7 ± 2.9 | 2.7 ± 2.9 | 12.7 ± 1.5 | 19.0 | 7.0 | 15.0 | 71.5 |
+| test-fault | c880 | 194 | 67.7 ± 11.2 | 0.0 ± 0.0 | 54.1 ± 9.8 | 19.5 | 13.4 | 13.4 | 71.5 |
+| test-fault | c1355 | 299 | 32.6 ± 9.5 | 3.0 ± 3.2 | 16.7 ± 4.1 | 17.5 | 13.0 | 9.0 | 71.5 |
+| test-fault | c1908 | 279 | 45.9 ± 2.6 | 0.0 ± 0.0 | 20.1 ± 3.1 | 21.8 | 28.0 | 26.9 | 71.5 |
+| test-circuit | c2670 | 490 | 32.6 ± 3.0 | 0.0 ± 0.0 | 12.4 ± 0.5 | 18.9 | 21.8 | 17.1 | 72.6 |
+| test-circuit | c3540 | 480 | 15.8 ± 0.8 | 0.0 ± 0.0 | 1.3 ± 0.6 | 14.3 | 17.3 | 11.9 | 73.2 |
+| test-circuit | c5315 | 498 | 19.1 ± 5.3 | 0.0 ± 0.0 | 4.8 ± 0.9 | 14.2 | 15.7 | 11.4 | 67.7 |
+| test-circuit | c7552 | 492 | 18.2 ± 1.0 | 0.0 ± 0.0 | 2.8 ± 0.2 | 16.5 | 15.4 | 11.8 | 68.3 |
+| test-circuit | c6288 | 499 | 40.9 ± 4.0 | 0.1 ± 0.1 | 0.6 ± 0.5 | 37.5 | 35.9 | 34.9 | 66.7 |
 
-**Per circuit: no-graph, full loss (1 seed(s)), with model-free baselines**
+**Per circuit: no-graph, full loss (2 seed(s)), with model-free baselines**
 
 | set | circuit | faults | detection | exact PODEM match | cube match | random | all-0 | all-1 | inference ms/fault |
 |---|---|---|---|---|---|---|---|---|---|
-| test-fault | c17 | 6 | 66.7 | 66.7 | 66.7 | 38.8 | 50.0 | 33.3 | 38.0 |
-| test-fault | c432 | 106 | 29.2 | 21.7 | 21.7 | 13.1 | 26.4 | 24.5 | 38.0 |
-| test-fault | c499 | 100 | 16.0 | 8.0 | 8.0 | 19.0 | 7.0 | 15.0 | 38.0 |
-| test-fault | c880 | 194 | 15.5 | 6.7 | 6.7 | 19.5 | 13.4 | 13.4 | 38.0 |
-| test-fault | c1355 | 299 | 15.4 | 13.4 | 13.4 | 17.5 | 13.0 | 9.0 | 38.0 |
-| test-fault | c1908 | 279 | 31.5 | 0.0 | 0.0 | 21.8 | 28.0 | 26.9 | 38.0 |
-| test-circuit | c2670 | 490 | 26.3 | 9.4 | 9.4 | 18.9 | 21.8 | 17.1 | 38.5 |
-| test-circuit | c3540 | 480 | 19.0 | 1.0 | 1.0 | 14.3 | 17.3 | 11.9 | 34.8 |
-| test-circuit | c5315 | 498 | 18.9 | 3.8 | 3.8 | 14.2 | 15.7 | 11.4 | 36.8 |
-| test-circuit | c7552 | 492 | 16.5 | 3.9 | 3.9 | 16.5 | 15.4 | 11.8 | 35.1 |
-| test-circuit | c6288 | 499 | 35.9 | 0.0 | 0.0 | 37.5 | 35.9 | 34.9 | 36.0 |
+| test-fault | c17 | 6 | 66.7 ± 0.0 | 66.7 ± 0.0 | 66.7 ± 0.0 | 38.8 | 50.0 | 33.3 | 39.9 |
+| test-fault | c432 | 106 | 29.2 ± 0.0 | 21.7 ± 0.0 | 21.7 ± 0.0 | 13.1 | 26.4 | 24.5 | 39.9 |
+| test-fault | c499 | 100 | 16.0 ± 0.0 | 8.0 ± 0.0 | 8.0 ± 0.0 | 19.0 | 7.0 | 15.0 | 39.9 |
+| test-fault | c880 | 194 | 15.5 ± 0.0 | 6.7 ± 0.0 | 6.7 ± 0.0 | 19.5 | 13.4 | 13.4 | 39.9 |
+| test-fault | c1355 | 299 | 15.4 ± 0.0 | 13.4 ± 0.0 | 13.4 ± 0.0 | 17.5 | 13.0 | 9.0 | 39.9 |
+| test-fault | c1908 | 279 | 31.5 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 21.8 | 28.0 | 26.9 | 39.9 |
+| test-circuit | c2670 | 490 | 26.3 ± 0.0 | 8.4 ± 1.4 | 10.6 ± 1.7 | 18.9 | 21.8 | 17.1 | 39.9 |
+| test-circuit | c3540 | 480 | 19.1 ± 0.1 | 1.0 ± 0.0 | 1.1 ± 0.1 | 14.3 | 17.3 | 11.9 | 37.2 |
+| test-circuit | c5315 | 498 | 20.7 ± 2.6 | 3.7 ± 0.1 | 4.8 ± 1.4 | 14.2 | 15.7 | 11.4 | 38.7 |
+| test-circuit | c7552 | 492 | 17.0 ± 0.7 | 1.9 ± 2.7 | 3.0 ± 1.1 | 16.5 | 15.4 | 11.8 | 37.1 |
+| test-circuit | c6288 | 499 | 34.4 ± 2.1 | 1.0 ± 1.4 | 1.9 ± 2.7 | 37.5 | 35.9 | 34.9 | 37.5 |
 
 The inference column is batch-1 wall time (collate + 32 encoder steps + head + threshold) measured inside each run's evaluation, on a T4 shared with three other training runs, so it is an upper bound. PODEM in this repo is pure Python on CPU: 4 to 19 ms per fault on c432 to c3540 at a 200-backtrack limit (Section 2 table has build times including target validation).
 
@@ -210,10 +210,10 @@ The inference column is batch-1 wall time (collate + 32 encoder steps + head + t
 | | variant | loss | seeds | test-fault det | test-fault cube | held-out circuits det (pooled) | held-out excl. c6288 | val det | train det |
 |---|---|---|---|---|---|---|---|---|---|
 | B | hgat | full | 1 | 44.0 | 23.4 | 26.2 | 21.5 | 44.3 | 47.2 |
-| B | hgat | care | 2 | 49.9 ± 3.1 | 33.3 ± 2.2 | 25.9 ± 2.2 | 21.6 ± 2.1 | 49.5 ± 4.5 | 50.8 ± 3.7 |
+| B | hgat | care | 3 | 48.1 ± 3.9 | 31.4 ± 3.7 | 25.4 ± 1.8 | 21.4 ± 1.5 | 47.8 ± 4.4 | 48.8 ± 4.4 |
 | C | drive-only | full | 1 | 21.8 | 8.9 | 23.3 | 20.2 | 21.0 | 21.4 |
 | D | justify-only | full | 2 | 34.4 ± 2.9 | 12.9 ± 2.0 | 25.4 ± 1.4 | 21.0 ± 0.5 | 33.7 ± 3.2 | 36.5 ± 5.1 |
-| A | no-graph | full | 1 | 21.8 | 8.9 | 23.3 | 20.2 | 21.0 | 21.4 |
+| A | no-graph | full | 2 | 21.8 ± 0.0 | 8.9 ± 0.0 | 23.5 ± 0.3 | 20.8 ± 0.9 | 21.0 ± 0.0 | 21.4 ± 0.0 |
 | E | random-hgat | full | 1 | 22.3 | 9.1 | 23.3 | 20.1 | 21.7 | 22.0 |
 | | random vector (expected) | | | 18.9 | | 20.3 | | | |
 
@@ -480,12 +480,14 @@ D-algorithm problem need signal.
 | splits | fault split has no key or site overlap and is reproducible; train and held-out circuit lists are disjoint |
 | behaviour | 300 Adam steps on c17 bring detection above 90% and above guessing + 20 points |
 
-Full suite on the Kaggle box (Yosys 0.69): **906 passed, 2 failed** of 908. The
-2 failures are `test_probes.py::test_depth_matches_the_iscas85_sweep` for
-c432 under the `nand` and `gates` flows, which pin Yosys `abc` output depths;
-they failed identically on the untouched Stage 3.5 checkout with this Yosys
-before any Stage 4 code was added. The Stage 3.5 tests (`test_hgat*.py`,
-`test_oversmoothing.py`, `test_cone_ablation.py`) all pass.
+On the laptop (Yosys 0.68, the toolchain Stages 1 to 3.5 were built with):
+**908 passed, 0 failed** (846 from Stages 1 to 3.5, 62 new).
+
+On the Kaggle box (Yosys 0.69): 906 passed, 2 failed. The 2 are
+`test_probes.py::test_depth_matches_the_iscas85_sweep` for c432 under the
+`nand` and `gates` flows, which pin Yosys `abc` output depths; they failed
+identically on the untouched Stage 3.5 checkout with that Yosys, before any
+Stage 4 code existed. `techmap`, the flow used here, is identical on both.
 
 ## 12. Run it
 

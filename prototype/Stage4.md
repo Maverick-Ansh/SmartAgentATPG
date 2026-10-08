@@ -23,7 +23,7 @@ reward. PODEM is the offline teacher; the Stage 2 fault simulator is the judge.
 
 **Partly.** On faults it has never seen, in the circuits it was trained on, the
 policy's one deterministic vector detects **44.0%** of faults (hgat, full loss,
-seed 0; **47.8% and 52.1%** with the care-bit loss, seeds 0 and 1), against **18.9%** for a uniformly random
+seed 0; **48.1 +- 3.9%** with the care-bit loss over 3 seeds), against **18.9%** for a uniformly random
 vector and 21.8% / 22.3% for the same model with the graph removed or left
 untrained. On faults that random vectors almost never detect (p_rand < 1%) it
 detects 14.8% against 0.3%. Every ablation that cuts fault information off from
@@ -38,7 +38,7 @@ the faults PODEM solved). So the Stage 3.5 representation **does** support
 direct synthesis at a meaningful rate on unseen faults, but it does **not** yet
 show structural ATPG behaviour that transfers across circuits, and it is far
 from a usable test generator. Section 10 locates the limits: not memorisation
-(train 47% vs test 44%), partly the supervised target (care-bit loss +4 to +8 points;
+(train 47% vs test 44%), partly the supervised target (care-bit loss: cube match 31 vs 23%, detection +4 points on average but within seed noise;
 half the detected faults are detected by vectors that are not PODEM's), partly
 the independent per-PI head, and the decay of accuracy with distance from the
 site. Not the receptive field as such: no needed PI is beyond K = 32 hops.
@@ -436,8 +436,9 @@ Section 18 of the brief asks which of five things limits detection. Evidence for
    half of the detected faults are detected by vectors that are not PODEM's,
    so the BCE target is one corner of a much larger target set. Training on
    PODEM's care bits only (don't-cares free) lifts test-fault detection
-   44.0 -> 47.8% and 52.1% and cube match 23 -> 32% and 35% (seeds 0 and 1);
-   it does not help on held-out circuits.
+   44.0% (seed 0) -> 48.1 +- 3.9% (3 seeds: 47.8, 52.1, 44.4) and cube match
+   23 -> 31 +- 4%. The cube gain is clear; the detection gain is within seed
+   noise until the full-loss seeds finish. It does not help on held-out circuits.
 3. **Vector head: independent bits.** Each PI's bit comes from its own
    embedding alone, and detection needs every care bit right at once. The
    failures are mostly *confident* wrong care bits (cause 3), not coin flips
@@ -454,7 +455,7 @@ Section 18 of the brief asks which of five things limits detection. Evidence for
    should do for a given fault has not transferred there.
 5. **Encoder vs head vs objective, ranked.** The ablations put the floor at a
    constant vector and show the learned JUSTIFY path carries everything above
-   it; the objective change buys 4 to 8 points; train ~= test rules out
+   it; the objective change buys about 4 points on average (noisy); train ~= test rules out
    overfitting. Stage 4 is a meaningful but weak supervised baseline. Moving to
    PPO would not fix any of 2-4 above and would hide them, so it should wait.
 

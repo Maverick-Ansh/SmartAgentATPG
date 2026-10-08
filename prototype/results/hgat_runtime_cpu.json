@@ -1,0 +1,212 @@
+{
+ "meta": {
+  "flow": "techmap",
+  "hidden": 32,
+  "threads": 4,
+  "device": "cpu",
+  "repeats": 15,
+  "torch": "2.10.0+cu128"
+ },
+ "rows": [
+  {
+   "config": "hgat:stacked:4",
+   "k": 4,
+   "params": 32832,
+   "circuits": {
+    "c432": {
+     "nodes": 325,
+     "edges": 462,
+     "forward_ms": 5.749697998908232,
+     "fwd_bwd_ms": 13.890737998735858
+    },
+    "c6288": {
+     "nodes": 4496,
+     "edges": 6801,
+     "forward_ms": 20.106923999264836,
+     "fwd_bwd_ms": 50.354704000710626
+    },
+    "c7552": {
+     "nodes": 3609,
+     "edges": 5477,
+     "forward_ms": 14.387381001142785,
+     "fwd_bwd_ms": 41.470074000244495
+    }
+   }
+  },
+  {
+   "config": "hgat:shared:4",
+   "k": 4,
+   "params": 10224,
+   "circuits": {
+    "c432": {
+     "nodes": 325,
+     "edges": 462,
+     "forward_ms": 5.8147039999312256,
+     "fwd_bwd_ms": 14.273909000621643
+    },
+    "c6288": {
+     "nodes": 4496,
+     "edges": 6801,
+     "forward_ms": 15.48385100068117,
+     "fwd_bwd_ms": 49.33023699959449
+    },
+    "c7552": {
+     "nodes": 3609,
+     "edges": 5477,
+     "forward_ms": 14.15098899997247,
+     "fwd_bwd_ms": 42.149249000431155
+    }
+   }
+  },
+  {
+   "config": "hgat:shared:8",
+   "k": 8,
+   "params": 10224,
+   "circuits": {
+    "c432": {
+     "nodes": 325,
+     "edges": 462,
+     "forward_ms": 11.322831000143196,
+     "fwd_bwd_ms": 28.36107999974047
+    },
+    "c6288": {
+     "nodes": 4496,
+     "edges": 6801,
+     "forward_ms": 31.53946999918844,
+     "fwd_bwd_ms": 97.91203900022083
+    },
+    "c7552": {
+     "nodes": 3609,
+     "edges": 5477,
+     "forward_ms": 27.85782399951131,
+     "fwd_bwd_ms": 84.59201799996663
+    }
+   }
+  },
+  {
+   "config": "hgat:shared:16",
+   "k": 16,
+   "params": 10224,
+   "circuits": {
+    "c432": {
+     "nodes": 325,
+     "edges": 462,
+     "forward_ms": 23.545554000520497,
+     "fwd_bwd_ms": 56.59034099880955
+    },
+    "c6288": {
+     "nodes": 4496,
+     "edges": 6801,
+     "forward_ms": 63.947274999009096,
+     "fwd_bwd_ms": 202.01334099874657
+    },
+    "c7552": {
+     "nodes": 3609,
+     "edges": 5477,
+     "forward_ms": 55.8703129991045,
+     "fwd_bwd_ms": 162.96365599919227
+    }
+   }
+  },
+  {
+   "config": "hgat:shared:32",
+   "k": 32,
+   "params": 10224,
+   "circuits": {
+    "c432": {
+     "nodes": 325,
+     "edges": 462,
+     "forward_ms": 45.76800100039691,
+     "fwd_bwd_ms": 112.1354250008153
+    },
+    "c6288": {
+     "nodes": 4496,
+     "edges": 6801,
+     "forward_ms": 130.62225300018326,
+     "fwd_bwd_ms": 389.9884469992685
+    },
+    "c7552": {
+     "nodes": 3609,
+     "edges": 5477,
+     "forward_ms": 112.07653599922196,
+     "fwd_bwd_ms": 343.4307269999408
+    }
+   }
+  },
+  {
+   "config": "hgat:inject:16",
+   "k": 16,
+   "params": 10224,
+   "circuits": {
+    "c432": {
+     "nodes": 325,
+     "edges": 462,
+     "forward_ms": 24.669026000992744,
+     "fwd_bwd_ms": 56.82632900061435
+    },
+    "c6288": {
+     "nodes": 4496,
+     "edges": 6801,
+     "forward_ms": 66.7379249989608,
+     "fwd_bwd_ms": 197.88312099990435
+    },
+    "c7552": {
+     "nodes": 3609,
+     "edges": 5477,
+     "forward_ms": 59.743496000010055,
+     "fwd_bwd_ms": 169.40287099896523
+    }
+   }
+  },
+  {
+   "config": "hgat:inject:32",
+   "k": 32,
+   "params": 10224,
+   "circuits": {
+    "c432": {
+     "nodes": 325,
+     "edges": 462,
+     "forward_ms": 48.28088199974445,
+     "fwd_bwd_ms": 111.50346399881528
+    },
+    "c6288": {
+     "nodes": 4496,
+     "edges": 6801,
+     "forward_ms": 134.00234400069166,
+     "fwd_bwd_ms": 396.823355999004
+    },
+    "c7552": {
+     "nodes": 3609,
+     "edges": 5477,
+     "forward_ms": 116.76366099891311,
+     "fwd_bwd_ms": 345.09320500001195
+    }
+   }
+  },
+  {
+   "config": "hgat:inject:64",
+   "k": 64,
+   "params": 10224,
+   "circuits": {
+    "c432": {
+     "nodes": 325,
+     "edges": 462,
+     "forward_ms": 94.76528400045936,
+     "fwd_bwd_ms": 233.010486999774
+    },
+    "c6288": {
+     "nodes": 4496,
+     "edges": 6801,
+     "forward_ms": 266.4531379996333,
+     "fwd_bwd_ms": 787.6007060003758
+    },
+    "c7552": {
+     "nodes": 3609,
+     "edges": 5477,
+     "forward_ms": 232.72138299944345,
+     "fwd_bwd_ms": 690.011410999432
+    }
+   }
+  }
+ ]
+}

@@ -7,10 +7,12 @@ in `../paper/survey_full.tex`. Two stages are built here:
 |---|---|---|---|
 | Stages 1–2 | Stage 01 Represent | given a Verilog netlist and a stuck-at fault, what is the structured object an HGAT should consume? | `HeteroData(G, fault)` |
 | Stage 3 | Stage 02 Encode | can a relation-aware attention encoder turn that object into node embeddings that carry the circuit and the fault? | `HGATEncoder(data) -> [N, d]` |
+| Stage 3.5 | Stage 02 Encode | can it see far enough? One shared block run K times, measured out to K = 64 | `HGATEncoder(..., num_steps=K, shared_weights=True, input_injection=True)` |
 
 **This README documents Stages 1–2. The encoder has its own write-up in
 [`HGAT.md`](HGAT.md)**: equations, design decisions, tests, the mutation check,
-the ISCAS-85 sweep and the probe experiment.
+the ISCAS-85 sweep, the probe experiment, and (§7) the Stage 3.5 study of
+reach, oversmoothing and the no-cone ablation.
 
 There is no PPO, no adversary, no Gumbel-Softmax, no test-vector generator, no
 reward. Those are later stages and they are deliberately absent. The bar is
@@ -113,6 +115,12 @@ python -m pytest tests -q
 python scripts/hgat_sweep.py                 # -> results/hgat_sweep.md
 python scripts/hgat_mutants.py               # -> results/hgat_mutants.md
 python scripts/hgat_probe.py                 # -> results/hgat_probe.md (~45 min CPU)
+
+# Stage 3.5, the shared-weight encoder (HGAT.md §7)
+#   enc = HGATEncoder.for_data(data, num_steps=32, shared_weights=True, input_injection=True)
+python scripts/hgat_depth_probe.py --experiment depth --seeds 0 1 2   # -> results/hgat_depth_depth.md
+python scripts/hgat_depth_probe.py --experiment cones --seeds 0 1 2   # -> results/hgat_depth_cones.md
+python scripts/hgat_runtime.py --out results/hgat_runtime_cpu       # -> results/hgat_runtime_cpu.md (--device cuda:0 for a GPU)
 ```
 
 `--fault` takes `NODE:SA0` / `NODE:SA1` for a stem fault and `SRC->DST:SA1` for
@@ -395,11 +403,14 @@ constant, and an output wired straight from an input. c17 has none of these.
 | `inspect_graph.py` | prints nodes, DRIVE, JUSTIFY, fault, cones and HeteroData for one fault |
 | `src/inspect_graph.py` | the longer report: Yosys summary, logic levels, testability |
 | `scripts/iscas85_sweep.py` | every ISCAS-85 circuit x every flow, checked against its `.bench` |
-| `src/hgat.py` | **Stage 3**: `HGATLayer`, `HGATEncoder`, `segment_softmax` (see `HGAT.md`) |
-| `src/probes.py` | **Stage 3**: exact label oracles (levels, SCOAP, side inputs) — **probe labels only, never features** |
+| `src/hgat.py` | **Stage 3 / 3.5**: `HGATLayer`, `HGATEncoder` (stacked, or one shared block run K times, optional input injection), `segment_softmax` (see `HGAT.md`) |
+| `src/probes.py` | **Stage 3 / 3.5**: exact label oracles (levels, SCOAP, side inputs, cone classes and hop distances) — **probe labels only, never features** |
+| `src/oversmoothing.py` | **Stage 3.5**: collapse diagnostics over the per-step states |
 | `scripts/hgat_sweep.py` | **Stage 3**: the encoder on every ISCAS-85 circuit x every flow |
-| `scripts/hgat_mutants.py` | **Stage 3**: plants bugs in a copy of `src/hgat.py`, checks the tests kill them |
+| `scripts/hgat_mutants.py` | **Stage 3 / 3.5**: plants 30 bugs in a copy of the prototype, checks the tests kill them |
 | `scripts/hgat_probe.py` | **Stage 3**: trains encoder + linear probes, scores held-out circuits, relation ablations |
+| `scripts/hgat_depth_probe.py` | **Stage 3.5**: the same probe by distance band, K = 4 to 64, with and without the cone flags |
+| `scripts/hgat_runtime.py` | **Stage 3.5**: encoder cost against K, CPU or GPU |
 | `results/` | sweep, mutation and probe outputs (`*.md` are the tables) |
 | `build/` | generated JSON, `.ys` scripts and logs |
 

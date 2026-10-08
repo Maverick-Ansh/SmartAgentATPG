@@ -450,6 +450,29 @@ def test_input_injection_is_off_by_default_and_adds_no_parameters(c17_gates):
     assert torch.equal(plain(d), _shared(d, 6, input_injection=False)(d))
 
 
+def test_injection_adds_the_input_not_the_state(c17_gates):
+    """What is injected must be H_0, new information, not the current state.
+    LayerNorm is scale-invariant, LN(2h) = LN(h), so adding the state to
+    itself is (up to eps) no change at all. With a silent block (zero W, so
+    every message is sigma(0) = 0) and a non-trivial LayerNorm, injecting H_0
+    must still move the output, while injecting H_{k-1} would not."""
+    d = to_heterodata(c17_gates, Fault.on(c17_gates, "G11", "SA1"))
+    plain, inj = _shared(d, 3), _shared(d, 3, input_injection=True)
+    torch.manual_seed(2)
+    gamma, beta = torch.rand(64) + 0.5, torch.randn(64)
+    with torch.no_grad():
+        for enc in (plain, inj):
+            for r in RELATIONS:
+                enc.layers[0].W[r].weight.zero_()
+            enc.norms[0].weight.copy_(gamma)
+            enc.norms[0].bias.copy_(beta)
+    # the premise: adding the state to itself is invisible to LayerNorm
+    h = plain(d, num_steps=1)
+    assert torch.allclose(plain.norms[0](2 * h), plain.norms[0](h), atol=1e-4)
+    # so only a genuinely new term, H_0, can move a silent block's output
+    assert (inj(d) - plain(d)).abs().max() > 0.1
+
+
 def test_input_injection_needs_the_projection():
     with pytest.raises(ValueError, match="input_proj"):
         HGATEncoder(31, num_steps=4, input_injection=True)

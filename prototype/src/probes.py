@@ -253,3 +253,84 @@ def side_inputs(g: CircuitGraph, fault: Fault) -> np.ndarray:
 
 def side_input_counts(labels: np.ndarray) -> List[int]:
     return [int((labels == c).sum()) for c in range(len(SIDE_CLASSES))]
+
+
+# --------------------------------------------------------------------------
+# Where a node sits relative to the fault, and how far away (Stage 3.5)
+# --------------------------------------------------------------------------
+#
+# These are the labels for the no-cone-flags ablation. With the cone columns
+# removed from x, the only fault-dependent input is the site's own three bits,
+# so cone membership has to be recovered by message passing. `hops` below is
+# the least number of propagation steps after which that is even possible.
+
+OUTSIDE, IN_FI, IN_FO, SITE = 0, 1, 2, 3
+CONE_CLASSES = ("outside both cones", "fan-in cone FI(s)", "fan-out cone FO(s)",
+                "fault site")
+
+
+def _bfs(start: int, step) -> Dict[int, int]:
+    dist, frontier = {start: 0}, [start]
+    while frontier:
+        nxt = []
+        for n in frontier:
+            for m in step(n):
+                if m not in dist:
+                    dist[m] = dist[n] + 1
+                    nxt.append(m)
+        frontier = nxt
+    return dist
+
+
+def fo_hops(g: CircuitGraph, fault: Fault) -> Dict[int, int]:
+    """Least number of DRIVE edges from the faulty wire's driver to each node
+    of FO(s). A branch fault starts one edge further on, at `branch_to`."""
+    if fault.branch_to is None:
+        return _bfs(fault.node, g.successors)
+    return {n: d + 1 for n, d in _bfs(fault.branch_to, g.successors).items()}
+
+
+def cone_labels(g: CircuitGraph, fault: Fault) -> Tuple[np.ndarray, np.ndarray]:
+    """(class, hops) per node. class is a CONE_CLASSES index.
+
+    hops is the least number of edges between the site and the node in the
+    direction that defines its class: along DRIVE (site -> node) for FO(s),
+    along JUSTIFY (node -> site, i.e. site -> node backwards) for FI(s), 0 for
+    the site and inf outside. FI(s) and FO(s) share only the site of a stem
+    fault (anything else in both would close a cycle), so the classes are
+    disjoint. For a branch fault the driver is in FI(s) only, and is the site.
+    """
+    cone = fault_cone(g, fault)
+    cls = np.full(g.num_nodes, OUTSIDE, dtype=np.int64)
+    hops = np.full(g.num_nodes, INF)
+    back = _bfs(fault.node, g.predecessors)
+    for n in cone.fanin:
+        cls[n], hops[n] = IN_FI, back[n]
+    for n, d in fo_hops(g, fault).items():
+        cls[n], hops[n] = IN_FO, d
+    cls[fault.node], hops[fault.node] = SITE, 0
+    return cls, hops
+
+
+def side_input_hops(g: CircuitGraph, fault: Fault) -> np.ndarray:
+    """Per node, the least number of steps before it can learn it is a side
+    input: (DRIVE hops from the site to a reader k on the path) + 1 JUSTIFY
+    hop from k back to it. inf for nodes `side_inputs` marks NOT_SIDE.
+
+    Uses the same rule as `side_inputs`, so the two always agree on which
+    nodes are side inputs (tested).
+    """
+    fo = fault_cone(g, fault).fanout
+    bad = faulted_edges(g, fault)
+    d_fo = fo_hops(g, fault)
+    out = np.full(g.num_nodes, INF)
+    for k in fo:
+        node = g.nodes[k]
+        if node.kind != GATE or (k == fault.node and fault.branch_to is None):
+            continue
+        for e in g.fanin[k]:
+            u = g.edges[e].src
+            if u in fo or e in bad:
+                continue
+            out[u] = min(out[u], d_fo[k] + 1)
+    return out

@@ -222,3 +222,123 @@ def test_every_side_input_reads_into_the_path(iscas):
                              for k in g.successors(u))
             if lab[u] != NOT_SIDE:
                 assert feeds_path and u not in fo
+
+
+# --------------------------------------------------------------------------
+# Cone class and hop distance from the site (Stage 3.5 labels)
+# --------------------------------------------------------------------------
+
+from src.probes import (  # noqa: E402
+    IN_FI,
+    IN_FO,
+    OUTSIDE,
+    SITE,
+    cone_labels,
+    side_input_hops,
+)
+
+
+def test_c17_cone_labels_stem_fault_by_hand(c17_gates):
+    """G11 stem fault. FO: G16, G19 (1 hop), G22, G23 (2), their POs (3).
+    FI: G3, G6 (1 hop). Outside: G1, G2, G7, G10."""
+    g = c17_gates
+    cls, hops = cone_labels(g, Fault.on(g, "G11", "SA0"))
+    c, h = _by_name(g, cls), _by_name(g, hops)
+    assert c["G11"] == SITE and h["G11"] == 0
+    assert {n: (c[n], h[n]) for n in ("G16", "G19", "G22", "G23", "G22.PO", "G23.PO")} == {
+        "G16": (IN_FO, 1), "G19": (IN_FO, 1), "G22": (IN_FO, 2), "G23": (IN_FO, 2),
+        "G22.PO": (IN_FO, 3), "G23.PO": (IN_FO, 3)}
+    assert {n: (c[n], h[n]) for n in ("G3", "G6")} == {"G3": (IN_FI, 1), "G6": (IN_FI, 1)}
+    for n in ("G1", "G2", "G7", "G10"):
+        assert c[n] == OUTSIDE and h[n] == math.inf
+
+
+def test_c17_cone_labels_branch_fault_by_hand(c17_gates):
+    """G11 -> G16 branch: the error starts at G16, one edge past the driver,
+    so G16 is 1 hop and G19 (the other branch) is outside FO."""
+    g = c17_gates
+    cls, hops = cone_labels(g, Fault.on(g, "G11", "SA1", "G16"))
+    c, h = _by_name(g, cls), _by_name(g, hops)
+    assert c["G11"] == SITE
+    assert (c["G16"], h["G16"]) == (IN_FO, 1) and (c["G22"], h["G22"]) == (IN_FO, 2)
+    assert c["G19"] == OUTSIDE
+    assert (c["G3"], h["G3"]) == (IN_FI, 1)
+
+
+def test_c17_side_input_hops_by_hand(c17_gates):
+    """G11 stem fault. G2 feeds G16 (1 hop from the site) and G7 feeds G19
+    (1 hop): each is 1 + 1 = 2 steps away. G10 feeds G22 (2 hops): 3 steps.
+    G23's inputs G16, G19 are both on the path, so they are not side inputs."""
+    g = c17_gates
+    f = Fault.on(g, "G11", "SA0")
+    h = _by_name(g, side_input_hops(g, f))
+    assert {n: h[n] for n in ("G2", "G7", "G10")} == {"G2": 2, "G7": 2, "G10": 3}
+    assert all(v == math.inf for n, v in h.items() if n not in ("G2", "G7", "G10"))
+
+
+def _nx(g):
+    import networkx as nx
+    G = nx.DiGraph()
+    G.add_nodes_from(range(g.num_nodes))
+    G.add_edges_from((e.src, e.dst) for e in g.edges)
+    return G
+
+
+def _faults(g, n=40, seed=0):
+    import random
+    fs = enumerate_faults(g)
+    return random.Random(seed).sample(fs, min(n, len(fs)))
+
+
+@pytest.mark.parametrize("circuit", ["c17", "c432", "c880"])
+def test_cone_labels_agree_with_fault_cone_and_networkx(iscas, circuit):
+    """Class = the FaultCone sets; hops = networkx shortest path lengths,
+    site -> node for FO (one edge more for a branch fault), node -> site for FI."""
+    import networkx as nx
+    g = iscas(circuit, "techmap")
+    G = _nx(g)
+    for f in _faults(g):
+        cone = fault_cone(g, f)
+        cls, hops = cone_labels(g, f)
+        start = f.node if f.branch_to is None else f.branch_to
+        extra = 0 if f.branch_to is None else 1
+        down = nx.single_source_shortest_path_length(G, start)
+        up = nx.single_source_shortest_path_length(G.reverse(copy=False), f.node)
+        for n in range(g.num_nodes):
+            if n == f.node:
+                assert cls[n] == SITE and hops[n] == 0
+            elif n in cone.fanout:
+                assert cls[n] == IN_FO and hops[n] == down[n] + extra
+            elif n in cone.fanin:
+                assert cls[n] == IN_FI and hops[n] == up[n]
+            else:
+                assert cls[n] == OUTSIDE and hops[n] == math.inf
+        assert not (set(cone.fanin) & set(cone.fanout)) - {f.node}
+
+
+@pytest.mark.parametrize("circuit", ["c17", "c432", "c880"])
+def test_side_input_hops_mark_exactly_the_side_inputs(iscas, circuit):
+    """Finite exactly where side_inputs() says side input, and equal to
+    1 + the least FO hop count over the node's readers on the path (via networkx)."""
+    import networkx as nx
+    g = iscas(circuit, "techmap")
+    G = _nx(g)
+    n_side = 0
+    for f in _faults(g):
+        lab = side_inputs(g, f)
+        hop = side_input_hops(g, f)
+        assert np.array_equal(lab != NOT_SIDE, np.isfinite(hop))
+        cone = fault_cone(g, f)
+        start = f.node if f.branch_to is None else f.branch_to
+        extra = 0 if f.branch_to is None else 1
+        down = nx.single_source_shortest_path_length(G, start)
+        bad = faulted_edges(g, f)
+        for u in np.flatnonzero(np.isfinite(hop)):
+            # a stem fault's own gate is excluded: its inputs excite, not propagate
+            readers = [g.edges[e].dst for e in g.fanout[u]
+                       if g.edges[e].dst in cone.fanout and e not in bad
+                       and g.nodes[g.edges[e].dst].kind == "GATE"
+                       and not (g.edges[e].dst == f.node and f.branch_to is None)]
+            assert hop[u] == 1 + min(down[k] + extra for k in readers)
+            n_side += 1
+    assert n_side > 0

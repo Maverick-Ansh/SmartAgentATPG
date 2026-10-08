@@ -90,6 +90,30 @@ drive-only encoder only on its ancestors within that many hops. The tests
 check both statements exactly. Graph construction found that the name
 preserving flows inflate depth (c432: 51 levels under techmap), so the number
 of layers is a per-flow choice, not a constant.
+
+STACKED OR SHARED (Stage 3.5)
+=============================
+Stage 3 stacks `num_layers` independent layers, so reaching K hops costs K
+parameter sets. With `shared_weights=True` the encoder owns ONE block (one
+HGATLayer, its skip and its LayerNorm) and applies it `num_steps` times:
+
+    H_0 = P x                                    input projection, no messages
+    H_k = LayerNorm( H_{k-1} + HGAT(H_{k-1}) )   k = 1 .. K, same block each step
+
+The block maps width d to width d, so it needs H_0 to have width d already.
+That is the job of P, a bias-free Linear from the Stage 2 features. P passes
+no messages, so the receptive field is still exactly K hops. Everything inside
+the block is the Stage 3 layer unchanged: separate W_r and a_r per relation,
+phi in the logit, softmax per (relation, target), sigma per relation block.
+The parameter count does not depend on K, and a trained shared encoder can be
+run for a different K at inference (`encode(..., num_steps=K')`).
+
+`input_injection=True` (off by default) adds H_0 back at every step,
+
+    H_k = LayerNorm( H_{k-1} + HGAT(H_{k-1}) + H_0 )
+
+so a node's own features are restated after every step, not only at step 0.
+It adds no parameters and no hops: H_0 is the node's own row.
 """
 
 from __future__ import annotations
@@ -294,22 +318,39 @@ def unpack_heterodata(
 
 
 class HGATEncoder(nn.Module):
-    """A stack of HGATLayers: HeteroData -> node embeddings [N, output_dim].
+    """HGAT propagation steps: HeteroData -> node embeddings [N, output_dim].
 
         enc = HGATEncoder.for_data(data, hidden=32, num_layers=4)
         H = enc(data)                       # [num nodes, 2 * hidden]
         H, att = enc(data, return_attention=True)
-        # att[layer][relation] = (edge_index, alpha [E, heads])
+        # att[step][relation] = (edge_index, alpha [E, heads])
 
-    `hidden` is the width of one head of one relation, so every layer outputs
+        enc = HGATEncoder.for_data(data, num_steps=16, shared_weights=True)
+        H = enc(data)                       # one block, applied 16 times
+        H = enc(data, num_steps=32)         # the same weights, 32 steps
+
+    `hidden` is the width of one head of one relation, so every step outputs
     len(relations) * heads * hidden columns.
+
+    `num_steps` (K) is the number of propagation steps, so the receptive field
+    is K hops. `num_layers` is the Stage 3 name for the same number. Give
+    either one (they must agree if both are given); the default is 4.
+
+    `shared_weights=False` (the default, Stage 3): K independent layers.
+    `shared_weights=True`: one block reused K times, see the module docstring.
+    `self.layers`, `self.skips` and `self.norms` hold the DISTINCT blocks (K of
+    them, or 1), so `parameters()` never counts a shared weight twice.
+    `input_proj` adds the projection P in front; it defaults to on exactly when
+    the weights are shared, which is the only case that needs it.
+    `input_injection` adds H_0 to every step's update (needs input_proj, so
+    that H_0 has the block's width).
     """
 
     def __init__(
         self,
         in_dim: int,
         hidden: int = 32,
-        num_layers: int = 4,
+        num_layers: Optional[int] = None,
         heads: int = 1,
         relations: Sequence[str] = RELATIONS,
         num_types: int = NUM_TYPES,
@@ -322,18 +363,38 @@ class HGATEncoder(nn.Module):
         negative_slope: float = 0.2,
         activation: str = "elu",
         tie_relations: bool = False,
+        num_steps: Optional[int] = None,
+        shared_weights: bool = False,
+        input_proj: Optional[bool] = None,
+        input_injection: bool = False,
     ):
         super().__init__()
-        if num_layers < 1:
-            raise ValueError("num_layers must be >= 1")
+        if num_layers is not None and num_steps is not None and num_layers != num_steps:
+            raise ValueError(f"num_layers={num_layers} and num_steps={num_steps} disagree; "
+                             "they are the same number, give one")
+        steps = num_steps if num_steps is not None else num_layers
+        steps = 4 if steps is None else steps
+        if steps < 1:
+            raise ValueError("num_layers / num_steps must be >= 1")
+        if input_proj is None:
+            input_proj = shared_weights
+        if shared_weights and not input_proj:
+            raise ValueError("shared_weights needs input_proj: the block maps width d to d, "
+                             f"and the {in_dim} input features must first be lifted to d")
+        if input_injection and not input_proj:
+            raise ValueError("input_injection needs input_proj: H_0 is added to width-d states")
+        self.input_injection = input_injection
         self.relations = tuple(relations)
         self.in_dim, self.edge_dim = in_dim, edge_dim
         self.residual, self.dropout = residual, dropout
+        self.num_steps, self.shared_weights = steps, shared_weights
+        width = len(self.relations) * heads * hidden
+        self.input_proj = nn.Linear(in_dim, width, bias=False) if input_proj else None
         self.layers = nn.ModuleList()
         self.skips = nn.ModuleList()
         self.norms = nn.ModuleList()
-        d = in_dim
-        for _ in range(num_layers):
+        d = width if input_proj else in_dim
+        for _ in range(1 if shared_weights else steps):
             layer = HGATLayer(
                 d, hidden, heads=heads, relations=self.relations,
                 num_types=num_types, type_dim=type_dim, edge_dim=edge_dim,
@@ -349,6 +410,15 @@ class HGATEncoder(nn.Module):
             d = d_out
         self.output_dim = d
 
+    @property
+    def num_layers(self) -> int:
+        """Stage 3 name for the number of propagation steps."""
+        return self.num_steps
+
+    def block_of_step(self, k: int) -> int:
+        """Index into self.layers / skips / norms of the block run at step k."""
+        return 0 if self.shared_weights else k
+
     @classmethod
     def for_data(cls, data: HeteroData, **kw) -> "HGATEncoder":
         """Size the input layer from a Stage 2 graph."""
@@ -361,24 +431,50 @@ class HGATEncoder(nn.Module):
         edge_index: Dict[str, Tensor],
         edge_attr: Optional[Dict[str, Tensor]] = None,
         return_attention: bool = False,
+        return_hidden: bool = False,
+        num_steps: Optional[int] = None,
     ):
-        """The encoder on raw tensors; `forward` unpacks a HeteroData into this."""
+        """The encoder on raw tensors; `forward` unpacks a HeteroData into this.
+
+        Returns h, plus the per-step attention and/or the per-step states
+        [H_0, H_1, ..., H_K] when asked, in that order. H_0 is the input after
+        the projection P (or x itself without one). `num_steps` runs a shared
+        encoder for a different K; a stacked encoder has exactly its layers.
+        """
         if x.size(1) != self.in_dim:
             raise ValueError(f"x has {x.size(1)} features, encoder expects {self.in_dim}")
         if self.edge_dim and edge_attr is None:
             raise ValueError("encoder built with edge_dim > 0 needs edge_attr")
-        h = x
+        steps = self.num_steps if num_steps is None else num_steps
+        if steps < 1:
+            raise ValueError("num_steps must be >= 1")
+        if steps != self.num_steps and not self.shared_weights:
+            raise ValueError(f"a stacked encoder has {self.num_steps} layers and cannot run "
+                             f"{steps} steps; build it with shared_weights=True")
+        h = x if self.input_proj is None else self.input_proj(x)
+        hidden: List[Tensor] = [h]
         attention: List[Attention] = []
-        for k, layer in enumerate(self.layers):
-            m, att = layer(h, node_type, edge_index, edge_attr)
+        for k in range(steps):
+            b = self.block_of_step(k)
+            m, att = self.layers[b](h, node_type, edge_index, edge_attr)
             m = F.dropout(m, self.dropout, self.training)
-            h = self.norms[k](self.skips[k](h) + m if self.residual else m)
+            if self.input_injection:
+                m = m + hidden[0]
+            h = self.norms[b](self.skips[b](h) + m if self.residual else m)
             attention.append(att)
-        return (h, attention) if return_attention else h
+            hidden.append(h)
+        out = (h,)
+        if return_attention:
+            out += (attention,)
+        if return_hidden:
+            out += (hidden,)
+        return out if len(out) > 1 else h
 
-    def forward(self, data: HeteroData, return_attention: bool = False):
+    def forward(self, data: HeteroData, return_attention: bool = False,
+                return_hidden: bool = False, num_steps: Optional[int] = None):
         x, t, ei, ea = unpack_heterodata(data, self.relations, bool(self.edge_dim))
-        return self.encode(x, t, ei, ea, return_attention=return_attention)
+        return self.encode(x, t, ei, ea, return_attention=return_attention,
+                           return_hidden=return_hidden, num_steps=num_steps)
 
     def relation_block(self, h_layer: Tensor, relation: str, layer: int = -1) -> Tensor:
         """The columns of one layer's raw output that belong to `relation`."""

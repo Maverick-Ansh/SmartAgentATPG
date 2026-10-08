@@ -9,3 +9,5 @@ build/c17_gates_*
 !build/c17_gates_techmap.ys
 build/*_coarse.*
 results/*.log
+build/ckpt/
+build/probe_parts/

@@ -1,0 +1,953 @@
+{
+ "run": "justify-only_full_s1",
+ "args": {
+  "variant": "justify-only",
+  "loss": "full",
+  "seed": 1,
+  "steps": 2500,
+  "batch": 64,
+  "lr": 0.002,
+  "warmup": 100,
+  "eval_every": 250,
+  "val_det": 300,
+  "device": "cuda:1",
+  "heldout": [
+   "c2670",
+   "c3540",
+   "c5315",
+   "c7552",
+   "c6288"
+  ],
+  "out": "/kaggle/working/SmartAgentATPG/prototype/results/stage4",
+  "baselines_only": false,
+  "tag": ""
+ },
+ "history": [
+  {
+   "step": 250,
+   "train_loss": 0.3410500240921974,
+   "val_loss": 0.2757621396176004,
+   "val_detection": 0.21,
+   "val_exact": 0.056666666666666664,
+   "minutes": 2.12
+  },
+  {
+   "step": 500,
+   "train_loss": 0.2589709268808365,
+   "val_loss": 0.2495970307310463,
+   "val_detection": 0.20333333333333334,
+   "val_exact": 0.05333333333333334,
+   "minutes": 4.22
+  },
+  {
+   "step": 750,
+   "train_loss": 0.2446644899249077,
+   "val_loss": 0.24362132896622307,
+   "val_detection": 0.2833333333333333,
+   "val_exact": 0.05333333333333334,
+   "minutes": 6.46
+  },
+  {
+   "step": 1000,
+   "train_loss": 0.23968478286266326,
+   "val_loss": 0.2356225468088152,
+   "val_detection": 0.3,
+   "val_exact": 0.06,
+   "minutes": 8.54
+  },
+  {
+   "step": 1250,
+   "train_loss": 0.22929649484157563,
+   "val_loss": 0.22922992295866024,
+   "val_detection": 0.29,
+   "val_exact": 0.06333333333333334,
+   "minutes": 10.6
+  },
+  {
+   "step": 1500,
+   "train_loss": 0.2272366406917572,
+   "val_loss": 0.22721615761426592,
+   "val_detection": 0.3233333333333333,
+   "val_exact": 0.06,
+   "minutes": 12.55
+  },
+  {
+   "step": 1750,
+   "train_loss": 0.21995201271772385,
+   "val_loss": 0.2222289270266722,
+   "val_detection": 0.31666666666666665,
+   "val_exact": 0.06,
+   "minutes": 14.57
+  },
+  {
+   "step": 2000,
+   "train_loss": 0.21828946912288666,
+   "val_loss": 0.22066972333505244,
+   "val_detection": 0.32,
+   "val_exact": 0.056666666666666664,
+   "minutes": 16.71
+  },
+  {
+   "step": 2250,
+   "train_loss": 0.21497849011421202,
+   "val_loss": 0.21937739947104382,
+   "val_detection": 0.3233333333333333,
+   "val_exact": 0.056666666666666664,
+   "minutes": 18.78
+  },
+  {
+   "step": 2500,
+   "train_loss": 0.21369705986976623,
+   "val_loss": 0.21884000319738672,
+   "val_detection": 0.32666666666666666,
+   "val_exact": 0.056666666666666664,
+   "minutes": 20.89
+  }
+ ],
+ "train_minutes": 20.88539530833562,
+ "eval_minutes": 5.545537447929382,
+ "results": {
+  "test-fault": {
+   "loss": 0.20901633811190845,
+   "n": 984,
+   "detection": 0.3231707317073171,
+   "exact": 0.09044715447154472,
+   "cube": 0.11483739837398374,
+   "per_circuit": {
+    "c17": {
+     "n": 6,
+     "detection": 0.8333333333333334,
+     "exact": 0.6666666666666666,
+     "cube": 0.8333333333333334
+    },
+    "c432": {
+     "n": 106,
+     "detection": 0.3584905660377358,
+     "exact": 0.1792452830188679,
+     "cube": 0.22641509433962265
+    },
+    "c499": {
+     "n": 100,
+     "detection": 0.21,
+     "exact": 0.07,
+     "cube": 0.11
+    },
+    "c880": {
+     "n": 194,
+     "detection": 0.17010309278350516,
+     "exact": 0.04639175257731959,
+     "cube": 0.08247422680412371
+    },
+    "c1355": {
+     "n": 299,
+     "detection": 0.4013377926421405,
+     "exact": 0.16387959866220736,
+     "cube": 0.18729096989966554
+    },
+    "c1908": {
+     "n": 279,
+     "detection": 0.36200716845878134,
+     "exact": 0.0035842293906810036,
+     "cube": 0.0035842293906810036
+    }
+   }
+  },
+  "test-circuit:c2670": {
+   "loss": 0.2398658509157142,
+   "n": 490,
+   "detection": 0.26326530612244897,
+   "exact": 0.0,
+   "cube": 0.1,
+   "per_circuit": {
+    "c2670": {
+     "n": 490,
+     "detection": 0.26326530612244897,
+     "exact": 0.0,
+     "cube": 0.1
+    }
+   }
+  },
+  "test-circuit:c3540": {
+   "loss": 0.6490670442581177,
+   "n": 480,
+   "detection": 0.19791666666666666,
+   "exact": 0.0,
+   "cube": 0.004166666666666667,
+   "per_circuit": {
+    "c3540": {
+     "n": 480,
+     "detection": 0.19791666666666666,
+     "exact": 0.0,
+     "cube": 0.004166666666666667
+    }
+   }
+  },
+  "test-circuit:c5315": {
+   "loss": 0.27558889590113994,
+   "n": 498,
+   "detection": 0.18072289156626506,
+   "exact": 0.0,
+   "cube": 0.02208835341365462,
+   "per_circuit": {
+    "c5315": {
+     "n": 498,
+     "detection": 0.18072289156626506,
+     "exact": 0.0,
+     "cube": 0.02208835341365462
+    }
+   }
+  },
+  "test-circuit:c7552": {
+   "loss": 0.42904616904452564,
+   "n": 492,
+   "detection": 0.18495934959349594,
+   "exact": 0.0,
+   "cube": 0.028455284552845527,
+   "per_circuit": {
+    "c7552": {
+     "n": 492,
+     "detection": 0.18495934959349594,
+     "exact": 0.0,
+     "cube": 0.028455284552845527
+    }
+   }
+  },
+  "test-circuit:c6288": {
+   "loss": 0.7210110252749227,
+   "n": 499,
+   "detection": 0.3927855711422846,
+   "exact": 0.0,
+   "cube": 0.014028056112224449,
+   "per_circuit": {
+    "c6288": {
+     "n": 499,
+     "detection": 0.3927855711422846,
+     "exact": 0.0,
+     "cube": 0.014028056112224449
+    }
+   }
+  },
+  "train(sample)": {
+   "loss": 0.21827027821540831,
+   "n": 1000,
+   "detection": 0.329,
+   "exact": 0.078,
+   "cube": 0.103
+  },
+  "val": {
+   "loss": 0.2188400005020071,
+   "n": 973,
+   "detection": 0.31449126413155193,
+   "exact": 0.06783144912641316,
+   "cube": 0.09044193216855087
+  }
+ },
+ "inference_ms": {
+  "test-fault": 54.352018399895314,
+  "test-circuit:c2670": 53.63655656001356,
+  "test-circuit:c3540": 40.30186460007826,
+  "test-circuit:c5315": 50.24087895993944,
+  "test-circuit:c7552": 47.35878347995822,
+  "test-circuit:c6288": 52.63731247998294
+ },
+ "diagnostics": {
+  "permutation": {
+   "n": 40,
+   "max_abs_prob_diff": 7.152557373046875e-07,
+   "same_vector": 1.0,
+   "same_detection": 1.0,
+   "detected": 11,
+   "still_detected_if_order_ignored": 0.5454545454545454
+  },
+  "conditioning": {
+   "test-fault:c17": {
+    "n": 6,
+    "distinct_vectors": 4,
+    "distinct_targets": 3,
+    "mean_pairwise_hamming": 0.24000000456968942,
+    "target_pairwise_hamming": 0.24000000556310017,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.18370312452316284,
+    "detection": 0.8333333333333334,
+    "detection_fault_blind": 0.5
+   },
+   "test-fault:c432": {
+    "n": 106,
+    "distinct_vectors": 37,
+    "distinct_targets": 45,
+    "mean_pairwise_hamming": 0.04486111186258495,
+    "target_pairwise_hamming": 0.1398194464845583,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.08079412579536438,
+    "detection": 0.3584905660377358,
+    "detection_fault_blind": 0.2641509433962264
+   },
+   "test-fault:c499": {
+    "n": 100,
+    "distinct_vectors": 35,
+    "distinct_targets": 59,
+    "mean_pairwise_hamming": 0.05974390084668994,
+    "target_pairwise_hamming": 0.11547560785710811,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.05548162758350372,
+    "detection": 0.21,
+    "detection_fault_blind": 0.07
+   },
+   "test-fault:c880": {
+    "n": 194,
+    "distinct_vectors": 82,
+    "distinct_targets": 124,
+    "mean_pairwise_hamming": 0.047325001669116316,
+    "target_pairwise_hamming": 0.12235833669733256,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.04863032326102257,
+    "detection": 0.17010309278350516,
+    "detection_fault_blind": 0.13402061855670103
+   },
+   "test-fault:c1355": {
+    "n": 299,
+    "distinct_vectors": 92,
+    "distinct_targets": 127,
+    "mean_pairwise_hamming": 0.0772804860882461,
+    "target_pairwise_hamming": 0.12759755773842335,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.0721750557422638,
+    "detection": 0.4013377926421405,
+    "detection_fault_blind": 0.13043478260869565
+   },
+   "test-fault:c1908": {
+    "n": 279,
+    "distinct_vectors": 95,
+    "distinct_targets": 161,
+    "mean_pairwise_hamming": 0.09645454832911492,
+    "target_pairwise_hamming": 0.24275758299231529,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.08636969327926636,
+    "detection": 0.36200716845878134,
+    "detection_fault_blind": 0.27956989247311825
+   },
+   "test-circuit:c2670:c2670": {
+    "n": 300,
+    "distinct_vectors": 181,
+    "distinct_targets": 193,
+    "mean_pairwise_hamming": 0.04395279013272375,
+    "target_pairwise_hamming": 0.05578326213080436,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.03556058183312416,
+    "detection": 0.25333333333333335,
+    "detection_fault_blind": 0.19333333333333333
+   },
+   "test-circuit:c3540:c3540": {
+    "n": 300,
+    "distinct_vectors": 213,
+    "distinct_targets": 219,
+    "mean_pairwise_hamming": 0.1552699998039752,
+    "target_pairwise_hamming": 0.20202000023424627,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.12583215534687042,
+    "detection": 0.19333333333333333,
+    "detection_fault_blind": 0.18333333333333332
+   },
+   "test-circuit:c5315:c5315": {
+    "n": 300,
+    "distinct_vectors": 210,
+    "distinct_targets": 229,
+    "mean_pairwise_hamming": 0.04101123620639555,
+    "target_pairwise_hamming": 0.054966292267665265,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.029785193502902985,
+    "detection": 0.18,
+    "detection_fault_blind": 0.14333333333333334
+   },
+   "test-circuit:c7552:c7552": {
+    "n": 300,
+    "distinct_vectors": 133,
+    "distinct_targets": 244,
+    "mean_pairwise_hamming": 0.040833333029644564,
+    "target_pairwise_hamming": 0.14214009654521942,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.027514377608895302,
+    "detection": 0.17333333333333334,
+    "detection_fault_blind": 0.14
+   },
+   "test-circuit:c6288:c6288": {
+    "n": 300,
+    "distinct_vectors": 161,
+    "distinct_targets": 242,
+    "mean_pairwise_hamming": 0.238203125,
+    "target_pairwise_hamming": 0.463453125,
+    "distinct_vectors_fault_blind": 1,
+    "mean_abs_prob_shift_vs_blind": 0.09701904654502869,
+    "detection": 0.42,
+    "detection_fault_blind": 0.37333333333333335
+   }
+  }
+ },
+ "failures": {
+  "test-fault": {
+   "failed": 666,
+   "n": 984,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 189
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 111
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 248
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 118
+    }
+   ]
+  },
+  "test-circuit:c2670": {
+   "failed": 361,
+   "n": 490,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 154
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 22
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 171
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 14
+    }
+   ]
+  },
+  "test-circuit:c3540": {
+   "failed": 385,
+   "n": 480,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 174
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 25
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 168
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 18
+    }
+   ]
+  },
+  "test-circuit:c5315": {
+   "failed": 408,
+   "n": 498,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 180
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 24
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 182
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 22
+    }
+   ]
+  },
+  "test-circuit:c7552": {
+   "failed": 401,
+   "n": 492,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 218
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 2
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 181
+    }
+   ]
+  },
+  "test-circuit:c6288": {
+   "failed": 303,
+   "n": 499,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 58
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 159
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 23
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 63
+    }
+   ]
+  }
+ },
+ "failure_examples": [
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c17",
+   "fault": "n18 SA1 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 1,
+   "care_bits": 2,
+   "far_wrong": 0,
+   "unsure_wrong": 0,
+   "max_care_hops": 5
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "G1->n113 SA0 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 2,
+   "care_bits": 8,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 7
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "G1->n113 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 2,
+   "care_bits": 8,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 7
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "G14->n49 SA0 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 3,
+   "care_bits": 12,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 7
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "G14->n49 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 3,
+   "care_bits": 12,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 7
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "G47 SA0 (stem)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 2,
+   "care_bits": 11,
+   "far_wrong": 0,
+   "unsure_wrong": 0,
+   "max_care_hops": 7
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "G63->G138 SA0 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 1,
+   "care_bits": 10,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 6
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "n65 SA0 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 1,
+   "care_bits": 10,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 7
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "G233->n134 SA1 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 10,
+   "care_bits": 13,
+   "far_wrong": 0,
+   "unsure_wrong": 0,
+   "max_care_hops": 6
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "n140 SA1 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 9,
+   "care_bits": 9,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 5
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "n289 SA1 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 1,
+   "care_bits": 9,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 9
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "G416 SA1 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 1,
+   "care_bits": 5,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 6
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G1885 SA1 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 1,
+   "care_bits": 5,
+   "far_wrong": 0,
+   "unsure_wrong": 0,
+   "max_care_hops": 5
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G3556 SA1 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 4,
+   "care_bits": 14,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 12
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G2250->G2896 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 7,
+   "care_bits": 19,
+   "far_wrong": 0,
+   "unsure_wrong": 4,
+   "max_care_hops": 8
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G2978->G3293 SA0 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 10,
+   "care_bits": 26,
+   "far_wrong": 0,
+   "unsure_wrong": 4,
+   "max_care_hops": 10
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G1250->n660 SA0 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 2,
+   "care_bits": 5,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 5
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G2613->n1050 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 3,
+   "care_bits": 16,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 11
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G1686->n780 SA1 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 5,
+   "care_bits": 17,
+   "far_wrong": 0,
+   "unsure_wrong": 4,
+   "max_care_hops": 14
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G2359->G3007 SA0 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 7,
+   "care_bits": 21,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 7
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G2417->n981 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 5,
+   "care_bits": 15,
+   "far_wrong": 0,
+   "unsure_wrong": 3,
+   "max_care_hops": 11
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G305->n286 SA0 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 3,
+   "care_bits": 4,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 4
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G2174 SA1 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 5,
+   "care_bits": 12,
+   "far_wrong": 0,
+   "unsure_wrong": 3,
+   "max_care_hops": 14
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G1686->G2173 SA0 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 5,
+   "care_bits": 12,
+   "far_wrong": 0,
+   "unsure_wrong": 3,
+   "max_care_hops": 14
+  }
+ ],
+ "params": 14441,
+ "trainable": 14441,
+ "device": "cuda:1",
+ "gpu": "Tesla T4"
+}

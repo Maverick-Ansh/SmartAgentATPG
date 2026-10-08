@@ -1,0 +1,243 @@
+{
+ "podem": {
+  "c17": {
+   "detected": 46,
+   "redundant": 0,
+   "aborted": 0,
+   "circuit": "c17",
+   "nodes": 19,
+   "pis": 5,
+   "pos": 2,
+   "faults_total": 46,
+   "faults_used": 46,
+   "seconds": 0.1,
+   "backtrack_limit": 2000
+  },
+  "c432": {
+   "detected": 1063,
+   "redundant": 0,
+   "aborted": 37,
+   "circuit": "c432",
+   "nodes": 325,
+   "pis": 36,
+   "pos": 7,
+   "faults_total": 1100,
+   "faults_used": 1100,
+   "seconds": 49.0,
+   "backtrack_limit": 2000
+  },
+  "c499": {
+   "detected": 982,
+   "redundant": 0,
+   "aborted": 20,
+   "circuit": "c499",
+   "nodes": 273,
+   "pis": 41,
+   "pos": 32,
+   "faults_total": 1002,
+   "faults_used": 1002,
+   "seconds": 29.1,
+   "backtrack_limit": 2000
+  },
+  "c880": {
+   "detected": 1930,
+   "redundant": 0,
+   "aborted": 0,
+   "circuit": "c880",
+   "nodes": 567,
+   "pis": 60,
+   "pos": 26,
+   "faults_total": 1930,
+   "faults_used": 1930,
+   "seconds": 32.0,
+   "backtrack_limit": 2000
+  },
+  "c1355": {
+   "detected": 3014,
+   "redundant": 0,
+   "aborted": 452,
+   "circuit": "c1355",
+   "nodes": 993,
+   "pis": 41,
+   "pos": 32,
+   "faults_total": 3466,
+   "faults_used": 3466,
+   "seconds": 94.7,
+   "backtrack_limit": 200
+  },
+  "c1908": {
+   "detected": 2760,
+   "redundant": 2,
+   "aborted": 38,
+   "circuit": "c1908",
+   "nodes": 797,
+   "pis": 33,
+   "pos": 25,
+   "faults_total": 2800,
+   "faults_used": 2800,
+   "seconds": 120.4,
+   "backtrack_limit": 2000
+  },
+  "c2670": {
+   "detected": 490,
+   "redundant": 6,
+   "aborted": 4,
+   "circuit": "c2670",
+   "nodes": 1414,
+   "pis": 233,
+   "pos": 140,
+   "faults_total": 4274,
+   "faults_used": 500,
+   "seconds": 25.0,
+   "backtrack_limit": 2000
+  },
+  "c3540": {
+   "detected": 480,
+   "redundant": 4,
+   "aborted": 16,
+   "circuit": "c3540",
+   "nodes": 1475,
+   "pis": 50,
+   "pos": 22,
+   "faults_total": 5576,
+   "faults_used": 500,
+   "seconds": 56.2,
+   "backtrack_limit": 2000
+  },
+  "c5315": {
+   "detected": 498,
+   "redundant": 1,
+   "aborted": 1,
+   "circuit": "c5315",
+   "nodes": 2714,
+   "pis": 178,
+   "pos": 123,
+   "faults_total": 9664,
+   "faults_used": 500,
+   "seconds": 43.9,
+   "backtrack_limit": 2000
+  },
+  "c7552": {
+   "detected": 492,
+   "redundant": 3,
+   "aborted": 5,
+   "circuit": "c7552",
+   "nodes": 3609,
+   "pis": 207,
+   "pos": 108,
+   "faults_total": 12748,
+   "faults_used": 500,
+   "seconds": 56.3,
+   "backtrack_limit": 2000
+  },
+  "c6288": {
+   "detected": 499,
+   "redundant": 0,
+   "aborted": 1,
+   "circuit": "c6288",
+   "nodes": 4496,
+   "pis": 32,
+   "pos": 32,
+   "faults_total": 16452,
+   "faults_used": 500,
+   "seconds": 67.2,
+   "backtrack_limit": 2000
+  }
+ },
+ "sizes": {
+  "train": 7838,
+  "val": 973,
+  "test_fault": 984,
+  "c2670": 490,
+  "c3540": 480,
+  "c5315": 498,
+  "c7552": 492,
+  "c6288": 499
+ },
+ "baselines": {
+  "test-fault": {
+   "c17": {
+    "n": 6,
+    "random": 0.3875325520833333,
+    "all0": 0.5,
+    "all1": 0.3333333333333333,
+    "train-majority": 0.5
+   },
+   "c432": {
+    "n": 106,
+    "random": 0.1308685878537736,
+    "all0": 0.2641509433962264,
+    "all1": 0.24528301886792453,
+    "train-majority": 0.2641509433962264
+   },
+   "c499": {
+    "n": 100,
+    "random": 0.190146484375,
+    "all0": 0.07,
+    "all1": 0.15,
+    "train-majority": 0.07
+   },
+   "c880": {
+    "n": 194,
+    "random": 0.1948997261597938,
+    "all0": 0.13402061855670103,
+    "all1": 0.13402061855670103,
+    "train-majority": 0.13402061855670103
+   },
+   "c1355": {
+    "n": 299,
+    "random": 0.17479488921404682,
+    "all0": 0.13043478260869565,
+    "all1": 0.0903010033444816,
+    "train-majority": 0.13043478260869565
+   },
+   "c1908": {
+    "n": 279,
+    "random": 0.2180114527329749,
+    "all0": 0.27956989247311825,
+    "all1": 0.26881720430107525,
+    "train-majority": 0.24014336917562723
+   }
+  },
+  "test-circuit:c2670": {
+   "c2670": {
+    "n": 490,
+    "random": 0.18931760204081632,
+    "all0": 0.21836734693877552,
+    "all1": 0.17142857142857143
+   }
+  },
+  "test-circuit:c3540": {
+   "c3540": {
+    "n": 480,
+    "random": 0.14292399088541666,
+    "all0": 0.17291666666666666,
+    "all1": 0.11875
+   }
+  },
+  "test-circuit:c5315": {
+   "c5315": {
+    "n": 498,
+    "random": 0.14158979668674698,
+    "all0": 0.1566265060240964,
+    "all1": 0.1144578313253012
+   }
+  },
+  "test-circuit:c7552": {
+   "c7552": {
+    "n": 492,
+    "random": 0.16510059387703252,
+    "all0": 0.15447154471544716,
+    "all1": 0.11788617886178862
+   }
+  },
+  "test-circuit:c6288": {
+   "c6288": {
+    "n": 499,
+    "random": 0.37482190944388777,
+    "all0": 0.3587174348697395,
+    "all1": 0.3486973947895792
+   }
+  }
+ }
+}

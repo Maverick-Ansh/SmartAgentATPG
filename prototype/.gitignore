@@ -11,3 +11,4 @@ build/*_coarse.*
 results/*.log
 build/ckpt/
 build/probe_parts/
+build/stage4/

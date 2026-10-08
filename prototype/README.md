@@ -1,21 +1,24 @@
 # MARL–HGAT prototype: REPRESENT and ENCODE
 
 The circuit-to-embedding front end of **MARL–HGAT**, the architecture proposed
-in `../paper/survey_full.tex`. Two stages are built here:
+in `../paper/survey_full.tex`. Built so far:
 
 | build plan | paper | question it answers | deliverable |
 |---|---|---|---|
 | Stages 1–2 | Stage 01 Represent | given a Verilog netlist and a stuck-at fault, what is the structured object an HGAT should consume? | `HeteroData(G, fault)` |
 | Stage 3 | Stage 02 Encode | can a relation-aware attention encoder turn that object into node embeddings that carry the circuit and the fault? | `HGATEncoder(data) -> [N, d]` |
 | Stage 3.5 | Stage 02 Encode | can it see far enough? One shared block run K times, measured out to K = 64 | `HGATEncoder(..., num_steps=K, shared_weights=True, input_injection=True)` |
+| Stage 4 | first policy (supervised) | given (circuit, fault), can the Stage 3.5 embeddings directly emit a detecting PI vector? PODEM is the teacher, fault simulation the judge | `VectorPolicy(data) -> logits [num PIs]` |
 
 **This README documents Stages 1–2. The encoder has its own write-up in
 [`HGAT.md`](HGAT.md)**: equations, design decisions, tests, the mutation check,
 the ISCAS-85 sweep, the probe experiment, and (§7) the Stage 3.5 study of
 reach, oversmoothing and the no-cone ablation.
 
-There is no PPO, no adversary, no Gumbel-Softmax, no test-vector generator, no
-reward. Those are later stages and they are deliberately absent. The bar is
+**Stage 4 (direct test-vector synthesis) is written up in [`Stage4.md`](Stage4.md).**
+It is supervised only: PODEM makes the targets offline, the Stage 2 simulator
+scores every generated vector. There is still no PPO, no adversary, no
+Gumbel-Softmax, no reward. Those are later stages and they are deliberately absent. The bar is
 correctness, not speed.
 
 ```
@@ -121,6 +124,12 @@ python scripts/hgat_probe.py                 # -> results/hgat_probe.md (~45 min
 python scripts/hgat_depth_probe.py --experiment depth --seeds 0 1 2   # -> results/hgat_depth_depth.md
 python scripts/hgat_depth_probe.py --experiment cones --seeds 0 1 2   # -> results/hgat_depth_cones.md
 python scripts/hgat_runtime.py --out results/hgat_runtime_cpu       # -> results/hgat_runtime_cpu.md (--device cuda:0 for a GPU)
+
+# Stage 4, direct test-vector synthesis (Stage4.md)
+python scripts/stage4_build.py --jobs 4                 # PODEM targets -> build/stage4/*.pt
+python scripts/stage4_train.py --baselines-only         # random / all-0 / all-1 -> results/stage4/baselines.json
+python scripts/stage4_train.py --variant hgat --loss full --seed 0 --device cuda:0
+python scripts/stage4_report.py                         # -> results/stage4/summary.md
 ```
 
 `--fault` takes `NODE:SA0` / `NODE:SA1` for a stem fault and `SRC->DST:SA1` for
@@ -411,6 +420,10 @@ constant, and an output wired straight from an input. c17 has none of these.
 | `scripts/hgat_probe.py` | **Stage 3**: trains encoder + linear probes, scores held-out circuits, relation ablations |
 | `scripts/hgat_depth_probe.py` | **Stage 3.5**: the same probe by distance band, K = 4 to 64, with and without the cone flags |
 | `scripts/hgat_runtime.py` | **Stage 3.5**: encoder cost against K, CPU or GPU |
+| `src/podem.py` | **Stage 4**: PODEM over any `CircuitGraph` (three-valued good/faulty pairs) — the offline **teacher**, never inside the model |
+| `src/vector_policy.py` | **Stage 4**: `VectorPolicy` = Stage 3.5 encoder + shared per-PI MLP head, `vector_loss`, `decode` |
+| `src/vector_data.py` | **Stage 4**: validated (circuit, fault, PI order, target) examples, site-level splits, batching, detection scoring, failure classes |
+| `scripts/stage4_build.py`, `stage4_train.py`, `stage4_report.py` | **Stage 4**: dataset, training + evaluation + ablations, tables |
 | `results/` | sweep, mutation and probe outputs (`*.md` are the tables) |
 | `build/` | generated JSON, `.ys` scripts and logs |
 
@@ -418,7 +431,7 @@ constant, and an output wired straight from an input. c17 has none of these.
 
 ## Deliberately not here
 
-PPO, the adversary, Gumbel-Softmax, the test-vector generator, the reward,
+PPO, the adversary, Gumbel-Softmax, the reward, any search or classical fallback at inference,
 hierarchical pooling, cone slicing, logic depth and SCOAP controllability /
 observability *features*. (SCOAP and logic levels now exist in `src/probes.py`,
 but only as probe labels; they are never fed to the encoder.) The feature

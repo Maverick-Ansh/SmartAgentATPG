@@ -40,6 +40,7 @@ CONFIGS = [  # (name, num_steps, shared_weights, input_injection)
     ("hgat:shared:32", 32, True, False),
     ("hgat:inject:16", 16, True, True),
     ("hgat:inject:32", 32, True, True),
+    ("hgat:inject:64", 64, True, True),
 ]
 
 
@@ -114,7 +115,7 @@ def main():
          f"Bare encoder, untrained, hidden {args.hidden}, flow `{args.flow}`, "
          f"device `{args.device}`, {args.threads} torch threads, one process, "
          f"median of {args.repeats} calls "
-         f"(torch {torch.__version__}, CPU). forward = no_grad eval; fwd+bwd = one "
+         f"(torch {torch.__version__}). forward = no_grad eval; fwd+bwd = one "
          "backward through all K steps.", "",
          "Graphs: " + ", ".join(f"{c} ({graphs[c][0]} nodes, {graphs[c][1]} edges)" for c in cs),
          "",

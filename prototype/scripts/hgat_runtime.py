@@ -43,13 +43,16 @@ CONFIGS = [  # (name, num_steps, shared_weights, input_injection)
 ]
 
 
-def _time(fn, warmup, repeats):
+def _time(fn, warmup, repeats, device):
+    sync = torch.cuda.synchronize if device.startswith("cuda") else (lambda: None)
     for _ in range(warmup):
         fn()
     ts = []
     for _ in range(repeats):
+        sync()
         t0 = time.perf_counter()
         fn()
+        sync()
         ts.append(time.perf_counter() - t0)
     return 1e3 * statistics.median(ts)
 
@@ -60,6 +63,7 @@ def main():
     ap.add_argument("--flow", default="techmap")
     ap.add_argument("--hidden", type=int, default=32)
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--device", default="cpu")
     ap.add_argument("--warmup", type=int, default=3)
     ap.add_argument("--repeats", type=int, default=15)
     ap.add_argument("--build", type=Path, default=ROOT / "build" / "iscas85")
@@ -71,13 +75,16 @@ def main():
     for c in args.circuits:
         g = load(c, args.flow, args.build)
         d = to_heterodata(g)
-        graphs[c] = (g.num_nodes, sum(1 for _ in g.edges), unpack_heterodata(d))
+        x, t, ei, _ = unpack_heterodata(d)
+        ei = {r: e.to(args.device) for r, e in ei.items()}
+        graphs[c] = (g.num_nodes, sum(1 for _ in g.edges),
+                     (x.to(args.device), t.to(args.device), ei, None))
     rows = []
     for name, k, shared, inj in CONFIGS:
         torch.manual_seed(0)
         in_dim = next(iter(graphs.values()))[2][0].size(1)
         enc = HGATEncoder(in_dim, hidden=args.hidden, num_steps=k, shared_weights=shared,
-                          input_injection=inj)
+                          input_injection=inj).to(args.device)
         row = dict(config=name, k=k, params=sum(p.numel() for p in enc.parameters()),
                    circuits={})
         for c, (n, e, (x, t, ei, _)) in graphs.items():
@@ -90,22 +97,23 @@ def main():
                 enc.encode(x, t, ei).sum().backward()
 
             enc.eval()
-            f_ms = _time(fwd, args.warmup, args.repeats)
+            f_ms = _time(fwd, args.warmup, args.repeats, args.device)
             enc.train()
-            b_ms = _time(fwd_bwd, args.warmup, args.repeats)
+            b_ms = _time(fwd_bwd, args.warmup, args.repeats, args.device)
             row["circuits"][c] = dict(nodes=n, edges=e, forward_ms=f_ms, fwd_bwd_ms=b_ms)
             print(f"{name:16s} {c:6s} N={n:5d} forward {f_ms:7.1f} ms  fwd+bwd {b_ms:7.1f} ms",
                   flush=True)
         rows.append(row)
 
-    meta = dict(flow=args.flow, hidden=args.hidden, threads=args.threads,
+    meta = dict(flow=args.flow, hidden=args.hidden, threads=args.threads, device=args.device,
                 repeats=args.repeats, torch=torch.__version__)
     args.out.with_suffix(".json").write_text(json.dumps({"meta": meta, "rows": rows}, indent=1),
                                              encoding="utf-8")
     cs = list(graphs)
     L = ["# Stage 3.5 encoder runtime", "",
          f"Bare encoder, untrained, hidden {args.hidden}, flow `{args.flow}`, "
-         f"{args.threads} torch threads, one process, median of {args.repeats} calls "
+         f"device `{args.device}`, {args.threads} torch threads, one process, "
+         f"median of {args.repeats} calls "
          f"(torch {torch.__version__}, CPU). forward = no_grad eval; fwd+bwd = one "
          "backward through all K steps.", "",
          "Graphs: " + ", ".join(f"{c} ({graphs[c][0]} nodes, {graphs[c][1]} edges)" for c in cs),

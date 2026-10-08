@@ -1,0 +1,84 @@
+{
+ "run": "hgat_full_s0",
+ "device": "cpu",
+ "gpu": "cpu (1 thread)",
+ "rows": {
+  "c17": {
+   "nodes": 19,
+   "pis": 5,
+   "ms_one": 26.929588833202917,
+   "ms_batched": 5.316628166535035,
+   "podem_ms_per_fault": 2.1739130434782608
+  },
+  "c432": {
+   "nodes": 325,
+   "pis": 36,
+   "ms_one": 38.95221699985996,
+   "ms_batched": 18.708727875036857,
+   "podem_ms_per_fault": 44.54545454545455
+  },
+  "c499": {
+   "nodes": 273,
+   "pis": 41,
+   "ms_one": 37.15054937504192,
+   "ms_batched": 16.17143999999371,
+   "podem_ms_per_fault": 29.04191616766467
+  },
+  "c880": {
+   "nodes": 567,
+   "pis": 60,
+   "ms_one": 49.06912337492031,
+   "ms_batched": 26.082624749960814,
+   "podem_ms_per_fault": 16.580310880829014
+  },
+  "c1355": {
+   "nodes": 993,
+   "pis": 41,
+   "ms_one": 62.187037375110776,
+   "ms_batched": 43.78183762491972,
+   "podem_ms_per_fault": 27.322562031159837
+  },
+  "c1908": {
+   "nodes": 797,
+   "pis": 33,
+   "ms_one": 55.263651625296006,
+   "ms_batched": 37.63236212500942,
+   "podem_ms_per_fault": 43.0
+  },
+  "c2670": {
+   "nodes": 1414,
+   "pis": 233,
+   "ms_one": 78.04261012506686,
+   "ms_batched": 60.24608062500647,
+   "podem_ms_per_fault": 50.0
+  },
+  "c3540": {
+   "nodes": 1475,
+   "pis": 50,
+   "ms_one": 84.19016887489761,
+   "ms_batched": 73.7730555000553,
+   "podem_ms_per_fault": 112.4
+  },
+  "c5315": {
+   "nodes": 2714,
+   "pis": 178,
+   "ms_one": 132.87825087479632,
+   "ms_batched": 129.68201837497872,
+   "podem_ms_per_fault": 87.8
+  },
+  "c6288": {
+   "nodes": 4496,
+   "pis": 32,
+   "ms_one": 189.8463688752372,
+   "ms_batched": 190.1377764999097,
+   "podem_ms_per_fault": 134.4
+  },
+  "c7552": {
+   "nodes": 3609,
+   "pis": 207,
+   "ms_one": 159.19432974965275,
+   "ms_batched": 138.37650812502034,
+   "podem_ms_per_fault": 112.6
+  }
+ }
+}

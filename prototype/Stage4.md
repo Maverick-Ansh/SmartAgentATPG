@@ -22,23 +22,23 @@ reward. PODEM is the offline teacher; the Stage 2 fault simulator is the judge.
 ## 0. The answer
 
 **Partly.** On faults it has never seen, in the circuits it was trained on, the
-policy's one deterministic vector detects **44.0%** of faults (hgat, full loss,
-seed 0; **48.1 +- 3.9%** with the care-bit loss over 3 seeds), against **18.9%** for a uniformly random
+policy's one deterministic vector detects **42.6 +- 1.9%** of faults (hgat, full
+loss, 3 seeds; **48.1 +- 3.9%** with the care-bit loss, 3 seeds), against **18.9%** for a uniformly random
 vector and 21.8% / 22.3% for the same model with the graph removed or left
 untrained. On faults that random vectors almost never detect (p_rand < 1%) it
-detects 14.8% against 0.3%. Every ablation that cuts fault information off from
+detects 14.8% against 0.3% (seed 0). Every ablation that cuts fault information off from
 the PI rows (no-graph, drive-only, untrained encoder) falls to the level of a
 constant vector, so the gain is the *learned*, JUSTIFY-carried representation.
 
-On circuits it has never seen it is much weaker: pooled 26.2% against 20.3% for
-random and 23.3% for the no-graph model (a learned constant vector), so only
+On circuits it has never seen it is much weaker: pooled 26.3 +- 0.3% against 20.3%
+for random and 23.5 +- 0.3% for the no-graph model (a learned constant vector), so only
 about 3 points come from the graph there; clearly above chance on c2670, c3540 and c6288, at chance on c5315 and
 c7552. PODEM detects 100% of every fault scored here (by construction they are
 the faults PODEM solved). So the Stage 3.5 representation **does** support
 direct synthesis at a meaningful rate on unseen faults, but it does **not** yet
 show structural ATPG behaviour that transfers across circuits, and it is far
 from a usable test generator. Section 10 locates the limits: not memorisation
-(train 47% vs test 44%), partly the supervised target (care-bit loss: cube match 31 vs 23%, detection +4 points on average but within seed noise;
+(train 44.6% vs test 42.6%, 3 seeds), partly the supervised target (care-bit loss: cube match 31 vs 23%, detection +5.5 points, about two standard errors;
 half the detected faults are detected by vectors that are not PODEM's), partly
 the independent per-PI head, and the decay of accuracy with distance from the
 site. Not the receptive field as such: no needed PI is beyond K = 32 hops.
@@ -153,21 +153,21 @@ vector. Cube = agrees with PODEM on every care bit (which guarantees
 detection; the scorer asserts it). Model-free references on the same faults:
 a uniform random vector (expected rate over 1,024 draws), all-0, all-1.
 
-**Per circuit: hgat, full loss (1 seed(s)), with model-free baselines**
+**Per circuit: hgat, full loss (3 seed(s)), with model-free baselines**
 
 | set | circuit | faults | detection | exact PODEM match | cube match | random | all-0 | all-1 | inference ms/fault |
 |---|---|---|---|---|---|---|---|---|---|
-| test-fault | c17 | 6 | 100.0 | 83.3 | 100.0 | 38.8 | 50.0 | 33.3 | 78.3 |
-| test-fault | c432 | 106 | 82.1 | 65.1 | 67.0 | 13.1 | 26.4 | 24.5 | 78.3 |
-| test-fault | c499 | 100 | 18.0 | 13.0 | 14.0 | 19.0 | 7.0 | 15.0 | 78.3 |
-| test-fault | c880 | 194 | 42.8 | 11.3 | 22.7 | 19.5 | 13.4 | 13.4 | 78.3 |
-| test-fault | c1355 | 299 | 38.1 | 18.4 | 19.1 | 17.5 | 13.0 | 9.0 | 78.3 |
-| test-fault | c1908 | 279 | 44.8 | 10.8 | 13.6 | 21.8 | 28.0 | 26.9 | 78.3 |
-| test-circuit | c2670 | 490 | 28.6 | 0.0 | 14.3 | 18.9 | 21.8 | 17.1 | 73.7 |
-| test-circuit | c3540 | 480 | 24.8 | 0.0 | 2.7 | 14.3 | 17.3 | 11.9 | 79.5 |
-| test-circuit | c5315 | 498 | 15.5 | 0.0 | 3.8 | 14.2 | 15.7 | 11.4 | 88.6 |
-| test-circuit | c7552 | 492 | 17.5 | 0.0 | 2.8 | 16.5 | 15.4 | 11.8 | 84.6 |
-| test-circuit | c6288 | 499 | 44.5 | 0.2 | 0.2 | 37.5 | 35.9 | 34.9 | 69.1 |
+| test-fault | c17 | 6 | 88.9 ± 9.6 | 83.3 ± 0.0 | 88.9 ± 9.6 | 38.8 | 50.0 | 33.3 | 66.4 |
+| test-fault | c432 | 106 | 70.8 ± 9.8 | 54.7 ± 9.6 | 58.5 ± 8.5 | 13.1 | 26.4 | 24.5 | 66.4 |
+| test-fault | c499 | 100 | 20.0 ± 2.6 | 12.0 ± 1.0 | 12.7 ± 1.5 | 19.0 | 7.0 | 15.0 | 66.4 |
+| test-fault | c880 | 194 | 44.5 ± 1.8 | 12.0 ± 3.1 | 24.7 ± 3.1 | 19.5 | 13.4 | 13.4 | 66.4 |
+| test-fault | c1355 | 299 | 37.6 ± 1.6 | 19.3 ± 0.8 | 20.0 ± 1.0 | 17.5 | 13.0 | 9.0 | 66.4 |
+| test-fault | c1908 | 279 | 43.1 ± 2.3 | 7.5 ± 2.9 | 11.7 ± 2.0 | 21.8 | 28.0 | 26.9 | 66.4 |
+| test-circuit | c2670 | 490 | 28.6 ± 0.3 | 1.9 ± 3.3 | 12.7 ± 1.4 | 18.9 | 21.8 | 17.1 | 65.2 |
+| test-circuit | c3540 | 480 | 21.2 ± 3.7 | 0.1 ± 0.2 | 1.9 ± 0.8 | 14.3 | 17.3 | 11.9 | 64.0 |
+| test-circuit | c5315 | 498 | 16.9 ± 3.0 | 0.0 ± 0.0 | 4.6 ± 0.7 | 14.2 | 15.7 | 11.4 | 63.6 |
+| test-circuit | c7552 | 492 | 17.6 ± 0.8 | 0.7 ± 1.0 | 3.4 ± 0.5 | 16.5 | 15.4 | 11.8 | 61.6 |
+| test-circuit | c6288 | 499 | 47.0 ± 2.8 | 0.1 ± 0.1 | 0.3 ± 0.1 | 37.5 | 35.9 | 34.9 | 55.9 |
 
 **Per circuit: hgat, care loss (3 seed(s)), with model-free baselines**
 
@@ -201,7 +201,44 @@ a uniform random vector (expected rate over 1,024 draws), all-0, all-1.
 | test-circuit | c7552 | 492 | 17.0 ± 0.7 | 1.9 ± 2.7 | 3.0 ± 1.1 | 16.5 | 15.4 | 11.8 | 37.1 |
 | test-circuit | c6288 | 499 | 34.4 ± 2.1 | 1.0 ± 1.4 | 1.9 ± 2.7 | 37.5 | 35.9 | 34.9 | 37.5 |
 
-The inference column is batch-1 wall time (collate + 32 encoder steps + head + threshold) measured inside each run's evaluation, on a T4 shared with three other training runs, so it is an upper bound. PODEM in this repo is pure Python on CPU: 4 to 19 ms per fault on c432 to c3540 at a 200-backtrack limit (Section 2 table has build times including target validation).
+**Inference latency, hgat_full_s0 on cpu (1 thread)** (idle device; one fault = collate + encoder + head + threshold)
+
+| circuit | nodes | PIs | ms / fault, one at a time | ms / fault, batch of 64 | PODEM build ms / fault (CPU, Python, incl. validation) |
+|---|---|---|---|---|---|
+| c17 | 19 | 5 | 26.9 | 5.32 | 2.2 |
+| c432 | 325 | 36 | 39.0 | 18.71 | 44.5 |
+| c499 | 273 | 41 | 37.2 | 16.17 | 29.0 |
+| c880 | 567 | 60 | 49.1 | 26.08 | 16.6 |
+| c1355 | 993 | 41 | 62.2 | 43.78 | 27.3 |
+| c1908 | 797 | 33 | 55.3 | 37.63 | 43.0 |
+| c2670 | 1414 | 233 | 78.0 | 60.25 | 50.0 |
+| c3540 | 1475 | 50 | 84.2 | 73.77 | 112.4 |
+| c5315 | 2714 | 178 | 132.9 | 129.68 | 87.8 |
+| c6288 | 4496 | 32 | 189.8 | 190.14 | 134.4 |
+| c7552 | 3609 | 207 | 159.2 | 138.38 | 112.6 |
+
+**Inference latency, hgat_full_s0 on Tesla T4** (idle device; one fault = collate + encoder + head + threshold)
+
+| circuit | nodes | PIs | ms / fault, one at a time | ms / fault, batch of 64 | PODEM build ms / fault (CPU, Python, incl. validation) |
+|---|---|---|---|---|---|
+| c17 | 19 | 5 | 49.5 | 8.01 | 2.2 |
+| c432 | 325 | 36 | 47.9 | 1.36 | 44.5 |
+| c499 | 273 | 41 | 46.0 | 1.10 | 29.0 |
+| c880 | 567 | 60 | 46.6 | 1.87 | 16.6 |
+| c1355 | 993 | 41 | 46.6 | 2.71 | 27.3 |
+| c1908 | 797 | 33 | 47.0 | 2.13 | 43.0 |
+| c2670 | 1414 | 233 | 45.7 | 2.93 | 50.0 |
+| c3540 | 1475 | 50 | 46.4 | 3.24 | 112.4 |
+| c5315 | 2714 | 178 | 46.7 | 5.45 | 87.8 |
+| c6288 | 4496 | 32 | 45.8 | 8.69 | 134.4 |
+| c7552 | 3609 | 207 | 45.1 | 6.96 | 112.6 |
+
+One fault at a time the GPU is launch-bound: about 45 ms whatever the circuit
+size, because 32 propagation steps are a few hundred small kernels. Batching 64
+faults of one circuit brings it to 3 to 9 ms per fault. On one CPU thread it
+grows with the circuit (27 ms on c17, 190 ms on c6288). The PODEM column is this
+repo's pure-Python teacher with target validation, run four processes at a
+time, so the comparison is indicative only; neither side is an optimised ATPG.
 
 ## 6. Ablations
 
@@ -209,7 +246,7 @@ The inference column is batch-1 wall time (collate + 32 encoder steps + head + t
 
 | | variant | loss | seeds | test-fault det | test-fault cube | held-out circuits det (pooled) | held-out excl. c6288 | val det | train det |
 |---|---|---|---|---|---|---|---|---|---|
-| B | hgat | full | 1 | 44.0 | 23.4 | 26.2 | 21.5 | 44.3 | 47.2 |
+| B | hgat | full | 3 | 42.6 ± 1.9 | 22.4 ± 1.1 | 26.3 ± 0.3 | 21.1 ± 0.4 | 42.9 ± 1.9 | 44.6 ± 3.2 |
 | B | hgat | care | 3 | 48.1 ± 3.9 | 31.4 ± 3.7 | 25.4 ± 1.8 | 21.4 ± 1.5 | 47.8 ± 4.4 | 48.8 ± 4.4 |
 | C | drive-only | full | 1 | 21.8 | 8.9 | 23.3 | 20.2 | 21.0 | 21.4 |
 | D | justify-only | full | 2 | 34.4 ± 2.9 | 12.9 ± 2.0 | 25.4 ± 1.4 | 21.0 ± 0.5 | 33.7 ± 3.2 | 36.5 ± 5.1 |
@@ -233,14 +270,14 @@ The inference column is batch-1 wall time (collate + 32 encoder steps + head + t
 ## 7. Generalisation
 
 **Fault generalisation** (unseen sites, training circuits) holds: test-fault,
-validation and a training sample score 44.0 / 44.3 / 47.2% (hgat, full,
-seed 0), so what the policy learned carries to new sites of the same circuits
+validation and a training sample score 42.6 / 42.9 / 44.6% (hgat, full,
+mean of 3 seeds), so what the policy learned carries to new sites of the same circuits
 almost without loss. It is uneven by circuit: c432 82%, c1908 45%, c880 43%,
-c1355 38%, c499 18% (per-circuit table above).
+c1355 38%, c499 18% (seed 0; per-circuit table above).
 
 **Circuit generalisation** (five circuits never trained on) is weak. Pooled
-over the 2,459 held-out faults: hgat 26.2%, justify-only 25.4%, no-graph and
-drive-only 23.3% (one learned default vector), random 20.3%. Above
+over the 2,459 held-out faults: hgat 26.3 +- 0.3% (3 seeds), justify-only 25.4%, no-graph
+23.5 +- 0.3% and drive-only 23.3% (one learned default vector), random 20.3%. Seed 0: above
 random on c2670 (28.6 vs 18.9), c3540 (24.8 vs 14.3) and c6288 (44.5 vs 37.5,
 a multiplier far deeper than any training circuit); at random on c5315
 (15.5 vs 14.2) and c7552 (17.5 vs 16.5), the two largest circuits (2.7k and
@@ -253,7 +290,7 @@ transfer better.
 
 **PI permutation.** Every node of the graph is relabelled at random (x, types,
 both edge sets, the PI mask), the policy runs, and its probabilities are read
-back by PI identity. PI permutation (hgat_full_s0, 40 faults, random relabelling of every node): max |Δp| = 1.55e-06, same vector 100%, same detection result 100%; of the 12 detected, 67% still detected if the permuted rows were read in PyG order (the negative control). As a negative control, the same permuted
+back by PI identity. PI permutation (hgat_full_s0, 40 faults, random relabelling of every node): max |Δp| = 1.55e-06, same vector 100%, same detection result 100%; of the 12 detected, 67% still detected if the permuted rows were read in PyG order (the negative control) PI permutation (hgat_full_s1, 40 faults, random relabelling of every node): max |Δp| = 9.83e-07, same vector 100%, same detection result 100%; of the 12 detected, 58% still detected if the permuted rows were read in PyG order (the negative control) PI permutation (hgat_full_s2, 40 faults, random relabelling of every node): max |Δp| = 1.79e-06, same vector 100%, same detection result 100%; of the 16 detected, 56% still detected if the permuted rows were read in PyG order (the negative control). As a negative control, the same permuted
 model's bits read in raw PyG row order (i.e. a model that trusted node order)
 lose a large share of the detections. Unit tests check the same equivariance
 on c17 at 3 seeds.
@@ -426,19 +463,19 @@ Representative failures:
 Section 18 of the brief asks which of five things limits detection. Evidence for each:
 
 1. **Training data / memorisation: not the limit within a circuit.** The policy
-   *underfits* its own training faults (47% detected), and test faults on new
+   *underfits* its own training faults (44.6 +- 3.2% detected, 3 seeds), and test faults on new
    sites score nearly the same. More of the same faults would not help much;
    more and larger *circuits* are the obvious lever for transfer (training
    circuits top out at 60 PIs and 1k nodes; the two at-chance held-out circuits
    are 3-4x larger).
 2. **Supervised objective and the multiple-valid-vector issue: a real,
-   measured handicap.** Detection (44%) is nearly twice cube match (23%): about
+   measured handicap.** Detection (42.6%) is nearly twice cube match (22.4%): about
    half of the detected faults are detected by vectors that are not PODEM's,
    so the BCE target is one corner of a much larger target set. Training on
    PODEM's care bits only (don't-cares free) lifts test-fault detection
-   44.0% (seed 0) -> 48.1 +- 3.9% (3 seeds: 47.8, 52.1, 44.4) and cube match
-   23 -> 31 +- 4%. The cube gain is clear; the detection gain is within seed
-   noise until the full-loss seeds finish. It does not help on held-out circuits.
+   42.6 +- 1.9% -> 48.1 +- 3.9% (3 seeds each) and cube match
+   22.4 +- 1.1 -> 31.4 +- 3.7%. The cube gain is clear; the detection gain
+   (+5.5 points) is about two standard errors. It does not help on held-out circuits.
 3. **Vector head: independent bits.** Each PI's bit comes from its own
    embedding alone, and detection needs every care bit right at once. The
    failures are mostly *confident* wrong care bits (cause 3), not coin flips
@@ -455,7 +492,7 @@ Section 18 of the brief asks which of five things limits detection. Evidence for
    should do for a given fault has not transferred there.
 5. **Encoder vs head vs objective, ranked.** The ablations put the floor at a
    constant vector and show the learned JUSTIFY path carries everything above
-   it; the objective change buys about 4 points on average (noisy); train ~= test rules out
+   it; the objective change buys about 5 points; train ~= test rules out
    overfitting. Stage 4 is a meaningful but weak supervised baseline. Moving to
    PPO would not fix any of 2-4 above and would hide them, so it should wait.
 
@@ -501,6 +538,7 @@ for v in hgat drive-only justify-only no-graph random-hgat; do
 done
 python scripts/stage4_train.py --variant hgat --loss care --seed 0 --device cuda:0
 python scripts/stage4_analysis.py --run hgat_full_s0           # hardness / reach / steps
+python scripts/stage4_latency.py --run hgat_full_s0 --device cuda:0
 python scripts/stage4_report.py                                # -> results/stage4/summary.md
 ```
 
@@ -513,7 +551,7 @@ python scripts/stage4_report.py                                # -> results/stag
 | `src/vector_data.py` | `CircuitTensors`, `Example`, `build_examples` (validated targets), `split_by_site`, `collate`, `detected_by`, `random_detect_prob`, `classify_failure`, `permute_nodes` |
 | `scripts/stage4_build.py` | the PODEM dataset, one `.pt` per circuit in `build/stage4/` (not committed) |
 | `scripts/stage4_train.py` | training, evaluation, baselines, permutation / conditioning checks, failure report |
-| `scripts/stage4_analysis.py`, `stage4_report.py` | hardness / reach / steps cuts, tables |
+| `scripts/stage4_analysis.py`, `stage4_latency.py`, `stage4_report.py` | hardness / reach / steps cuts, latency, tables |
 | `results/stage4/*.json`, `summary.md` | every run, the baselines, the analyses, the tables |
 
 ## 14. Limits

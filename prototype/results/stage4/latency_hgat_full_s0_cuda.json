@@ -1,0 +1,84 @@
+{
+ "run": "hgat_full_s0",
+ "device": "cuda:0",
+ "gpu": "Tesla T4",
+ "rows": {
+  "c17": {
+   "nodes": 19,
+   "pis": 5,
+   "ms_one": 49.47008866687005,
+   "ms_batched": 8.010217166580938,
+   "podem_ms_per_fault": 2.1739130434782608
+  },
+  "c432": {
+   "nodes": 325,
+   "pis": 36,
+   "ms_one": 47.948457749939166,
+   "ms_batched": 1.3601609687583505,
+   "podem_ms_per_fault": 44.54545454545455
+  },
+  "c499": {
+   "nodes": 273,
+   "pis": 41,
+   "ms_one": 46.02764053124986,
+   "ms_batched": 1.1006335937508993,
+   "podem_ms_per_fault": 29.04191616766467
+  },
+  "c880": {
+   "nodes": 567,
+   "pis": 60,
+   "ms_one": 46.554753078211775,
+   "ms_batched": 1.8692275312446327,
+   "podem_ms_per_fault": 16.580310880829014
+  },
+  "c1355": {
+   "nodes": 993,
+   "pis": 41,
+   "ms_one": 46.63675392190214,
+   "ms_batched": 2.7080187343671014,
+   "podem_ms_per_fault": 27.322562031159837
+  },
+  "c1908": {
+   "nodes": 797,
+   "pis": 33,
+   "ms_one": 46.96420243750765,
+   "ms_batched": 2.1316458750106904,
+   "podem_ms_per_fault": 43.0
+  },
+  "c2670": {
+   "nodes": 1414,
+   "pis": 233,
+   "ms_one": 45.69214346879846,
+   "ms_batched": 2.9282201406175545,
+   "podem_ms_per_fault": 50.0
+  },
+  "c3540": {
+   "nodes": 1475,
+   "pis": 50,
+   "ms_one": 46.4173100624663,
+   "ms_batched": 3.24046862500893,
+   "podem_ms_per_fault": 112.4
+  },
+  "c5315": {
+   "nodes": 2714,
+   "pis": 178,
+   "ms_one": 46.74653818756269,
+   "ms_batched": 5.4536278281176465,
+   "podem_ms_per_fault": 87.8
+  },
+  "c6288": {
+   "nodes": 4496,
+   "pis": 32,
+   "ms_one": 45.75611910931343,
+   "ms_batched": 8.693430968747862,
+   "podem_ms_per_fault": 134.4
+  },
+  "c7552": {
+   "nodes": 3609,
+   "pis": 207,
+   "ms_one": 45.14559995317313,
+   "ms_batched": 6.956069624990846,
+   "podem_ms_per_fault": 112.6
+  }
+ }
+}

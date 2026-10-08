@@ -20,7 +20,7 @@ Split sizes: {"train": 7838, "val": 973, "test_fault": 984, "c2670": 490, "c3540
 
 | | variant | loss | seeds | test-fault det | test-fault cube | held-out circuits det (pooled) | held-out excl. c6288 | val det | train det |
 |---|---|---|---|---|---|---|---|---|---|
-| B | hgat | full | 1 | 44.0 | 23.4 | 26.2 | 21.5 | 44.3 | 47.2 |
+| B | hgat | full | 3 | 42.6 ± 1.9 | 22.4 ± 1.1 | 26.3 ± 0.3 | 21.1 ± 0.4 | 42.9 ± 1.9 | 44.6 ± 3.2 |
 | B | hgat | care | 3 | 48.1 ± 3.9 | 31.4 ± 3.7 | 25.4 ± 1.8 | 21.4 ± 1.5 | 47.8 ± 4.4 | 48.8 ± 4.4 |
 | C | drive-only | full | 1 | 21.8 | 8.9 | 23.3 | 20.2 | 21.0 | 21.4 |
 | D | justify-only | full | 2 | 34.4 ± 2.9 | 12.9 ± 2.0 | 25.4 ± 1.4 | 21.0 ± 0.5 | 33.7 ± 3.2 | 36.5 ± 5.1 |
@@ -28,21 +28,21 @@ Split sizes: {"train": 7838, "val": 973, "test_fault": 984, "c2670": 490, "c3540
 | E | random-hgat | full | 1 | 22.3 | 9.1 | 23.3 | 20.1 | 21.7 | 22.0 |
 | | random vector (expected) | | | 18.9 | | 20.3 | | | |
 
-## Per circuit: hgat, full loss (1 seed(s)), with model-free baselines
+## Per circuit: hgat, full loss (3 seed(s)), with model-free baselines
 
 | set | circuit | faults | detection | exact PODEM match | cube match | random | all-0 | all-1 | inference ms/fault |
 |---|---|---|---|---|---|---|---|---|---|
-| test-fault | c17 | 6 | 100.0 | 83.3 | 100.0 | 38.8 | 50.0 | 33.3 | 78.3 |
-| test-fault | c432 | 106 | 82.1 | 65.1 | 67.0 | 13.1 | 26.4 | 24.5 | 78.3 |
-| test-fault | c499 | 100 | 18.0 | 13.0 | 14.0 | 19.0 | 7.0 | 15.0 | 78.3 |
-| test-fault | c880 | 194 | 42.8 | 11.3 | 22.7 | 19.5 | 13.4 | 13.4 | 78.3 |
-| test-fault | c1355 | 299 | 38.1 | 18.4 | 19.1 | 17.5 | 13.0 | 9.0 | 78.3 |
-| test-fault | c1908 | 279 | 44.8 | 10.8 | 13.6 | 21.8 | 28.0 | 26.9 | 78.3 |
-| test-circuit | c2670 | 490 | 28.6 | 0.0 | 14.3 | 18.9 | 21.8 | 17.1 | 73.7 |
-| test-circuit | c3540 | 480 | 24.8 | 0.0 | 2.7 | 14.3 | 17.3 | 11.9 | 79.5 |
-| test-circuit | c5315 | 498 | 15.5 | 0.0 | 3.8 | 14.2 | 15.7 | 11.4 | 88.6 |
-| test-circuit | c7552 | 492 | 17.5 | 0.0 | 2.8 | 16.5 | 15.4 | 11.8 | 84.6 |
-| test-circuit | c6288 | 499 | 44.5 | 0.2 | 0.2 | 37.5 | 35.9 | 34.9 | 69.1 |
+| test-fault | c17 | 6 | 88.9 ± 9.6 | 83.3 ± 0.0 | 88.9 ± 9.6 | 38.8 | 50.0 | 33.3 | 66.4 |
+| test-fault | c432 | 106 | 70.8 ± 9.8 | 54.7 ± 9.6 | 58.5 ± 8.5 | 13.1 | 26.4 | 24.5 | 66.4 |
+| test-fault | c499 | 100 | 20.0 ± 2.6 | 12.0 ± 1.0 | 12.7 ± 1.5 | 19.0 | 7.0 | 15.0 | 66.4 |
+| test-fault | c880 | 194 | 44.5 ± 1.8 | 12.0 ± 3.1 | 24.7 ± 3.1 | 19.5 | 13.4 | 13.4 | 66.4 |
+| test-fault | c1355 | 299 | 37.6 ± 1.6 | 19.3 ± 0.8 | 20.0 ± 1.0 | 17.5 | 13.0 | 9.0 | 66.4 |
+| test-fault | c1908 | 279 | 43.1 ± 2.3 | 7.5 ± 2.9 | 11.7 ± 2.0 | 21.8 | 28.0 | 26.9 | 66.4 |
+| test-circuit | c2670 | 490 | 28.6 ± 0.3 | 1.9 ± 3.3 | 12.7 ± 1.4 | 18.9 | 21.8 | 17.1 | 65.2 |
+| test-circuit | c3540 | 480 | 21.2 ± 3.7 | 0.1 ± 0.2 | 1.9 ± 0.8 | 14.3 | 17.3 | 11.9 | 64.0 |
+| test-circuit | c5315 | 498 | 16.9 ± 3.0 | 0.0 ± 0.0 | 4.6 ± 0.7 | 14.2 | 15.7 | 11.4 | 63.6 |
+| test-circuit | c7552 | 492 | 17.6 ± 0.8 | 0.7 ± 1.0 | 3.4 ± 0.5 | 16.5 | 15.4 | 11.8 | 61.6 |
+| test-circuit | c6288 | 499 | 47.0 ± 2.8 | 0.1 ± 0.1 | 0.3 ± 0.1 | 37.5 | 35.9 | 34.9 | 55.9 |
 
 ## Per circuit: hgat, care loss (3 seed(s)), with model-free baselines
 
@@ -94,6 +94,8 @@ Split sizes: {"train": 7838, "val": 973, "test_fault": 984, "c2670": 490, "c3540
 ## Diagnostics
 
 - PI permutation (hgat_full_s0, 40 faults, random relabelling of every node): max |Δp| = 1.55e-06, same vector 100%, same detection result 100%; of the 12 detected, 67% still detected if the permuted rows were read in PyG order (the negative control)
+- PI permutation (hgat_full_s1, 40 faults, random relabelling of every node): max |Δp| = 9.83e-07, same vector 100%, same detection result 100%; of the 12 detected, 58% still detected if the permuted rows were read in PyG order (the negative control)
+- PI permutation (hgat_full_s2, 40 faults, random relabelling of every node): max |Δp| = 1.79e-06, same vector 100%, same detection result 100%; of the 16 detected, 56% still detected if the permuted rows were read in PyG order (the negative control)
 
 | run | set:circuit | faults | distinct vectors | distinct PODEM targets | mean pairwise Hamming (model / PODEM) | fault-blind distinct | mean abs Δp vs blind | detection | fault-blind detection |
 |---|---|---|---|---|---|---|---|---|---|

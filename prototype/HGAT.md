@@ -708,8 +708,8 @@ its 4,496 nodes have input depth 48 or more, and 62% have 64 or more.
   is 0.00-0.03 for every model, K = 64 included. A model with K < 48 cannot see
   that far. At K = 64 the cause is the training set: only 44 training-circuit
   nodes (c432, c1908) have input depth 48 or more, and none has 64 or more. So
-  the head never learns that class, and 62% of c6288's nodes are beyond 64
-  hops anyway.
+  the head never learns that class, and 62% of c6288's nodes are 64 or more
+  levels deep, more than a 64-step encoder can count anyway.
 * The per-circuit score hides this, because "48+" is one class of twelve.
 
 So c6288 stays inadequate. Fixing it needs either a training set with
@@ -789,7 +789,7 @@ about one seed standard deviation), and does not fix c6288.
 | question | evidence here | options |
 |---|---|---|
 | **Freeze the encoder for Stage 4?** | shared + injection at K = 32 carries depth, side inputs and (with enough training) the fault's cone out to 32 hops, stably (§7) | freeze the design (shared block, injection, K = 32, cone flags on), keep training the weights with the policy; or first try the topological-order encoder below |
-| How does the encoder reach past 32-64 hops (c6288, deep cones)? | K = 64 still scores 0 on the 48+ band; 62% of c6288's nodes are beyond 64 hops; no training circuit is deeper than 54 (§7.7) | propagation in topological order (one DRIVE sweep forward, one JUSTIFY sweep back, any depth in one pass, the way DeepGate-style encoders work); deeper training circuits; the paper's cone truncation (shrinks the graph, not its depth) |
+| How does the encoder reach past 32-64 hops (c6288, deep cones)? | K = 64 still scores 0 on the 48+ band; 62% of c6288's nodes are 64 or more levels deep; no training circuit is deeper than 54 (§7.7) | propagation in topological order (one DRIVE sweep forward, one JUSTIFY sweep back, any depth in one pass, the way DeepGate-style encoders work); deeper training circuits; the paper's cone truncation (shrinks the graph, not its depth) |
 | Keep the cone flags as input? | without them the cone is learned only with 2x width and 4x steps, and only out to K hops (§7.6); with them it is exact at any distance | keep them (they are exact and cheap, from Stage 2); the no-cone result says the encoder could replace them inside its reach, not beyond |
 | Does anisotropy matter for fault-specific conditions? | without the cone flags, at 2x width and 4x steps, only the two-relation encoder recovers the cone (0.70 against 0.30-0.37 for drive-only, justify-only and undirected, §7.6); with the flags the task is local and does not separate them | settled for this probe; caveat: the one-relation variants have about half the parameters |
 | Keep `phi`? | not ablated yet | `type_dim=0` is one flag |

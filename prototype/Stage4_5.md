@@ -450,8 +450,7 @@ per-step term is an unbiased estimate of the batch mean. Step time 543 ms vs
 Scoring is unchanged: exact simulation of the thresholded vector.
 
 **Exploitation checks.** (a) The surrogate's mean on training batches tracks
-exact validation detection throughout training (table in section 3's F
-curve). (b) On every failed vector, the failure analysis records the
+exact validation detection throughout training (the F curve below). (b) On every failed vector, the failure analysis records the
 surrogate at the model's soft output: a failure with s >= 0.5 is a vector the
 surrogate believes in but the simulator rejects (section 9). (c) Exact
 detection, not the surrogate, is the reported metric.

@@ -199,22 +199,38 @@ def load_multi(circuits, examples=()):
 
 class Surrogate:
     """-log P(detect) from the probabilistic (good, faulty) simulator, per
-    example, grouped by circuit. Used only in the loss; never for scoring."""
+    example, grouped by circuit. Used only in the loss; never for scoring.
 
-    def __init__(self, circuits, dev):
+    The soft simulator walks the circuit level by level (about 50 levels on
+    the techmap training circuits), so it is launch-bound: one batch of 64
+    faults costs 283 ms forward + backward on a T4 but 62 ms on one CPU core
+    (c432, results/stage45/surrogate_check.json). `sim_device="cpu"` runs it on
+    the CPU (autograd carries the gradient back to the GPU logits).
+    `one_circuit=True` scores only the examples of the circuit of the batch's
+    first example: the batch is drawn uniformly from the training set, so that
+    circuit is picked with probability equal to its share of the batch, and the
+    mean over its examples is an unbiased estimate of the mean over the batch
+    at about 1/6 of the cost."""
+
+    def __init__(self, circuits, dev, sim_device=None, one_circuit=False):
         from src.soft_sim import SoftCircuit
         self.sc = {c: SoftCircuit(ct.graph) for c, ct in circuits.items()}
+        self.sim_device = None if sim_device is None else torch.device(sim_device)
+        self.one_circuit = one_circuit
 
     def __call__(self, logits, b, items, eps=1e-6):
         p = torch.sigmoid(logits)
         counts = torch.bincount(b["pi_graph"], minlength=len(items)).tolist()
         parts = list(torch.split(p, counts))
-        s = torch.zeros(len(items), device=logits.device)
-        for c in {e.circuit for e in items}:
-            idx = [i for i, e in enumerate(items) if e.circuit == c]
-            s[idx] = self.sc[c].detect_prob(torch.stack([parts[i] for i in idx]),
-                                            [items[i].fault for i in idx])
-        return -torch.log(s.clamp_min(0) + eps).mean(), s.detach()
+        use = [i for i, e in enumerate(items)
+               if not self.one_circuit or e.circuit == items[0].circuit]
+        dev = self.sim_device or logits.device
+        s = torch.zeros(len(use), device=dev)
+        for c in {items[i].circuit for i in use}:
+            idx = [j for j, i in enumerate(use) if items[i].circuit == c]
+            s[idx] = self.sc[c].detect_prob(torch.stack([parts[use[j]] for j in idx]).to(dev),
+                                            [items[use[j]].fault for j in idx])
+        return -torch.log(s.clamp_min(0) + eps).mean().to(logits.device), s.detach()
 
 
 # --------------------------------------------------------------------------
@@ -274,6 +290,10 @@ def main():
     ap.add_argument("--loss", default="care", choices=("full", "care", "multi-min", "multi-softmin"))
     ap.add_argument("--tau", type=float, default=0.1)
     ap.add_argument("--surrogate", type=float, default=0.0)
+    ap.add_argument("--surrogate-sim", default="cpu",
+                    help="device for the soft simulator (cpu is faster: it is launch-bound)")
+    ap.add_argument("--surrogate-one-circuit", action="store_true",
+                    help="surrogate on one circuit's examples per step (unbiased, ~1/6 the cost)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=2500)
     ap.add_argument("--batch", type=int, default=64)
@@ -323,9 +343,11 @@ def main():
         n_multi = sum(1 for k in train_keys if k in multi and multi[k].num > 1)
         print(f"multi-target: {n_multi} / {len(train)} training faults have >= 2 verified cubes",
               flush=True)
-    sur = Surrogate(cdev, dev) if a.surrogate > 0 else None
+    sur = (Surrogate(cdev, dev, a.surrogate_sim, a.surrogate_one_circuit)
+           if a.surrogate > 0 else None)
 
     run = (f"{a.head}_{a.loss}{'_sur' + str(a.surrogate) if a.surrogate else ''}"
+           f"{'_1c' if a.surrogate and a.surrogate_one_circuit else ''}"
            f"_{a.steps}_s{a.seed}{a.tag}")
     print(f"{run}: {json.dumps(sizes)} | params {n_params} (head {head_params})", flush=True)
 

@@ -228,7 +228,9 @@ def evaluate(model, sets, cdev, dev, circuits, prand, multi):
         rows = score_rows(items, probs, circuits, prand, multi)
         res[name] = dict(loss_full=full, loss_care=care, **summarise(rows),
                          per_circuit={c: summarise([r for r in rows if r["circuit"] == c])
-                                      for c in per_circuit(rows)}, _rows=rows)
+                                      for c in per_circuit(rows)}, _rows=rows,
+                         # one character per example in set order: paired per-fault tests
+                         det_bits="".join("1" if r["det"] else "0" for r in rows))
     pools = {"held-out (all)": [k for k in sets if k.startswith("test-circuit")],
              "held-out similar scale": [f"test-circuit:{c}" for c in SIMILAR if f"test-circuit:{c}" in sets],
              "held-out larger": [f"test-circuit:{c}" for c in LARGER if f"test-circuit:{c}" in sets]}

@@ -116,9 +116,16 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--keep", type=int, default=4)
+    ap.add_argument("--ckpt", default=None,
+                    help="checkpoint path (default build/stage45/ckpt/<run>.pt); a preserved "
+                         "Stage 4 checkpoint (results/stage4/ckpt/hgat_*.pt) has no 'head' "
+                         "argument and is the independent head")
     a = ap.parse_args()
-    ck = torch.load(BUILD / "ckpt" / f"{a.run}.pt", weights_only=False)
+    ck = torch.load(Path(a.ckpt) if a.ckpt else BUILD / "ckpt" / f"{a.run}.pt",
+                    map_location="cpu", weights_only=False)
     args = ck["args"]
+    if "head" not in args:
+        assert args.get("variant") == "hgat", "only the hgat Stage 4 runs have this encoder"
     from stage4_build import HELDOUT_CIRCUITS
     heldout = [c for c in HELDOUT_CIRCUITS if (DATA / f"{c}.pt").exists()]
     circuits, train, val, test, heldout_sets, _ = load_data(heldout)
@@ -126,7 +133,7 @@ def main():
     dev = torch.device(a.device)
     cdev = {c: ct.to(dev) for c, ct in circuits.items()}
     in_dim = circuits["c17"].x_struct.size(1) + train[0].fault_x.size(1)
-    model = make_policy(args["head"], in_dim, args["seed"]).to(dev)
+    model = make_policy(args.get("head", "independent"), in_dim, args["seed"]).to(dev)
     model.load_state_dict(ck["state"])
     model.eval()
     multi = load_multi(list(circuits), train + val + test)

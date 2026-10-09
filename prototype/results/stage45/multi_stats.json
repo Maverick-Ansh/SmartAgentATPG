@@ -1,0 +1,101 @@
+[
+ {
+  "circuit": "c17",
+  "faults": 46,
+  "two_plus": 41,
+  "mean_cubes": 2.09,
+  "hist": {
+   "1": 5,
+   "2": 32,
+   "3": 9
+  },
+  "aborted": 0,
+  "runs": 184,
+  "s_per_fault": 0.0036,
+  "seconds": 0.2
+ },
+ {
+  "circuit": "c432",
+  "faults": 1063,
+  "two_plus": 1034,
+  "mean_cubes": 4.44,
+  "hist": {
+   "1": 29,
+   "2": 40,
+   "3": 95,
+   "4": 174,
+   "5": 725
+  },
+  "aborted": 251,
+  "runs": 4252,
+  "s_per_fault": 0.0845,
+  "seconds": 89.8
+ },
+ {
+  "circuit": "c499",
+  "faults": 982,
+  "two_plus": 982,
+  "mean_cubes": 4.83,
+  "hist": {
+   "2": 6,
+   "3": 16,
+   "4": 117,
+   "5": 843
+  },
+  "aborted": 133,
+  "runs": 3928,
+  "s_per_fault": 0.0967,
+  "seconds": 95.0
+ },
+ {
+  "circuit": "c880",
+  "faults": 1930,
+  "two_plus": 1827,
+  "mean_cubes": 4.51,
+  "hist": {
+   "1": 103,
+   "2": 79,
+   "3": 70,
+   "4": 163,
+   "5": 1515
+  },
+  "aborted": 1,
+  "runs": 7720,
+  "s_per_fault": 0.1218,
+  "seconds": 235.1
+ },
+ {
+  "circuit": "c1355",
+  "faults": 3014,
+  "two_plus": 3013,
+  "mean_cubes": 4.89,
+  "hist": {
+   "1": 1,
+   "2": 13,
+   "3": 47,
+   "4": 184,
+   "5": 2769
+  },
+  "aborted": 321,
+  "runs": 12056,
+  "s_per_fault": 0.2993,
+  "seconds": 902.0
+ },
+ {
+  "circuit": "c1908",
+  "faults": 2760,
+  "two_plus": 2740,
+  "mean_cubes": 4.67,
+  "hist": {
+   "1": 20,
+   "2": 64,
+   "3": 164,
+   "4": 299,
+   "5": 2213
+  },
+  "aborted": 308,
+  "runs": 11040,
+  "s_per_fault": 0.2113,
+  "seconds": 583.1
+ }
+]

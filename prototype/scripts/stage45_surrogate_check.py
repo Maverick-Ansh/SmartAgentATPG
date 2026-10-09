@@ -88,12 +88,14 @@ def check_p_half(c):
             "mae": float(np.abs(s - mc).mean()), "bias_soft_minus_mc": float((s - mc).mean())}
 
 
-def check_ascent(c, n, steps, seed):
+def check_ascent(c, n, steps, seed, init_std=0.0, init_seed=0):
+    """init_std = 0 starts every PI at p = 0.5 (the original check)."""
     g, sc, fs = get(c)
     rng = random.Random(seed)
     sel = rng.sample(fs, min(n, len(fs)))
     P = len(sc.pi_ids)
-    logits = torch.zeros(len(sel), P, requires_grad=True)
+    gen = torch.Generator().manual_seed(init_seed)
+    logits = (torch.randn(len(sel), P, generator=gen) * init_std).requires_grad_()
     opt = torch.optim.Adam([logits], lr=0.1)
     for _ in range(steps):
         opt.zero_grad()

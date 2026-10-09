@@ -203,7 +203,7 @@ class Surrogate:
 
     def __init__(self, circuits, dev):
         from src.soft_sim import SoftCircuit
-        self.sc = {c: SoftCircuit(ct.graph).to(dev) for c, ct in circuits.items()}
+        self.sc = {c: SoftCircuit(ct.graph) for c, ct in circuits.items()}
 
     def __call__(self, logits, b, items, eps=1e-6):
         p = torch.sigmoid(logits)

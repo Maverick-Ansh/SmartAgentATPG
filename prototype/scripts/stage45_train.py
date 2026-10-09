@@ -1,0 +1,417 @@
+"""Stage 4.5: controlled improvements to direct neural test-vector synthesis.
+
+    python scripts/stage45_train.py --head independent --loss care --steps 5000 --seed 0
+
+One script for every Stage 4.5 experiment, so every model is trained and scored
+by the same code. Exactly one thing changes per ablation:
+
+  --steps     training budget (learning curve: 2500 / 5000 / 10000)
+  --loss      full | care      Stage 4's two supervised losses (unchanged)
+              multi-min        min over verified PODEM cubes of the care BCE
+              multi-softmin    soft-min over the same cubes
+  --head      independent      Stage 4's shared per-PI MLP (the baseline)
+              independent-wide the same, widened to the interaction head's size
+              interaction      PI embeddings attend to each other first
+  --surrogate W   add W * -log(soft detection probability) to the loss
+
+The encoder is always the Stage 3.5 configuration (K = 32, shared weights,
+input injection, DRIVE + JUSTIFY), the data and the fault-site split are Stage
+4's (`stage4_train.load_data`, seed 0), the batch sampler is Stage 4's
+(`random.Random(1000 + seed)`), and so is checkpoint selection: the best
+validation detection on the same fixed 300-fault validation sample, ties
+broken by validation loss. With --head independent --loss care --steps 2500
+this is Stage 4's hgat_care run.
+
+The metric is exact detection by `simulate.detects` on held-out examples.
+Losses, cube match and care-bit accuracy are reported as diagnostics only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import inspect
+import json
+import math
+import random
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from src.vector_data import collate, detected_by, random_detect_prob  # noqa: E402
+from src.vector_policy import VectorPolicy, stage35_encoder, vector_loss  # noqa: E402
+from src.dataset import DRIVE, JUSTIFY  # noqa: E402
+from stage4_train import (DATA, eval_sets, failure_report, load_data, per_circuit,  # noqa: E402
+                          permutation_check)
+
+OUT = ROOT / "results" / "stage45"
+BUILD = ROOT / "build" / "stage45"
+RELATIONS = (DRIVE, JUSTIFY)
+# held-out circuits by scale against the largest training circuit (c1355, 993
+# nodes; at most 60 PIs): "similar" is within 1.5x its node count
+SIMILAR = ("c2670", "c3540")
+LARGER = ("c5315", "c7552", "c6288")
+HARD = 0.01                       # p_rand below this: random vectors almost never detect
+
+
+# --------------------------------------------------------------------------
+# model / forward
+# --------------------------------------------------------------------------
+
+
+def make_policy(head, in_dim, seed):
+    torch.manual_seed(seed)
+    if head == "independent":
+        return VectorPolicy(stage35_encoder(in_dim, RELATIONS))
+    from src.pi_interaction import make_policy as mk
+    return mk(head, in_dim, RELATIONS)
+
+
+def takes_pi_graph(model):
+    return "pi_graph" in inspect.signature(model.forward).parameters
+
+
+def fwd(model, b):
+    if takes_pi_graph(model):
+        return model(b["x"], b["node_type"], b["edge_index"], b["is_pi"], pi_graph=b["pi_graph"])
+    return model(b["x"], b["node_type"], b["edge_index"], b["is_pi"])
+
+
+def split_probs(logits, b, n):
+    counts = torch.bincount(b["pi_graph"].cpu(), minlength=n).tolist()
+    return list(torch.split(torch.sigmoid(logits).float().cpu(), counts))
+
+
+@torch.no_grad()
+def predict(model, items, cdev, dev, bs=32):
+    """-> per-example prob tensors (PI order), mean full-vector BCE, mean care BCE."""
+    model.eval()
+    probs, full, care = [], 0.0, 0.0
+    for i in range(0, len(items), bs):
+        chunk = items[i:i + bs]
+        b = collate(chunk, cdev, model.relations, dev)
+        logits = fwd(model, b)
+        full += float(vector_loss(logits, b["target"], b["pi_graph"], len(chunk))) * len(chunk)
+        care += float(vector_loss(logits, b["target"], b["pi_graph"], len(chunk),
+                                  care=b["care"])) * len(chunk)
+        probs += split_probs(logits, b, len(chunk))
+    n = max(1, len(items))
+    return probs, full / n, care / n
+
+
+# --------------------------------------------------------------------------
+# metrics (detection first)
+# --------------------------------------------------------------------------
+
+
+def score_rows(items, probs, circuits, prand=None, multi=None):
+    rows = []
+    for ex, p in zip(items, probs):
+        v = (p >= 0.5).long()
+        det = detected_by(circuits[ex.circuit], ex.fault, v.tolist())
+        care = ex.care
+        cube = bool(((v == ex.target) | ~care).all())
+        if cube and not det:
+            raise AssertionError(f"{ex.key}: matches PODEM's cube but does not detect")
+        wrong = care & (v != ex.target)
+        conf = torch.where(v == 1, p, 1 - p)              # confidence in the emitted bit
+        r = dict(circuit=ex.circuit, det=det, exact=bool(torch.equal(v, ex.target)), cube=cube,
+                 care_acc=1.0 - float(wrong.sum()) / max(1, int(care.sum())),
+                 wrong_conf=conf[wrong].tolist(), n_wrong=int(wrong.sum()))
+        if prand is not None:
+            r["prand"] = prand.get(ex.key)
+        if multi is not None and ex.key in multi:
+            t, c = multi[ex.key]
+            r["any_cube"] = bool((((v.unsqueeze(0) == t) | ~c).all(1)).any())
+        rows.append(r)
+    return rows
+
+
+def summarise(rows):
+    n = len(rows)
+    if not n:
+        return dict(n=0)
+    wc = [x for r in rows for x in r["wrong_conf"]]
+    out = dict(n=n, detection=float(np.mean([r["det"] for r in rows])),
+               exact=float(np.mean([r["exact"] for r in rows])),
+               cube=float(np.mean([r["cube"] for r in rows])),
+               care_acc=float(np.mean([r["care_acc"] for r in rows])),
+               wrong_bits=len(wc),
+               wrong_conf_mean=float(np.mean(wc)) if wc else None,
+               wrong_conf_gt_0p8=float(np.mean(np.array(wc) > 0.8)) if wc else None)
+    hard = [r for r in rows if r.get("prand") is not None and r["prand"] < HARD]
+    if hard:
+        out.update(hard_n=len(hard), hard_detection=float(np.mean([r["det"] for r in hard])),
+                   hard_random=float(np.mean([r["prand"] for r in hard])))
+    if any("prand" in r and r["prand"] is not None for r in rows):
+        out["random"] = float(np.mean([r["prand"] for r in rows if r.get("prand") is not None]))
+    if any("any_cube" in r for r in rows):
+        m = [r for r in rows if "any_cube" in r]
+        out["any_cube"] = float(np.mean([r["any_cube"] for r in m]))
+    return out
+
+
+def prand_table(circuits, sets):
+    """p_rand per evaluated fault (1,024 uniform vectors, seed 0, as Stage 4),
+    cached in build/stage45/prand.pt keyed by fault key."""
+    path = BUILD / "prand.pt"
+    table = torch.load(path, weights_only=False) if path.exists() else {}
+    todo = [e for items in sets.values() for e in items if e.key not in table]
+    for c in sorted({e.circuit for e in todo}):
+        its = [e for e in todo if e.circuit == c]
+        pr = random_detect_prob(circuits[c].graph, [e.fault for e in its], width=1024, seed=0)
+        table.update({e.key: float(x) for e, x in zip(its, pr)})
+    if todo:
+        BUILD.mkdir(parents=True, exist_ok=True)
+        torch.save(table, path)
+    return table
+
+
+# --------------------------------------------------------------------------
+# optional pieces: multi-target supervision, detection surrogate
+# --------------------------------------------------------------------------
+
+
+def load_multi(circuits):
+    out = {}
+    for c in circuits:
+        f = BUILD / "multi" / f"{c}.pt"
+        if f.exists():
+            out.update(torch.load(f, weights_only=False)["targets"])
+    return out
+
+
+class Surrogate:
+    """-log P(detect) from the probabilistic (good, faulty) simulator, per
+    example, grouped by circuit. Used only in the loss; never for scoring."""
+
+    def __init__(self, circuits, dev):
+        from src.soft_sim import SoftCircuit
+        self.sc = {c: SoftCircuit(ct.graph).to(dev) for c, ct in circuits.items()}
+
+    def __call__(self, logits, b, items, eps=1e-6):
+        p = torch.sigmoid(logits)
+        counts = torch.bincount(b["pi_graph"], minlength=len(items)).tolist()
+        parts = list(torch.split(p, counts))
+        s = torch.zeros(len(items), device=logits.device)
+        for c in {e.circuit for e in items}:
+            idx = [i for i, e in enumerate(items) if e.circuit == c]
+            s[idx] = self.sc[c].detect_prob(torch.stack([parts[i] for i in idx]),
+                                            [items[i].fault for i in idx])
+        return -torch.log(s.clamp_min(0) + eps).mean(), s.detach()
+
+
+# --------------------------------------------------------------------------
+
+
+def evaluate(model, sets, cdev, dev, circuits, prand, multi):
+    preds, res = {}, {}
+    for name, items in sets.items():
+        probs, full, care = predict(model, items, cdev, dev)
+        preds[name] = probs
+        rows = score_rows(items, probs, circuits, prand, multi)
+        res[name] = dict(loss_full=full, loss_care=care, **summarise(rows),
+                         per_circuit={c: summarise([r for r in rows if r["circuit"] == c])
+                                      for c in per_circuit(rows)}, _rows=rows)
+    pools = {"held-out (all)": [k for k in sets if k.startswith("test-circuit")],
+             "held-out similar scale": [f"test-circuit:{c}" for c in SIMILAR if f"test-circuit:{c}" in sets],
+             "held-out larger": [f"test-circuit:{c}" for c in LARGER if f"test-circuit:{c}" in sets]}
+    for name, keys in pools.items():
+        rows = [r for k in keys for r in res[k]["_rows"]]
+        res[name] = summarise(rows)
+    for v in res.values():
+        v.pop("_rows", None)
+    return preds, res
+
+
+@torch.no_grad()
+def latency(model, items_by_circuit, cdev, dev, n=32):
+    """ms per fault, one at a time and in one batch of up to 64 (same circuit)."""
+    model.eval()
+    sync = (lambda: torch.cuda.synchronize(dev)) if dev.type == "cuda" else (lambda: None)
+    out = {}
+    for c, items in items_by_circuit.items():
+        fwd(model, collate(items[:1], cdev, model.relations, dev))
+        one = []
+        for ex in items[:n]:
+            sync()
+            t0 = time.perf_counter()
+            (torch.sigmoid(fwd(model, collate([ex], cdev, model.relations, dev))) >= 0.5).cpu()
+            sync()
+            one.append(time.perf_counter() - t0)
+        batch = items[:64]
+        sync()
+        t0 = time.perf_counter()
+        (torch.sigmoid(fwd(model, collate(batch, cdev, model.relations, dev))) >= 0.5).cpu()
+        sync()
+        out[c] = dict(ms_one=1000 * float(np.mean(one)),
+                      ms_batched=1000 * (time.perf_counter() - t0) / len(batch))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--head", default="independent",
+                    choices=("independent", "independent-wide", "interaction"))
+    ap.add_argument("--loss", default="care", choices=("full", "care", "multi-min", "multi-softmin"))
+    ap.add_argument("--tau", type=float, default=0.1)
+    ap.add_argument("--surrogate", type=float, default=0.0)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--steps", type=int, default=2500)
+    ap.add_argument("--batch", type=int, default=64)
+    ap.add_argument("--lr", type=float, default=2e-3)
+    ap.add_argument("--warmup", type=int, default=100)
+    ap.add_argument("--eval-every", type=int, default=250)
+    ap.add_argument("--val-det", type=int, default=300)
+    ap.add_argument("--patience", type=int, default=0,
+                    help="stop after this many evaluations without a better validation "
+                         "detection (0 = run the full budget; best checkpoint is used either way)")
+    ap.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--threads", type=int, default=1)
+    ap.add_argument("--tag", default="")
+    a = ap.parse_args()
+    torch.set_num_threads(a.threads)
+    OUT.mkdir(parents=True, exist_ok=True)
+    from stage4_build import HELDOUT_CIRCUITS
+    heldout = [c for c in HELDOUT_CIRCUITS if (DATA / f"{c}.pt").exists()]
+    circuits, train, val, test, heldout_sets, stats = load_data(heldout)
+    sets = eval_sets(test, heldout_sets)
+    keys = [{e.key for e in s} for s in (train, val, test)]
+    assert not (keys[0] & keys[1] or keys[0] & keys[2] or keys[1] & keys[2]), "split leak"
+    sites = [{e.site for e in s} for s in (train, val, test)]
+    assert not (sites[0] & sites[2] or sites[0] & sites[1] or sites[1] & sites[2]), "site leak"
+    assert not ({e.circuit for e in train} & set(heldout)), "held-out circuit in train"
+    sizes = dict(train=len(train), val=len(val), test_fault=len(test),
+                 **{k: len(v) for k, v in heldout_sets.items()})
+
+    dev = torch.device(a.device)
+    cdev = {c: ct.to(dev) for c, ct in circuits.items()}
+    in_dim = circuits["c17"].x_struct.size(1) + train[0].fault_x.size(1)
+    model = make_policy(a.head, in_dim, a.seed).to(dev)
+    params = list(model.parameters())
+    n_params = sum(p.numel() for p in params)
+    head_params = sum(p.numel() for p in model.head.parameters())
+    opt = torch.optim.Adam(params, lr=a.lr)
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / a.warmup) *
+                                              0.5 * (1 + math.cos(math.pi * min(1.0, s / a.steps))))
+    rng = random.Random(1000 + a.seed)
+    val_det_items = random.Random(0).sample(val, min(a.val_det, len(val)))
+
+    multi = None
+    if a.loss.startswith("multi"):
+        from src.multi_target import collate_multi, multi_target_loss
+        multi = load_multi([c for c in circuits])
+        train_keys = {e.key for e in train}
+        n_multi = sum(1 for k in train_keys if k in multi and multi[k][0].size(0) > 1)
+        print(f"multi-target: {n_multi} / {len(train)} training faults have >= 2 verified cubes",
+              flush=True)
+    sur = Surrogate(cdev, dev) if a.surrogate > 0 else None
+
+    run = (f"{a.head}_{a.loss}{'_sur' + str(a.surrogate) if a.surrogate else ''}"
+           f"_{a.steps}_s{a.seed}{a.tag}")
+    print(f"{run}: {json.dumps(sizes)} | params {n_params} (head {head_params})", flush=True)
+
+    hist, best, best_key, best_step, t0, bad = [], None, None, 0, time.time(), 0
+    acc = dict(loss=[], sup=[], sur=[], s=[])
+    stopped_early = False
+    for step in range(1, a.steps + 1):
+        model.train()
+        batch = [train[rng.randrange(len(train))] for _ in range(a.batch)]
+        if multi is not None:
+            b = collate_multi(batch, cdev, model.relations, multi, dev)
+        else:
+            b = collate(batch, cdev, model.relations, dev)
+        logits = fwd(model, b)
+        if multi is not None:
+            sup = multi_target_loss(logits, b, mode=a.loss.split("-")[1], tau=a.tau)
+        else:
+            sup = vector_loss(logits, b["target"], b["pi_graph"], b["num_graphs"],
+                              care=b["care"] if a.loss == "care" else None)
+        loss = sup
+        if sur is not None:
+            sl, s = sur(logits, b, batch)
+            loss = sup + a.surrogate * sl
+            acc["sur"].append(float(sl))
+            acc["s"].append(float(s.mean()))
+        if not torch.isfinite(loss):
+            raise FloatingPointError(f"non-finite loss at step {step}")
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(params, 1.0)
+        opt.step()
+        sched.step()
+        acc["loss"].append(float(loss))
+        acc["sup"].append(float(sup))
+        if step % a.eval_every == 0 or step == a.steps:
+            _, vfull, vcare = predict(model, val, cdev, dev)
+            vp, _, _ = predict(model, val_det_items, cdev, dev)
+            vs = summarise(score_rows(val_det_items, vp, circuits))
+            h = dict(step=step, train_loss=float(np.mean(acc["loss"])),
+                     train_sup=float(np.mean(acc["sup"])),
+                     val_loss=vfull, val_care_loss=vcare,
+                     val_detection=vs["detection"], val_exact=vs["exact"], val_cube=vs["cube"],
+                     val_care_acc=vs["care_acc"], val_wrong_conf=vs["wrong_conf_mean"],
+                     minutes=round((time.time() - t0) / 60, 2))
+            if acc["sur"]:
+                h.update(train_sur=float(np.mean(acc["sur"])), train_soft_det=float(np.mean(acc["s"])))
+            acc = {k: [] for k in acc}
+            hist.append(h)
+            print(json.dumps(h), flush=True)
+            k = (vs["detection"], -vfull)
+            if best_key is None or k > best_key:
+                best_key, best_step, bad = k, step, 0
+                best = {n: p.detach().clone() for n, p in model.state_dict().items()}
+            else:
+                bad += 1
+                if a.patience and bad >= a.patience:
+                    stopped_early = True
+                    print(f"early stop at {step}: no better validation detection for "
+                          f"{bad} evaluations", flush=True)
+                    break
+    train_minutes = (time.time() - t0) / 60
+    steps_run = step
+    model.load_state_dict(best)
+    ck = BUILD / "ckpt"
+    ck.mkdir(parents=True, exist_ok=True)
+    torch.save(dict(state=best, args=vars(a), best_step=best_step), ck / f"{run}.pt")
+
+    # ---- final evaluation, best-on-validation weights, same protocol for every run ----
+    t1 = time.time()
+    prand = prand_table(circuits, {**sets, "val": val})
+    preds, results = evaluate(model, sets, cdev, dev, circuits, prand, multi)
+    tr_items = random.Random(0).sample(train, min(1000, len(train)))
+    tp, tfull, tcare = predict(model, tr_items, cdev, dev)
+    results["train(sample)"] = dict(loss_full=tfull, loss_care=tcare,
+                                    **summarise(score_rows(tr_items, tp, circuits, prand, multi)))
+    vp, vfull, vcare = predict(model, val, cdev, dev)
+    results["val"] = dict(loss_full=vfull, loss_care=vcare,
+                          **summarise(score_rows(val, vp, circuits, prand, multi)))
+    for name in ["test-fault", "held-out similar scale", "held-out larger", "held-out (all)", "val"]:
+        r = results[name]
+        print(name, json.dumps({k: v for k, v in r.items() if k != "per_circuit"}), flush=True)
+    by_c = {}
+    for e in test + [e for s in heldout_sets.values() for e in s]:
+        by_c.setdefault(e.circuit, []).append(e)
+    perm_items = test + [e for s in heldout_sets.values() for e in s]
+    diag = dict(permutation=permutation_check(model, perm_items, cdev, dev))
+    fails, fail_examples = failure_report(sets, preds, circuits)
+    res = dict(run=run, args=vars(a), sizes=sizes, history=hist, best_step=best_step,
+               steps_run=steps_run, stopped_early=stopped_early,
+               train_minutes=train_minutes, ms_per_step=60000 * train_minutes / steps_run,
+               eval_minutes=(time.time() - t1) / 60, results=results,
+               latency_shared_device=latency(model, by_c, cdev, dev),
+               diagnostics=diag, failures=fails, failure_examples=fail_examples,
+               params=n_params, head_params=head_params, device=str(dev),
+               gpu=torch.cuda.get_device_name(dev) if dev.type == "cuda" else "cpu")
+    (OUT / f"{run}.json").write_text(json.dumps(res, indent=1))
+    print("RUN_DONE", run, flush=True)
+
+
+if __name__ == "__main__":
+    main()

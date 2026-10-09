@@ -127,7 +127,7 @@ def score_rows(items, probs, circuits, prand=None, multi=None):
         if prand is not None:
             r["prand"] = prand.get(ex.key)
         if multi is not None and ex.key in multi:
-            t, c = multi[ex.key]
+            t, c = multi[ex.key].targets, multi[ex.key].cares
             r["any_cube"] = bool((((v.unsqueeze(0) == t) | ~c).all(1)).any())
         rows.append(r)
     return rows
@@ -178,12 +178,22 @@ def prand_table(circuits, sets):
 # --------------------------------------------------------------------------
 
 
-def load_multi(circuits):
+def load_multi(circuits, examples=()):
+    """Verified alternative cubes (scripts/stage45_multi_build.py), keyed by fault
+    key. Row 0 of every entry must be exactly the Stage 4 target of the example
+    with that key in THIS run's data (the cubes may have been built elsewhere)."""
+    from src.multi_target import MultiTargets
     out = {}
     for c in circuits:
         f = BUILD / "multi" / f"{c}.pt"
         if f.exists():
-            out.update(torch.load(f, weights_only=False)["targets"])
+            out.update({k: MultiTargets(t, cr) for k, (t, cr) in
+                        torch.load(f, weights_only=False)["targets"].items()})
+    for ex in examples:
+        m = out.get(ex.key)
+        if m is not None and not (torch.equal(m.targets[0], ex.target) and
+                                  torch.equal(m.cares[0], ex.care)):
+            raise AssertionError(f"{ex.key}: multi-target row 0 is not the Stage 4 target")
     return out
 
 
@@ -306,9 +316,9 @@ def main():
     multi = None
     if a.loss.startswith("multi"):
         from src.multi_target import collate_multi, multi_target_loss
-        multi = load_multi([c for c in circuits])
+        multi = load_multi(list(circuits), train + val + test)
         train_keys = {e.key for e in train}
-        n_multi = sum(1 for k in train_keys if k in multi and multi[k][0].size(0) > 1)
+        n_multi = sum(1 for k in train_keys if k in multi and multi[k].num > 1)
         print(f"multi-target: {n_multi} / {len(train)} training faults have >= 2 verified cubes",
               flush=True)
     sur = Surrogate(cdev, dev) if a.surrogate > 0 else None

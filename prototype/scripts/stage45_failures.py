@@ -104,7 +104,7 @@ def classify(ct, ex, vector, alt=None):
                care_bits=sum(care), pis=len(care), single_flips_that_detect=sum(flips),
                care_flips_that_detect=len(care_fix), free_flips_that_detect=len(free_fix))
     if alt is not None:
-        t, c = alt
+        t, c = alt.targets, alt.cares
         v = torch.tensor(vector)
         row["nearest_verified_cube_wrong_bits"] = int(((v.unsqueeze(0) != t) & c).sum(1).min())
         row["verified_cubes"] = int(t.size(0))
@@ -129,7 +129,7 @@ def main():
     model = make_policy(args["head"], in_dim, args["seed"]).to(dev)
     model.load_state_dict(ck["state"])
     model.eval()
-    multi = load_multi(list(circuits))
+    multi = load_multi(list(circuits), train + val + test)
     sur = None
     try:
         from stage45_train import Surrogate

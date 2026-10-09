@@ -80,7 +80,11 @@ def load_groups():
 
 
 def hard_mask():
-    """Positions of the test-fault set with p_rand < 1%, in set order."""
+    """Positions of the test-fault set with p_rand < 1%, in set order, or None
+    when the p_rand cache or the dataset is not on this machine (the hard
+    subset is then skipped; its per-run means are still in tables.md)."""
+    if not (ROOT / "build" / "stage45" / "prand.pt").exists():
+        return None
     from stage4_build import HELDOUT_CIRCUITS
     from stage4_train import DATA, load_data
     heldout = [c for c in HELDOUT_CIRCUITS if (DATA / f"{c}.pt").exists()]
@@ -117,6 +121,8 @@ def main():
                "|---|---|---|---|---|---|"]
         row = dict(name=name, new=new, base=base, what=what, seeds=seeds, sets={})
         for which in ("test-fault", "hard", "held-out similar", "held-out larger"):
+            if which == "hard" and hard is None:
+                continue
             per = []
             for s in seeds:
                 x, y = bits(groups[new][s], which, hard), bits(groups[base][s], which, hard)

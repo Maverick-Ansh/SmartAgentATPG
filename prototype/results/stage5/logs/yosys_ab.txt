@@ -1,0 +1,42 @@
++ cd /root
++ curl -sL --max-time 900 -o /tmp/oss68.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-08-22/oss-cad-suite-linux-x64-20260822.tgz
++ mkdir -p /root/oss68
++ tar -xzf /tmp/oss68.tgz -C /root/oss68
++ rm /tmp/oss68.tgz
++ /root/oss68/oss-cad-suite/bin/yosys -V
+Yosys 0.68+120 (git sha1 a34d3baae-dirty, Release, Clang /usr/bin/clang++ 21.1.8)
++ cd /kaggle/working/SmartAgentATPG/prototype
++ echo '=== Yosys 0.69 (box default) ==='
+=== Yosys 0.69 (box default) ===
++ PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ /root/oss-cad-suite/bin/yosys -V
+Yosys 0.69+274 (git sha1 7513f8df8, Release, Clang /usr/bin/clang++ 21.1.8)
++ PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ YOSYS=/root/oss-cad-suite/bin/yosys
++ timeout 900 python -m pytest -q -p no:cacheprovider tests/test_probes.py::test_depth_matches_the_iscas85_sweep
++ tail -15
+        ("c880", "techmap", 41),
+    ])
+    def test_depth_matches_the_iscas85_sweep(iscas, circuit, flow, depth):
+        """Same number results/iscas85_sweep.md reports, by a different route."""
+        fwd, rev = levels(iscas(circuit, flow))
+>       assert fwd.max() == rev.max() == depth
+E       assert np.int64(28) == 27
+E        +  where np.int64(28) = <built-in method max of numpy.ndarray object at 0x7f86cf678b10>()
+E        +    where <built-in method max of numpy.ndarray object at 0x7f86cf678b10> = array([26, 25, 19, 26, 11, 25, 21, 28, 11, 27, 20, 28, 12, 27, 19, 28, 13,\n       27, 20, 28, 13, 27, 21, 27, 14, 26, ...12, 14, 13, 12, 14, 13, 12, 12, 11, 10, 13, 14,\n       13, 12, 14, 13, 12, 14, 13, 12,  9,  0,  0,  0,  0,  0,  0,  0]).max
+
+tests/test_probes.py:76: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-nand-41]
+FAILED tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-gates-27]
+2 failed, 2 passed in 1.38s
++ echo '=== Yosys 0.68 (laptop build) ==='
+=== Yosys 0.68 (laptop build) ===
++ PATH=/root/oss68/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ YOSYS=/root/oss68/oss-cad-suite/bin/yosys
++ timeout 900 python -m pytest -q -p no:cacheprovider tests/test_probes.py::test_depth_matches_the_iscas85_sweep
++ tail -15
+....                                                                     [100%]
+4 passed in 0.93s
++ echo AB_DONE
+AB_DONE

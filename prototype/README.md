@@ -146,7 +146,8 @@ python scripts/stage5_compare.py --ppo ppo_kl0.1 --extra slctl ppo_noanchor ppo_
 
 # Stage 6, generalization (Stage6.md section 13 has every command)
 python scripts/stage6_build.py --jobs 2 --faults 400 --limit 200     # generated circuits + PODEM targets
-python scripts/stage6_train.py --encoder topo --data syn -- --head independent --loss care --surrogate 0.1     --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --seed 0  # CA, the new baseline
+python scripts/stage6_train.py --encoder topo --data syn -- --head independent --loss care --surrogate 0.1 \
+    --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --seed 0  # CA, the new baseline
 python scripts/stage6_compare.py
 ```
 

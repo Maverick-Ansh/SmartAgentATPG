@@ -1,6 +1,6 @@
 """Stage 5 near-miss analysis: does PPO convert F's near misses, or just move them?
 
-    python scripts/stage5_failures.py --seed 0 --ppo ppo_critic_400
+    python scripts/stage5_failures.py --seed 0 --ppo ppo_kl0.1         --ckpt results/stage5/ckpt/ppo_critic_400_s0_kl0.1_bestdet.pt
 
 For model F (seed s) and the PPO model selected on validation (seed s, the
 deterministic `bestdet` checkpoint), the deterministic vector of every
@@ -97,7 +97,10 @@ def counts_of(name, set_name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--ppo", required=True, help="PPO run group, e.g. ppo_critic_400")
+    ap.add_argument("--ppo", required=True,
+                    help="PPO group label: eval_<ppo>_s<seed>_bestsample.json holds its sampled counts")
+    ap.add_argument("--ckpt", default=None,
+                    help="the selected deterministic PPO checkpoint (default results/stage5/ckpt/<ppo>_s<seed>_bestdet.pt)")
     ap.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--sets", nargs="+", default=["test-fault", "held-out"])
     ap.add_argument("--pairs-on", nargs="*", default=["test-fault"],
@@ -119,8 +122,9 @@ def main():
 
     run = f"{a.ppo}_s{a.seed}"
     models = {"F": load_model(F_DIR / f"{F_RUN}_s{a.seed}.pt"),
-              "PPO": load_model(OUT / "ckpt" / f"{run}_bestdet.pt")}
-    out = dict(seed=a.seed, ppo=run, sets={}, rows=[])
+              "PPO": load_model(ROOT / a.ckpt if a.ckpt else OUT / "ckpt" / f"{run}_bestdet.pt")}
+    out_ckpt = a.ckpt or str(OUT / "ckpt" / f"{run}_bestdet.pt")
+    out = dict(seed=a.seed, ppo=run, ppo_ckpt=out_ckpt, sets={}, rows=[])
     for group in a.sets:
         names = ["test-fault"] if group == "test-fault" else [k for k in sets if k.startswith("test-circuit")]
         rows = []

@@ -518,3 +518,35 @@ def test_model_f_reproduces_its_stage45_detection_bits():
     assert len(mine) == len(stored) == 984
     assert sum(x != y for x, y in zip(mine, stored)) <= 3
     assert s5.md5(F_CKPT) == before
+
+
+# ------------------------------------------------------------ near-miss distance
+
+
+def test_flip_distance_equals_brute_force(c17):
+    """stage5_failures.flip_distance: the fewest PI flips that make a failing
+    vector detect (1, 2, or 3 meaning >= 3), against exhaustive search."""
+    import itertools
+    import stage5_failures as sf
+    g, ct, exs = c17
+    rng = random.Random(0)
+    seen = 0
+    for ex in exs:
+        for _ in range(4):
+            v = [rng.randint(0, 1) for _ in range(5)]
+            if detected_by(ct, ex.fault, v):
+                continue
+            best = 3
+            for k in (1, 2):
+                for flips in itertools.combinations(range(5), k):
+                    w = list(v)
+                    for i in flips:
+                        w[i] ^= 1
+                    if detected_by(ct, ex.fault, w):
+                        best = min(best, k)
+                if best <= k:
+                    break
+            assert sf.flip_distance(g, ex.fault, v) == best
+            assert sf.flip_distance(g, ex.fault, v, pairs=False) == (1 if best == 1 else "2+")
+            seen += 1
+    assert seen > 30

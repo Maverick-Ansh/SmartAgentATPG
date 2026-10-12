@@ -280,6 +280,9 @@ def main():
     ap.add_argument("--freeze-encoder", action="store_true", help="diagnostic: train the head only")
     ap.add_argument("--eval-every", type=int, default=25)
     ap.add_argument("--eval-samples", type=int, default=16)
+    ap.add_argument("--train-eval", type=int, default=300,
+                    help="also score a fixed sample of TRAINING faults at each evaluation "
+                         "(diagnostic: fitting the training faults vs generalising)")
     ap.add_argument("--final-samples", type=int, default=32)
     ap.add_argument("--stop-on-collapse", action="store_true")
     ap.add_argument("--pilot", action="store_true", help="30 iterations, eval every 10")
@@ -339,8 +342,16 @@ def main():
 
     # ---- iteration 0 = model F itself, through the same validation path ----
     t0 = time.time()
+    tr_items = random.Random(0).sample(train, min(a.train_eval, len(train))) if a.train_eval else []
+
+    def train_cols(row):
+        if tr_items:
+            st = stochastic_eval(model, None, tr_items, cdev, dev, reward, a.eval_samples)
+            row.update(train_det=st["det"], train_sample_det=st["sample_det"])
+        return row
+
     s0 = stochastic_eval(model, ref, val, cdev, dev, reward, a.eval_samples, prand=prand)
-    hist, iters_log = [val_row(0, s0)], []
+    hist, iters_log = [train_cols(val_row(0, s0))], []
     start = dict(det=s0["det"])
     print("VAL", json.dumps(hist[-1]), flush=True)
     save_ckpt(ckdir / "iter_0000.pt", model, a, 0, init_path, init_md5)
@@ -358,7 +369,7 @@ def main():
             te = time.time()
             s = stochastic_eval(model, ref, val, cdev, dev, reward, a.eval_samples, prand=prand)
             t_eval += time.time() - te
-            row = val_row(it, s)
+            row = train_cols(val_row(it, s))
             row["minutes"] = round((time.time() - t_train) / 60, 2)
             hist.append(row)
             print("VAL", json.dumps(row), flush=True)

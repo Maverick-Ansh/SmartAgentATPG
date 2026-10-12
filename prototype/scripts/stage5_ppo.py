@@ -381,7 +381,7 @@ def main():
         dst = OUT / "ckpt" / f"{run}_{name}.pt"
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(src.read_bytes())
-        sel[name] = dict(iter=h["iter"], path=str(dst.relative_to(ROOT)), **h)
+        sel[name] = dict(h, path=str(dst.relative_to(ROOT)))
     print("SELECT", json.dumps({k: v["iter"] for k, v in sel.items()}), flush=True)
     assert md5(init_path) == init_md5, "model-F checkpoint changed during the run"
 

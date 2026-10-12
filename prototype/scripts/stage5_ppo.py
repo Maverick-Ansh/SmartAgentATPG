@@ -244,6 +244,8 @@ def ppo_iteration(model, ref, opt, pol_params, train, cdev, dev, reward, a, rng,
         h_pi = per_pi_entropy(z)
     log = dict(iter=it, reward=float(r.mean()), det_reward=float(np.mean(r_det)),
                any_pos=float((r.sum(0) > 0).float().mean()),
+               all_pos=float((r.sum(0) == K).float().mean()),
+               mixed=float(((r.sum(0) > 0) & (r.sum(0) < K)).float().mean()),
                entropy_per_pi=float(h_pi.mean()), logp=float(logp_old.mean()),
                logp_per_pi=float(logp_old.sum() / (K * n_pi)),
                value_mean=float(v_old.mean()), value_err=float((v_old - rbar).abs().mean()),

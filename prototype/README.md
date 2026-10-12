@@ -11,6 +11,7 @@ in `../paper/survey_full.tex`. Built so far:
 | Stage 4 | first policy (supervised) | given (circuit, fault), can the Stage 3.5 embeddings directly emit a detecting PI vector? PODEM is the teacher, fault simulation the judge | `VectorPolicy(data) -> logits [num PIs]` |
 | Stage 4.5 | better supervised policy | which cheap supervised change raises exact detection? (budget, multi-target, PI interaction, detection surrogate: model F) | `results/stage45/ckpt/` |
 | Stage 5 | exact-reward fine-tuning | does a one-step PPO bandit on the exact simulator's verdict improve on model F? | `PPOPolicy`, `results/stage5/ckpt/` |
+| Stage 6 | generalization | is transfer to unseen circuits limited by the data, the encoder or the PI head? (generated circuits, topological-order encoder; new baseline CA) | `TopoHGATEncoder`, `results/stage6/ckpt/` |
 
 **This README documents Stages 1–2. The encoder has its own write-up in
 [`HGAT.md`](HGAT.md)**: equations, design decisions, tests, the mutation check,
@@ -18,7 +19,8 @@ the ISCAS-85 sweep, the probe experiment, and (§7) the Stage 3.5 study of
 reach, oversmoothing and the no-cone ablation.
 
 **Stage 4.5 is in [`Stage4_5.md`](Stage4_5.md); Stage 5 (exact-reward PPO from model F)
-is in [`Stage5.md`](Stage5.md).** Still no adversary, no multi-step environment, no
+is in [`Stage5.md`](Stage5.md); Stage 6 (generalization to unseen circuits) is in
+[`Stage6.md`](Stage6.md).** Still no adversary, no multi-step environment, no
 search or classical fallback at inference.
 
 **Stage 4 (direct test-vector synthesis) is written up in [`Stage4.md`](Stage4.md).**
@@ -141,6 +143,11 @@ python scripts/stage4_report.py                         # -> results/stage4/summ
 python scripts/stage5_ppo.py --seed 0 --iters 400 --lr 3e-5 --kl-ref 0.1 --no-final --tag _kl0.1
 python scripts/stage5_eval.py --name ppo_kl0.1_s0_bestdet --ckpt results/stage5/ckpt/ppo_critic_400_s0_kl0.1_bestdet.pt
 python scripts/stage5_compare.py --ppo ppo_kl0.1 --extra slctl ppo_noanchor ppo_frozen_kl0.1
+
+# Stage 6, generalization (Stage6.md section 13 has every command)
+python scripts/stage6_build.py --jobs 2 --faults 400 --limit 200     # generated circuits + PODEM targets
+python scripts/stage6_train.py --encoder topo --data syn -- --head independent --loss care --surrogate 0.1     --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --seed 0  # CA, the new baseline
+python scripts/stage6_compare.py
 ```
 
 `--fault` takes `NODE:SA0` / `NODE:SA1` for a stem fault and `SRC->DST:SA1` for
@@ -437,6 +444,8 @@ constant, and an output wired straight from an input. c17 has none of these.
 | `scripts/stage4_build.py`, `stage4_train.py`, `stage4_report.py` | **Stage 4**: dataset, training + evaluation + ablations, tables |
 | `src/ppo_atpg.py` | **Stage 5**: whole-vector Bernoulli policy, exact reward (bit-parallel simulator), detached critic, PPO-clip, collapse rule, validation-only selection |
 | `scripts/stage5_ppo.py`, `stage5_eval.py`, `stage5_compare.py`, `stage5_failures.py`, `stage5_sl_control.py`, `stage5_latency.py`, `stage5_report.py` | **Stage 5**: trainer, one evaluation protocol for every system, paired statistics, exact near-miss analysis, compute-matched supervised control, cost, tables |
+| `src/topo_encoder.py`, `src/synth_circuits.py`, `src/circuit_stats.py` | **Stage 6**: forward/backward topological-sweep encoder, the 8 generated circuit families, depth / cone / fault features |
+| `scripts/stage6_build.py`, `stage6_train.py`, `stage6_audit.py`, `stage6_failures.py`, `stage6_failure_tables.py`, `stage6_ksweep.py`, `stage6_latency.py`, `stage6_compare.py` | **Stage 6**: generated-circuit data, trainer (encoder / data swap on Stage 4.5's loop), split + leakage audit, exact failure classes, K diagnostic, latency, paired tables |
 | `results/` | sweep, mutation and probe outputs (`*.md` are the tables) |
 | `build/` | generated JSON, `.ys` scripts and logs |
 

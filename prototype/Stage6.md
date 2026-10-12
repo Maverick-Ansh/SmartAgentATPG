@@ -29,18 +29,21 @@ is within 0.1 point of it everywhere (section 8).
    found. Adding 26 generated circuits (7,818 extra examples from 8 fixed families) at
    the same 5,000 steps: held-out **27.2 -> 34.2% (+7.0, CI +5.8 to +8.2, p = 2e-32)**,
    every held-out circuit up (c5315 +15.3). The size-matched control (Am: the same
-   number of training examples as F, half ISCAS and half generated) does at least as
-   well, **37.1% (+9.9, CI +8.1 to +11.8)** ⟨AM3⟩. So the gain is structural
-   diversity, not more examples. The price at a fixed budget: unseen faults of the
-   familiar circuits drop **60.9 -> 52.0% (-8.9)**, because each ISCAS example is now
-   seen about half as often (section 3).
+   number of training examples as F, half ISCAS and half generated) does just as well,
+   **34.2% (+7.1, CI +5.8 to +8.3)**. So the gain comes from structural diversity, not
+   from more examples. With F's HGAT encoder the price at a fixed budget is that unseen
+   faults of the familiar circuits drop **60.9 -> 52.0% (-8.9)**, because each ISCAS
+   example is seen about half as often. With the topological encoder (CA, answer 4)
+   that price disappears (section 3).
 2. **What fraction of failures never activates the fault?** For F, **55% of held-out
    failures** (40% of all held-out faults). By circuit: 46% (c2670) to 59% (c7552) and
    **73% on c6288**. The other 45% activate the fault but the effect dies early: on
    average it covers 18% of the way from the site to an output, and 3% on c6288. 42% of
    held-out failures are one PI flip from detecting. Better data or a better encoder
-   lowers the never-activated share only a little, to 50-51% of failures (34-35% of all
-   faults). No failure has a wrongly set care PI beyond 32 hops of the site (section 4).
+   alone lowers never-activated faults from 40% of all held-out faults to 34-35%. The
+   two together (CA) bring it to **27%** (43% of CA's failures), and 58% of CA's
+   remaining failures are one PI flip away. No failure has a wrongly set care PI beyond
+   32 hops of the site (section 4).
 3. **Does the topological-order encoder improve unseen-circuit detection?** Modestly,
    and with a large seed spread. Held-out **27.2 -> 30.3% (+3.1, CI +2.0 to +4.3, p =
    4e-8)**, mostly on the larger circuits (+4.1); the similar-size pair is +1.6, n.s.
@@ -52,23 +55,41 @@ is within 0.1 point of it everywhere (section 8).
 4. **Is the main bottleneck the encoder, the PI head or the training distribution?**
    The **training distribution** first (+7 to +10 points on held-out), the **encoder**
    second (+3), the **PI head not at all** (the interaction head: -0.6, n.s.; it hurts
-   the similar-size circuits, -3.1). They are not exclusive: ⟨CA⟩
-5. **Which architecture should be the new baseline?** ⟨BASELINE⟩
+   the similar-size circuits, -3.1). The first two are not alternatives: **the
+   topological encoder trained on the generated data (CA) reaches 37.9 ± 1.9%
+   held-out, +10.8 (CI +9.3 to +12.3, p = 1e-60)**. That is more than either change
+   alone (+3.1, +7.0), and every held-out circuit improves (c2670 +5.9, c3540 +6.2,
+   c5315 +23.8, c7552 +9.8, c6288 +7.9). It also keeps the familiar circuits (62.8%,
+   +1.9) that the data alone loses with the HGAT encoder. The encoder seems to matter
+   most once the training circuits are varied enough for a depth-free receptive field
+   to learn something general (section 8).
+5. **Which architecture should be the new baseline?** **CA**: the topological
+   encoder with F's independent PI head, trained on the six ISCAS circuits plus the 26
+   generated ones, with F's loss and budget. It is the best on every held-out circuit
+   and on held-out hard faults (0.9 -> 7.0%), and above F on the familiar circuits
+   (62.8 vs 60.9; only C without the extra data is higher there, at 68.8). It costs
+   1.6x the parameters (22.7k), about 2x the training time per step, and inference
+   latency that grows with depth: on an idle T4, one fault at a time on c6288 takes
+   402 ms against F's 48 ms, and 20 vs 8 ms per fault batched. On the other held-out
+   circuits it is within 2x of F. The K = 64 recurrent encoder and the interaction head
+   are not worth their cost. Checkpoints: `results/stage6/ckpt/
+   independent_care_sur0.1_1c_5000_s{0,1,2}_enc-topo_data-syn.pt`.
 6. **Is there enough evidence to start the adversarial agent?** **No.** The best
-   held-out number is ⟨BEST⟩, against 20% for one random vector and 100% for PODEM, and
+   held-out number is 37.9% (CA), against 20% for one random vector and 100% for PODEM, and
    faults that random vectors almost never detect (p_rand < 1%) are still at 1 to 7% on
    held-out circuits for every model. An adversary that picks hard faults would be
    training against a policy that does not yet transfer. The clearest lever this stage
    found is *which circuits* the model trains on, so a generator of training circuits
    (or of circuit-fault pairs) is the more promising use of an adversary. That is a
    design question for the next stage, not a result of this one.
-7. **What remains unsolved on the largest circuits?** c7552 stays at 17 to 24% (random
-   16.5%). c6288 (the 16x16 multiplier, depth 240) stays at 39 to 47% (random 37.5%):
-   73% of its failures never activate the fault, and those that do die after 2 to 3% of
-   the path to an output. Hard faults on held-out circuits remain essentially
-   undetected (0.9% for F, at most 6.5% for any model). The encoder change helps the
-   deepest cones most (+5.8 points in the deepest quartile), but no model is close to
-   PODEM on these circuits (section 9).
+7. **What remains unsolved on the largest circuits?** c7552 stays at 17 to 27% (random
+   16.5%; CA 26.6). c6288 (the 16x16 multiplier, depth 240) stays at 39 to 49% (random
+   37.5%; CA 49.4): 69 to 73% of its failures never activate the fault, and those that
+   do die after 2 to 3% of the path to an output. Hard faults on held-out circuits
+   remain essentially undetected (0.9% for F, 7.0% for CA). c6288 is now a near-miss
+   problem: 92% of CA's c6288 failures are one PI flip from detecting (48% for F). The
+   activation condition is almost right, but not exactly, and one deterministic vector
+   gets no second try. No model is close to PODEM on these circuits (section 9).
 
 ## 1. Baselines, frozen and reproduced
 
@@ -178,32 +199,36 @@ as in Stage 4.
 * **A** `syn`: F's 7,838 ISCAS examples + all 7,818 generated (15,656), 3 seeds.
 * **Am** `matched`: 7,838 examples, half ISCAS (3,919 sampled) and half generated
   (3,919). This is the same example count and the same steps as F, so any change is
-  diversity alone. ⟨AM3SEEDS⟩
-* ⟨A10K⟩
+  diversity alone. 3 seeds.
+* **CA** `syn` with the topological encoder (section 8), 3 seeds.
+* A at 10,000 steps (how much of A's familiar-circuit loss is budget) was queued and
+  then dropped for time (section 12).
 
-| set (exact detection %) | random | F | A | Am | A - F (paired) |
-|---|---|---|---|---|---|
-| unseen faults, training circuits | 18.9 | 60.9 ± 2.3 | 52.0 ± 1.8 | 52.2 | -8.9 [-11.0, -6.8] |
-| c2670 | 18.9 | 34.2 ± 2.0 | 38.1 ± 3.7 | 47.6 | +3.9 [+1.3, +6.5] |
-| c3540 | 14.3 | 21.3 ± 4.2 | 25.7 ± 1.5 | 27.1 | +4.4 [+1.7, +7.1] |
-| c5315 | 14.2 | 21.8 ± 4.0 | 37.1 ± 1.6 | 47.4 | +15.3 [+12.6, +18.2] |
-| c7552 | 16.5 | 16.8 ± 1.0 | 22.7 ± 2.3 | 24.0 | +5.9 [+3.3, +8.5] |
-| c6288 | 37.5 | 41.5 ± 4.2 | 46.8 ± 6.4 | 39.3 | +5.3 [+2.9, +7.7] |
-| **held-out (all faults)** | 20.3 | **27.2 ± 1.7** | **34.2 ± 2.1** | **37.1** | **+7.0 [+5.8, +8.2]**, p = 2e-32 |
-| held-out hard (p_rand < 1%) | 0.3 | 0.9 ± 1.6 | 2.4 ± 1.4 | 6.5 | +1.5 [+0.3, +2.7] |
-| generated validation circuits (macro) | 27.6 | 41.4 | 77.4 | 75.8 | |
+| set (exact detection %) | random | F | A | Am | A - F (paired) | Am - F (paired) |
+|---|---|---|---|---|---|---|
+| unseen faults, training circuits | 18.9 | 60.9 ± 2.3 | 52.0 ± 1.8 | 52.9 ± 0.6 | -8.9 [-11.0, -6.8] | -8.0 [-10.1, -6.0] |
+| c2670 | 18.9 | 34.2 ± 2.0 | 38.1 ± 3.7 | 40.7 ± 10.5 | +3.9 [+1.3, +6.5] | +6.5 [+3.7, +9.2] |
+| c3540 | 14.3 | 21.3 ± 4.2 | 25.7 ± 1.5 | 24.0 ± 3.4 | +4.4 [+1.7, +7.1] | +2.7 [+0.1, +5.3] |
+| c5315 | 14.2 | 21.8 ± 4.0 | 37.1 ± 1.6 | 39.4 ± 7.1 | +15.3 [+12.6, +18.2] | +17.6 [+14.6, +20.7] |
+| c7552 | 16.5 | 16.8 ± 1.0 | 22.7 ± 2.3 | 24.0 ± 1.0 | +5.9 [+3.3, +8.5] | +7.2 [+4.6, +9.8] |
+| c6288 | 37.5 | 41.5 ± 4.2 | 46.8 ± 6.4 | 42.7 ± 3.0 | +5.3 [+2.9, +7.7] | +1.2 [-1.2, +3.6] |
+| **held-out (all faults)** | 20.3 | **27.2 ± 1.7** | **34.2 ± 2.1** | **34.2 ± 3.6** | **+7.0 [+5.8, +8.2]**, p = 2e-32 | **+7.1 [+5.8, +8.3]**, p = 1e-33 |
+| held-out hard (p_rand < 1%) | 0.3 | 0.9 ± 1.6 | 2.4 ± 1.4 | 3.2 ± 2.8 | +1.5 [+0.3, +2.7] | +2.3 [+0.9, +3.9] |
+| generated validation circuits (macro) | 27.6 | 41.4 | 77.4 | 77.7 | | |
 
 A's seeds are 36.5, 33.6 and 32.4 on held-out, against F's 28.2, 28.1 and 25.2: every
-seed pair improves. Am (one seed) beats A on four of five held-out circuits, all but
-c6288, where it is 39.3 against A's 46.8. So the extra 3,919 ISCAS examples in A are
-not what transfers; the generated structure is. The generated validation circuits
-(never trained on, but in-family) show the same thing more strongly: 41% -> 77%.
+seed pair improves. Am (37.1, 30.2, 35.4) reaches the same mean with half of A's
+examples and half of F's ISCAS examples. So the extra examples are not what transfers;
+the generated structure is. The generated validation circuits (never trained on, but
+in-family) show the same thing more strongly: 41% -> 77%.
 
 The familiar-circuit drop is a budget effect at fixed steps. A and Am both see each
 ISCAS training fault about half as often as F does, and their validation detection
 (the selection signal, on ISCAS faults) peaks lower (0.49 to 0.56 against F's
 0.6+). The drop is not only from losing memorised twins: on the no-twin subset A is
-also 10 points down (53.1 vs 63.1). ⟨A10KRESULT⟩
+also 10 points down (53.1 vs 63.1). How much a larger budget would recover was not
+measured. But the loss is not inherent to the data: CA, the topological encoder on
+exactly A's training set, is at 62.8% on the familiar circuits (section 8).
 
 ## 4. Experiment B — why vectors fail (`scripts/stage6_failures.py`, `results/stage6/failure_tables.md`)
 
@@ -231,7 +256,9 @@ site.
 | B (interaction head) | 5,414 | 54% | 46% | 37% | 0.21 |
 | C (topological) | 5,140 | 50% | 50% | 48% | 0.24 |
 | A (generated data) | 4,857 | 51% | 49% | 46% | 0.21 |
-| Am (1 seed) | 1,546 | 51% | 49% | 54% | 0.23 |
+| Am (size-matched) | 4,851 | 51% | 49% | 45% | 0.23 |
+| K64 (1 seed) | 1,741 | 53% | 47% | 34% | 0.19 |
+| **CA (topological + generated)** | **4,578** | **43%** | 57% | **58%** | 0.29 |
 
 Per circuit for F: not activated 46% (c2670), 48% (c3540), 51% (c5315), 59% (c7552),
 **73% (c6288)**. On the *familiar* circuits it is 40%, with 77% one flip away.
@@ -267,7 +294,9 @@ The four questions:
   up to 115 readers per stem) is the worst circuit for every model.
 * *Does diversity reduce activation failures?* Yes, in absolute terms: never-activated
   faults go from 40% of held-out faults (F) to 34% (A). As a share of the remaining
-  failures it barely moves (55% -> 51%).
+  failures it barely moves (55% -> 51%). With the topological encoder on the same
+  data (CA) it falls to 27% of all held-out faults (43% of failures). On c7552 it goes
+  from 59% to 40% of failures.
 * *Representation or PI assignment?* Both, roughly half each. Half the failures never
   activate the fault, a representation-level miss of the justification problem; 42 to
   54% are one PI flip from success, an assignment-level miss. The flip share is higher
@@ -327,7 +356,12 @@ Seed by seed, C beats F on the familiar circuits every time (67.4, 70.6, 68.5 vs
 The spread comes mostly from c5315 (15.7 / 36.1 / 19.1). The held-out gain grows with
 cone depth (by quartile: +1.1, +1.9, +3.7, +5.8 points), which is what a depth-free
 receptive field should do. Parameters 22,673 vs 14,449; training 835 to 958 ms/step vs
-543 to 648 on the same shared T4s (1.5x). Inference latency: ⟨LAT⟩.
+543 to 648 on the same shared T4s (1.5x). Inference latency on an idle T4
+(`results/stage6/latency.json`, Stage 4.5's timer): one fault at a time, F takes 48 to
+50 ms on every circuit (it is launch-bound: 32 fixed steps). The topological encoder
+takes 49 to 109 ms, and **397 ms on c6288** (2 sweeps x 240 levels). Batched (64 faults
+of one circuit), per fault: 1.7 to 6.1 ms against F's 2.6 to 6.7 ms on c2670 to c7552,
+but 20.4 against 8.3 ms on c6288. Latency scales with depth, not with K.
 
 ## 6. Experiment D — encoder vs PI head
 
@@ -367,7 +401,11 @@ either way costs 15 to 20 points. On the held-out circuits the curve is **flat a
 to the training circuits' propagation dynamics and does not carry over.
 
 **Larger K, trained** (`--encoder hgat64`: the same shared block run 64 steps, F's
-loss and budget, one seed): ⟨K64⟩
+loss and budget, one seed): held-out 29.2% (F seed 0: 28.2; paired vs F's three seeds
++2.0, CI +0.7 to +3.4, McNemar p = 0.34), familiar circuits 61.1% (+0.2), hard
+familiar-circuit faults 37.4% (-14.5). It costs 1.8x the step time (970 ms) and twice
+F's latency (97 ms per fault). **Doubling the recurrent reach buys nothing reliable.**
+What the topological encoder adds is not just more hops.
 
 **Topological encoder:** information from any node reaches any PI in one round,
 whatever the depth. Compute scales as O(N + E) and latency as O(depth) sequential
@@ -376,54 +414,161 @@ steps, so there is no K to tune and no train/inference mismatch to have.
 **Where the gains are**, held-out paired difference vs F by quartile of each feature
 (points; `results/stage6/tables.md`):
 
-| feature (quartiles, low -> high) | C (topological) | A (generated data) | Am (1 seed) |
-|---|---|---|---|
-| fault-cone depth | +1.1, +1.9, +3.7, **+5.8** | +7.2, +7.9, +7.3, +5.6 | +12.8, +13.7, +11.5, +2.1 |
-| site level | +7.2, +2.9, +0.7, +2.2 | +9.6, +10.0, +4.6, +4.4 | +17.2, +14.7, +8.7, +0.3 |
-| farthest care PI (hops) | **+12.4**, +2.7, +0.8, +0.8 | +13.8, +6.5, +7.4, +3.3 | +19.5, +10.0, +7.7, +6.9 |
-| circuit nodes (c2670 / c3540 / c5315 / c7552 + c6288) | +0.3, +3.0, +1.8, +5.3 | +3.9, +4.4, +15.3, +5.6 | +13.3, +5.8, +25.6, +2.5 |
+| feature (quartiles, low -> high) | C (topological) | A (generated data) | CA (both) | K64 (1 seed) |
+|---|---|---|---|---|
+| fault-cone depth | +1.1, +1.9, +3.7, **+5.8** | +7.2, +7.9, +7.3, +5.6 | +15.2, +9.2, +11.6, +7.6 | +3.2, -0.1, +3.7, +1.5 |
+| site level | +7.2, +2.9, +0.7, +2.2 | +9.6, +10.0, +4.6, +4.4 | +16.0, +12.9, +9.1, +5.8 | +3.8, +0.8, +1.3, +2.2 |
+| farthest care PI (hops) | **+12.4**, +2.7, +0.8, +0.8 | +13.8, +6.5, +7.4, +3.3 | +20.4, +14.0, +10.1, +3.4 | +6.1, +2.2, +0.7, +0.9 |
+| circuit nodes (c2670 / c3540 / c5315 / c7552 + c6288) | +0.3, +3.0, +1.8, +5.3 | +3.9, +4.4, +15.3, +5.6 | +5.9, +6.2, +23.8, +8.8 | +1.7, +6.2, -2.3, +2.4 |
 
 The two levers act differently. The encoder's gain rises with cone depth and with
 circuit size, as expected from a depth-free receptive field. The data's gain is broad
 and largest where the needed PIs are close to the site, and its deepest-cone gain is
-the smallest. None of the gains is large on faults whose care PIs are 9 to 21 hops
-from the site: that quartile stays at 20 to 26% for every model.
+the smallest. CA is above both at every quartile of every feature. But no gain is
+large on faults whose care PIs are 9 to 21 hops from the site: that quartile stays at
+20 to 23% for every model (F 19.5, CA 23.0). Requirements spread over many distant PIs
+are the open problem.
 
 ## 8. All systems, one protocol
 
-⟨MAINTABLE⟩
+Exact detection %, mean ± sd over 3 seeds (K64: 1 seed). Generated by
+`scripts/stage6_compare.py` (`results/stage6/tables.md` has every set, paired test and
+cost row).
+
+| set | random | F | PPO | B | C | A | Am | K64 | **CA** |
+|---|---|---|---|---|---|---|---|---|---|
+| unseen faults, training circuits | 18.9 | 60.9 ± 2.3 | 63.8 ± 3.5 | 60.3 ± 4.2 | **68.8 ± 1.7** | 52.0 ± 1.8 | 52.9 ± 0.6 | 61.1 | 62.8 ± 1.4 |
+| ... no training twin | 21.6 | 63.1 ± 1.8 | 67.1 ± 3.2 | 60.8 ± 3.4 | **68.6 ± 6.5** | 53.1 ± 2.0 | 55.3 ± 1.0 | 58.0 | 63.5 ± 1.0 |
+| ... hard (p_rand < 1%) | 0.3 | 51.9 ± 5.3 | 52.8 ± 9.2 | 50.4 ± 19.2 | **67.5 ± 7.0** | 42.0 ± 2.2 | 48.7 ± 3.0 | 37.4 | 63.5 ± 7.1 |
+| c2670 | 18.9 | 34.2 ± 2.0 | 32.3 ± 2.4 | 29.8 ± 4.2 | 34.5 ± 6.0 | 38.1 ± 3.7 | **40.7 ± 10.5** | 35.9 | 40.1 ± 2.1 |
+| c3540 | 14.3 | 21.3 ± 4.2 | 20.3 ± 4.6 | 19.7 ± 3.2 | 24.3 ± 4.3 | 25.7 ± 1.5 | 24.0 ± 3.4 | 27.5 | **27.5 ± 6.0** |
+| c5315 | 14.2 | 21.8 ± 4.0 | 21.0 ± 3.6 | 19.6 ± 0.9 | 23.6 ± 11.0 | 37.1 ± 1.6 | 39.4 ± 7.1 | 19.5 | **45.6 ± 2.9** |
+| c7552 | 16.5 | 16.8 ± 1.0 | 16.9 ± 0.9 | 19.6 ± 2.8 | 21.5 ± 1.3 | 22.7 ± 2.3 | 24.0 ± 1.0 | 18.9 | **26.6 ± 4.6** |
+| c6288 | 37.5 | 41.5 ± 4.2 | 42.7 ± 4.4 | 44.0 ± 3.9 | 47.4 ± 4.4 | 46.8 ± 6.4 | 42.7 ± 3.0 | 44.1 | **49.4 ± 2.9** |
+| held-out similar (c2670, c3540) | 16.6 | 27.8 ± 3.0 | 26.4 ± 3.2 | 24.8 ± 3.6 | 29.5 ± 5.0 | 32.0 ± 2.0 | 32.4 ± 6.9 | 31.8 | **33.9 ± 3.1** |
+| held-out larger (c5315, c7552, c6288) | 22.8 | 26.8 ± 1.4 | 26.9 ± 2.2 | 27.8 ± 2.5 | 30.9 ± 4.6 | 35.6 ± 2.2 | 35.4 ± 1.5 | 27.5 | **40.6 ± 2.1** |
+| **held-out micro (all 2,459 faults)** | 20.3 | 27.2 ± 1.7 | 26.7 ± 1.6 | 26.6 ± 2.3 | 30.3 ± 3.9 | 34.2 ± 2.1 | 34.2 ± 3.6 | 29.2 | **37.9 ± 1.9** |
+| held-out macro (mean of 5 circuits) | 20.3 | 27.1 ± 1.7 | 26.6 ± 1.6 | 26.5 ± 2.3 | 30.3 ± 3.9 | 34.1 ± 2.1 | 34.2 ± 3.6 | 29.2 | **37.8 ± 1.9** |
+| held-out hard (p_rand < 1%) | 0.3 | 0.9 ± 1.6 | 1.1 ± 1.5 | 1.2 ± 0.7 | 1.3 ± 1.6 | 2.4 ± 1.4 | 3.2 ± 2.8 | 1.2 | **7.0 ± 2.6** |
+| generated validation circuits (macro) | 27.6 | 41.4 | 41.3 | 39.8 | 46.6 | 77.4 | 77.7 | 42.4 | **78.3** |
+
+PODEM detects 100% of every set by construction (they hold only PODEM-detected faults).
+Its redundant and aborted faults are counted in section 2 and are in no denominator.
+
+Paired against F (seed-averaged per-fault difference, points [95% bootstrap CI];
+McNemar b / c pooled over seed-matched pairs):
+
+| set | C | A | Am | **CA** |
+|---|---|---|---|---|
+| unseen faults, training circuits | +7.9 [+6.0, +9.8], p 1e-18 | -8.9 [-11.0, -6.8] | -8.0 [-10.1, -6.0] | +1.9 [-0.0, +3.8], 379/323, p 0.04 |
+| held-out similar | +1.6 [-0.2, +3.4], n.s. | +4.1 [+2.2, +6.0] | +4.6 [+2.7, +6.5] | **+6.0 [+4.1, +8.0]**, p 3e-10 |
+| held-out larger | +4.1 [+2.6, +5.6] | +8.8 [+7.3, +10.3] | +8.7 [+7.1, +10.2] | **+13.8 [+11.7, +16.0]**, p 5e-55 |
+| **held-out micro** | +3.1 [+2.0, +4.3], p 4e-8 | +7.0 [+5.8, +8.2], p 2e-32 | +7.1 [+5.8, +8.3], p 1e-33 | **+10.8 [+9.3, +12.3], 1583/789, p 1e-60** |
+| held-out hard | +0.4 [-0.7, +1.6] | +1.5 [+0.3, +2.7] | +2.3 [+0.9, +3.9] | **+6.1 [+4.0, +8.1]**, 51/6 |
+
+Per seed, CA's held-out micro is 36.9, 40.1 and 36.8 (F 28.2, 28.1, 25.2). Its worst
+seed beats every F seed by 8.6 points, and its sd (1.9) is half of C's (3.9). The
+generated data steadies the topological encoder. CA against A, its data-matched
+control, is +3.7 on held-out and +10.8 on the familiar circuits. CA against C, its
+encoder-matched control, is +7.6 on held-out and -6.0 on the familiar circuits (C's
+68.8 is the best familiar-circuit number of the stage). PPO and B are within 1 point of
+F on held-out, and B is worse on the similar-size pair (-3.1, p 4e-4).
 
 ## 9. The largest circuits
 
-⟨LARGEST⟩
+| circuit | nodes / PIs / depth | random | F | CA | CA failures: not activated / 1 PI flip / mean reach |
+|---|---|---|---|---|---|
+| c5315 | 2,714 / 178 / 63 | 14.2 | 21.8 | **45.6** (+23.8) | 48% / 68% / 0.23 |
+| c7552 | 3,609 / 207 / 52 | 16.5 | 16.8 | 26.6 (+9.8) | 40% / 34% / 0.36 |
+| c6288 | 4,496 / 32 / 240 | 37.5 | 41.5 | 49.4 (+7.9) | 69% / **92%** / 0.02 |
+
+* **c5315** is where diversity pays most (+15 for A, +24 for CA). It is ALU and
+  selector logic with 178 PIs, the kind of structure the generated ALUs and muxes
+  exercise and the six ISCAS training circuits (at most 60 PIs) do not.
+* **c7552** is still the worst held-out circuit: 26.6% against random 16.5%. Its
+  failures are now mostly propagation failures (60%), with the longest mean reach
+  (0.36), and only a third are a single flip away. Its very wide fan-out (one stem
+  feeds 115 readers) and 207 PIs mean many side inputs must be set at once, and no
+  model gets them jointly right.
+* **c6288** improves the least relative to random (49.4 vs 37.5). 69% of CA's failures
+  never activate the fault, and those that do die immediately (reach 0.02). But 92% of
+  them are one PI flip from detecting, so the model's activation condition is almost
+  right and a single bit decides it. A deterministic one-shot vector cannot recover
+  that bit. Stage 5's sample-and-verify numbers say a small search would. Under this
+  stage's protocol (one deterministic vector) it stays unsolved.
+* **Hard faults** (p_rand < 1%) on the held-out circuits: 0.9% for F, 7.0% for CA (51
+  gained, 6 lost, p 6e-10). Better, but these are exactly the faults ATPG exists for,
+  and they remain essentially unsolved.
 
 ## 10. Cost
 
-⟨COST⟩
+| model | params | ms / training step (shared T4s) | training min (5,000 steps) | idle-T4 latency, one fault: c2670 / c6288 | batched per fault: c2670 / c6288 |
+|---|---|---|---|---|---|
+| F | 14,449 | 543-648 | 45-54 | 48.5 / 48.0 ms | 2.6 / 8.3 ms |
+| B | 22,001 | 526-557 | 44-46 | 50.1 / 49.2 ms | 2.6 / 8.4 ms |
+| C | 22,673 | 835-958 | 70-80 | 48.5 / 397 ms | 2.0 / 20.4 ms |
+| A, Am | 14,449 | 337-603 | 28-50 | as F | as F |
+| K64 | 14,449 | 970 | 81 | 96.6 / 96.7 ms | 5.7 / 17.0 ms |
+| **CA** | 22,673 | 1,316-1,411 | 110-118 | 49.6 / 402 ms | 1.7 / 20.5 ms |
+
+Step times are on two T4s shared by up to four training jobs plus analysis processes
+on 4 vCPUs, so compare them only as ratios. CA's steps were measured with four
+topological and HGAT jobs running together. The topological encoder's step is about
+1.6x F's under the same load (C vs F, started together). PODEM for the generated
+circuits: 416 CPU-seconds one-off (section 3). The whole stage (13 new runs plus 3
+B seeds, evaluations, analysis) took about 5 hours of one 2x T4 box.
 
 ## 11. Tests
 
-⟨TESTS⟩
+`tests/test_stage6.py` adds 20 tests: the topological encoder (levels, cycles,
+schedule order, reach past K = 32, PI/PO handling, fan-out, batching, permutation
+equivariance, variable sizes, gradient flow, interface checks, parameter budget), the
+generated circuits (multiplier, adder and comparator against integer arithmetic,
+determinism, disjointness from ISCAS, acyclic and parseable), and the trainer wiring.
+The wiring test asserts that `--encoder hgat` builds exactly Stage 4.5's model (same
+parameters and initial weights, and model F's checkpoint loads strictly) and that the
+run tag records encoder and data. Checkpoint compatibility, deterministic PI order and
+exact-simulator scoring of every earlier stage's checkpoints are shown by the
+bit-exact reproduction in section 1. The split, target and leakage checks are in the
+audit (section 2).
+
+Full suite on the box (Yosys 0.69+274) at commit 59f7a72: **1,009 passed, 2 failed**
+in 27 min. The two failures are `test_depth_matches_the_iscas85_sweep[c432-nand-41]`
+and `[c432-gates-27]`, the same two as Stage 5. Investigated, not edited: with the
+Yosys 0.68+120 build (the laptop's, 2026-08-22) on the same box and commit, all four
+depth-sweep cases pass. `abc` in 0.69 maps c432 to a different depth under the
+`nand` and `gates` flows, so the expected values belong to the 0.68 synthesis. That is
+an environment dependence of the Stage 3 probe tests. The Stage 4 to 6 data use the
+`techmap` flow, which does not run `abc`, so they are not affected. During
+development, one new test failed because of a bug in the test itself: it read gradients
+through `h.sum()`, and a LayerNorm row always sums to the same constant, so the gradient
+is exactly zero. The tests now read through a fixed random projection.
 
 ## 12. Limits
 
 * One synthesis flow (techmap), as in every earlier stage; the generated circuits go
   through the same flow, so this measures transfer across circuits, not across flows.
 * The generated families were fixed in advance, but two overlap held-out circuits by
-  kind (multiplier, ALU/comparator). Am's c6288 result (-2.2 vs F) shows the multiplier
-  family is not simply being copied. The generated circuits are also smaller than the
+  kind (multiplier, ALU/comparator). Am's c6288 result (+1.2, n.s., while c5315 gains
+  +17.6) shows the multiplier family is not simply being copied. The generated circuits are also smaller than the
   held-out ones (at most 2,048 nodes and 65 PIs).
 * The budget is fixed at 5,000 steps for every arm. Arms with more data see each
   ISCAS example less often, so their familiar-circuit loss is partly a budget artefact.
-  ⟨A10KLIMIT⟩
+  A run of A at 10,000 steps to measure this was queued and then dropped for time. CA
+  shows the loss is not inherent to the data.
 * Selection is on validation faults of the six ISCAS training circuits, exactly as
   for F. That signal does not measure transfer: A and Am select at a lower validation
   score than F and transfer better. A transfer-oriented selection set (for example the
   generated validation circuits) would be a protocol change, and is left for the next
   stage.
-* Seed spread is large for the topological encoder on held-out circuits (sd 3.9
-  points, c5315 sd 11). Three seeds are enough to see the mean move but not to rank
-  close arms.
+* Seed spread is large for the topological encoder trained on ISCAS only (held-out sd
+  3.9 points, c5315 sd 11) and for Am (sd 3.6). CA's is 1.9. Three seeds are enough to
+  see the means move but not to rank close arms (A vs Am). K64 has one seed.
+* Not run: D (topological encoder + interaction head: B gave no reason to), CA with
+  the interaction head, multi-K training of the recurrent encoder, a second synthesis
+  flow, and sampled-vector / best-of-M evaluation of the new models (Stage 5's protocol
+  for the stochastic policy). The c6288 near-miss share suggests the last is worth
+  doing.
 * The equivalence audit uses a detection signature over 1,024 random vectors plus
   every PODEM target, an upper bound on true equivalence. It is not a proof.
 * Training times are on T4s shared by up to four jobs and four analysis processes on

@@ -1,0 +1,82 @@
++ cd /kaggle/working/SmartAgentATPG/prototype
++ export PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
+++ date +%s
++ end=1791809228
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805628 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805648 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805668 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805688 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805708 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805728 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805748 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805768 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805788 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805808 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805828 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805848 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805868 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805888 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
+++ date +%s
++ '[' 1791805908 -gt 1791809228 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs6/36_Am_s2.log
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage6_failures.py --run CA_s1=build/stage6/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn.pt CA_s2=build/stage6/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn.pt Am_s1=build/stage6/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-matched.pt Am_s2=build/stage6/ckpt/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-matched.pt
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage6_latency.py --run F=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt B=build/stage45/ckpt/interaction_care_sur0.1_1c_5000_s0.pt C=build/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-orig.pt CA=build/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn.pt K64=build/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat64_data-orig.pt --device cuda:0
++ python scripts/stage6_compare.py
++ python scripts/stage6_failure_tables.py
++ mkdir -p results/stage6/ckpt
++ cp build/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat64_data-orig.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-matched.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-syn.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-orig.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-matched.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-syn.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-orig.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-matched.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-syn.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-orig.pt build/stage6/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn.pt results/stage6/ckpt/
++ cp build/stage45/ckpt/interaction_care_sur0.1_1c_5000_s0.pt build/stage45/ckpt/interaction_care_sur0.1_1c_5000_s1.pt build/stage45/ckpt/interaction_care_sur0.1_1c_5000_s2.pt results/stage6/ckpt/
++ du -sh results/stage6 results/stage6/ckpt
+15M	results/stage6
++ ls results/stage6
++ wc -l
+49
++ echo FINAL6_DONE
+FINAL6_DONE

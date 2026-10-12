@@ -1,0 +1,13 @@
++ cd /kaggle/working/SmartAgentATPG/prototype
++ export PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
+++ date +%s
++ end=1791794441
++ grep -q BUILD_DONE /kaggle/working/logs6/synth_build.log
++ python scripts/stage6_audit.py
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage6_failures.py --run F_s0=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt F_s1=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s1.pt F_s2=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s2.pt PPO_s0=results/stage5/ckpt/ppo_critic_400_s0_kl0.1_bestdet.pt PPO_s1=results/stage5/ckpt/ppo_critic_400_s1_kl0.1_bestdet.pt PPO_s2=results/stage5/ckpt/ppo_critic_400_s2_kl0.1_bestdet.pt E_s0=results/stage45/ckpt/interaction_care_5000_s0.pt E_s1=results/stage45/ckpt/interaction_care_5000_s1.pt
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage6_ksweep.py --run F_s0=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt F_s1=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s1.pt F_s2=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s2.pt
++ echo CHAIN_DONE
+CHAIN_DONE

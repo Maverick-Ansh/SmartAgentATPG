@@ -1,0 +1,3628 @@
+{
+ "circuits": {
+  "c17": {
+   "nodes": 19,
+   "gates": 12,
+   "edges": 20,
+   "pis": 5,
+   "pos": 2,
+   "depth": 7,
+   "gate_types": {
+    "AND": 6,
+    "NOT": 6
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 12,
+    "mean": 1.5,
+    "median": 1.5,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 17,
+    "mean": 1.1764705882352942,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout_stems": 3,
+   "role": "iscas-train",
+   "faults_total": 46,
+   "faults_used": 46,
+   "detected": 46,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 0.2,
+   "backtrack_limit": 2000,
+   "fault_sample": {
+    "site_level": {
+     "n": 46,
+     "mean": 2.347826086956522,
+     "median": 2.0,
+     "p90": 5.0,
+     "max": 6.0
+    },
+    "cone_depth": {
+     "n": 46,
+     "mean": 6.478260869565218,
+     "median": 7.0,
+     "p90": 7.0,
+     "max": 7.0
+    },
+    "po_hops": {
+     "n": 46,
+     "mean": 4.043478260869565,
+     "median": 4.0,
+     "p90": 6.0,
+     "max": 7.0
+    },
+    "cone": {
+     "n": 46,
+     "mean": 10.826086956521738,
+     "median": 12.0,
+     "p90": 14.0,
+     "max": 15.0
+    },
+    "fanin_cone": {
+     "n": 46,
+     "mean": 5.0,
+     "median": 4.0,
+     "p90": 11.0,
+     "max": 12.0
+    },
+    "fanout_cone": {
+     "n": 46,
+     "mean": 6.565217391304348,
+     "median": 5.0,
+     "p90": 12.0,
+     "max": 15.0
+    }
+   }
+  },
+  "c432": {
+   "nodes": 325,
+   "gates": 282,
+   "edges": 462,
+   "pis": 36,
+   "pos": 7,
+   "depth": 51,
+   "gate_types": {
+    "AND": 136,
+    "NOT": 109,
+    "OR": 19,
+    "XOR": 18
+   },
+   "xor_share": 0.06382978723404255,
+   "fanin": {
+    "n": 282,
+    "mean": 1.6134751773049645,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 318,
+    "mean": 1.4528301886792452,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 19.0
+   },
+   "fanout_stems": 88,
+   "role": "iscas-train",
+   "faults_total": 1100,
+   "faults_used": 1100,
+   "detected": 1063,
+   "redundant": 0,
+   "aborted": 37,
+   "seconds": 48.5,
+   "backtrack_limit": 2000,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 15.26,
+     "median": 13.0,
+     "p90": 41.0,
+     "max": 48.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 40.63,
+     "median": 45.0,
+     "p90": 51.0,
+     "max": 51.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 8.135,
+     "median": 8.0,
+     "p90": 12.0,
+     "max": 15.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 178.095,
+     "median": 209.0,
+     "p90": 235.49999999999997,
+     "max": 288.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 76.33,
+     "median": 55.0,
+     "p90": 208.0,
+     "max": 285.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 102.35,
+     "median": 91.0,
+     "p90": 214.0,
+     "max": 225.0
+    }
+   }
+  },
+  "c499": {
+   "nodes": 273,
+   "gates": 200,
+   "edges": 424,
+   "pis": 41,
+   "pos": 32,
+   "depth": 16,
+   "gate_types": {
+    "AND": 82,
+    "NOT": 8,
+    "OR": 6,
+    "XOR": 104
+   },
+   "xor_share": 0.52,
+   "fanin": {
+    "n": 200,
+    "mean": 1.96,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 241,
+    "mean": 1.7593360995850622,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 8.0
+   },
+   "fanout_stems": 77,
+   "role": "iscas-train",
+   "faults_total": 1002,
+   "faults_used": 1002,
+   "detected": 982,
+   "redundant": 0,
+   "aborted": 20,
+   "seconds": 27.8,
+   "backtrack_limit": 2000,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 5.86,
+     "median": 5.0,
+     "p90": 14.0,
+     "max": 15.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 13.32,
+     "median": 16.0,
+     "p90": 16.0,
+     "max": 16.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.185,
+     "median": 4.0,
+     "p90": 7.0,
+     "max": 10.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 111.265,
+     "median": 130.0,
+     "p90": 148.2,
+     "max": 159.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 51.2,
+     "median": 27.0,
+     "p90": 146.0,
+     "max": 147.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 60.625,
+     "median": 55.0,
+     "p90": 134.0,
+     "max": 159.0
+    }
+   }
+  },
+  "c880": {
+   "nodes": 567,
+   "gates": 481,
+   "edges": 834,
+   "pis": 60,
+   "pos": 26,
+   "depth": 41,
+   "gate_types": {
+    "AND": 240,
+    "NOT": 154,
+    "OR": 87
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 481,
+    "mean": 1.67983367983368,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 541,
+    "mean": 1.5415896487985212,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 8.0
+   },
+   "fanout_stems": 131,
+   "role": "iscas-train",
+   "faults_total": 1930,
+   "faults_used": 1930,
+   "detected": 1930,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 31.5,
+   "backtrack_limit": 2000,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 10.395,
+     "median": 9.0,
+     "p90": 22.0,
+     "max": 39.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 24.7,
+     "median": 26.5,
+     "p90": 41.0,
+     "max": 41.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 8.285,
+     "median": 9.0,
+     "p90": 12.0,
+     "max": 20.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 94.5,
+     "median": 79.0,
+     "p90": 186.79999999999995,
+     "max": 328.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 40.45,
+     "median": 23.0,
+     "p90": 94.0,
+     "max": 222.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 54.59,
+     "median": 16.0,
+     "p90": 142.0,
+     "max": 327.0
+    }
+   }
+  },
+  "c1355": {
+   "nodes": 993,
+   "gates": 920,
+   "edges": 1456,
+   "pis": 41,
+   "pos": 32,
+   "depth": 44,
+   "gate_types": {
+    "AND": 498,
+    "NOT": 416,
+    "OR": 6
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 920,
+    "mean": 1.5478260869565217,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 961,
+    "mean": 1.5150884495317378,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 8.0
+   },
+   "fanout_stems": 277,
+   "role": "iscas-train",
+   "faults_total": 3466,
+   "faults_used": 3466,
+   "detected": 3014,
+   "redundant": 0,
+   "aborted": 452,
+   "seconds": 160.3,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 18.1,
+     "median": 12.0,
+     "p90": 41.0,
+     "max": 43.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 38.705,
+     "median": 44.0,
+     "p90": 44.0,
+     "max": 44.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 12.755,
+     "median": 12.5,
+     "p90": 22.099999999999994,
+     "max": 28.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 440.285,
+     "median": 414.0,
+     "p90": 649.0,
+     "max": 681.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 196.07,
+     "median": 28.0,
+     "p90": 646.0,
+     "max": 650.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 244.735,
+     "median": 356.0,
+     "p90": 404.1,
+     "max": 457.0
+    }
+   }
+  },
+  "c1908": {
+   "nodes": 797,
+   "gates": 739,
+   "edges": 1178,
+   "pis": 33,
+   "pos": 25,
+   "depth": 54,
+   "gate_types": {
+    "AND": 413,
+    "NOT": 325,
+    "OR": 1
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 739,
+    "mean": 1.5602165087956699,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 772,
+    "mean": 1.5259067357512954,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 10.0
+   },
+   "fanout_stems": 222,
+   "role": "iscas-train",
+   "faults_total": 2800,
+   "faults_used": 2800,
+   "detected": 2760,
+   "redundant": 2,
+   "aborted": 38,
+   "seconds": 114.0,
+   "backtrack_limit": 2000,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 17.27,
+     "median": 14.0,
+     "p90": 37.0,
+     "max": 49.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 41.82,
+     "median": 48.0,
+     "p90": 53.0,
+     "max": 54.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 9.58,
+     "median": 9.0,
+     "p90": 15.0,
+     "max": 21.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 341.66,
+     "median": 386.0,
+     "p90": 496.2,
+     "max": 520.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 149.355,
+     "median": 49.0,
+     "p90": 419.69999999999993,
+     "max": 505.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 192.84,
+     "median": 165.0,
+     "p90": 376.29999999999984,
+     "max": 509.0
+    }
+   }
+  },
+  "c2670": {
+   "nodes": 1414,
+   "gates": 1040,
+   "edges": 1897,
+   "pis": 233,
+   "pos": 140,
+   "depth": 28,
+   "gate_types": {
+    "AND": 599,
+    "NOT": 323,
+    "OR": 118
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 1040,
+    "mean": 1.689423076923077,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 1274,
+    "mean": 1.489010989010989,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 21.0
+   },
+   "fanout_stems": 240,
+   "role": "iscas-heldout",
+   "faults_total": 4274,
+   "faults_used": 500,
+   "detected": 490,
+   "redundant": 6,
+   "aborted": 4,
+   "seconds": 25.2,
+   "backtrack_limit": 2000,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 5.785,
+     "median": 4.5,
+     "p90": 14.0,
+     "max": 27.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 20.17,
+     "median": 22.5,
+     "p90": 28.0,
+     "max": 28.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 7.375,
+     "median": 8.0,
+     "p90": 12.0,
+     "max": 17.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 68.91,
+     "median": 57.5,
+     "p90": 106.1,
+     "max": 678.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 31.05,
+     "median": 11.0,
+     "p90": 71.1,
+     "max": 677.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 38.41,
+     "median": 21.0,
+     "p90": 89.29999999999998,
+     "max": 441.0
+    }
+   }
+  },
+  "c3540": {
+   "nodes": 1475,
+   "gates": 1403,
+   "edges": 2463,
+   "pis": 50,
+   "pos": 22,
+   "depth": 60,
+   "gate_types": {
+    "AND": 746,
+    "NOT": 365,
+    "OR": 292
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 1403,
+    "mean": 1.7398431931575196,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 1453,
+    "mean": 1.6951135581555403,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 21.0
+   },
+   "fanout_stems": 325,
+   "role": "iscas-heldout",
+   "faults_total": 5576,
+   "faults_used": 500,
+   "detected": 480,
+   "redundant": 4,
+   "aborted": 16,
+   "seconds": 52.7,
+   "backtrack_limit": 2000,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 12.28,
+     "median": 6.0,
+     "p90": 35.0,
+     "max": 55.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 43.42,
+     "median": 49.0,
+     "p90": 59.0,
+     "max": 60.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 9.2,
+     "median": 9.0,
+     "p90": 14.0,
+     "max": 20.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 281.705,
+     "median": 254.0,
+     "p90": 525.6999999999999,
+     "max": 1320.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 131.65,
+     "median": 15.5,
+     "p90": 440.69999999999993,
+     "max": 1316.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 150.585,
+     "median": 73.0,
+     "p90": 374.2,
+     "max": 674.0
+    }
+   }
+  },
+  "c5315": {
+   "nodes": 2714,
+   "gates": 2413,
+   "edges": 4309,
+   "pis": 178,
+   "pos": 123,
+   "depth": 63,
+   "gate_types": {
+    "AND": 1400,
+    "NOT": 640,
+    "OR": 373
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 2413,
+    "mean": 1.7347699958557812,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 2591,
+    "mean": 1.6630644538788113,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 42.0
+   },
+   "fanout_stems": 523,
+   "role": "iscas-heldout",
+   "faults_total": 9664,
+   "faults_used": 500,
+   "detected": 498,
+   "redundant": 1,
+   "aborted": 1,
+   "seconds": 42.3,
+   "backtrack_limit": 2000,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 8.4,
+     "median": 4.0,
+     "p90": 21.099999999999994,
+     "max": 62.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 27.11,
+     "median": 24.0,
+     "p90": 57.099999999999994,
+     "max": 63.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 9.44,
+     "median": 7.0,
+     "p90": 20.0,
+     "max": 37.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 123.45,
+     "median": 69.5,
+     "p90": 291.7999999999999,
+     "max": 1094.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 51.25,
+     "median": 9.0,
+     "p90": 117.59999999999997,
+     "max": 1093.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 72.74,
+     "median": 33.0,
+     "p90": 231.29999999999998,
+     "max": 584.0
+    }
+   }
+  },
+  "c7552": {
+   "nodes": 3609,
+   "gates": 3294,
+   "edges": 5477,
+   "pis": 207,
+   "pos": 108,
+   "depth": 52,
+   "gate_types": {
+    "AND": 1732,
+    "NOT": 1219,
+    "OR": 343
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 3294,
+    "mean": 1.629933211900425,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 3501,
+    "mean": 1.564410168523279,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 115.0
+   },
+   "fanout_stems": 897,
+   "role": "iscas-heldout",
+   "faults_total": 12748,
+   "faults_used": 500,
+   "detected": 492,
+   "redundant": 3,
+   "aborted": 5,
+   "seconds": 54.0,
+   "backtrack_limit": 2000,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 9.89,
+     "median": 7.0,
+     "p90": 26.099999999999994,
+     "max": 51.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 30.64,
+     "median": 26.0,
+     "p90": 49.0,
+     "max": 52.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 10.905,
+     "median": 10.0,
+     "p90": 18.0,
+     "max": 31.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 139.835,
+     "median": 82.0,
+     "p90": 393.5,
+     "max": 724.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 54.555,
+     "median": 16.0,
+     "p90": 111.99999999999994,
+     "max": 717.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 85.79,
+     "median": 34.0,
+     "p90": 301.29999999999995,
+     "max": 577.0
+    }
+   }
+  },
+  "c6288": {
+   "nodes": 4496,
+   "gates": 4432,
+   "edges": 6801,
+   "pis": 32,
+   "pos": 32,
+   "depth": 240,
+   "gate_types": {
+    "AND": 256,
+    "NOT": 2095,
+    "OR": 2081
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 4432,
+    "mean": 1.5273014440433212,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 4464,
+    "mean": 1.523521505376344,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 16.0
+   },
+   "fanout_stems": 1425,
+   "role": "iscas-heldout",
+   "faults_total": 16452,
+   "faults_used": 500,
+   "detected": 499,
+   "redundant": 0,
+   "aborted": 1,
+   "seconds": 65.4,
+   "backtrack_limit": 2000,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 74.605,
+     "median": 69.0,
+     "p90": 154.0,
+     "max": 228.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 204.37,
+     "median": 222.0,
+     "p90": 240.0,
+     "max": 240.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 30.505,
+     "median": 26.5,
+     "p90": 59.099999999999994,
+     "max": 69.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 1261.42,
+     "median": 1244.0,
+     "p90": 2022.2999999999997,
+     "max": 4245.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 583.845,
+     "median": 260.5,
+     "p90": 1603.0,
+     "max": 4241.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 678.185,
+     "median": 526.0,
+     "p90": 1631.4999999999998,
+     "max": 2427.0
+    }
+   }
+  },
+  "syn_rca8": {
+   "nodes": 66,
+   "gates": 40,
+   "edges": 89,
+   "pis": 17,
+   "pos": 9,
+   "depth": 18,
+   "gate_types": {
+    "AND": 16,
+    "OR": 8,
+    "XOR": 16
+   },
+   "xor_share": 0.4,
+   "fanin": {
+    "n": 40,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 57,
+    "mean": 1.5614035087719298,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout_stems": 32,
+   "role": "generated-train",
+   "faults_total": 242,
+   "faults_used": 242,
+   "detected": 242,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 1.0,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 3.26,
+     "median": 1.0,
+     "p90": 12.0,
+     "max": 17.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 11.59,
+     "median": 12.0,
+     "p90": 18.0,
+     "max": 18.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 2.745,
+     "median": 3.0,
+     "p90": 4.0,
+     "max": 4.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 24.475,
+     "median": 24.0,
+     "p90": 42.0,
+     "max": 50.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 9.69,
+     "median": 3.0,
+     "p90": 35.0,
+     "max": 49.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 15.28,
+     "median": 15.0,
+     "p90": 31.0,
+     "max": 36.0
+    }
+   }
+  },
+  "syn_rca16": {
+   "nodes": 130,
+   "gates": 80,
+   "edges": 177,
+   "pis": 33,
+   "pos": 17,
+   "depth": 34,
+   "gate_types": {
+    "AND": 32,
+    "OR": 16,
+    "XOR": 32
+   },
+   "xor_share": 0.4,
+   "fanin": {
+    "n": 80,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 113,
+    "mean": 1.5663716814159292,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout_stems": 64,
+   "role": "generated-train",
+   "faults_total": 482,
+   "faults_used": 400,
+   "detected": 400,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 2.2,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 6.285,
+     "median": 1.0,
+     "p90": 24.099999999999994,
+     "max": 33.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 20.23,
+     "median": 20.0,
+     "p90": 34.0,
+     "max": 34.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 2.77,
+     "median": 3.0,
+     "p90": 4.0,
+     "max": 4.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 44.66,
+     "median": 42.0,
+     "p90": 86.0,
+     "max": 98.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 18.68,
+     "median": 3.0,
+     "p90": 71.19999999999999,
+     "max": 97.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 26.45,
+     "median": 24.0,
+     "p90": 56.19999999999999,
+     "max": 68.0
+    }
+   }
+  },
+  "syn_rca32": {
+   "nodes": 258,
+   "gates": 160,
+   "edges": 353,
+   "pis": 65,
+   "pos": 33,
+   "depth": 66,
+   "gate_types": {
+    "AND": 64,
+    "OR": 32,
+    "XOR": 64
+   },
+   "xor_share": 0.4,
+   "fanin": {
+    "n": 160,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 225,
+    "mean": 1.568888888888889,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout_stems": 128,
+   "role": "generated-train",
+   "faults_total": 962,
+   "faults_used": 400,
+   "detected": 400,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 3.5,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 11.86,
+     "median": 1.0,
+     "p90": 50.099999999999994,
+     "max": 65.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 38.575,
+     "median": 39.5,
+     "p90": 66.0,
+     "max": 66.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 2.9,
+     "median": 3.0,
+     "p90": 4.0,
+     "max": 4.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 86.91,
+     "median": 83.5,
+     "p90": 174.2,
+     "max": 194.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 35.46,
+     "median": 3.0,
+     "p90": 149.2,
+     "max": 193.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 51.91,
+     "median": 47.5,
+     "p90": 110.1,
+     "max": 132.0
+    }
+   }
+  },
+  "syn_mult4": {
+   "nodes": 80,
+   "gates": 64,
+   "edges": 136,
+   "pis": 8,
+   "pos": 8,
+   "depth": 17,
+   "gate_types": {
+    "AND": 36,
+    "OR": 8,
+    "XOR": 20
+   },
+   "xor_share": 0.3125,
+   "fanin": {
+    "n": 64,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 72,
+    "mean": 1.8888888888888888,
+    "median": 2.0,
+    "p90": 3.799999999999997,
+    "max": 4.0
+   },
+   "fanout_stems": 48,
+   "role": "generated-train",
+   "faults_total": 368,
+   "faults_used": 368,
+   "detected": 367,
+   "redundant": 1,
+   "aborted": 0,
+   "seconds": 1.7,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 4.475,
+     "median": 2.0,
+     "p90": 12.0,
+     "max": 16.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 13.86,
+     "median": 15.0,
+     "p90": 17.0,
+     "max": 17.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 3.99,
+     "median": 4.0,
+     "p90": 6.0,
+     "max": 8.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 40.54,
+     "median": 46.0,
+     "p90": 54.0,
+     "max": 66.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 16.63,
+     "median": 7.0,
+     "p90": 44.0,
+     "max": 65.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 24.3,
+     "median": 18.0,
+     "p90": 49.19999999999999,
+     "max": 61.0
+    }
+   }
+  },
+  "syn_mult6": {
+   "nodes": 192,
+   "gates": 168,
+   "edges": 348,
+   "pis": 12,
+   "pos": 12,
+   "depth": 29,
+   "gate_types": {
+    "AND": 90,
+    "OR": 24,
+    "XOR": 54
+   },
+   "xor_share": 0.32142857142857145,
+   "fanin": {
+    "n": 168,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 180,
+    "mean": 1.9333333333333333,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 6.0
+   },
+   "fanout_stems": 120,
+   "role": "generated-train",
+   "faults_total": 936,
+   "faults_used": 400,
+   "detected": 400,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 3.9,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 9.23,
+     "median": 8.0,
+     "p90": 22.0,
+     "max": 28.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 23.895,
+     "median": 27.0,
+     "p90": 29.0,
+     "max": 29.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 5.68,
+     "median": 5.0,
+     "p90": 10.0,
+     "max": 12.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 100.505,
+     "median": 111.0,
+     "p90": 140.0,
+     "max": 170.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 46.315,
+     "median": 29.0,
+     "p90": 128.0,
+     "max": 169.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 54.52,
+     "median": 49.0,
+     "p90": 116.0,
+     "max": 151.0
+    }
+   }
+  },
+  "syn_mult8": {
+   "nodes": 352,
+   "gates": 320,
+   "edges": 656,
+   "pis": 16,
+   "pos": 16,
+   "depth": 41,
+   "gate_types": {
+    "AND": 168,
+    "OR": 48,
+    "XOR": 104
+   },
+   "xor_share": 0.325,
+   "fanin": {
+    "n": 320,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 336,
+    "mean": 1.9523809523809523,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 8.0
+   },
+   "fanout_stems": 224,
+   "role": "generated-train",
+   "faults_total": 1760,
+   "faults_used": 400,
+   "detected": 396,
+   "redundant": 1,
+   "aborted": 3,
+   "seconds": 7.1,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 13.66,
+     "median": 14.0,
+     "p90": 31.099999999999994,
+     "max": 38.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 33.98,
+     "median": 40.0,
+     "p90": 41.0,
+     "max": 41.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 6.41,
+     "median": 6.0,
+     "p90": 11.0,
+     "max": 15.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 190.545,
+     "median": 215.5,
+     "p90": 262.1,
+     "max": 318.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 90.435,
+     "median": 52.5,
+     "p90": 236.7999999999999,
+     "max": 313.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 100.505,
+     "median": 92.0,
+     "p90": 220.0,
+     "max": 263.0
+    }
+   }
+  },
+  "syn_cmp8": {
+   "nodes": 74,
+   "gates": 55,
+   "edges": 96,
+   "pis": 16,
+   "pos": 3,
+   "depth": 19,
+   "gate_types": {
+    "AND": 22,
+    "NOT": 17,
+    "OR": 8,
+    "XOR": 8
+   },
+   "xor_share": 0.14545454545454545,
+   "fanin": {
+    "n": 55,
+    "mean": 1.690909090909091,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 71,
+    "mean": 1.352112676056338,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout_stems": 25,
+   "role": "generated-train",
+   "faults_total": 242,
+   "faults_used": 242,
+   "detected": 242,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 1.0,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 2.93,
+     "median": 1.0,
+     "p90": 9.0,
+     "max": 18.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 13.67,
+     "median": 13.0,
+     "p90": 19.0,
+     "max": 19.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 7.32,
+     "median": 7.0,
+     "p90": 13.0,
+     "max": 17.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 24.265,
+     "median": 20.0,
+     "p90": 44.0,
+     "max": 72.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 10.47,
+     "median": 3.0,
+     "p90": 39.0,
+     "max": 71.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 14.405,
+     "median": 13.0,
+     "p90": 25.0,
+     "max": 31.0
+    }
+   }
+  },
+  "syn_cmp16": {
+   "nodes": 146,
+   "gates": 111,
+   "edges": 192,
+   "pis": 32,
+   "pos": 3,
+   "depth": 35,
+   "gate_types": {
+    "AND": 46,
+    "NOT": 33,
+    "OR": 16,
+    "XOR": 16
+   },
+   "xor_share": 0.14414414414414414,
+   "fanin": {
+    "n": 111,
+    "mean": 1.7027027027027026,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 143,
+    "mean": 1.3426573426573427,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout_stems": 49,
+   "role": "generated-train",
+   "faults_total": 482,
+   "faults_used": 400,
+   "detected": 400,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 3.0,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 3.88,
+     "median": 2.0,
+     "p90": 14.099999999999994,
+     "max": 33.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 22.06,
+     "median": 20.0,
+     "p90": 35.0,
+     "max": 35.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 13.09,
+     "median": 12.0,
+     "p90": 27.0,
+     "max": 32.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 37.35,
+     "median": 32.0,
+     "p90": 72.59999999999997,
+     "max": 144.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 14.495,
+     "median": 4.0,
+     "p90": 60.39999999999998,
+     "max": 142.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 23.415,
+     "median": 20.5,
+     "p90": 42.0,
+     "max": 55.0
+    }
+   }
+  },
+  "syn_cmp24": {
+   "nodes": 218,
+   "gates": 167,
+   "edges": 288,
+   "pis": 48,
+   "pos": 3,
+   "depth": 51,
+   "gate_types": {
+    "AND": 70,
+    "NOT": 49,
+    "OR": 24,
+    "XOR": 24
+   },
+   "xor_share": 0.1437125748502994,
+   "fanin": {
+    "n": 167,
+    "mean": 1.7065868263473054,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 215,
+    "mean": 1.3395348837209302,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout_stems": 73,
+   "role": "generated-train",
+   "faults_total": 722,
+   "faults_used": 400,
+   "detected": 400,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 4.4,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 5.095,
+     "median": 1.0,
+     "p90": 20.099999999999994,
+     "max": 48.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 30.715,
+     "median": 28.5,
+     "p90": 51.0,
+     "max": 51.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 18.81,
+     "median": 18.0,
+     "p90": 37.0,
+     "max": 49.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 51.44,
+     "median": 40.0,
+     "p90": 107.1,
+     "max": 191.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 19.385,
+     "median": 3.0,
+     "p90": 89.29999999999998,
+     "max": 188.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 32.62,
+     "median": 28.5,
+     "p90": 63.099999999999994,
+     "max": 79.0
+    }
+   }
+  },
+  "syn_mux3": {
+   "nodes": 45,
+   "gates": 30,
+   "edges": 61,
+   "pis": 11,
+   "pos": 4,
+   "depth": 8,
+   "gate_types": {
+    "AND": 20,
+    "NOT": 3,
+    "OR": 7
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 30,
+    "mean": 1.9,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 41,
+    "mean": 1.4878048780487805,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 5.0
+   },
+   "fanout_stems": 13,
+   "role": "generated-train",
+   "faults_total": 148,
+   "faults_used": 148,
+   "detected": 148,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 0.5,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 148,
+     "mean": 1.8783783783783783,
+     "median": 2.0,
+     "p90": 4.0,
+     "max": 7.0
+    },
+    "cone_depth": {
+     "n": 148,
+     "mean": 7.135135135135135,
+     "median": 8.0,
+     "p90": 8.0,
+     "max": 8.0
+    },
+    "po_hops": {
+     "n": 148,
+     "mean": 3.7567567567567566,
+     "median": 4.0,
+     "p90": 6.0,
+     "max": 7.0
+    },
+    "cone": {
+     "n": 148,
+     "mean": 13.324324324324325,
+     "median": 12.0,
+     "p90": 22.0,
+     "max": 42.0
+    },
+    "fanin_cone": {
+     "n": 148,
+     "mean": 5.378378378378378,
+     "median": 4.0,
+     "p90": 10.0,
+     "max": 41.0
+    },
+    "fanout_cone": {
+     "n": 148,
+     "mean": 8.5,
+     "median": 6.0,
+     "p90": 16.0,
+     "max": 33.0
+    }
+   }
+  },
+  "syn_mux4": {
+   "nodes": 90,
+   "gates": 63,
+   "edges": 129,
+   "pis": 20,
+   "pos": 7,
+   "depth": 10,
+   "gate_types": {
+    "AND": 44,
+    "NOT": 4,
+    "OR": 15
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 63,
+    "mean": 1.9365079365079365,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 83,
+    "mean": 1.5542168674698795,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 9.0
+   },
+   "fanout_stems": 26,
+   "role": "generated-train",
+   "faults_total": 310,
+   "faults_used": 310,
+   "detected": 310,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 1.4,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 2.6,
+     "median": 2.0,
+     "p90": 6.0,
+     "max": 9.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 8.88,
+     "median": 10.0,
+     "p90": 10.0,
+     "max": 10.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.23,
+     "median": 4.0,
+     "p90": 7.0,
+     "max": 8.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 19.27,
+     "median": 16.0,
+     "p90": 33.0,
+     "max": 84.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 8.08,
+     "median": 6.0,
+     "p90": 17.0,
+     "max": 83.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 11.735,
+     "median": 7.0,
+     "p90": 25.0,
+     "max": 68.0
+    }
+   }
+  },
+  "syn_mux5": {
+   "nodes": 177,
+   "gates": 128,
+   "edges": 263,
+   "pis": 37,
+   "pos": 12,
+   "depth": 12,
+   "gate_types": {
+    "AND": 92,
+    "NOT": 5,
+    "OR": 31
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 128,
+    "mean": 1.9609375,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 165,
+    "mean": 1.593939393939394,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 17.0
+   },
+   "fanout_stems": 49,
+   "role": "generated-train",
+   "faults_total": 624,
+   "faults_used": 400,
+   "detected": 400,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 3.2,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 2.975,
+     "median": 3.0,
+     "p90": 7.0,
+     "max": 10.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 10.505,
+     "median": 11.0,
+     "p90": 12.0,
+     "max": 12.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 5.265,
+     "median": 6.0,
+     "p90": 8.0,
+     "max": 9.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 24.875,
+     "median": 19.0,
+     "p90": 51.099999999999994,
+     "max": 137.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 9.185,
+     "median": 7.0,
+     "p90": 20.099999999999994,
+     "max": 101.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 16.23,
+     "median": 8.0,
+     "p90": 29.0,
+     "max": 137.0
+    }
+   }
+  },
+  "syn_parity16_6": {
+   "nodes": 63,
+   "gates": 41,
+   "edges": 88,
+   "pis": 16,
+   "pos": 6,
+   "depth": 4,
+   "gate_types": {
+    "XOR": 41
+   },
+   "xor_share": 1.0,
+   "fanin": {
+    "n": 41,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 56,
+    "mean": 1.5714285714285714,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 5.0
+   },
+   "fanout_stems": 16,
+   "role": "generated-train",
+   "faults_total": 210,
+   "faults_used": 210,
+   "detected": 208,
+   "redundant": 2,
+   "aborted": 0,
+   "seconds": 0.9,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 0.615,
+     "median": 0.0,
+     "p90": 2.0,
+     "max": 3.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 3.96,
+     "median": 4.0,
+     "p90": 4.0,
+     "max": 4.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 3.335,
+     "median": 4.0,
+     "p90": 4.0,
+     "max": 4.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 7.605,
+     "median": 6.0,
+     "p90": 16.0,
+     "max": 21.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 2.91,
+     "median": 1.0,
+     "p90": 7.0,
+     "max": 15.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 5.235,
+     "median": 4.0,
+     "p90": 9.0,
+     "max": 21.0
+    }
+   }
+  },
+  "syn_parity32_10": {
+   "nodes": 186,
+   "gates": 144,
+   "edges": 298,
+   "pis": 32,
+   "pos": 10,
+   "depth": 5,
+   "gate_types": {
+    "XOR": 144
+   },
+   "xor_share": 1.0,
+   "fanin": {
+    "n": 144,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 176,
+    "mean": 1.6931818181818181,
+    "median": 1.0,
+    "p90": 4.5,
+    "max": 8.0
+   },
+   "fanout_stems": 37,
+   "role": "generated-train",
+   "faults_total": 670,
+   "faults_used": 400,
+   "detected": 400,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 3.5,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 0.86,
+     "median": 0.0,
+     "p90": 3.0,
+     "max": 4.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 5.0,
+     "median": 5.0,
+     "p90": 5.0,
+     "max": 5.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.14,
+     "median": 5.0,
+     "p90": 5.0,
+     "max": 5.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 10.71,
+     "median": 7.0,
+     "p90": 21.49999999999997,
+     "max": 39.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 4.57,
+     "median": 1.0,
+     "p90": 15.0,
+     "max": 31.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 6.665,
+     "median": 5.0,
+     "p90": 13.0,
+     "max": 39.0
+    }
+   }
+  },
+  "syn_parity48_12": {
+   "nodes": 329,
+   "gates": 269,
+   "edges": 550,
+   "pis": 48,
+   "pos": 12,
+   "depth": 6,
+   "gate_types": {
+    "XOR": 269
+   },
+   "xor_share": 1.0,
+   "fanin": {
+    "n": 269,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 317,
+    "mean": 1.7350157728706626,
+    "median": 1.0,
+    "p90": 4.400000000000034,
+    "max": 10.0
+   },
+   "fanout_stems": 55,
+   "role": "generated-train",
+   "faults_total": 1210,
+   "faults_used": 400,
+   "detected": 400,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 5.2,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 0.935,
+     "median": 0.0,
+     "p90": 3.0,
+     "max": 5.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 5.73,
+     "median": 6.0,
+     "p90": 6.0,
+     "max": 6.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.73,
+     "median": 5.0,
+     "p90": 6.0,
+     "max": 6.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 12.52,
+     "median": 7.0,
+     "p90": 29.399999999999977,
+     "max": 56.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 5.7,
+     "median": 1.0,
+     "p90": 15.0,
+     "max": 47.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 7.335,
+     "median": 6.0,
+     "p90": 6.0,
+     "max": 56.0
+    }
+   }
+  },
+  "syn_alu4": {
+   "nodes": 80,
+   "gates": 63,
+   "edges": 129,
+   "pis": 11,
+   "pos": 6,
+   "depth": 13,
+   "gate_types": {
+    "AND": 29,
+    "NOT": 3,
+    "OR": 23,
+    "XOR": 8
+   },
+   "xor_share": 0.12698412698412698,
+   "fanin": {
+    "n": 63,
+    "mean": 1.9523809523809523,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 74,
+    "mean": 1.7432432432432432,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 5.0
+   },
+   "fanout_stems": 32,
+   "role": "generated-train",
+   "faults_total": 322,
+   "faults_used": 322,
+   "detected": 321,
+   "redundant": 1,
+   "aborted": 0,
+   "seconds": 1.1,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 2.615,
+     "median": 1.0,
+     "p90": 7.0,
+     "max": 12.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 10.085,
+     "median": 10.0,
+     "p90": 13.0,
+     "max": 13.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.11,
+     "median": 4.0,
+     "p90": 6.0,
+     "max": 6.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 23.07,
+     "median": 22.0,
+     "p90": 34.099999999999994,
+     "max": 72.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 9.23,
+     "median": 3.0,
+     "p90": 25.0,
+     "max": 71.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 14.31,
+     "median": 9.0,
+     "p90": 32.0,
+     "max": 45.0
+    }
+   }
+  },
+  "syn_alu8": {
+   "nodes": 148,
+   "gates": 119,
+   "edges": 245,
+   "pis": 19,
+   "pos": 10,
+   "depth": 21,
+   "gate_types": {
+    "AND": 53,
+    "NOT": 3,
+    "OR": 47,
+    "XOR": 16
+   },
+   "xor_share": 0.13445378151260504,
+   "fanin": {
+    "n": 119,
+    "mean": 1.9747899159663866,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 138,
+    "mean": 1.7753623188405796,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 9.0
+   },
+   "fanout_stems": 56,
+   "role": "generated-train",
+   "faults_total": 602,
+   "faults_used": 400,
+   "detected": 399,
+   "redundant": 0,
+   "aborted": 1,
+   "seconds": 2.2,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 3.73,
+     "median": 1.0,
+     "p90": 12.099999999999994,
+     "max": 20.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 14.22,
+     "median": 14.0,
+     "p90": 21.0,
+     "max": 21.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.32,
+     "median": 5.0,
+     "p90": 6.0,
+     "max": 9.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 34.56,
+     "median": 29.0,
+     "p90": 59.0,
+     "max": 136.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 13.01,
+     "median": 3.0,
+     "p90": 43.0,
+     "max": 135.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 22.015,
+     "median": 13.0,
+     "p90": 50.0,
+     "max": 81.0
+    }
+   }
+  },
+  "syn_alu12": {
+   "nodes": 216,
+   "gates": 175,
+   "edges": 361,
+   "pis": 27,
+   "pos": 14,
+   "depth": 29,
+   "gate_types": {
+    "AND": 77,
+    "NOT": 3,
+    "OR": 71,
+    "XOR": 24
+   },
+   "xor_share": 0.13714285714285715,
+   "fanin": {
+    "n": 175,
+    "mean": 1.9828571428571429,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 202,
+    "mean": 1.7871287128712872,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 13.0
+   },
+   "fanout_stems": 80,
+   "role": "generated-train",
+   "faults_total": 882,
+   "faults_used": 400,
+   "detected": 399,
+   "redundant": 0,
+   "aborted": 1,
+   "seconds": 3.0,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 5.405,
+     "median": 2.0,
+     "p90": 19.099999999999994,
+     "max": 28.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 18.6,
+     "median": 18.0,
+     "p90": 29.0,
+     "max": 29.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.37,
+     "median": 4.0,
+     "p90": 6.0,
+     "max": 11.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 48.325,
+     "median": 41.5,
+     "p90": 85.0,
+     "max": 200.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 19.025,
+     "median": 4.0,
+     "p90": 59.19999999999999,
+     "max": 199.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 29.755,
+     "median": 16.0,
+     "p90": 77.0,
+     "max": 117.0
+    }
+   }
+  },
+  "syn_prio8": {
+   "nodes": 39,
+   "gates": 27,
+   "edges": 52,
+   "pis": 8,
+   "pos": 4,
+   "depth": 9,
+   "gate_types": {
+    "AND": 6,
+    "NOT": 6,
+    "OR": 15
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 27,
+    "mean": 1.7777777777777777,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 35,
+    "mean": 1.4857142857142858,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 4.0
+   },
+   "fanout_stems": 15,
+   "role": "generated-train",
+   "faults_total": 134,
+   "faults_used": 134,
+   "detected": 130,
+   "redundant": 4,
+   "aborted": 0,
+   "seconds": 0.3,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 134,
+     "mean": 2.5522388059701493,
+     "median": 3.0,
+     "p90": 6.0,
+     "max": 8.0
+    },
+    "cone_depth": {
+     "n": 134,
+     "mean": 6.91044776119403,
+     "median": 7.0,
+     "p90": 9.0,
+     "max": 9.0
+    },
+    "po_hops": {
+     "n": 134,
+     "mean": 3.582089552238806,
+     "median": 4.0,
+     "p90": 5.0,
+     "max": 6.0
+    },
+    "cone": {
+     "n": 134,
+     "mean": 14.82089552238806,
+     "median": 14.0,
+     "p90": 26.700000000000003,
+     "max": 32.0
+    },
+    "fanin_cone": {
+     "n": 134,
+     "mean": 5.970149253731344,
+     "median": 5.0,
+     "p90": 13.700000000000003,
+     "max": 21.0
+    },
+    "fanout_cone": {
+     "n": 134,
+     "mean": 9.373134328358208,
+     "median": 7.0,
+     "p90": 23.0,
+     "max": 32.0
+    }
+   }
+  },
+  "syn_prio16": {
+   "nodes": 88,
+   "gates": 67,
+   "edges": 125,
+   "pis": 16,
+   "pos": 5,
+   "depth": 17,
+   "gate_types": {
+    "AND": 14,
+    "NOT": 14,
+    "OR": 39
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 67,
+    "mean": 1.791044776119403,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 83,
+    "mean": 1.5060240963855422,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 4.0
+   },
+   "fanout_stems": 38,
+   "role": "generated-train",
+   "faults_total": 326,
+   "faults_used": 326,
+   "detected": 320,
+   "redundant": 6,
+   "aborted": 0,
+   "seconds": 1.3,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 5.84,
+     "median": 6.0,
+     "p90": 12.099999999999994,
+     "max": 16.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 12.43,
+     "median": 14.0,
+     "p90": 17.0,
+     "max": 17.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.905,
+     "median": 5.0,
+     "p90": 8.0,
+     "max": 10.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 30.775,
+     "median": 28.5,
+     "p90": 55.0,
+     "max": 73.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 13.78,
+     "median": 13.0,
+     "p90": 28.0,
+     "max": 49.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 17.52,
+     "median": 11.0,
+     "p90": 49.0,
+     "max": 73.0
+    }
+   }
+  },
+  "syn_prio32": {
+   "nodes": 193,
+   "gates": 155,
+   "edges": 286,
+   "pis": 32,
+   "pos": 6,
+   "depth": 33,
+   "gate_types": {
+    "AND": 30,
+    "NOT": 30,
+    "OR": 95
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 155,
+    "mean": 1.8064516129032258,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 187,
+    "mean": 1.5294117647058822,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 4.0
+   },
+   "fanout_stems": 85,
+   "role": "generated-train",
+   "faults_total": 742,
+   "faults_used": 400,
+   "detected": 396,
+   "redundant": 4,
+   "aborted": 0,
+   "seconds": 3.5,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 11.15,
+     "median": 10.0,
+     "p90": 26.0,
+     "max": 31.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 22.875,
+     "median": 24.0,
+     "p90": 33.0,
+     "max": 33.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 8.355,
+     "median": 8.0,
+     "p90": 15.0,
+     "max": 18.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 63.925,
+     "median": 58.5,
+     "p90": 117.19999999999999,
+     "max": 160.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 27.79,
+     "median": 24.5,
+     "p90": 61.0,
+     "max": 98.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 36.61,
+     "median": 17.0,
+     "p90": 105.0,
+     "max": 158.0
+    }
+   }
+  },
+  "syn_rand16_10x12_s11": {
+   "nodes": 279,
+   "gates": 238,
+   "edges": 442,
+   "pis": 16,
+   "pos": 25,
+   "depth": 30,
+   "gate_types": {
+    "AND": 96,
+    "NOT": 59,
+    "OR": 71,
+    "XOR": 12
+   },
+   "xor_share": 0.05042016806722689,
+   "fanin": {
+    "n": 238,
+    "mean": 1.7521008403361344,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 253,
+    "mean": 1.7470355731225296,
+    "median": 1.0,
+    "p90": 4.0,
+    "max": 7.0
+   },
+   "fanout_stems": 87,
+   "role": "generated-train",
+   "faults_total": 1060,
+   "faults_used": 400,
+   "detected": 222,
+   "redundant": 178,
+   "aborted": 0,
+   "seconds": 4.8,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 11.145,
+     "median": 10.0,
+     "p90": 24.0,
+     "max": 28.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 22.885,
+     "median": 23.5,
+     "p90": 29.0,
+     "max": 30.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.685,
+     "median": 4.5,
+     "p90": 8.0,
+     "max": 10.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 100.875,
+     "median": 99.5,
+     "p90": 155.29999999999998,
+     "max": 216.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 43.685,
+     "median": 27.5,
+     "p90": 114.0,
+     "max": 153.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 57.725,
+     "median": 40.0,
+     "p90": 145.1,
+     "max": 214.0
+    }
+   }
+  },
+  "syn_rand24_20x16_s12": {
+   "nodes": 725,
+   "gates": 656,
+   "edges": 1215,
+   "pis": 24,
+   "pos": 45,
+   "depth": 56,
+   "gate_types": {
+    "AND": 288,
+    "NOT": 142,
+    "OR": 183,
+    "XOR": 43
+   },
+   "xor_share": 0.06554878048780488,
+   "fanin": {
+    "n": 656,
+    "mean": 1.7835365853658536,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 678,
+    "mean": 1.7920353982300885,
+    "median": 1.0,
+    "p90": 4.0,
+    "max": 8.0
+   },
+   "fanout_stems": 238,
+   "role": "generated-train",
+   "faults_total": 2910,
+   "faults_used": 400,
+   "detected": 151,
+   "redundant": 190,
+   "aborted": 59,
+   "seconds": 19.9,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 24.62,
+     "median": 25.0,
+     "p90": 46.0,
+     "max": 53.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 49.07,
+     "median": 51.0,
+     "p90": 55.0,
+     "max": 56.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 5.305,
+     "median": 5.0,
+     "p90": 8.0,
+     "max": 13.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 423.165,
+     "median": 434.0,
+     "p90": 515.3,
+     "max": 597.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 208.705,
+     "median": 198.0,
+     "p90": 442.29999999999995,
+     "max": 517.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 214.955,
+     "median": 200.0,
+     "p90": 479.99999999999994,
+     "max": 595.0
+    }
+   }
+  },
+  "syn_rand32_40x16_s13": {
+   "nodes": 1337,
+   "gates": 1222,
+   "edges": 2222,
+   "pis": 32,
+   "pos": 81,
+   "depth": 106,
+   "gate_types": {
+    "AND": 477,
+    "NOT": 303,
+    "OR": 378,
+    "XOR": 64
+   },
+   "xor_share": 0.05237315875613748,
+   "fanin": {
+    "n": 1222,
+    "mean": 1.7520458265139116,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 1254,
+    "mean": 1.7719298245614035,
+    "median": 1.0,
+    "p90": 4.0,
+    "max": 8.0
+   },
+   "fanout_stems": 450,
+   "role": "generated-train",
+   "faults_total": 5348,
+   "faults_used": 400,
+   "detected": 113,
+   "redundant": 194,
+   "aborted": 93,
+   "seconds": 43.7,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 45.445,
+     "median": 44.5,
+     "p90": 87.0,
+     "max": 102.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 96.325,
+     "median": 100.0,
+     "p90": 105.0,
+     "max": 106.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 5.88,
+     "median": 6.0,
+     "p90": 9.0,
+     "max": 12.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 934.715,
+     "median": 957.0,
+     "p90": 1059.1,
+     "max": 1196.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 424.01,
+     "median": 392.5,
+     "p90": 881.1,
+     "max": 1058.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 511.21,
+     "median": 502.5,
+     "p90": 987.1,
+     "max": 1196.0
+    }
+   }
+  },
+  "syn_rand32_60x12_s14": {
+   "nodes": 1595,
+   "gates": 1470,
+   "edges": 2673,
+   "pis": 32,
+   "pos": 93,
+   "depth": 152,
+   "gate_types": {
+    "AND": 582,
+    "NOT": 360,
+    "OR": 442,
+    "XOR": 86
+   },
+   "xor_share": 0.058503401360544216,
+   "fanin": {
+    "n": 1470,
+    "mean": 1.7551020408163265,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 1499,
+    "mean": 1.7831887925283523,
+    "median": 1.0,
+    "p90": 4.0,
+    "max": 13.0
+   },
+   "fanout_stems": 527,
+   "role": "generated-train",
+   "faults_total": 6406,
+   "faults_used": 400,
+   "detected": 114,
+   "redundant": 152,
+   "aborted": 134,
+   "seconds": 108.7,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 66.6,
+     "median": 62.0,
+     "p90": 129.0,
+     "max": 149.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 139.235,
+     "median": 146.0,
+     "p90": 151.0,
+     "max": 152.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 5.785,
+     "median": 5.0,
+     "p90": 10.0,
+     "max": 15.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 1216.04,
+     "median": 1268.5,
+     "p90": 1370.1,
+     "max": 1482.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 551.35,
+     "median": 505.5,
+     "p90": 1105.3,
+     "max": 1296.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 665.185,
+     "median": 692.5,
+     "p90": 1253.1,
+     "max": 1480.0
+    }
+   }
+  },
+  "syn_rand48_30x30_s15": {
+   "nodes": 2048,
+   "gates": 1842,
+   "edges": 3376,
+   "pis": 48,
+   "pos": 157,
+   "depth": 83,
+   "gate_types": {
+    "AND": 718,
+    "NOT": 465,
+    "OR": 555,
+    "XOR": 104
+   },
+   "xor_share": 0.05646036916395222,
+   "fanin": {
+    "n": 1842,
+    "mean": 1.747557003257329,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 1887,
+    "mean": 1.7890832008479067,
+    "median": 1.0,
+    "p90": 4.0,
+    "max": 10.0
+   },
+   "fanout_stems": 660,
+   "role": "generated-train",
+   "faults_total": 8080,
+   "faults_used": 400,
+   "detected": 140,
+   "redundant": 96,
+   "aborted": 164,
+   "seconds": 97.1,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 39.28,
+     "median": 40.5,
+     "p90": 71.0,
+     "max": 81.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 68.79,
+     "median": 75.0,
+     "p90": 81.0,
+     "max": 83.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 5.125,
+     "median": 5.0,
+     "p90": 9.0,
+     "max": 15.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 1114.405,
+     "median": 1196.5,
+     "p90": 1436.7,
+     "max": 1768.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 591.81,
+     "median": 596.0,
+     "p90": 1167.1999999999998,
+     "max": 1417.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 523.075,
+     "median": 355.5,
+     "p90": 1411.1,
+     "max": 1767.0
+    }
+   }
+  },
+  "syn_rca12": {
+   "nodes": 98,
+   "gates": 60,
+   "edges": 133,
+   "pis": 25,
+   "pos": 13,
+   "depth": 26,
+   "gate_types": {
+    "AND": 24,
+    "OR": 12,
+    "XOR": 24
+   },
+   "xor_share": 0.4,
+   "fanin": {
+    "n": 60,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 85,
+    "mean": 1.5647058823529412,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout_stems": 48,
+   "role": "generated-validation",
+   "faults_total": 362,
+   "faults_used": 362,
+   "detected": 362,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 1.9,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 4.175,
+     "median": 1.0,
+     "p90": 17.0,
+     "max": 25.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 16.12,
+     "median": 17.0,
+     "p90": 26.0,
+     "max": 26.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 2.855,
+     "median": 3.0,
+     "p90": 4.0,
+     "max": 4.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 34.405,
+     "median": 36.0,
+     "p90": 63.0,
+     "max": 74.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 12.46,
+     "median": 3.0,
+     "p90": 49.0,
+     "max": 73.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 22.42,
+     "median": 22.0,
+     "p90": 46.0,
+     "max": 52.0
+    }
+   }
+  },
+  "syn_mult5": {
+   "nodes": 130,
+   "gates": 110,
+   "edges": 230,
+   "pis": 10,
+   "pos": 10,
+   "depth": 23,
+   "gate_types": {
+    "AND": 60,
+    "OR": 15,
+    "XOR": 35
+   },
+   "xor_share": 0.3181818181818182,
+   "fanin": {
+    "n": 110,
+    "mean": 2.0,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 120,
+    "mean": 1.9166666666666667,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 5.0
+   },
+   "fanout_stems": 80,
+   "role": "generated-validation",
+   "faults_total": 620,
+   "faults_used": 400,
+   "detected": 400,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 3.1,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 6.03,
+     "median": 3.0,
+     "p90": 15.0,
+     "max": 22.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 18.365,
+     "median": 21.0,
+     "p90": 23.0,
+     "max": 23.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.885,
+     "median": 5.0,
+     "p90": 8.0,
+     "max": 10.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 64.02,
+     "median": 72.5,
+     "p90": 90.0,
+     "max": 112.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 25.825,
+     "median": 12.0,
+     "p90": 71.0,
+     "max": 111.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 38.54,
+     "median": 35.0,
+     "p90": 81.0,
+     "max": 101.0
+    }
+   }
+  },
+  "syn_cmp12": {
+   "nodes": 110,
+   "gates": 83,
+   "edges": 144,
+   "pis": 24,
+   "pos": 3,
+   "depth": 27,
+   "gate_types": {
+    "AND": 34,
+    "NOT": 25,
+    "OR": 12,
+    "XOR": 12
+   },
+   "xor_share": 0.14457831325301204,
+   "fanin": {
+    "n": 83,
+    "mean": 1.6987951807228916,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 107,
+    "mean": 1.3457943925233644,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout_stems": 37,
+   "role": "generated-validation",
+   "faults_total": 362,
+   "faults_used": 362,
+   "detected": 362,
+   "redundant": 0,
+   "aborted": 0,
+   "seconds": 2.7,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 3.435,
+     "median": 1.0,
+     "p90": 12.0,
+     "max": 26.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 17.995,
+     "median": 16.0,
+     "p90": 27.0,
+     "max": 27.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 10.465,
+     "median": 10.0,
+     "p90": 20.0,
+     "max": 25.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 30.84,
+     "median": 24.5,
+     "p90": 59.099999999999994,
+     "max": 108.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 12.625,
+     "median": 3.0,
+     "p90": 49.0,
+     "max": 107.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 18.815,
+     "median": 17.0,
+     "p90": 33.099999999999994,
+     "max": 43.0
+    }
+   }
+  },
+  "syn_alu6": {
+   "nodes": 114,
+   "gates": 91,
+   "edges": 187,
+   "pis": 15,
+   "pos": 8,
+   "depth": 17,
+   "gate_types": {
+    "AND": 41,
+    "NOT": 3,
+    "OR": 35,
+    "XOR": 12
+   },
+   "xor_share": 0.13186813186813187,
+   "fanin": {
+    "n": 91,
+    "mean": 1.967032967032967,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 106,
+    "mean": 1.7641509433962264,
+    "median": 1.0,
+    "p90": 3.0,
+    "max": 7.0
+   },
+   "fanout_stems": 44,
+   "role": "generated-validation",
+   "faults_total": 462,
+   "faults_used": 400,
+   "detected": 399,
+   "redundant": 1,
+   "aborted": 0,
+   "seconds": 2.5,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 3.625,
+     "median": 2.0,
+     "p90": 11.0,
+     "max": 16.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 12.315,
+     "median": 12.0,
+     "p90": 17.0,
+     "max": 17.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 4.175,
+     "median": 4.0,
+     "p90": 6.0,
+     "max": 7.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 29.79,
+     "median": 27.0,
+     "p90": 47.0,
+     "max": 104.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 12.74,
+     "median": 4.0,
+     "p90": 35.0,
+     "max": 103.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 17.535,
+     "median": 11.0,
+     "p90": 41.0,
+     "max": 63.0
+    }
+   }
+  },
+  "syn_prio12": {
+   "nodes": 63,
+   "gates": 46,
+   "edges": 87,
+   "pis": 12,
+   "pos": 5,
+   "depth": 13,
+   "gate_types": {
+    "AND": 10,
+    "NOT": 10,
+    "OR": 26
+   },
+   "xor_share": 0.0,
+   "fanin": {
+    "n": 46,
+    "mean": 1.7826086956521738,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 58,
+    "mean": 1.5,
+    "median": 1.0,
+    "p90": 2.0,
+    "max": 4.0
+   },
+   "fanout_stems": 26,
+   "role": "generated-validation",
+   "faults_total": 226,
+   "faults_used": 226,
+   "detected": 222,
+   "redundant": 4,
+   "aborted": 0,
+   "seconds": 1.2,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 4.01,
+     "median": 4.0,
+     "p90": 9.0,
+     "max": 12.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 9.49,
+     "median": 10.0,
+     "p90": 13.0,
+     "max": 13.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 3.975,
+     "median": 4.0,
+     "p90": 6.0,
+     "max": 7.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 22.0,
+     "median": 21.0,
+     "p90": 41.0,
+     "max": 52.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 9.2,
+     "median": 7.5,
+     "p90": 20.0,
+     "max": 35.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 13.335,
+     "median": 8.0,
+     "p90": 38.0,
+     "max": 52.0
+    }
+   }
+  },
+  "syn_rand24_30x14_s21": {
+   "nodes": 959,
+   "gates": 879,
+   "edges": 1605,
+   "pis": 24,
+   "pos": 56,
+   "depth": 86,
+   "gate_types": {
+    "AND": 368,
+    "NOT": 209,
+    "OR": 247,
+    "XOR": 55
+   },
+   "xor_share": 0.06257110352673492,
+   "fanin": {
+    "n": 879,
+    "mean": 1.7622298065984072,
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "fanout": {
+    "n": 901,
+    "mean": 1.781354051054384,
+    "median": 1.0,
+    "p90": 4.0,
+    "max": 9.0
+   },
+   "fanout_stems": 317,
+   "role": "generated-validation",
+   "faults_total": 3848,
+   "faults_used": 400,
+   "detected": 159,
+   "redundant": 79,
+   "aborted": 162,
+   "seconds": 76.5,
+   "backtrack_limit": 200,
+   "fault_sample": {
+    "site_level": {
+     "n": 200,
+     "mean": 42.0,
+     "median": 42.0,
+     "p90": 77.0,
+     "max": 84.0
+    },
+    "cone_depth": {
+     "n": 200,
+     "mean": 75.485,
+     "median": 80.0,
+     "p90": 84.0,
+     "max": 86.0
+    },
+    "po_hops": {
+     "n": 200,
+     "mean": 5.265,
+     "median": 5.0,
+     "p90": 8.0,
+     "max": 13.0
+    },
+    "cone": {
+     "n": 200,
+     "mean": 636.645,
+     "median": 671.5,
+     "p90": 749.1,
+     "max": 863.0
+    },
+    "fanin_cone": {
+     "n": 200,
+     "mean": 329.695,
+     "median": 331.5,
+     "p90": 652.1999999999999,
+     "max": 734.0
+    },
+    "fanout_cone": {
+     "n": 200,
+     "mean": 307.42,
+     "median": 273.5,
+     "p90": 701.5999999999999,
+     "max": 861.0
+    }
+   }
+  }
+ },
+ "split": {
+  "sizes": {
+   "train": 7838,
+   "val": 973,
+   "test_fault": 984,
+   "heldout:c2670": 490,
+   "heldout:c3540": 480,
+   "heldout:c5315": 498,
+   "heldout:c7552": 492,
+   "heldout:c6288": 499
+  },
+  "key_overlap": [
+   0,
+   0,
+   0
+  ],
+  "site_overlap": [
+   0,
+   0,
+   0
+  ],
+  "heldout_in_train": [],
+  "validation_synth_in_syn_train": [],
+  "train_circuits": [
+   "c1355",
+   "c17",
+   "c1908",
+   "c432",
+   "c499",
+   "c880"
+  ],
+  "untestable": {
+   "c17": {
+    "redundant": 0,
+    "aborted": 0,
+    "detected": 46
+   },
+   "c432": {
+    "redundant": 0,
+    "aborted": 37,
+    "detected": 1063
+   },
+   "c499": {
+    "redundant": 0,
+    "aborted": 20,
+    "detected": 982
+   },
+   "c880": {
+    "redundant": 0,
+    "aborted": 0,
+    "detected": 1930
+   },
+   "c1355": {
+    "redundant": 0,
+    "aborted": 452,
+    "detected": 3014
+   },
+   "c1908": {
+    "redundant": 2,
+    "aborted": 38,
+    "detected": 2760
+   },
+   "c2670": {
+    "redundant": 6,
+    "aborted": 4,
+    "detected": 490
+   },
+   "c3540": {
+    "redundant": 4,
+    "aborted": 16,
+    "detected": 480
+   },
+   "c5315": {
+    "redundant": 1,
+    "aborted": 1,
+    "detected": 498
+   },
+   "c7552": {
+    "redundant": 3,
+    "aborted": 5,
+    "detected": 492
+   },
+   "c6288": {
+    "redundant": 0,
+    "aborted": 1,
+    "detected": 499
+   }
+  }
+ },
+ "leakage": {
+  "c17": {
+   "test": 6,
+   "with_train_twin": 5,
+   "frac": 0.8333333333333334
+  },
+  "c432": {
+   "test": 106,
+   "with_train_twin": 66,
+   "frac": 0.6226415094339622
+  },
+  "c499": {
+   "test": 100,
+   "with_train_twin": 32,
+   "frac": 0.32
+  },
+  "c880": {
+   "test": 194,
+   "with_train_twin": 141,
+   "frac": 0.7268041237113402
+  },
+  "c1355": {
+   "test": 299,
+   "with_train_twin": 269,
+   "frac": 0.8996655518394648
+  },
+  "c1908": {
+   "test": 279,
+   "with_train_twin": 216,
+   "frac": 0.7741935483870968
+  },
+  "all": {
+   "test": 984,
+   "with_train_twin": 729,
+   "frac": 0.7408536585365854
+  },
+  "test_twin_bits": "101111100101110100100110101111111110101010101111101011011111010111110101100101011001110111110111011010000101010000000000000000000000000000001000000000000010101000101110101111011110101010101110101000000011101000111010111010101010110110001010101000001110101010101011111111101011111110111010101011111110111010111111111111111111110110111111110110101010111010111111111111111110110111111110101110011010101111111110111011111100110011111111111100111011101110111110111111111111111111111111111111111111111111111111111111111110111111111010101010010010111110110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000011001111111111111111111110011111100111100001111001011101011111011101010101011111111111111111110111110111110101110111010101010111110101011110111011111111101110101010101010101111111110111111111011100111111111111010101111111111111011111011111111111111111111101111111110111110111000110011101011111111111011"
+ },
+ "targets": {
+  "checked": 12254,
+  "failing": 0
+ },
+ "seconds": 184.9
+}

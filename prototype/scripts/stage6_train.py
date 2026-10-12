@@ -79,6 +79,26 @@ def make_policy(encoder: str, head: str, in_dim: int, seed: int):
     raise ValueError(f"unknown head {head!r}")
 
 
+def encoder_of(args: dict) -> str:
+    """The encoder a checkpoint was trained with: Stage 6 runs carry it in the
+    run tag (`_enc-<kind>_data-`); every earlier checkpoint is the K=32 HGAT."""
+    import re
+    m = re.search(r"_enc-([a-z0-9]+)_data-", args.get("tag", "") or "")
+    return m.group(1) if m else "hgat"
+
+
+def load_policy(path, in_dim: int, device="cpu"):
+    """Any Stage 4.5 / 5 / 6 policy checkpoint -> the model, strictly loaded."""
+    ck = torch.load(path, map_location="cpu", weights_only=False)
+    a = ck["args"]
+    pol = make_policy(encoder_of(a), a.get("head", "independent"), in_dim, a.get("seed", 0))
+    state = ck["state"]
+    if any(k.startswith("policy.") for k in state):          # a Stage 5 PPO checkpoint
+        state = {k[len("policy."):]: v for k, v in state.items() if k.startswith("policy.")}
+    pol.load_state_dict(state, strict=True)
+    return pol.to(device).eval()
+
+
 def load_synth(names):
     """name -> (CircuitTensors, detected examples) for generated circuits."""
     from stage6_build import load_any

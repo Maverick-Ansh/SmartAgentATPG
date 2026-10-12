@@ -77,7 +77,8 @@ def main():
                        f"{f3(e['val_det'])} | {f3(e['val_sample_det'])} | {f3(e.get('val_hard_det'))} | "
                        f"{e['val_kl_ref']:.2f} | {r['train_minutes']:.1f} |")
         out.append("")
-    mains = load("ppo_critic_400_s*_kl0.1.json") + load("ppo_critic_frozen_400_s*_kl0.1.json")
+    mains = (load("ppo_critic_400_s*_kl0.1.json") + load("ppo_critic_frozen_400_s*_kl0.1.json")
+             + load("ppo_critic_400_s*_noanchor.json"))
     for r in mains:
         sel = r["selected"]
         out += [f"## {r['run']}", "",

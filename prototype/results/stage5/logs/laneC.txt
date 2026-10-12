@@ -1,0 +1,350 @@
++ cd /kaggle/working/SmartAgentATPG/prototype
++ export PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ CK=results/stage5/ckpt
++ wait_exit main_s0 main_s1 main_s2 frozen_s0
+++ date +%s
++ end=1791787276
++ for f in "$@"
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780076 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780096 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780116 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780136 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780156 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780176 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780196 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780216 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780236 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780256 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780276 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780296 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780316 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780336 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780356 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780376 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780396 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780416 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780436 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780456 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780476 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780496 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780516 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780536 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780556 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780576 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780596 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780616 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780636 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780656 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780676 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780696 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780716 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780736 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780756 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780776 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780796 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780816 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780836 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780856 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780876 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780896 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780916 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780936 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780956 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780976 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791780996 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781016 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781036 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781056 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781076 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781096 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781116 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781136 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781156 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781176 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781196 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781216 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781236 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781256 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781276 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781296 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781316 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781336 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781356 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781377 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781397 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781417 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781437 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
+++ date +%s
++ '[' 1791781457 -gt 1791787276 ']'
++ sleep 20
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s0.log
++ for f in "$@"
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s1.log
++ for f in "$@"
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/main_s2.log
++ for f in "$@"
++ grep -qE '^EXIT [0-9]+$' /kaggle/working/logs/frozen_s0.log
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage5_ppo.py --iters 400 --eval-every 25 --lr 3e-5 --kl-ref 0 --no-final --device cuda:0 --tag _noanchor --seed 0
++ wait
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage5_ppo.py --iters 400 --eval-every 25 --lr 3e-5 --kl-ref 0 --no-final --device cuda:0 --tag _noanchor --seed 1
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage5_ppo.py --iters 400 --eval-every 25 --lr 3e-5 --kl-ref 0 --no-final --device cuda:0 --tag _noanchor --seed 2
++ echo EXIT 0
++ echo EXIT 0
++ echo EXIT 0
++ wait
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage5_eval.py --name ppo_noanchor_s0_bestdet --ckpt results/stage5/ckpt/ppo_critic_400_s0_noanchor_bestdet.pt --device cuda:0
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage5_eval.py --name ppo_noanchor_s1_bestdet --ckpt results/stage5/ckpt/ppo_critic_400_s1_noanchor_bestdet.pt --device cuda:0
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage5_eval.py --name ppo_noanchor_s2_bestdet --ckpt results/stage5/ckpt/ppo_critic_400_s2_noanchor_bestdet.pt --device cuda:0
+ppo_noanchor_s2_bestdet {"det": 0.6392276422764228, "sample_det": 0.6063262195121951, "best_of_m": 0.9207317073170732, "hard_det": 0.5739130434782609, "hard_sample_det": 0.4967391304347826, "hard_best_of_m": 0.8434782608695652}
+  held-out similar scale {"n": 970, "det": 0.2556701030927835, "sample_det": 0.2469716494845361, "best_of_m": 0.5103092783505154, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.0, "hard_sample_det": 0.0012943786982248522, "hard_best_of_m": 0.029585798816568046}
+  held-out larger {"n": 1489, "det": 0.27535258562793824, "sample_det": 0.27468099395567497, "best_of_m": 0.5050369375419744, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.01282051282051282, "hard_sample_det": 0.004006410256410256, "hard_best_of_m": 0.01282051282051282}
+  held-out (all) {"n": 2459, "det": 0.2675884505896706, "sample_det": 0.26375050833672226, "best_of_m": 0.5071167141114274, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.004048582995951417, "hard_sample_det": 0.00215080971659919, "hard_best_of_m": 0.024291497975708502}
+EVAL_DONE ppo_noanchor_s2_bestdet
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage5_eval.py --name ppo_noanchor_s2_bestsample --ckpt results/stage5/ckpt/ppo_critic_400_s2_noanchor_bestsample.pt --device cuda:0
+ppo_noanchor_s0_bestdet {"det": 0.6138211382113821, "sample_det": 0.5838097052845529, "best_of_m": 0.9349593495934959, "hard_det": 0.43478260869565216, "hard_sample_det": 0.3263586956521739, "hard_best_of_m": 0.7565217391304347}
+  held-out similar scale {"n": 970, "det": 0.26288659793814434, "sample_det": 0.27042525773195875, "best_of_m": 0.5721649484536082, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.005917159763313609, "hard_sample_det": 0.004437869822485207, "hard_best_of_m": 0.047337278106508875}
+  held-out larger {"n": 1489, "det": 0.3035594358629953, "sample_det": 0.29094610476830085, "best_of_m": 0.6568166554734721, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.0, "hard_sample_det": 0.002003205128205128, "hard_best_of_m": 0.038461538461538464}
+  held-out (all) {"n": 2459, "det": 0.28751525010166734, "sample_det": 0.28285126067507116, "best_of_m": 0.6234241561610411, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.004048582995951417, "hard_sample_det": 0.0036690283400809716, "hard_best_of_m": 0.044534412955465584}
+EVAL_DONE ppo_noanchor_s0_bestdet
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage5_eval.py --name ppo_noanchor_s0_bestsample --ckpt results/stage5/ckpt/ppo_critic_400_s0_noanchor_bestsample.pt --device cuda:0
+ppo_noanchor_s1_bestdet {"det": 0.6514227642276422, "sample_det": 0.6443724593495935, "best_of_m": 0.8861788617886179, "hard_det": 0.4260869565217391, "hard_sample_det": 0.40407608695652175, "hard_best_of_m": 0.7739130434782608}
+  held-out similar scale {"n": 970, "det": 0.2927835051546392, "sample_det": 0.28540592783505153, "best_of_m": 0.5329896907216495, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.0, "hard_sample_det": 0.00610207100591716, "hard_best_of_m": 0.08284023668639054}
+  held-out larger {"n": 1489, "det": 0.2558764271323036, "sample_det": 0.2612911349899261, "best_of_m": 0.519140362659503, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.10256410256410255, "hard_sample_det": 0.04046474358974359, "hard_best_of_m": 0.1923076923076923}
+  held-out (all) {"n": 2459, "det": 0.27043513623424154, "sample_det": 0.27080368035786906, "best_of_m": 0.524603497356649, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.03238866396761133, "hard_sample_det": 0.01695344129554656, "hard_best_of_m": 0.11740890688259109}
+EVAL_DONE ppo_noanchor_s1_bestdet
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage5_eval.py --name ppo_noanchor_s1_bestsample --ckpt results/stage5/ckpt/ppo_critic_400_s1_noanchor_bestsample.pt --device cuda:0
+ppo_noanchor_s2_bestsample {"det": 0.6392276422764228, "sample_det": 0.6063262195121951, "best_of_m": 0.9207317073170732, "hard_det": 0.5739130434782609, "hard_sample_det": 0.4967391304347826, "hard_best_of_m": 0.8434782608695652}
+  held-out similar scale {"n": 970, "det": 0.2556701030927835, "sample_det": 0.2469716494845361, "best_of_m": 0.5103092783505154, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.0, "hard_sample_det": 0.0012943786982248522, "hard_best_of_m": 0.029585798816568046}
+  held-out larger {"n": 1489, "det": 0.27535258562793824, "sample_det": 0.27468099395567497, "best_of_m": 0.5050369375419744, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.01282051282051282, "hard_sample_det": 0.004006410256410256, "hard_best_of_m": 0.01282051282051282}
+  held-out (all) {"n": 2459, "det": 0.2675884505896706, "sample_det": 0.26375050833672226, "best_of_m": 0.5071167141114274, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.004048582995951417, "hard_sample_det": 0.00215080971659919, "hard_best_of_m": 0.024291497975708502}
+EVAL_DONE ppo_noanchor_s2_bestsample
+ppo_noanchor_s0_bestsample {"det": 0.6422764227642277, "sample_det": 0.6203315548780488, "best_of_m": 0.931910569105691, "hard_det": 0.391304347826087, "hard_sample_det": 0.3527173913043478, "hard_best_of_m": 0.7304347826086957}
+  held-out similar scale {"n": 970, "det": 0.27319587628865977, "sample_det": 0.2708762886597938, "best_of_m": 0.5443298969072164, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.0, "hard_sample_det": 0.0005547337278106509, "hard_best_of_m": 0.01775147928994083}
+  held-out larger {"n": 1489, "det": 0.2995298858294157, "sample_det": 0.2937374076561451, "best_of_m": 0.6259234385493619, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.0, "hard_sample_det": 0.0008012820512820513, "hard_best_of_m": 0.02564102564102564}
+  held-out (all) {"n": 2459, "det": 0.28914192761285074, "sample_det": 0.28471939812932084, "best_of_m": 0.5937372915819439, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.0, "hard_sample_det": 0.0006325910931174089, "hard_best_of_m": 0.020242914979757085}
+EVAL_DONE ppo_noanchor_s0_bestsample
+ppo_noanchor_s1_bestsample {"det": 0.6717479674796748, "sample_det": 0.6494220020325203, "best_of_m": 0.891260162601626, "hard_det": 0.4608695652173913, "hard_sample_det": 0.40244565217391304, "hard_best_of_m": 0.782608695652174}
+  held-out similar scale {"n": 970, "det": 0.29175257731958765, "sample_det": 0.2829896907216495, "best_of_m": 0.5360824742268041, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.005917159763313609, "hard_sample_det": 0.00628698224852071, "hard_best_of_m": 0.09467455621301775}
+  held-out larger {"n": 1489, "det": 0.25721961047683006, "sample_det": 0.2602417730020148, "best_of_m": 0.5372733378106112, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.08974358974358974, "hard_sample_det": 0.03565705128205128, "hard_best_of_m": 0.1923076923076923}
+  held-out (all) {"n": 2459, "det": 0.2708418056120374, "sample_det": 0.269215128100854, "best_of_m": 0.5368035786905246, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.032388663967611336, "hard_sample_det": 0.015561740890688259, "hard_best_of_m": 0.12550607287449392}
+EVAL_DONE ppo_noanchor_s1_bestsample
++ echo LANE_C_DONE
+LANE_C_DONE

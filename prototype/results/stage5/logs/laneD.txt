@@ -1,0 +1,59 @@
++ cd /kaggle/working/SmartAgentATPG/prototype
++ export PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ CK=results/stage5/ckpt
++ wait
++ CUDA_VISIBLE_DEVICES=1
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage5_sl_control.py --seed 1 --device cuda:0
++ python scripts/stage5_sl_control.py --seed 0 --device cuda:0
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage5_sl_control.py --seed 2 --device cuda:0
++ echo EXIT 0
++ echo EXIT 0
++ echo EXIT 0
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage5_eval.py --name slctl_s0_bestdet --ckpt results/stage5/ckpt/slcontrol_3200_s0_bestdet.pt --device cuda:0
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage5_eval.py --name slctl_s1_bestdet --ckpt results/stage5/ckpt/slcontrol_3200_s1_bestdet.pt --device cuda:0
++ wait
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage5_eval.py --name slctl_s2_bestdet --ckpt results/stage5/ckpt/slcontrol_3200_s2_bestdet.pt --device cuda:0
+slctl_s0_bestdet {"det": 0.6046747967479674, "sample_det": 0.5638973577235772, "best_of_m": 0.9461382113821138, "hard_det": 0.43478260869565216, "hard_sample_det": 0.29728260869565215, "hard_best_of_m": 0.7739130434782608}
+  held-out similar scale {"n": 970, "det": 0.277319587628866, "sample_det": 0.27229381443298967, "best_of_m": 0.5824742268041238, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.0, "hard_sample_det": 0.0025887573964497044, "hard_best_of_m": 0.03550295857988166}
+  held-out larger {"n": 1489, "det": 0.28744123572867697, "sample_det": 0.28580423102753527, "best_of_m": 0.6561450638012088, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.0, "hard_sample_det": 0.0028044871794871795, "hard_best_of_m": 0.038461538461538464}
+  held-out (all) {"n": 2459, "det": 0.2834485563237088, "sample_det": 0.28047478649857666, "best_of_m": 0.6270841805612037, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.0, "hard_sample_det": 0.0026568825910931173, "hard_best_of_m": 0.03643724696356275}
+EVAL_DONE slctl_s0_bestdet
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage5_eval.py --name slctl_s0_bestsample --ckpt results/stage5/ckpt/slcontrol_3200_s0_bestsample.pt --device cuda:0
+slctl_s2_bestdet {"det": 0.6107723577235772, "sample_det": 0.5472560975609756, "best_of_m": 0.9583333333333334, "hard_det": 0.6347826086956522, "hard_sample_det": 0.3217391304347826, "hard_best_of_m": 0.8956521739130435}
+  held-out similar scale {"n": 970, "det": 0.24329896907216494, "sample_det": 0.24271907216494845, "best_of_m": 0.5443298969072164, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.0, "hard_sample_det": 0.0035133136094674558, "hard_best_of_m": 0.047337278106508875}
+  held-out larger {"n": 1489, "det": 0.2605775688381464, "sample_det": 0.2667268300873069, "best_of_m": 0.5560779046339825, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.01282051282051282, "hard_sample_det": 0.003605769230769231, "hard_best_of_m": 0.0641025641025641}
+  held-out (all) {"n": 2459, "det": 0.2537616917446116, "sample_det": 0.25725650671004474, "best_of_m": 0.5514436762911753, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.004048582995951417, "hard_sample_det": 0.00354251012145749, "hard_best_of_m": 0.05263157894736842}
+EVAL_DONE slctl_s2_bestdet
+slctl_s1_bestdet {"det": 0.6382113821138211, "sample_det": 0.5637385670731707, "best_of_m": 0.9654471544715447, "hard_det": 0.5043478260869565, "hard_sample_det": 0.3029891304347826, "hard_best_of_m": 0.9130434782608695}
+  held-out similar scale {"n": 970, "det": 0.30412371134020616, "sample_det": 0.2885631443298969, "best_of_m": 0.588659793814433, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.005917159763313609, "hard_sample_det": 0.007211538461538462, "hard_best_of_m": 0.05917159763313609}
+  held-out larger {"n": 1489, "det": 0.2686366689053056, "sample_det": 0.2615010073875084, "best_of_m": 0.5822699798522498, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.0641025641025641, "hard_sample_det": 0.01842948717948718, "hard_best_of_m": 0.1794871794871795}
+  held-out (all) {"n": 2459, "det": 0.2826352175681171, "sample_det": 0.27217618950793004, "best_of_m": 0.5847905652704352, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.024291497975708502, "hard_sample_det": 0.01075404858299595, "hard_best_of_m": 0.09716599190283401}
+EVAL_DONE slctl_s1_bestdet
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage5_eval.py --name slctl_s2_bestsample --ckpt results/stage5/ckpt/slcontrol_3200_s2_bestsample.pt --device cuda:0
++ CUDA_VISIBLE_DEVICES=1
++ python scripts/stage5_eval.py --name slctl_s1_bestsample --ckpt results/stage5/ckpt/slcontrol_3200_s1_bestsample.pt --device cuda:0
+slctl_s0_bestsample {"det": 0.5965447154471545, "sample_det": 0.5646913109756098, "best_of_m": 0.9502032520325203, "hard_det": 0.4, "hard_sample_det": 0.29592391304347826, "hard_best_of_m": 0.7739130434782608}
+  held-out similar scale {"n": 970, "det": 0.2804123711340206, "sample_det": 0.27048969072164947, "best_of_m": 0.5814432989690722, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.0, "hard_sample_det": 0.0027736686390532543, "hard_best_of_m": 0.04142011834319527}
+  held-out larger {"n": 1489, "det": 0.28811282740094024, "sample_det": 0.2870005036937542, "best_of_m": 0.6568166554734721, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.0, "hard_sample_det": 0.003205128205128205, "hard_best_of_m": 0.02564102564102564}
+  held-out (all) {"n": 2459, "det": 0.28507523383489225, "sample_det": 0.2804874949166328, "best_of_m": 0.6270841805612037, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.0, "hard_sample_det": 0.002909919028340081, "hard_best_of_m": 0.03643724696356275}
+EVAL_DONE slctl_s0_bestsample
+slctl_s1_bestsample {"det": 0.6402439024390244, "sample_det": 0.561547256097561, "best_of_m": 0.9654471544715447, "hard_det": 0.5391304347826087, "hard_sample_det": 0.30135869565217394, "hard_best_of_m": 0.8956521739130435}
+  held-out similar scale {"n": 970, "det": 0.3061855670103093, "sample_det": 0.29001288659793817, "best_of_m": 0.5948453608247423, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.005917159763313609, "hard_sample_det": 0.0073964497041420114, "hard_best_of_m": 0.05917159763313609}
+  held-out larger {"n": 1489, "det": 0.2639355271994627, "sample_det": 0.26242444593687037, "best_of_m": 0.5815983881799865, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.0641025641025641, "hard_sample_det": 0.01842948717948718, "hard_best_of_m": 0.16666666666666666}
+  held-out (all) {"n": 2459, "det": 0.2806018706791379, "sample_det": 0.27330723871492474, "best_of_m": 0.5868239121594144, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.024291497975708502, "hard_sample_det": 0.010880566801619434, "hard_best_of_m": 0.0931174089068826}
+EVAL_DONE slctl_s1_bestsample
+slctl_s2_bestsample {"det": 0.6107723577235772, "sample_det": 0.5472560975609756, "best_of_m": 0.9583333333333334, "hard_det": 0.6347826086956522, "hard_sample_det": 0.3217391304347826, "hard_best_of_m": 0.8956521739130435}
+  held-out similar scale {"n": 970, "det": 0.24329896907216494, "sample_det": 0.24271907216494845, "best_of_m": 0.5443298969072164, "random": 0.1663599387886598, "hard_n": 169, "hard_det": 0.0, "hard_sample_det": 0.0035133136094674558, "hard_best_of_m": 0.047337278106508875}
+  held-out larger {"n": 1489, "det": 0.2605775688381464, "sample_det": 0.2667268300873069, "best_of_m": 0.5560779046339825, "random": 0.22752004281396912, "hard_n": 78, "hard_det": 0.01282051282051282, "hard_sample_det": 0.003605769230769231, "hard_best_of_m": 0.0641025641025641}
+  held-out (all) {"n": 2459, "det": 0.2537616917446116, "sample_det": 0.25725650671004474, "best_of_m": 0.5514436762911753, "random": 0.20339425960756405, "hard_n": 247, "hard_det": 0.004048582995951417, "hard_sample_det": 0.00354251012145749, "hard_best_of_m": 0.05263157894736842}
+EVAL_DONE slctl_s2_bestsample
++ echo LANE_D_DONE
+LANE_D_DONE

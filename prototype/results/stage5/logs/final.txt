@@ -1,0 +1,664 @@
++ cd /kaggle/working/SmartAgentATPG/prototype
++ export PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ CK=results/stage5/ckpt
+++ date +%s
++ end=1791794417
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782417 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782447 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782477 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782507 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782537 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782567 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782597 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782627 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782657 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782687 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782717 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782747 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782777 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782807 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782837 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782867 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782897 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782927 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782957 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791782987 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791783017 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
+++ date +%s
++ '[' 1791783048 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783078 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783108 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783138 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783168 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783198 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783228 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783258 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783288 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783318 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783348 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783378 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783408 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783438 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783468 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783498 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783528 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
+++ date +%s
++ '[' 1791783558 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783588 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783618 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783648 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783678 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783708 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783738 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783768 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783798 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783828 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783858 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783888 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783918 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783948 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791783978 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791784008 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791784038 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
+++ date +%s
++ '[' 1791784068 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784098 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784128 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784158 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784188 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784219 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784249 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784279 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784309 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784339 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784369 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784399 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784429 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784459 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784489 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784519 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784549 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784579 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784609 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784639 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784669 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784699 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784729 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784759 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784789 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784819 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784849 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784879 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784909 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784939 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784969 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
+++ date +%s
++ '[' 1791784999 -gt 1791794417 ']'
++ sleep 30
++ grep -qx LANE_A_DONE /kaggle/working/logs/laneA.log
++ grep -qx LANE_B_DONE /kaggle/working/logs/laneB.log
++ grep -qx LANE_C_DONE /kaggle/working/logs/laneC.log
++ grep -qx LANE_D_DONE /kaggle/working/logs/laneD.log
++ timeout 2400 python -m pytest -q -p no:cacheprovider tests/ -rf
++ echo TESTS_EXIT 1
++ CUDA_VISIBLE_DEVICES=0
++ python scripts/stage5_latency.py --device cuda:0 --ckpts F=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt PPO=results/stage5/ckpt/ppo_critic_400_s0_kl0.1_bestdet.pt
+F {"c17": {"ms_one": 48.88, "ms_batched": 7.83, "ms_sample_M": 14.45}, "c432": {"ms_one": 47.66, "ms_batched": 1.34, "ms_sample_M": 1.68}, "c499": {"ms_one": 49.54, "ms_batched": 1.01, "ms_sample_M": 1.39}, "c880": {"ms_one": 49.39, "ms_batched": 1.53, "ms_sample_M": 2.15}, "c1355": {"ms_one": 48.52, "ms_batched": 2.06, "ms_sample_M": 3.2}, "c1908": {"ms_one": 47.28, "ms_batched": 1.69, "ms_sample_M": 2.68}, "c2670": {"ms_one": 48.29, "ms_batched": 2.79, "ms_sample_M": 5.48}, "c3540": {"ms_one": 49.19, "ms_batched": 3.15, "ms_sample_M": 5.1}, "c5315": {"ms_one": 48.53, "ms_batched": 5.65, "ms_sample_M": 9.5}, "c7552": {"ms_one": 48.17, "ms_batched": 7.4, "ms_sample_M": 12.63}, "c6288": {"ms_one": 47.93, "ms_batched": 9.16, "ms_sample_M": 13.89}}
+PPO {"c17": {"ms_one": 46.95, "ms_batched": 7.95, "ms_sample_M": 8.22}, "c432": {"ms_one": 49.09, "ms_batched": 1.09, "ms_sample_M": 1.46}, "c499": {"ms_one": 47.86, "ms_batched": 0.93, "ms_sample_M": 1.31}, "c880": {"ms_one": 47.74, "ms_batched": 1.51, "ms_sample_M": 2.38}, "c1355": {"ms_one": 47.74, "ms_batched": 2.08, "ms_sample_M": 3.27}, "c1908": {"ms_one": 47.76, "ms_batched": 1.71, "ms_sample_M": 2.67}, "c2670": {"ms_one": 48.35, "ms_batched": 2.84, "ms_sample_M": 5.33}, "c3540": {"ms_one": 48.52, "ms_batched": 3.16, "ms_sample_M": 5.05}, "c5315": {"ms_one": 47.47, "ms_batched": 5.63, "ms_sample_M": 9.48}, "c7552": {"ms_one": 47.7, "ms_batched": 7.37, "ms_sample_M": 12.14}, "c6288": {"ms_one": 48.87, "ms_batched": 9.08, "ms_sample_M": 13.59}}
+simulator {"c17": 6016681, "c432": 56902, "c499": 65791, "c880": 37461, "c1355": 27098, "c1908": 32621, "c2670": 11969, "c3540": 16674, "c5315": 8370, "c7552": 6453, "c6288": 6966}
+LATENCY_DONE
++ python scripts/stage5_compare.py --ppo ppo_kl0.1 --extra slctl ppo_noanchor ppo_frozen_kl0.1
+# Stage 5 results (generated by scripts/stage5_compare.py)
+
+M = 32 sampled vectors per fault; sampling seed fixed. Detection %, mean +- sd over seeds (PPO seed s starts from F seed s). Hard = test faults with p_rand < 1%.
+
+| system | seeds | test-fault | hard | held-out similar scale | held-out larger | val |
+|---|---|---|---|---|---|---|
+| A  F, deterministic | 0,1,2 | 60.9 ± 2.3 | 51.9 ± 5.3 | 27.8 ± 3.0 | 26.8 ± 1.4 | 60.8 ± 3.0 |
+| A' F, one sampled vector | 0,1,2 | 55.4 ± 1.3 | 30.2 ± 0.1 | 26.9 ± 2.4 | 27.1 ± 1.5 | 53.9 ± 1.6 |
+| A+ F, best of M samples (search) | 0,1,2 | 95.8 ± 1.0 | 85.8 ± 8.1 | 58.0 ± 2.2 | 59.7 ± 5.6 | 95.2 ± 0.3 |
+| B  PPO, deterministic | 0,1,2 | 63.8 ± 3.5 | 52.8 ± 9.2 | 26.4 ± 3.2 | 26.9 ± 2.2 | 63.3 ± 2.6 |
+| C  PPO, one sampled vector | 0,1,2 | 60.9 ± 2.3 | 39.5 ± 6.6 | 27.1 ± 2.4 | 26.8 ± 1.6 | 59.6 ± 2.3 |
+| C+ PPO, best of M samples (search) | 0,1,2 | 94.5 ± 0.9 | 84.3 ± 6.1 | 54.5 ± 2.7 | 55.9 ± 7.2 | 94.0 ± 2.0 |
+| B  slctl, deterministic | 0,1,2 | 61.8 ± 1.8 | 52.5 ± 10.2 | 27.5 ± 3.0 | 27.2 ± 1.4 | 62.1 ± 2.7 |
+| C  slctl, one sampled vector | 0,1,2 | 55.8 ± 0.9 | 30.6 ± 1.4 | 26.8 ± 2.4 | 27.2 ± 1.3 | 54.5 ± 1.1 |
+| B  ppo_noanchor, deterministic | 0,1,2 | 63.5 ± 1.9 | 47.8 ± 8.3 | 27.0 ± 2.0 | 27.8 ± 2.4 | 64.4 ± 2.4 |
+| C  ppo_noanchor, one sampled vector | 0,1,2 | 62.5 ± 2.2 | 41.7 ± 7.3 | 26.7 ± 1.8 | 27.6 ± 1.7 | 62.0 ± 2.1 |
+| B  ppo_frozen_kl0.1, deterministic | 0 | 60.2 | 45.2 | 28.2 | 27.6 | 59.5 |
+| C  ppo_frozen_kl0.1, one sampled vector | 0 | 57.5 | 32.3 | 27.2 | 28.4 | 56.3 |
+| D  random, one vector | - | 18.9 | 0.3 | 16.6 | 22.8 | 18.2 |
+| D+ random, best of M (search) | - | 81.1 | 7.8 | 74.9 | 86.2 | 82.0 |
+
+E PODEM: 100% of every evaluation set by construction (the sets are PODEM's detected faults). Per circuit: detected / redundant (proved untestable) / aborted, seconds per fault (pure Python, one core):
+
+| circuit | detected | redundant | aborted | s / fault |
+|---|---|---|---|---|
+| c17 | 46 | 0 | 0 | 0.004 |
+| c432 | 1063 | 0 | 37 | 0.044 |
+| c499 | 982 | 0 | 20 | 0.028 |
+| c880 | 1930 | 0 | 0 | 0.016 |
+| c1355 | 3014 | 0 | 452 | 0.046 |
+| c1908 | 2760 | 2 | 38 | 0.041 |
+| c2670 | 490 | 6 | 4 | 0.050 |
+| c3540 | 480 | 4 | 16 | 0.105 |
+| c5315 | 498 | 1 | 1 | 0.085 |
+| c7552 | 492 | 3 | 5 | 0.108 |
+| c6288 | 499 | 0 | 1 | 0.131 |
+
+# Stage 5 paired comparisons (generated by scripts/stage5_compare.py)
+
+diff = new - base in points, mean over paired seeds (per-seed values listed); 95% CI = paired bootstrap over faults of the seed-averaged difference; binary outcomes: b / c = faults only new / only base detects, pooled over seeds, p = exact McNemar; probabilities: paired t-test (and Wilcoxon signed-rank) on the seed-averaged per-fault differences. Random (D) has no seed and is paired with every seed of the other system.
+
+### B vs A: PPO deterministic vs F deterministic
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | +2.6, +4.2, +1.7 | +2.8 | [+1.6, +4.1] | b/c 197/113, McNemar p = 2.1e-06 |
+| hard | 115 | -1.7, -1.7, +6.1 | +0.9 | [-2.9, +4.6] | b/c 21/18, McNemar p = 0.75 |
+| held-out similar scale | 970 | -2.0, -1.0, -1.4 | -1.5 | [-2.3, -0.6] | b/c 60/103, McNemar p = 0.00094 |
+| held-out larger | 1489 | +1.1, -1.2, +0.6 | +0.2 | [-0.6, +1.0] | b/c 163/156, McNemar p = 0.74 |
+
+### C vs A': PPO sampled vs F sampled (one vector)
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | +4.0, +7.4, +5.2 | +5.5 | [+4.9, +6.2] | paired t p = 4e-54, Wilcoxon p = 2.8e-53 |
+| hard | 115 | +3.4, +8.2, +16.4 | +9.3 | [+6.8, +11.9] | paired t p = 2.9e-10, Wilcoxon p = 1.1e-09 |
+| held-out similar scale | 970 | +0.4, +0.1, +0.2 | +0.2 | [-0.1, +0.5] | paired t p = 0.18, Wilcoxon p = 0.095 |
+| held-out larger | 1489 | -0.1, -0.5, -0.2 | -0.3 | [-0.5, +0.0] | paired t p = 0.063, Wilcoxon p = 0.00082 |
+
+### C vs A: PPO sampled vs F deterministic
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | +0.5, -0.1, -0.3 | +0.0 | [-1.2, +1.3] | paired t p = 0.97, Wilcoxon p = 0.9 |
+| hard | 115 | -12.6, -14.6, -10.0 | -12.4 | [-17.0, -7.9] | paired t p = 5.8e-07, Wilcoxon p = 2.5e-06 |
+| held-out similar scale | 970 | -0.4, -1.5, -0.2 | -0.7 | [-1.5, +0.1] | paired t p = 0.093, Wilcoxon p = 0.5 |
+| held-out larger | 1489 | +0.3, -0.9, +0.8 | +0.1 | [-0.7, +0.8] | paired t p = 0.88, Wilcoxon p = 0.076 |
+
+### C+ vs A+: best of M, PPO vs F
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | +0.2, -3.2, -1.0 | -1.3 | [-2.1, -0.5] | b/c 44/83, McNemar p = 0.00068 |
+| hard | 115 | +0.9, -4.3, -0.9 | -1.4 | [-4.6, +1.7] | b/c 11/16, McNemar p = 0.44 |
+| held-out similar scale | 970 | -2.1, -4.2, -4.2 | -3.5 | [-4.4, -2.6] | b/c 46/148, McNemar p = 1.1e-13 |
+| held-out larger | 1489 | -1.8, -6.1, -3.4 | -3.8 | [-4.6, -2.9] | b/c 82/250, McNemar p = 6.8e-21 |
+
+### A+ vs D+: best of M, F vs random
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | +13.6, +15.4, +15.0 | +14.7 | [+12.3, +17.1] | b/c 493/59, McNemar p = 2.7e-86 |
+| hard | 115 | +68.7, +83.5, +81.7 | +78.0 | [+71.3, +84.1] | b/c 270/1, McNemar p = 1.4e-79 |
+| held-out similar scale | 970 | -16.5, -14.9, -19.3 | -16.9 | [-19.4, -14.5] | b/c 137/629, McNemar p = 4.3e-76 |
+| held-out larger | 1489 | -20.1, -28.5, -30.9 | -26.5 | [-28.5, -24.4] | b/c 167/1351, McNemar p = 2.3e-230 |
+
+### B vs D: PPO deterministic vs one random vector
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | +43.4, +48.9, +42.3 | +44.8 | [+42.6, +47.0] | paired t p = 4.3e-200, Wilcoxon p = 1.2e-128 |
+| hard | 115 | +44.0, +51.0, +62.3 | +52.4 | [+45.4, +59.4] | paired t p = 1.9e-27, Wilcoxon p = 4.9e-16 |
+| held-out similar scale | 970 | +9.4, +13.1, +6.7 | +9.7 | [+7.9, +11.5] | paired t p = 3.8e-25, Wilcoxon p = 3.1e-08 |
+| held-out larger | 1489 | +6.7, +2.4, +3.4 | +4.2 | [+2.8, +5.5] | paired t p = 1.3e-09, Wilcoxon p = 0.029 |
+
+### slctl vs A (deterministic)
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | +0.8, +0.2, +1.6 | +0.9 | [+0.3, +1.5] | b/c 55/29, McNemar p = 0.006 |
+| hard | 115 | -2.6, -2.6, +7.0 | +0.6 | [-2.0, +3.2] | b/c 11/9, McNemar p = 0.82 |
+| held-out similar scale | 970 | -0.3, -0.3, -0.4 | -0.3 | [-0.9, +0.2] | b/c 29/39, McNemar p = 0.27 |
+| held-out larger | 1489 | +0.4, +0.5, +0.5 | +0.5 | [-0.0, +1.0] | b/c 71/50, McNemar p = 0.069 |
+
+### slctl vs B (deterministic)
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | -1.8, -4.0, -0.1 | -2.0 | [-3.2, -0.7] | b/c 122/180, McNemar p = 0.001 |
+| hard | 115 | -0.9, -0.9, +0.9 | -0.3 | [-3.8, +3.2] | b/c 19/20, McNemar p = 1 |
+| held-out similar scale | 970 | +1.6, +0.7, +1.0 | +1.1 | [+0.2, +2.0] | b/c 101/68, McNemar p = 0.014 |
+| held-out larger | 1489 | -0.7, +1.7, -0.1 | +0.3 | [-0.5, +1.1] | b/c 167/153, McNemar p = 0.47 |
+
+### ppo_noanchor vs A (deterministic)
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | +1.7, +1.5, +4.5 | +2.6 | [+1.0, +4.2] | b/c 271/195, McNemar p = 0.0005 |
+| hard | 115 | -2.6, -10.4, +0.9 | -4.1 | [-9.6, +1.2] | b/c 22/36, McNemar p = 0.087 |
+| held-out similar scale | 970 | -1.8, -1.4, +0.8 | -0.8 | [-1.9, +0.3] | b/c 124/147, McNemar p = 0.18 |
+| held-out larger | 1489 | +2.0, -0.8, +2.0 | +1.1 | [+0.0, +2.1] | b/c 302/254, McNemar p = 0.046 |
+
+### ppo_noanchor vs B (deterministic)
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | -0.9, -2.6, +2.7 | -0.3 | [-1.4, +0.8] | b/c 138/146, McNemar p = 0.68 |
+| hard | 115 | -0.9, -8.7, -5.2 | -4.9 | [-8.4, -1.4] | b/c 12/29, McNemar p = 0.012 |
+| held-out similar scale | 970 | +0.2, -0.4, +2.3 | +0.7 | [-0.3, +1.7] | b/c 122/102, McNemar p = 0.2 |
+| held-out larger | 1489 | +0.9, +0.4, +1.4 | +0.9 | [+0.0, +1.8] | b/c 241/200, McNemar p = 0.057 |
+
+### ppo_frozen_kl0.1 vs A (deterministic)
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | +0.5 | +0.5 | [-1.3, +2.3] | b/c 46/41, McNemar p = 0.67 |
+| hard | 115 | -0.9 | -0.9 | [-2.6, +0.0] | b/c 0/1, McNemar p = 1 |
+| held-out similar scale | 970 | +0.2 | +0.2 | [-0.8, +1.2] | b/c 14/12, McNemar p = 0.85 |
+| held-out larger | 1489 | -0.7 | -0.7 | [-2.5, +1.1] | b/c 85/96, McNemar p = 0.46 |
+
+### ppo_frozen_kl0.1 vs B (deterministic)
+
+| set | n | per-seed diff | mean diff | 95% CI | test |
+|---|---|---|---|---|---|
+| test-fault | 984 | -2.1 | -2.1 | [-3.9, -0.5] | b/c 25/46, McNemar p = 0.017 |
+| hard | 115 | +0.9 | +0.9 | [-2.6, +5.2] | b/c 3/2, McNemar p = 1 |
+| held-out similar scale | 970 | +2.2 | +2.2 | [+0.5, +3.8] | b/c 43/22, McNemar p = 0.013 |
+| held-out larger | 1489 | -1.8 | -1.8 | [-3.7, +0.0] | b/c 88/115, McNemar p = 0.068 |
+
+
++ python scripts/stage5_report.py
++ echo FINAL_DONE
+FINAL_DONE

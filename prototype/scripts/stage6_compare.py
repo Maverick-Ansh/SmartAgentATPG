@@ -52,12 +52,13 @@ GROUPS = {
     "K64": [R6 / f"{FARGS}_s{s}_enc-hgat64_data-orig.json" for s in range(3)],
     "CA": [R6 / f"{FARGS}_s{s}_enc-topo_data-syn.json" for s in range(3)],
     "D": [R6 / f"interaction_care_sur0.1_1c_5000_s{s}_enc-topo_data-orig.json" for s in range(3)],
+    "A10k": [R6 / f"independent_care_sur0.1_1c_10000_s{s}_enc-hgat_data-syn.json" for s in range(3)],
 }
 LABEL = dict(F="F (HGAT K32 + indep., orig data)", PPO="Stage 5 PPO from F",
              B="B: HGAT + PI-interaction head", C="C: topological encoder + indep.",
              A="A: HGAT + indep., ISCAS + generated data", Am="Am: A size-matched to F",
              K64="HGAT K=64 + indep.", CA="topological + generated data",
-             D="D: topological + PI-interaction")
+             D="D: topological + PI-interaction", A10k="A at 10,000 steps")
 
 
 def det_bits(path):

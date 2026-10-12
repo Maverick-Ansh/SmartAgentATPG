@@ -116,6 +116,7 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--keep", type=int, default=4)
+    ap.add_argument("--out", default=None, help="output directory (default results/stage45)")
     ap.add_argument("--ckpt", default=None,
                     help="checkpoint path (default build/stage45/ckpt/<run>.pt); a preserved "
                          "Stage 4 checkpoint (results/stage4/ckpt/hgat_*.pt) has no 'head' "
@@ -175,8 +176,9 @@ def main():
             out["sets"][name]["surrogate_mismatch"] = sum(
                 r.get("surrogate_mismatch", False) for r in out["rows"] if r["set"] == name)
         print(name, json.dumps(out["sets"][name]), flush=True)
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"failures_{a.run}.json").write_text(json.dumps(out, indent=1))
+    out_dir = Path(a.out) if a.out else OUT
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"failures_{a.run}.json").write_text(json.dumps(out, indent=1))
     print("FAILURES_DONE", a.run, flush=True)
 
 

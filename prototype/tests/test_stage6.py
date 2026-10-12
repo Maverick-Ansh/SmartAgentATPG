@@ -32,6 +32,13 @@ def graph(edges, n, seed=0):
     return x, t, {DRIVE: e, JUSTIFY: e.flip(0)}
 
 
+def readout(h):
+    """A fixed random projection. NOT h.sum(): a LayerNorm row sums to a
+    constant (zero mean), so its gradient would be exactly zero."""
+    w = torch.randn(h.size(-1), generator=torch.Generator().manual_seed(9))
+    return (h * w).sum()
+
+
 def chain(n):
     return [(i, i + 1) for i in range(n - 1)]
 
@@ -84,7 +91,7 @@ def test_pi_sees_the_far_end_of_a_chain_deeper_than_k32():
     x, t, ei = graph(chain(n), n)
     x.requires_grad_(True)
     h = enc().encode(x, t, ei)
-    h[0].sum().backward()                                   # node 0 is the only PI
+    readout(h[0]).backward()                                # node 0 is the only PI
     assert x.grad[n - 1].abs().sum() > 0                    # the far end reaches it
 
 
@@ -105,7 +112,7 @@ def test_stem_hears_every_reader():
     x, t, ei = graph(edges, 8)
     x.requires_grad_(True)
     h = enc().encode(x, t, ei)
-    h[1].sum().backward()
+    readout(h[1]).backward()
     assert all(x.grad[r].abs().sum() > 0 for r in (2, 3, 4, 5, 6, 7))
 
 
@@ -153,7 +160,7 @@ def test_every_parameter_gets_gradient():
     is_pi[:3] = True
     torch.manual_seed(0)
     pol = VectorPolicy(topo_encoder(IN))
-    pol(x, t, ei, is_pi).sum().backward()
+    readout(pol(x, t, ei, is_pi).unsqueeze(-1)).backward()
     for name, p in pol.named_parameters():
         assert p.grad is not None and p.grad.abs().sum() > 0, name
 

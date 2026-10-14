@@ -66,10 +66,14 @@ def relevant_pis(g: CircuitGraph, f: Fault) -> List[int]:
 
     Good and faulty circuits differ only inside FO(s), the fan-out cone of the
     faulted wire, and a PO not in FO(s) never differs. Whether some PO in FO(s)
-    differs depends only on the values of nodes in FO(s) and of their fan-in,
-    i.e. on the PIs in the transitive fan-in of FO(s). A PI outside that set
-    cannot change detection, so flipping it is a wasted call."""
-    fo = fault_cone(g, f).fanout
+    differs depends only on the value the faulted net would carry (activation:
+    the fault node itself, which for a BRANCH fault is the driver and is NOT
+    in FO(s)) and on the values of the nodes of FO(s) and their side inputs.
+    So it depends only on the PIs in the transitive fan-in of FO(s) plus the
+    fault node. A PI outside that set cannot change detection, so flipping it
+    is a wasted call. (tests/test_stage65.py checks this exhaustively on c17;
+    without the fault node it is wrong for branch faults.)"""
+    fo = set(fault_cone(g, f).fanout) | {f.node}
     seen, stack = set(fo), list(fo)
     while stack:
         v = stack.pop()

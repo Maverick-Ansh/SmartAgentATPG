@@ -555,10 +555,20 @@ def section_sampling(summary, prefix="CA", label="CA (5k)"):
     emit()
 
 
-def section_flows(summary):
-    emit("## 6. Experiment B: synthesis-flow robustness")
-    b = load(R / "flow_aig_build.json")
-    m = load(R / "flow_aig_map.json")
+def runbits(path, sets):
+    d = load(path)
+    if not d:
+        return None
+    if "results" in d:
+        return np.concatenate([[c == "1" for c in d["results"][k]["det_bits"]] for k in sets]).astype(float)
+    if not all(k in d["sets"] for k in sets):
+        return None
+    return np.concatenate([det_vec(d["sets"][k]["rows"]) for k in sets])
+
+
+def flow_tables(flow):
+    b = load(R / f"flow_{flow}_build.json")
+    m = load(R / f"flow_{flow}_map.json")
     if b:
         rows = []
         for r in b["circuits"]:
@@ -569,28 +579,27 @@ def section_flows(summary):
                          ", ".join(f"{k} {v}" for k, v in st["gate_types"].items()),
                          st["internal_names_kept"], r["equivalence"]["flow_po_mismatch"],
                          f"{r['detected']}/{r['redundant']}/{r['aborted']}"])
-        emit(f"Flow `aig` ({b['yosys']}): techmap / aig. Equivalence = mismatching POs over "
-             f"{b['circuits'][0]['equivalence']['patterns']} random patterns against the .bench file.")
+        emit(f"Flow `{flow}` ({b['yosys']}), techmap / {flow}. Equivalence = mismatching POs over "
+             f"{b['circuits'][0]['equivalence']['patterns']} random patterns against the .bench file. "
+             f"PODEM CPU time for the whole flow: {b['cpu_seconds_total']:.0f} s.")
         emit()
-        table(["circuit", "nodes", "depth", "faults", "aig gate types", "internal names kept",
+        table(["circuit", "nodes", "depth", "faults", f"{flow} gate types", "internal names kept",
                "PO mismatches", "PODEM det/red/abort"], rows)
     if m:
         rows = [[r["circuit"], r["pis"], r["pos"], r["logical"], r["pi_faults"], r["po_faults"],
                  r["unmatched_duplicates"], r["signature_mismatch"], r["detected_both"],
                  f"{r['po_line_as_branch'][0]} / {r['po_line_as_branch'][1]}"] for r in m["circuits"]]
-        emit("Mapped faults (PI stems + PO lines, the only faults with a valid correspondence):")
+        emit(f"Mapped faults techmap <-> {flow} (PI stems + PO lines, the only faults with a valid "
+             "correspondence):")
         emit()
         table(["circuit", "PIs", "POs", "logical faults", "PI stem", "PO line", "unmatched (dedup differs)",
-               "signature mismatches", "PODEM-detected in both", "PO line as branch (techmap / aig)"], rows)
+               "signature mismatches", "PODEM-detected in both", f"PO line as branch (techmap / {flow})"], rows)
 
-    def runbits(path, sets):
-        d = load(path)
-        if not d:
-            return None
-        if "results" in d:
-            return np.concatenate([[c == "1" for c in d["results"][k]["det_bits"]] for k in sets]).astype(float)
-        return np.concatenate([det_vec(d["sets"][k]["rows"]) for k in sets])
 
+def section_flows(summary):
+    emit("## 6. Experiment B: synthesis-flow robustness")
+    for flow in ("aig", "gates"):
+        flow_tables(flow)
     F = "independent_care_sur0.1_1c_5000_s{s}"
     groups = {
         ("F", "techmap", "techmap"): [ROOT / "results/stage45" / f"{F.format(s=s)}.json" for s in range(3)],
@@ -601,9 +610,14 @@ def section_flows(summary):
         ("CA", "techmap", "aig"): [R / f"search_CA_s{s}_onaig.json" for s in range(3)],
         ("F", "aig", "techmap"): [R / f"search_Faig_s{s}_ontm.json" for s in range(3)],
         ("CA", "aig", "techmap"): [R / f"search_CAaig_s{s}_ontm.json" for s in range(3)],
+        ("F", "techmap", "gates"): [R / f"search_F_s{s}_ongates.json" for s in range(3)],
+        ("CA", "techmap", "gates"): [R / f"search_CA_s{s}_ongates.json" for s in range(3)],
+        ("F", "aig", "gates"): [R / f"search_Faig_s{s}_ongates.json" for s in range(3)],
+        ("CA", "aig", "gates"): [R / f"search_CAaig_s{s}_ongates.json" for s in range(3)],
     }
     rows = []
-    for tr, ev in (("techmap", "techmap"), ("aig", "aig"), ("techmap", "aig"), ("aig", "techmap")):
+    for tr, ev in (("techmap", "techmap"), ("aig", "techmap"), ("aig", "aig"), ("techmap", "aig"),
+                   ("techmap", "gates"), ("aig", "gates")):
         for setname, sets in (("held-out micro", HK), ("familiar test-fault", ["test-fault"])):
             fb = [x for x in (runbits(p, sets) for p in groups[("F", tr, ev)]) if x is not None]
             cb = [x for x in (runbits(p, sets) for p in groups[("CA", tr, ev)]) if x is not None]
@@ -611,36 +625,45 @@ def section_flows(summary):
                          msd([x.mean() for x in cb]),
                          fmt_paired(paired(cb, fb)) if fb and cb else "n/a"])
     emit("F vs CA by training flow and evaluation flow. The faults of a row are the evaluation flow's "
-         "own fault universe (techmap rows: Stage 6's sets; aig rows: the aig netlists' sampled faults), "
-         "so compare CA with F within a row, and rows only when the evaluation flow is the same.")
+         "own fault universe (techmap rows: Stage 6's sets; aig / gates rows: that netlist's own "
+         "sampled faults, same sampling rule), so compare CA with F within a row, and rows with each "
+         "other only when the evaluation flow is the same.")
     emit()
     table(["trained on", "evaluated on", "set", "F seeds", "F", "CA seeds", "CA", "CA - F (paired)"], rows)
     summary["flows"] = rows
-    # mapped
-    mp = {}
-    for key, pat in (("F tm on tm", "search_F_s{s}_maptm.json"), ("CA tm on tm", "search_CA_s{s}_maptm.json"),
-                     ("F tm on aig", "search_F_s{s}_onaig.json"), ("CA tm on aig", "search_CA_s{s}_onaig.json"),
-                     ("F aig on aig", "search_Faig_s{s}_onaig.json"), ("CA aig on aig", "search_CAaig_s{s}_onaig.json"),
-                     ("F aig on tm", "search_Faig_s{s}_ontm.json"), ("CA aig on tm", "search_CAaig_s{s}_ontm.json")):
-        vs = []
-        for s in range(3):
-            d = load(R / pat.format(s=s))
-            if d and all(f"mapped:{c}" in d["sets"] for c in HELD):
-                vs.append(np.concatenate([det_vec(d["sets"][f"mapped:{c}"]["rows"]) for c in HELD]))
-        if vs:
-            mp[key] = vs
-    if mp:
+    for flow in ("aig", "gates"):
+        on = f"_on{flow}"
+        pats = [("F tm on tm", f"search_F_s{{s}}_map{'tm' if flow == 'aig' else flow}.json"),
+                ("CA tm on tm", f"search_CA_s{{s}}_map{'tm' if flow == 'aig' else flow}.json"),
+                (f"F tm on {flow}", f"search_F_s{{s}}{on}.json"), (f"CA tm on {flow}", f"search_CA_s{{s}}{on}.json"),
+                (f"F aig on {flow}", f"search_Faig_s{{s}}{on}.json"),
+                (f"CA aig on {flow}", f"search_CAaig_s{{s}}{on}.json")]
+        if flow == "aig":
+            pats += [("F aig on tm", "search_Faig_s{s}_ontm.json"), ("CA aig on tm", "search_CAaig_s{s}_ontm.json")]
+        mp = {}
+        for key, pat in pats:
+            vs = []
+            for s in range(3):
+                d = load(R / pat.format(s=s))
+                if d and all(f"mapped:{c}" in d["sets"] for c in HELD) and d.get("flow") in (None, "techmap", flow):
+                    vs.append(np.concatenate([det_vec(d["sets"][f"mapped:{c}"]["rows"]) for c in HELD]))
+            if vs:
+                mp[key] = vs
+        if not mp:
+            continue
         rows = [[k, len(v), len(v[0]), msd([x.mean() for x in v])] for k, v in mp.items()]
-        emit("Mapped faults only (PI stems + PO lines of the five held-out circuits, detected in both "
-             "netlists): the SAME logical faults in both representations, so every row is comparable.")
+        emit(f"Mapped faults techmap <-> {flow} only (PI stems + PO lines of the five held-out circuits, "
+             "detected in both netlists): the SAME logical faults in both representations, so every row "
+             "of this table is comparable with every other.")
         emit()
         table(["model (train flow) on representation", "seeds", "faults", "detection %"], rows)
         pr = []
-        for a, b in (("CA tm on tm", "F tm on tm"), ("CA tm on aig", "F tm on aig"),
-                     ("CA aig on aig", "F aig on aig"), ("CA tm on aig", "CA tm on tm"),
-                     ("CA aig on aig", "CA tm on tm"), ("F tm on aig", "F tm on tm")):
-            if a in mp and b in mp:
-                pr.append([f"{a} - {b}", fmt_paired(paired(mp[a], mp[b]))])
+        for a_, b_ in (("CA tm on tm", "F tm on tm"), (f"CA tm on {flow}", f"F tm on {flow}"),
+                       (f"CA aig on {flow}", f"F aig on {flow}"), (f"CA tm on {flow}", "CA tm on tm"),
+                       (f"F tm on {flow}", "F tm on tm"), (f"CA aig on {flow}", "CA tm on tm"),
+                       ("CA aig on tm", "CA tm on tm")):
+            if a_ in mp and b_ in mp and len(mp[a_][0]) == len(mp[b_][0]):
+                pr.append([f"{a_} - {b_}", fmt_paired(paired(mp[a_], mp[b_]))])
         table(["paired difference", "points [95% CI], b/c, p"], pr)
 
 

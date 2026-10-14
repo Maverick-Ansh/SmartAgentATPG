@@ -75,9 +75,12 @@ def use_flow(flow: str) -> None:
         stage6_build.load_any = functools.partial(_ORIG["load_any"], flow=flow)
 
 
-def load_eval_sets(flow: str = "techmap", with_val: bool = True):
+def load_eval_sets(flow: str = "techmap", with_val: bool = True, mapped: str = None):
     """Stage 6's evaluation sets under `flow`: test-fault, test-circuit:<c>,
     synval:<c> (generated validation circuits), and (optionally) val.
+    mapped=<other flow>: also mapped:<c>, the PI-stem / PO-line faults that
+    correspond between techmap and that flow (scripts/stage65_flow_map.py), in
+    THIS flow's representation; index i is the same logical fault in both.
     -> circuits, train, sets"""
     use_flow(flow)
     import stage4_train as s4
@@ -91,4 +94,12 @@ def load_eval_sets(flow: str = "techmap", with_val: bool = True):
     for c, (ct, exs) in load_synth(list(VALIDATION)).items():
         circuits[c] = ct
         sets[f"synval:{c}"] = exs
+    if mapped:
+        import torch
+        side = "flow" if flow == mapped else "techmap" if flow == "techmap" else None
+        if side is None:
+            raise ValueError(f"mapped={mapped} sets exist in techmap and {mapped} only")
+        for c in HELDOUT_CIRCUITS:
+            blob = torch.load(FLOW_ROOT / mapped / "mapped" / f"{c}.pt", weights_only=False)
+            sets[f"mapped:{c}"] = blob[side]
     return circuits, train, sets

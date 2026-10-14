@@ -223,6 +223,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", nargs="*", default=[], help="NAME=checkpoint (repo-relative)")
     ap.add_argument("--flow", default="techmap")
+    ap.add_argument("--mapped", default=None, help="add the mapped:<c> sets of this flow pair")
+    ap.add_argument("--tag", default="", help="suffix of the output file name")
     ap.add_argument("--m", type=int, default=32)
     ap.add_argument("--no-search", action="store_true")
     ap.add_argument("--random-only", action="store_true")
@@ -234,7 +236,7 @@ def main():
     import stage45_train as s45
     from stage6_train import load_policy
     OUT.mkdir(parents=True, exist_ok=True)
-    circuits, train, sets = load_eval_sets(a.flow)
+    circuits, train, sets = load_eval_sets(a.flow, mapped=a.mapped)
     if a.sets:
         sets = {k: v for k, v in sets.items() if k in a.sets}
     if a.limit:
@@ -248,7 +250,7 @@ def main():
         t0 = time.time()
         res = random_baseline(a.flow, circuits, sets, reward)
         res["seconds"] = time.time() - t0
-        (OUT / f"random_{a.flow}.json").write_text(json.dumps(res))
+        (OUT / f"random_{a.flow}{a.tag}.json").write_text(json.dumps(res))
         print("RANDOM_DONE", a.flow, flush=True)
         return
     dev = torch.device(a.device)
@@ -277,7 +279,7 @@ def main():
             print(name, sname, f"det {d:.3f} best-of-32 {b32:.3f} ({time.time() - t1:.0f}s)",
                   flush=True)
         res["seconds"] = time.time() - t0
-        (OUT / f"search_{name}.json").write_text(json.dumps(res))
+        (OUT / f"search_{name}{a.tag}.json").write_text(json.dumps(res))
         print("SEARCH_DONE", name, f"{time.time() - t0:.0f}s", flush=True)
 
 

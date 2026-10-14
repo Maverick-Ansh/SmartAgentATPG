@@ -195,6 +195,15 @@ def section_repro(summary):
     emit("Isolation: " + json.dumps(d["isolation"]))
     emit()
     summary["repro"] = d.get("reported_vs_recomputed")
+    det = load(R / "determinism.json")
+    if det:
+        rows = []
+        for name, m in det.items():
+            for run, t in m["total"].items():
+                rows.append([name, run, t["bits"], t["det"], f"{t['max_dp']:.2e}"])
+        emit("Run-to-run determinism (reference = the first GPU scoring; every Stage 6 set + validation):")
+        emit()
+        table(["model", "scoring", "output bits changed", "detections changed", "max |dp|"], rows)
 
 
 def curve_metric(pt, key, sub="detection"):

@@ -13,6 +13,8 @@ by the same code. Exactly one thing changes per ablation:
               independent-wide the same, widened to the interaction head's size
               interaction      PI embeddings attend to each other first
   --surrogate W   add W * -log(soft detection probability) to the loss
+  --snapshots S1,S2,...   also save best-so-far + current weights at these steps
+                  (Stage 6.5 learning curves; changes nothing else)
 
 The encoder is always the Stage 3.5 configuration (K = 32, shared weights,
 input injection, DRIVE + JUSTIFY), the data and the fault-site split are Stage
@@ -307,7 +309,14 @@ def main():
     ap.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--snapshots", default="",
+                    help="comma-separated steps (multiples of --eval-every) at which the "
+                         "best-so-far and current weights are also saved (Stage 6.5 curves)")
     a = ap.parse_args()
+    snaps = {int(s) for s in a.snapshots.split(",") if s.strip()}
+    if any(s % a.eval_every or s > a.steps for s in snaps):
+        raise ValueError(f"--snapshots {sorted(snaps)} must be multiples of --eval-every "
+                         f"{a.eval_every} and at most --steps {a.steps}")
     torch.set_num_threads(a.threads)
     OUT.mkdir(parents=True, exist_ok=True)
     from stage4_build import HELDOUT_CIRCUITS
@@ -352,7 +361,8 @@ def main():
     print(f"{run}: {json.dumps(sizes)} | params {n_params} (head {head_params})", flush=True)
 
     hist, best, best_key, best_step, t0, bad = [], None, None, 0, time.time(), 0
-    acc = dict(loss=[], sup=[], sur=[], s=[])
+    acc = dict(loss=[], sup=[], sur=[], s=[], gn=[])
+    ck = BUILD / "ckpt"
     stopped_early = False
     for step in range(1, a.steps + 1):
         model.train()
@@ -377,11 +387,12 @@ def main():
             raise FloatingPointError(f"non-finite loss at step {step}")
         opt.zero_grad(set_to_none=True)
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(params, 1.0)
+        gn = torch.nn.utils.clip_grad_norm_(params, 1.0)       # norm BEFORE clipping
         opt.step()
         sched.step()
         acc["loss"].append(float(loss))
         acc["sup"].append(float(sup))
+        acc["gn"].append(float(gn))
         if step % a.eval_every == 0 or step == a.steps:
             _, vfull, vcare = predict(model, val, cdev, dev)
             vp, _, _ = predict(model, val_det_items, cdev, dev)
@@ -394,6 +405,10 @@ def main():
                      minutes=round((time.time() - t0) / 60, 2))
             if acc["sur"]:
                 h.update(train_sur=float(np.mean(acc["sur"])), train_soft_det=float(np.mean(acc["s"])))
+            if acc["gn"]:
+                g_ = np.array(acc["gn"])
+                h.update(grad_norm_mean=float(g_.mean()), grad_norm_max=float(g_.max()),
+                         clipped_frac=float((g_ > 1.0).mean()))
             acc = {k: [] for k in acc}
             hist.append(h)
             print(json.dumps(h), flush=True)
@@ -403,15 +418,21 @@ def main():
                 best = {n: p.detach().clone() for n, p in model.state_dict().items()}
             else:
                 bad += 1
-                if a.patience and bad >= a.patience:
-                    stopped_early = True
-                    print(f"early stop at {step}: no better validation detection for "
-                          f"{bad} evaluations", flush=True)
-                    break
+            if step in snaps:
+                ck.mkdir(parents=True, exist_ok=True)
+                torch.save(dict(state=best, current={n: p.detach().clone()
+                                                      for n, p in model.state_dict().items()},
+                                args=vars(a), best_step=best_step, step=step,
+                                minutes=(time.time() - t0) / 60),
+                           ck / f"{run}_at{step}.pt")
+            if bad and a.patience and bad >= a.patience:
+                stopped_early = True
+                print(f"early stop at {step}: no better validation detection for "
+                      f"{bad} evaluations", flush=True)
+                break
     train_minutes = (time.time() - t0) / 60
     steps_run = step
     model.load_state_dict(best)
-    ck = BUILD / "ckpt"
     ck.mkdir(parents=True, exist_ok=True)
     torch.save(dict(state=best, args=vars(a), best_step=best_step), ck / f"{run}.pt")
 

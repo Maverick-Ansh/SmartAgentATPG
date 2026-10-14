@@ -25,6 +25,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", nargs="+", required=True)
     ap.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--out", default="results/stage6/latency.json", help="repo-relative output")
     a = ap.parse_args()
     import stage45_train as s45
     import stage4_train as s4
@@ -43,7 +44,8 @@ def main():
                          ms=s45.latency(pol, by_c, cdev, dev),
                          gpu=torch.cuda.get_device_name(dev) if dev.type == "cuda" else "cpu")
         print(name, json.dumps(out[name]), flush=True)
-    (ROOT / "results" / "stage6" / "latency.json").write_text(json.dumps(out, indent=1))
+    (ROOT / a.out).parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / a.out).write_text(json.dumps(out, indent=1))
     print("LATENCY_DONE", flush=True)
 
 

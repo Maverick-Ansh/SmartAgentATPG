@@ -1,0 +1,1360 @@
+{
+ "run": "independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig",
+ "args": {
+  "head": "independent",
+  "loss": "care",
+  "tau": 0.1,
+  "surrogate": 0.1,
+  "surrogate_sim": "cpu",
+  "surrogate_one_circuit": true,
+  "seed": 0,
+  "steps": 5000,
+  "batch": 64,
+  "lr": 0.002,
+  "warmup": 100,
+  "eval_every": 250,
+  "val_det": 300,
+  "patience": 0,
+  "device": "cuda:0",
+  "threads": 1,
+  "tag": "_enc-topo_data-syn_flow-aig",
+  "snapshots": ""
+ },
+ "sizes": {
+  "train": 19768,
+  "val": 1296,
+  "test_fault": 1291,
+  "c2670": 500,
+  "c3540": 491,
+  "c5315": 500,
+  "c7552": 489,
+  "c6288": 497
+ },
+ "history": [
+  {
+   "step": 250,
+   "train_loss": 0.77846329164505,
+   "train_sup": 0.5816860747337341,
+   "val_loss": 0.7189594014191333,
+   "val_care_loss": 0.5816888662032139,
+   "val_detection": 0.35,
+   "val_exact": 0.0,
+   "val_cube": 0.1,
+   "val_care_acc": 0.6724249215410225,
+   "val_wrong_conf": 0.575021211719914,
+   "minutes": 5.76,
+   "train_sur": 1.967772123433655,
+   "train_soft_det": 0.3070166687220335,
+   "grad_norm_mean": 0.9709653502106667,
+   "grad_norm_max": 5.684820652008057,
+   "clipped_frac": 0.348
+  },
+  {
+   "step": 500,
+   "train_loss": 0.5759819465875625,
+   "train_sup": 0.4539734619855881,
+   "val_loss": 0.7104369078153445,
+   "val_care_loss": 0.5235083474789137,
+   "val_detection": 0.41333333333333333,
+   "val_exact": 0.0,
+   "val_cube": 0.14333333333333334,
+   "val_care_acc": 0.7254905488743805,
+   "val_wrong_conf": 0.6333561067311269,
+   "minutes": 11.54,
+   "train_sur": 1.2200848198163203,
+   "train_soft_det": 0.486015024587512,
+   "grad_norm_mean": 0.897696770310402,
+   "grad_norm_max": 2.5325961112976074,
+   "clipped_frac": 0.308
+  },
+  {
+   "step": 750,
+   "train_loss": 0.5236335890293121,
+   "train_sup": 0.41314624226093294,
+   "val_loss": 0.6347844321050762,
+   "val_care_loss": 0.5023216148953379,
+   "val_detection": 0.4266666666666667,
+   "val_exact": 0.0,
+   "val_cube": 0.16,
+   "val_care_acc": 0.7388503932355822,
+   "val_wrong_conf": 0.6803312383343776,
+   "minutes": 17.2,
+   "train_sur": 1.104873452982678,
+   "train_soft_det": 0.537009587854147,
+   "grad_norm_mean": 0.9817577443122864,
+   "grad_norm_max": 5.746850490570068,
+   "clipped_frac": 0.324
+  },
+  {
+   "step": 1000,
+   "train_loss": 0.5053342018127441,
+   "train_sup": 0.38775520825386045,
+   "val_loss": 0.6864822131616098,
+   "val_care_loss": 0.4876574726752293,
+   "val_detection": 0.45,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.16,
+   "val_care_acc": 0.7377367879732494,
+   "val_wrong_conf": 0.639414257851223,
+   "minutes": 22.86,
+   "train_sur": 1.175789919244302,
+   "train_soft_det": 0.5244212381839752,
+   "grad_norm_mean": 0.9475501542091369,
+   "grad_norm_max": 3.8491852283477783,
+   "clipped_frac": 0.304
+  },
+  {
+   "step": 1250,
+   "train_loss": 0.4872430118322372,
+   "train_sup": 0.37542697131633757,
+   "val_loss": 0.6618249769564029,
+   "val_care_loss": 0.4561018548261972,
+   "val_detection": 0.4266666666666667,
+   "val_exact": 0.0,
+   "val_cube": 0.18,
+   "val_care_acc": 0.7655449650727822,
+   "val_wrong_conf": 0.6491736047553577,
+   "minutes": 28.46,
+   "train_sur": 1.1181603898108023,
+   "train_soft_det": 0.541659540310502,
+   "grad_norm_mean": 1.033738829612732,
+   "grad_norm_max": 8.676131248474121,
+   "clipped_frac": 0.332
+  },
+  {
+   "step": 1500,
+   "train_loss": 0.48303077816963197,
+   "train_sup": 0.36451615583896635,
+   "val_loss": 0.636856915038309,
+   "val_care_loss": 0.46408860440607425,
+   "val_detection": 0.38666666666666666,
+   "val_exact": 0.0,
+   "val_cube": 0.17333333333333334,
+   "val_care_acc": 0.7602789321191066,
+   "val_wrong_conf": 0.6308612120048985,
+   "minutes": 34.11,
+   "train_sur": 1.1851462186484842,
+   "train_soft_det": 0.5320516781061888,
+   "grad_norm_mean": 1.0225407897233962,
+   "grad_norm_max": 6.822930335998535,
+   "clipped_frac": 0.348
+  },
+  {
+   "step": 1750,
+   "train_loss": 0.46974140250682833,
+   "train_sup": 0.35307066559791567,
+   "val_loss": 0.6049362082540253,
+   "val_care_loss": 0.44260295673652933,
+   "val_detection": 0.47,
+   "val_exact": 0.0,
+   "val_cube": 0.18666666666666668,
+   "val_care_acc": 0.779868697869349,
+   "val_wrong_conf": 0.6564085040069264,
+   "minutes": 39.74,
+   "train_sur": 1.1667073370863814,
+   "train_soft_det": 0.541912511408329,
+   "grad_norm_mean": 0.9479915421009064,
+   "grad_norm_max": 3.45670485496521,
+   "clipped_frac": 0.28
+  },
+  {
+   "step": 2000,
+   "train_loss": 0.45396225690841674,
+   "train_sup": 0.34127434945106505,
+   "val_loss": 0.6272508715405877,
+   "val_care_loss": 0.43453919556405807,
+   "val_detection": 0.4633333333333333,
+   "val_exact": 0.0,
+   "val_cube": 0.18666666666666668,
+   "val_care_acc": 0.7837925717602616,
+   "val_wrong_conf": 0.6634796731615755,
+   "minutes": 45.3,
+   "train_sur": 1.1268790637806385,
+   "train_soft_det": 0.5578336690068245,
+   "grad_norm_mean": 0.9163094208240509,
+   "grad_norm_max": 4.52404260635376,
+   "clipped_frac": 0.268
+  },
+  {
+   "step": 2250,
+   "train_loss": 0.44683809685707093,
+   "train_sup": 0.33722047793865206,
+   "val_loss": 0.6038897376001617,
+   "val_care_loss": 0.4232617927554213,
+   "val_detection": 0.4633333333333333,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.2,
+   "val_care_acc": 0.7947061890981041,
+   "val_wrong_conf": 0.636709806854627,
+   "minutes": 50.82,
+   "train_sur": 1.0961761553886227,
+   "train_soft_det": 0.5709495524019003,
+   "grad_norm_mean": 0.9943493032455444,
+   "grad_norm_max": 6.651158809661865,
+   "clipped_frac": 0.308
+  },
+  {
+   "step": 2500,
+   "train_loss": 0.43131673520803454,
+   "train_sup": 0.32682950019836426,
+   "val_loss": 0.6243804281140551,
+   "val_care_loss": 0.42316781517900065,
+   "val_detection": 0.46,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.20333333333333334,
+   "val_care_acc": 0.7901355468196513,
+   "val_wrong_conf": 0.6706764883746628,
+   "minutes": 56.33,
+   "train_sur": 1.0448723217612441,
+   "train_soft_det": 0.5689672606438398,
+   "grad_norm_mean": 0.9455495245456695,
+   "grad_norm_max": 3.9204275608062744,
+   "clipped_frac": 0.312
+  },
+  {
+   "step": 2750,
+   "train_loss": 0.43802205711603165,
+   "train_sup": 0.32628116106987,
+   "val_loss": 0.6088395560229266,
+   "val_care_loss": 0.41247816494217626,
+   "val_detection": 0.4633333333333333,
+   "val_exact": 0.0,
+   "val_cube": 0.21,
+   "val_care_acc": 0.7981120730696323,
+   "val_wrong_conf": 0.6658907199093185,
+   "minutes": 62.2,
+   "train_sur": 1.1174089347313718,
+   "train_soft_det": 0.5487076245993375,
+   "grad_norm_mean": 1.1413700631856918,
+   "grad_norm_max": 7.379912376403809,
+   "clipped_frac": 0.432
+  },
+  {
+   "step": 3000,
+   "train_loss": 0.41717904853820803,
+   "train_sup": 0.3150886137485504,
+   "val_loss": 0.6087291873531577,
+   "val_care_loss": 0.4124337504675359,
+   "val_detection": 0.44,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.20333333333333334,
+   "val_care_acc": 0.7989930205577593,
+   "val_wrong_conf": 0.6689097626811276,
+   "minutes": 67.95,
+   "train_sur": 1.0209043337135173,
+   "train_soft_det": 0.5846761546730995,
+   "grad_norm_mean": 1.1286096140146256,
+   "grad_norm_max": 10.029339790344238,
+   "clipped_frac": 0.38
+  },
+  {
+   "step": 3250,
+   "train_loss": 0.40876087242364884,
+   "train_sup": 0.3112686023116112,
+   "val_loss": 0.562349283400877,
+   "val_care_loss": 0.40124831597010296,
+   "val_detection": 0.4666666666666667,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.21333333333333335,
+   "val_care_acc": 0.8054431517288229,
+   "val_wrong_conf": 0.6628213348068717,
+   "minutes": 73.61,
+   "train_sur": 0.9749226604943843,
+   "train_soft_det": 0.5998001993596553,
+   "grad_norm_mean": 1.0486112362146378,
+   "grad_norm_max": 7.458914279937744,
+   "clipped_frac": 0.344
+  },
+  {
+   "step": 3500,
+   "train_loss": 0.40790372449159623,
+   "train_sup": 0.30791388839483264,
+   "val_loss": 0.6187285103915651,
+   "val_care_loss": 0.4008318097503097,
+   "val_detection": 0.4633333333333333,
+   "val_exact": 0.0,
+   "val_cube": 0.22,
+   "val_care_acc": 0.8079783838378667,
+   "val_wrong_conf": 0.6743893333206092,
+   "minutes": 79.36,
+   "train_sur": 0.9998983305927334,
+   "train_soft_det": 0.5937736042588949,
+   "grad_norm_mean": 1.1054005142450332,
+   "grad_norm_max": 9.072371482849121,
+   "clipped_frac": 0.416
+  },
+  {
+   "step": 3750,
+   "train_loss": 0.4031618738770485,
+   "train_sup": 0.3032648047208786,
+   "val_loss": 0.5936180279578691,
+   "val_care_loss": 0.39795363832403113,
+   "val_detection": 0.47333333333333333,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.22333333333333333,
+   "val_care_acc": 0.810440219334132,
+   "val_wrong_conf": 0.6889928171805636,
+   "minutes": 85.07,
+   "train_sur": 0.9989706699424987,
+   "train_soft_det": 0.5940746416598558,
+   "grad_norm_mean": 1.1718460073471069,
+   "grad_norm_max": 8.638253211975098,
+   "clipped_frac": 0.46
+  },
+  {
+   "step": 4000,
+   "train_loss": 0.40716139870882034,
+   "train_sup": 0.30122477281093596,
+   "val_loss": 0.6245439884103374,
+   "val_care_loss": 0.39250027029602613,
+   "val_detection": 0.47333333333333333,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.21333333333333335,
+   "val_care_acc": 0.810401482267289,
+   "val_wrong_conf": 0.6768608138880916,
+   "minutes": 90.84,
+   "train_sur": 1.0593662460772666,
+   "train_soft_det": 0.5629085636138916,
+   "grad_norm_mean": 1.164299493789673,
+   "grad_norm_max": 7.686572074890137,
+   "clipped_frac": 0.456
+  },
+  {
+   "step": 4250,
+   "train_loss": 0.3862620092630386,
+   "train_sup": 0.2958094942569733,
+   "val_loss": 0.5964651887799487,
+   "val_care_loss": 0.3889640056424671,
+   "val_detection": 0.4866666666666667,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.23333333333333334,
+   "val_care_acc": 0.8129489120103869,
+   "val_wrong_conf": 0.665104740858078,
+   "minutes": 96.48,
+   "train_sur": 0.9045251336705437,
+   "train_soft_det": 0.6142889675647021,
+   "grad_norm_mean": 1.0821342232227324,
+   "grad_norm_max": 8.97864818572998,
+   "clipped_frac": 0.452
+  },
+  {
+   "step": 4500,
+   "train_loss": 0.39529086792469026,
+   "train_sup": 0.2949903717637062,
+   "val_loss": 0.604185042557893,
+   "val_care_loss": 0.3876312446814996,
+   "val_detection": 0.4766666666666667,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.22666666666666666,
+   "val_care_acc": 0.813772532392122,
+   "val_wrong_conf": 0.6757595263245141,
+   "minutes": 101.98,
+   "train_sur": 1.0030049521857463,
+   "train_soft_det": 0.5960584800541401,
+   "grad_norm_mean": 1.0966694920063018,
+   "grad_norm_max": 9.291265487670898,
+   "clipped_frac": 0.4
+  },
+  {
+   "step": 4750,
+   "train_loss": 0.3830785625576973,
+   "train_sup": 0.2902459188103676,
+   "val_loss": 0.6112082070774503,
+   "val_care_loss": 0.38540907866424984,
+   "val_detection": 0.4766666666666667,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.23333333333333334,
+   "val_care_acc": 0.8150240409204421,
+   "val_wrong_conf": 0.6708582048370262,
+   "minutes": 107.63,
+   "train_sur": 0.928326425574187,
+   "train_soft_det": 0.6301585249379277,
+   "grad_norm_mean": 1.1257447102069855,
+   "grad_norm_max": 5.297732830047607,
+   "clipped_frac": 0.424
+  },
+  {
+   "step": 5000,
+   "train_loss": 0.3883406412601471,
+   "train_sup": 0.2931106957793236,
+   "val_loss": 0.6121243628454797,
+   "val_care_loss": 0.38517642113161676,
+   "val_detection": 0.4766666666666667,
+   "val_exact": 0.0033333333333333335,
+   "val_cube": 0.23,
+   "val_care_acc": 0.8153084801656576,
+   "val_wrong_conf": 0.6725874163764637,
+   "minutes": 113.5,
+   "train_sur": 0.9522994288920791,
+   "train_soft_det": 0.6050116209238767,
+   "grad_norm_mean": 1.129059665799141,
+   "grad_norm_max": 13.481433868408203,
+   "clipped_frac": 0.364
+  }
+ ],
+ "best_step": 4250,
+ "steps_run": 5000,
+ "stopped_early": false,
+ "train_minutes": 113.50337060292561,
+ "ms_per_step": 1362.0404472351074,
+ "eval_minutes": 5.095597962538402,
+ "results": {
+  "test-fault": {
+   "loss_full": 0.6045781859679337,
+   "loss_care": 0.38472214165720064,
+   "n": 1291,
+   "detection": 0.45701006971340047,
+   "exact": 0.0023237800154918666,
+   "cube": 0.22230828814872192,
+   "care_acc": 0.8121824465126026,
+   "wrong_bits": 7599,
+   "wrong_conf_mean": 0.6653151294168226,
+   "wrong_conf_gt_0p8": 0.14883537307540465,
+   "hard_n": 132,
+   "hard_detection": 0.4015151515151515,
+   "hard_random": 0.003625118371212121,
+   "random": 0.1560624031758327,
+   "per_circuit": {
+    "c17": {
+     "n": 6,
+     "detection": 1.0,
+     "exact": 0.5,
+     "cube": 1.0,
+     "care_acc": 1.0,
+     "wrong_bits": 0,
+     "wrong_conf_mean": null,
+     "wrong_conf_gt_0p8": null,
+     "random": 0.4078776041666667
+    },
+    "c432": {
+     "n": 81,
+     "detection": 0.9382716049382716,
+     "exact": 0.0,
+     "cube": 0.8271604938271605,
+     "care_acc": 0.9656034294923185,
+     "wrong_bits": 33,
+     "wrong_conf_mean": 0.8322211720726707,
+     "wrong_conf_gt_0p8": 0.696969696969697,
+     "hard_n": 2,
+     "hard_detection": 1.0,
+     "hard_random": 0.00341796875,
+     "random": 0.16800491898148148
+    },
+    "c499": {
+     "n": 351,
+     "detection": 0.2621082621082621,
+     "exact": 0.0,
+     "cube": 0.0,
+     "care_acc": 0.7313376548254404,
+     "wrong_bits": 3246,
+     "wrong_conf_mean": 0.6689766361731038,
+     "wrong_conf_gt_0p8": 0.17344423906346274,
+     "hard_n": 39,
+     "hard_detection": 0.02564102564102564,
+     "hard_random": 0.0030799278846153845,
+     "random": 0.1316356169871795
+    },
+    "c880": {
+     "n": 238,
+     "detection": 0.7184873949579832,
+     "exact": 0.0,
+     "cube": 0.47058823529411764,
+     "care_acc": 0.9156362611273655,
+     "wrong_bits": 231,
+     "wrong_conf_mean": 0.7512662077878977,
+     "wrong_conf_gt_0p8": 0.37662337662337664,
+     "hard_n": 16,
+     "hard_detection": 0.9375,
+     "hard_random": 0.00518798828125,
+     "random": 0.16480517988445378
+    },
+    "c1355": {
+     "n": 333,
+     "detection": 0.1831831831831832,
+     "exact": 0.0,
+     "cube": 0.0,
+     "care_acc": 0.7166089201336892,
+     "wrong_bits": 3559,
+     "wrong_conf_mean": 0.6509525319370335,
+     "wrong_conf_gt_0p8": 0.09440854172520372,
+     "hard_n": 18,
+     "hard_detection": 0.0,
+     "hard_random": 0.0032552083333333335,
+     "random": 0.13458673517267267
+    },
+    "c1908": {
+     "n": 282,
+     "detection": 0.6524822695035462,
+     "exact": 0.0,
+     "cube": 0.3617021276595745,
+     "care_acc": 0.890290578944436,
+     "wrong_bits": 530,
+     "wrong_conf_mean": 0.6914823652438398,
+     "wrong_conf_gt_0p8": 0.23018867924528302,
+     "hard_n": 57,
+     "hard_detection": 0.6140350877192983,
+     "hard_random": 0.003683525219298246,
+     "random": 0.19565879875886524
+    }
+   },
+   "det_bits": "1111111111111111111111011111111111111001111110111111111111101111111111111111111111111111100110011000000110001000000010000010001000101000101000000000000100000010000000000000000110010001100001000010001000000000100100000000110010000000100100001000100000000000000010001000000001010001110000000000000000001100110000010100000000000000000000101000000000000110000000000000011101101000110101101010101110011010101100101110101110110101000101010110001111111111111100111100111100111111111111111100110101111100111111111111111111111111010111111111101111111111111111111111011111111101000010000010000000001110100000000000010010010000010100010111111111111111111111111101111100110111111111111011110000101101001100001111110000110011110000000010110000000000110000000000000110000000000110000000000000000000000001100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110110000001111110110111111011100011101011111111111111111110011111111111100110011111111001111110011101100000011000000100111111110111011111111000011111101011001001101011111000011000000100011100110110000111001011001100100111011110010101110101111111111000111111111111011011001110011010111100111111111011111111111111100110011000100"
+  },
+  "test-circuit:c2670": {
+   "loss_full": 0.5864379878044128,
+   "loss_care": 0.7637472720146179,
+   "n": 500,
+   "detection": 0.504,
+   "exact": 0.0,
+   "cube": 0.236,
+   "care_acc": 0.7255142408910245,
+   "wrong_bits": 3000,
+   "wrong_conf_mean": 0.8074154783089955,
+   "wrong_conf_gt_0p8": 0.5556666666666666,
+   "hard_n": 109,
+   "hard_detection": 0.009174311926605505,
+   "hard_random": 0.0007704988532110092,
+   "random": 0.164373046875,
+   "per_circuit": {
+    "c2670": {
+     "n": 500,
+     "detection": 0.504,
+     "exact": 0.0,
+     "cube": 0.236,
+     "care_acc": 0.7255142408910245,
+     "wrong_bits": 3000,
+     "wrong_conf_mean": 0.8074154783089955,
+     "wrong_conf_gt_0p8": 0.5556666666666666,
+     "hard_n": 109,
+     "hard_detection": 0.009174311926605505,
+     "hard_random": 0.0007704988532110092,
+     "random": 0.164373046875
+    }
+   },
+   "det_bits": "10110000111001111010011110000001011001100010101111000100100010001011100111001111011100001110101000100100011001101011011001000111000011001111111100011011011010110100000100001000101001111111000000010110001101110000110100100111000000001001111111101101001110010011000101000001010010110101110111111001100111111111110011001101001010110001001110011010001101110000101001000001101010001000000100000000111101100111110110110100111111100010100000110001100110010101001110001111101010100011110101101000111111111111"
+  },
+  "test-circuit:c3540": {
+   "loss_full": 0.6437038207491158,
+   "loss_care": 0.8708199818605318,
+   "n": 491,
+   "detection": 0.35845213849287166,
+   "exact": 0.0,
+   "cube": 0.07128309572301425,
+   "care_acc": 0.6757633057423765,
+   "wrong_bits": 2236,
+   "wrong_conf_mean": 0.8397994998689201,
+   "wrong_conf_gt_0p8": 0.6677101967799642,
+   "hard_n": 93,
+   "hard_detection": 0.1827956989247312,
+   "hard_random": 0.003171202956989247,
+   "random": 0.13529865707739308,
+   "per_circuit": {
+    "c3540": {
+     "n": 491,
+     "detection": 0.35845213849287166,
+     "exact": 0.0,
+     "cube": 0.07128309572301425,
+     "care_acc": 0.6757633057423765,
+     "wrong_bits": 2236,
+     "wrong_conf_mean": 0.8397994998689201,
+     "wrong_conf_gt_0p8": 0.6677101967799642,
+     "hard_n": 93,
+     "hard_detection": 0.1827956989247312,
+     "hard_random": 0.003171202956989247,
+     "random": 0.13529865707739308
+    }
+   },
+   "det_bits": "00000001000110000000111010000000001100000110100011111000000011010000000111110010010110100010000001010111110000001000010001000001000000000110010001001001100101100110001100000000001000011100001010110001000000010000000000000011001100101000001001101000111011001101000000111001111010110000010011000111000001101111010100101000111010110110000110000001100011100001010010100001000101100001001010000000001000110101000111010101000101000110000101100101000000110001000010100001000010110101100011010101111"
+  },
+  "test-circuit:c5315": {
+   "loss_full": 0.7605865778923034,
+   "loss_care": 0.6810044436454773,
+   "n": 500,
+   "detection": 0.534,
+   "exact": 0.0,
+   "cube": 0.22,
+   "care_acc": 0.7347181015447937,
+   "wrong_bits": 2064,
+   "wrong_conf_mean": 0.7750572846090609,
+   "wrong_conf_gt_0p8": 0.47189922480620156,
+   "hard_n": 16,
+   "hard_detection": 0.25,
+   "hard_random": 0.00634765625,
+   "random": 0.14530859375,
+   "per_circuit": {
+    "c5315": {
+     "n": 500,
+     "detection": 0.534,
+     "exact": 0.0,
+     "cube": 0.22,
+     "care_acc": 0.7347181015447937,
+     "wrong_bits": 2064,
+     "wrong_conf_mean": 0.7750572846090609,
+     "wrong_conf_gt_0p8": 0.47189922480620156,
+     "hard_n": 16,
+     "hard_detection": 0.25,
+     "hard_random": 0.00634765625,
+     "random": 0.14530859375
+    }
+   },
+   "det_bits": "10110011111101111100100111101010110101101101001000011111010110001000100000111110010011101100010101000010110101110010110011011110111101011010010100110100111001111111000101001000101011010011101101100011011101011010100110111011101111011011011001011101001010101111111011100000100111010100100010001001110001000111101110111011011001001001100001101000100111001001001101101101010010111101011110001000110100111101000011000011010111100101010001110110011101010010001000001011101100000100101110011111100111110000"
+  },
+  "test-circuit:c7552": {
+   "loss_full": 0.6507063689651177,
+   "loss_care": 0.9107836384958529,
+   "n": 489,
+   "detection": 0.34151329243353784,
+   "exact": 0.0,
+   "cube": 0.08384458077709611,
+   "care_acc": 0.6211690415767562,
+   "wrong_bits": 4711,
+   "wrong_conf_mean": 0.7830783338512339,
+   "wrong_conf_gt_0p8": 0.4884313309276162,
+   "hard_n": 40,
+   "hard_detection": 0.125,
+   "hard_random": 0.003076171875,
+   "random": 0.1516228112218814,
+   "per_circuit": {
+    "c7552": {
+     "n": 489,
+     "detection": 0.34151329243353784,
+     "exact": 0.0,
+     "cube": 0.08384458077709611,
+     "care_acc": 0.6211690415767562,
+     "wrong_bits": 4711,
+     "wrong_conf_mean": 0.7830783338512339,
+     "wrong_conf_gt_0p8": 0.4884313309276162,
+     "hard_n": 40,
+     "hard_detection": 0.125,
+     "hard_random": 0.003076171875,
+     "random": 0.1516228112218814
+    }
+   },
+   "det_bits": "000010000010111100100010100010111010001001000000000100000100010100100000001001001110000100000010010000000010110101001110110010000000011001111100111001000100100001101010011010001000001110000010000111000010001000100000000000101001010010001011010010100000100110000111011000011001110000011111010011111010000100000100010010010100000010000000010000000010111010111110110001110001011000010000010000000010101101001000001000110101011001100000000001100000010000010011110010100000000011010010001010100"
+  },
+  "test-circuit:c6288": {
+   "loss_full": 1.3300728541264832,
+   "loss_care": 1.0800555198485222,
+   "n": 497,
+   "detection": 0.5694164989939637,
+   "exact": 0.0,
+   "cube": 0.008048289738430584,
+   "care_acc": 0.5271485305973869,
+   "wrong_bits": 5968,
+   "wrong_conf_mean": 0.7889403954407964,
+   "wrong_conf_gt_0p8": 0.5254691689008043,
+   "random": 0.32701482331488935,
+   "per_circuit": {
+    "c6288": {
+     "n": 497,
+     "detection": 0.5694164989939637,
+     "exact": 0.0,
+     "cube": 0.008048289738430584,
+     "care_acc": 0.5271485305973869,
+     "wrong_bits": 5968,
+     "wrong_conf_mean": 0.7889403954407964,
+     "wrong_conf_gt_0p8": 0.5254691689008043,
+     "random": 0.32701482331488935
+    }
+   },
+   "det_bits": "00010111111110100101010010111000100101011101101111010110010010011010010010000000110100001100010110001010011010001101101100111110100111111110000100011101010101110111110111011101110011001110010111011110110001011110010111100010111000000111111100101010000100110011010110011110000010101110001110010110001100011101111101001011110011101100111101010010111111101110101111100111011111110111010000111111101111010100001011111110100110101010101110011011011111110010111111001010011011001110110100100001001110001"
+  },
+  "held-out (all)": {
+   "n": 2477,
+   "detection": 0.46225272507064996,
+   "exact": 0.0,
+   "cube": 0.124343964473153,
+   "care_acc": 0.6571095823073682,
+   "wrong_bits": 17979,
+   "wrong_conf_mean": 0.7952185695995789,
+   "wrong_conf_gt_0p8": 0.532343289393181,
+   "hard_n": 258,
+   "hard_detection": 0.10465116279069768,
+   "hard_random": 0.002339207848837209,
+   "random": 0.18487782915320952
+  },
+  "held-out similar scale": {
+   "n": 991,
+   "detection": 0.4318869828456105,
+   "exact": 0.0,
+   "cube": 0.15438950554994954,
+   "care_acc": 0.700864685736649,
+   "wrong_bits": 5236,
+   "wrong_conf_mean": 0.8212448656672827,
+   "wrong_conf_gt_0p8": 0.6035141329258976,
+   "hard_n": 202,
+   "hard_detection": 0.0891089108910891,
+   "hard_random": 0.001875773514851485,
+   "random": 0.1499678749369324
+  },
+  "held-out larger": {
+   "n": 1486,
+   "detection": 0.48250336473755046,
+   "exact": 0.0,
+   "cube": 0.10430686406460296,
+   "care_acc": 0.6279296983918788,
+   "wrong_bits": 12743,
+   "wrong_conf_mean": 0.7845245661301842,
+   "wrong_conf_gt_0p8": 0.5030997410342933,
+   "hard_n": 56,
+   "hard_detection": 0.16071428571428573,
+   "hard_random": 0.004010881696428571,
+   "random": 0.20815896281965007
+  },
+  "train(sample)": {
+   "loss_full": 0.6888898048400879,
+   "loss_care": 0.28937002754211427,
+   "n": 1000,
+   "detection": 0.621,
+   "exact": 0.088,
+   "cube": 0.396,
+   "care_acc": 0.8596090829015411,
+   "wrong_bits": 3542,
+   "wrong_conf_mean": 0.6703179689163141,
+   "wrong_conf_gt_0p8": 0.15979672501411632
+  },
+  "val": {
+   "loss_full": 0.5964651858365094,
+   "loss_care": 0.3889640026990278,
+   "n": 1296,
+   "detection": 0.4652777777777778,
+   "exact": 0.0015432098765432098,
+   "cube": 0.21141975308641975,
+   "care_acc": 0.8097342216250364,
+   "wrong_bits": 7709,
+   "wrong_conf_mean": 0.6705950929475583,
+   "wrong_conf_gt_0p8": 0.16046179789856013,
+   "hard_n": 113,
+   "hard_detection": 0.4247787610619469,
+   "hard_random": 0.003664269911504425,
+   "random": 0.15678123191550927
+  }
+ },
+ "latency_shared_device": {
+  "c17": {
+   "ms_one": 22.930906666260853,
+   "ms_batched": 4.713049500120785
+  },
+  "c432": {
+   "ms_one": 117.55162278120679,
+   "ms_batched": 2.7574309374926997
+  },
+  "c499": {
+   "ms_one": 99.10732718753934,
+   "ms_batched": 2.9636681718727687
+  },
+  "c880": {
+   "ms_one": 122.92883590629344,
+   "ms_batched": 3.9227138281319185
+  },
+  "c1355": {
+   "ms_one": 98.71497912496352,
+   "ms_batched": 3.493599984381035
+  },
+  "c1908": {
+   "ms_one": 133.49262840625897,
+   "ms_batched": 3.848725640636985
+  },
+  "c2670": {
+   "ms_one": 121.50761362488538,
+   "ms_batched": 4.677395937477513
+  },
+  "c3540": {
+   "ms_one": 171.78988990622202,
+   "ms_batched": 6.371850828145398
+  },
+  "c5315": {
+   "ms_one": 144.2271299062554,
+   "ms_batched": 7.767729703118675
+  },
+  "c7552": {
+   "ms_one": 178.413123656469,
+   "ms_batched": 9.15059396874085
+  },
+  "c6288": {
+   "ms_one": 519.4730255936406,
+   "ms_batched": 22.05820010937032
+  }
+ },
+ "diagnostics": {
+  "permutation": {
+   "n": 40,
+   "max_abs_prob_diff": 1.6093254089355469e-06,
+   "same_vector": 1.0,
+   "same_detection": 1.0,
+   "detected": 22,
+   "still_detected_if_order_ignored": 0.2727272727272727
+  }
+ },
+ "failures": {
+  "test-fault": {
+   "failed": 701,
+   "n": 1291,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 74
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 182
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 169
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 276
+    }
+   ]
+  },
+  "test-circuit:c2670": {
+   "failed": 248,
+   "n": 500,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 45
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 9
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 162
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 32
+    }
+   ]
+  },
+  "test-circuit:c3540": {
+   "failed": 315,
+   "n": 491,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 74
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 8
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 213
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 20
+    }
+   ]
+  },
+  "test-circuit:c5315": {
+   "failed": 233,
+   "n": 500,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 48
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 14
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 133
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 38
+    }
+   ]
+  },
+  "test-circuit:c7552": {
+   "failed": 322,
+   "n": 489,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 66
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 28
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 172
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 56
+    }
+   ]
+  },
+  "test-circuit:c6288": {
+   "failed": 214,
+   "n": 497,
+   "table": [
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "3 wrong PI assignment",
+     "count": 139
+    },
+    {
+     "symptom": "1 does not excite the fault",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 9
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "3 wrong PI assignment",
+     "count": 61
+    },
+    {
+     "symptom": "2 excites but does not propagate",
+     "cause": "4 multiple-valid-vector ambiguity",
+     "count": 5
+    }
+   ]
+  }
+ },
+ "failure_examples": [
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "G115->n156 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 14,
+   "care_bits": 36,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 9
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "n102->n178 SA0 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 2,
+   "care_bits": 8,
+   "far_wrong": 0,
+   "unsure_wrong": 0,
+   "max_care_hops": 8
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c432",
+   "fault": "n102->n178 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 2,
+   "care_bits": 6,
+   "far_wrong": 0,
+   "unsure_wrong": 0,
+   "max_care_hops": 8
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c499",
+   "fault": "G9->n811 SA0 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 10,
+   "care_bits": 33,
+   "far_wrong": 0,
+   "unsure_wrong": 6,
+   "max_care_hops": 10
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c499",
+   "fault": "G9->n811 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 9,
+   "care_bits": 33,
+   "far_wrong": 0,
+   "unsure_wrong": 6,
+   "max_care_hops": 10
+  },
+  {
+   "tag": [
+    "test-fault",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c499",
+   "fault": "G21->n894 SA0 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 15,
+   "care_bits": 41,
+   "far_wrong": 0,
+   "unsure_wrong": 14,
+   "max_care_hops": 12
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c499",
+   "fault": "G37->n922 SA1 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 13,
+   "care_bits": 41,
+   "far_wrong": 0,
+   "unsure_wrong": 12,
+   "max_care_hops": 12
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c499",
+   "fault": "G45->n935 SA1 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 15,
+   "care_bits": 41,
+   "far_wrong": 0,
+   "unsure_wrong": 10,
+   "max_care_hops": 11
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-fault",
+   "circuit": "c499",
+   "fault": "G93->n1017 SA1 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 12,
+   "care_bits": 41,
+   "far_wrong": 0,
+   "unsure_wrong": 12,
+   "max_care_hops": 11
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c499",
+   "fault": "n110->n627 SA1 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 9,
+   "care_bits": 33,
+   "far_wrong": 0,
+   "unsure_wrong": 4,
+   "max_care_hops": 11
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c499",
+   "fault": "n130 SA0 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 10,
+   "care_bits": 33,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 8
+  },
+  {
+   "tag": [
+    "test-fault",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-fault",
+   "circuit": "c499",
+   "fault": "n264->n911 SA1 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 15,
+   "care_bits": 41,
+   "far_wrong": 0,
+   "unsure_wrong": 6,
+   "max_care_hops": 9
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "n1060 SA1 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 2,
+   "care_bits": 10,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 11
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "n1313 SA0 (stem)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 19,
+   "care_bits": 36,
+   "far_wrong": 0,
+   "unsure_wrong": 8,
+   "max_care_hops": 12
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "n1218 SA0 (stem)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 17,
+   "care_bits": 38,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 13
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "n1012->n1014 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 3,
+   "care_bits": 11,
+   "far_wrong": 0,
+   "unsure_wrong": 0,
+   "max_care_hops": 11
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "n359 SA0 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 3,
+   "care_bits": 19,
+   "far_wrong": 0,
+   "unsure_wrong": 0,
+   "max_care_hops": 12
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "3 wrong PI assignment"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "n783->n784 SA0 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "3 wrong PI assignment",
+   "wrong_care_bits": 4,
+   "care_bits": 12,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 10
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G2010->n490 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 5,
+   "care_bits": 17,
+   "far_wrong": 0,
+   "unsure_wrong": 3,
+   "max_care_hops": 15
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G25 SA1 (stem)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 19,
+   "care_bits": 36,
+   "far_wrong": 0,
+   "unsure_wrong": 11,
+   "max_care_hops": 15
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "2 excites but does not propagate",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "G287->n1046 SA1 (branch)",
+   "symptom": "2 excites but does not propagate",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 5,
+   "care_bits": 10,
+   "far_wrong": 0,
+   "unsure_wrong": 5,
+   "max_care_hops": 7
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "n980->n999 SA0 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 3,
+   "care_bits": 11,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 14
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "n1155 SA1 (stem)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 1,
+   "care_bits": 8,
+   "far_wrong": 0,
+   "unsure_wrong": 1,
+   "max_care_hops": 10
+  },
+  {
+   "tag": [
+    "test-circuit",
+    "1 does not excite the fault",
+    "4 multiple-valid-vector ambiguity"
+   ],
+   "set": "test-circuit:c2670",
+   "circuit": "c2670",
+   "fault": "n1040->n1059 SA0 (branch)",
+   "symptom": "1 does not excite the fault",
+   "cause": "4 multiple-valid-vector ambiguity",
+   "wrong_care_bits": 3,
+   "care_bits": 10,
+   "far_wrong": 0,
+   "unsure_wrong": 2,
+   "max_care_hops": 11
+  }
+ ],
+ "params": 22673,
+ "head_params": 4225,
+ "device": "cuda:0",
+ "gpu": "Tesla T4"
+}

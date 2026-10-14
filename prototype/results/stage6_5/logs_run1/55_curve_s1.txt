@@ -1,0 +1,6 @@
+++ date +%s
++ end=1792003899
++ '[' '!' -e /kaggle/working/queue/11_A_s1.claim/rc ']'
+++ cat /kaggle/working/queue/11_A_s1.claim/rc
++ '[' 0 = 0 ']'
++ python scripts/stage65_curve.py --seed 1

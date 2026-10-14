@@ -1,0 +1,376 @@
+{
+ "expected": {
+  "c432/techmap": 51,
+  "c432/nand": 41,
+  "c432/gates": 27,
+  "c880/techmap": 41
+ },
+ "builds": [
+  {
+   "version": "Yosys 0.68+120 (git sha1 a34d3baae-dirty, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "c432/techmap": {
+     "fwd": 51,
+     "rev": 51,
+     "nodes": 325
+    },
+    "c432/gates": {
+     "fwd": 27,
+     "rev": 27,
+     "nodes": 188
+    },
+    "c432/nand": {
+     "fwd": 41,
+     "rev": 41,
+     "nodes": 229
+    },
+    "c432/aig": {
+     "fwd": 40,
+     "rev": 40,
+     "nodes": 265
+    },
+    "c880/techmap": {
+     "fwd": 41,
+     "rev": 41,
+     "nodes": 567
+    },
+    "c880/gates": {
+     "fwd": 26,
+     "rev": 26,
+     "nodes": 343
+    },
+    "c880/nand": {
+     "fwd": 32,
+     "rev": 32,
+     "nodes": 587
+    },
+    "c880/aig": {
+     "fwd": 42,
+     "rev": 42,
+     "nodes": 706
+    }
+   },
+   "exe": "/root/oss20260822/oss-cad-suite/bin/yosys",
+   "pytest": {
+    "c432-techmap-51": "PASSED",
+    "c432-nand-41": "PASSED",
+    "c432-gates-27": "PASSED",
+    "c880-techmap-41": "PASSED"
+   },
+   "pytest_tail": [
+    "4 passed, 21 deselected in 0.85s"
+   ],
+   "matches_expected": {
+    "c432/techmap": true,
+    "c432/nand": true,
+    "c432/gates": true,
+    "c880/techmap": true
+   }
+  },
+  {
+   "version": "Yosys 0.69+260 (git sha1 dcd59343b, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "c432/techmap": {
+     "fwd": 51,
+     "rev": 51,
+     "nodes": 325
+    },
+    "c432/gates": {
+     "fwd": 28,
+     "rev": 28,
+     "nodes": 186
+    },
+    "c432/nand": {
+     "fwd": 45,
+     "rev": 45,
+     "nodes": 229
+    },
+    "c432/aig": {
+     "fwd": 40,
+     "rev": 40,
+     "nodes": 263
+    },
+    "c880/techmap": {
+     "fwd": 41,
+     "rev": 41,
+     "nodes": 567
+    },
+    "c880/gates": {
+     "fwd": 26,
+     "rev": 26,
+     "nodes": 343
+    },
+    "c880/nand": {
+     "fwd": 33,
+     "rev": 33,
+     "nodes": 582
+    },
+    "c880/aig": {
+     "fwd": 43,
+     "rev": 43,
+     "nodes": 710
+    }
+   },
+   "exe": "/root/oss1008/oss-cad-suite/bin/yosys",
+   "pytest": {
+    "c432-techmap-51": "PASSED",
+    "c880-techmap-41": "PASSED",
+    "c432-nand-41": "FAILED",
+    "c432-gates-27": "FAILED"
+   },
+   "pytest_tail": [
+    "2 failed, 2 passed, 21 deselected in 0.89s"
+   ],
+   "matches_expected": {
+    "c432/techmap": true,
+    "c432/nand": false,
+    "c432/gates": false,
+    "c880/techmap": true
+   }
+  },
+  {
+   "version": "Yosys 0.69+272 (git sha1 230fb23f8, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "c432/techmap": {
+     "fwd": 51,
+     "rev": 51,
+     "nodes": 325
+    },
+    "c432/gates": {
+     "fwd": 28,
+     "rev": 28,
+     "nodes": 186
+    },
+    "c432/nand": {
+     "fwd": 45,
+     "rev": 45,
+     "nodes": 229
+    },
+    "c432/aig": {
+     "fwd": 40,
+     "rev": 40,
+     "nodes": 263
+    },
+    "c880/techmap": {
+     "fwd": 41,
+     "rev": 41,
+     "nodes": 567
+    },
+    "c880/gates": {
+     "fwd": 26,
+     "rev": 26,
+     "nodes": 343
+    },
+    "c880/nand": {
+     "fwd": 33,
+     "rev": 33,
+     "nodes": 582
+    },
+    "c880/aig": {
+     "fwd": 43,
+     "rev": 43,
+     "nodes": 710
+    }
+   },
+   "exe": "/root/oss20261009/oss-cad-suite/bin/yosys",
+   "pytest": {
+    "c432-techmap-51": "PASSED",
+    "c880-techmap-41": "PASSED",
+    "c432-nand-41": "FAILED",
+    "c432-gates-27": "FAILED"
+   },
+   "pytest_tail": [
+    "2 failed, 2 passed, 21 deselected in 0.90s"
+   ],
+   "matches_expected": {
+    "c432/techmap": true,
+    "c432/nand": false,
+    "c432/gates": false,
+    "c880/techmap": true
+   }
+  },
+  {
+   "version": "Yosys 0.69+274 (git sha1 7513f8df8, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "c432/techmap": {
+     "fwd": 51,
+     "rev": 51,
+     "nodes": 325
+    },
+    "c432/gates": {
+     "fwd": 28,
+     "rev": 28,
+     "nodes": 186
+    },
+    "c432/nand": {
+     "fwd": 45,
+     "rev": 45,
+     "nodes": 229
+    },
+    "c432/aig": {
+     "fwd": 40,
+     "rev": 40,
+     "nodes": 263
+    },
+    "c880/techmap": {
+     "fwd": 41,
+     "rev": 41,
+     "nodes": 567
+    },
+    "c880/gates": {
+     "fwd": 26,
+     "rev": 26,
+     "nodes": 343
+    },
+    "c880/nand": {
+     "fwd": 33,
+     "rev": 33,
+     "nodes": 582
+    },
+    "c880/aig": {
+     "fwd": 43,
+     "rev": 43,
+     "nodes": 710
+    }
+   },
+   "exe": "/root/oss20261010/oss-cad-suite/bin/yosys",
+   "pytest": {
+    "c432-techmap-51": "PASSED",
+    "c880-techmap-41": "PASSED",
+    "c432-nand-41": "FAILED",
+    "c432-gates-27": "FAILED"
+   },
+   "pytest_tail": [
+    "2 failed, 2 passed, 21 deselected in 0.85s"
+   ],
+   "matches_expected": {
+    "c432/techmap": true,
+    "c432/nand": false,
+    "c432/gates": false,
+    "c880/techmap": true
+   }
+  },
+  {
+   "version": "Yosys 0.69+276 (git sha1 e83399dcf, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "c432/techmap": {
+     "fwd": 51,
+     "rev": 51,
+     "nodes": 325
+    },
+    "c432/gates": {
+     "fwd": 28,
+     "rev": 28,
+     "nodes": 186
+    },
+    "c432/nand": {
+     "fwd": 45,
+     "rev": 45,
+     "nodes": 229
+    },
+    "c432/aig": {
+     "fwd": 40,
+     "rev": 40,
+     "nodes": 263
+    },
+    "c880/techmap": {
+     "fwd": 41,
+     "rev": 41,
+     "nodes": 567
+    },
+    "c880/gates": {
+     "fwd": 26,
+     "rev": 26,
+     "nodes": 343
+    },
+    "c880/nand": {
+     "fwd": 33,
+     "rev": 33,
+     "nodes": 582
+    },
+    "c880/aig": {
+     "fwd": 43,
+     "rev": 43,
+     "nodes": 710
+    }
+   },
+   "exe": "/root/oss20261012/oss-cad-suite/bin/yosys",
+   "pytest": {
+    "c432-techmap-51": "PASSED",
+    "c880-techmap-41": "PASSED",
+    "c432-nand-41": "FAILED",
+    "c432-gates-27": "FAILED"
+   },
+   "pytest_tail": [
+    "2 failed, 2 passed, 21 deselected in 0.94s"
+   ],
+   "matches_expected": {
+    "c432/techmap": true,
+    "c432/nand": false,
+    "c432/gates": false,
+    "c880/techmap": true
+   }
+  },
+  {
+   "version": "Yosys 0.69+286 (git sha1 37f25dae9, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "c432/techmap": {
+     "fwd": 51,
+     "rev": 51,
+     "nodes": 325
+    },
+    "c432/gates": {
+     "fwd": 28,
+     "rev": 28,
+     "nodes": 186
+    },
+    "c432/nand": {
+     "fwd": 45,
+     "rev": 45,
+     "nodes": 229
+    },
+    "c432/aig": {
+     "fwd": 40,
+     "rev": 40,
+     "nodes": 263
+    },
+    "c880/techmap": {
+     "fwd": 41,
+     "rev": 41,
+     "nodes": 567
+    },
+    "c880/gates": {
+     "fwd": 26,
+     "rev": 26,
+     "nodes": 343
+    },
+    "c880/nand": {
+     "fwd": 33,
+     "rev": 33,
+     "nodes": 582
+    },
+    "c880/aig": {
+     "fwd": 43,
+     "rev": 43,
+     "nodes": 710
+    }
+   },
+   "exe": "/root/oss20261013/oss-cad-suite/bin/yosys",
+   "pytest": {
+    "c432-techmap-51": "PASSED",
+    "c880-techmap-41": "PASSED",
+    "c432-nand-41": "FAILED",
+    "c432-gates-27": "FAILED"
+   },
+   "pytest_tail": [
+    "2 failed, 2 passed, 21 deselected in 0.99s"
+   ],
+   "matches_expected": {
+    "c432/techmap": true,
+    "c432/nand": false,
+    "c432/gates": false,
+    "c880/techmap": true
+   }
+  }
+ ]
+}

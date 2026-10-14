@@ -1,0 +1,14 @@
++ curl -sL --max-time 400 -o /tmp/oss1013.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-10-13/oss-cad-suite-linux-x64-20261013.tgz
++ mkdir -p /root/oss20261013
++ tar -xzf /tmp/oss1013.tgz -C /root/oss20261013
++ rm -f /tmp/oss1013.tgz
++ python scripts/stage65_yosys_versions.py /root/oss20260822/oss-cad-suite/bin/yosys /root/oss1008/oss-cad-suite/bin/yosys /root/oss20261009/oss-cad-suite/bin/yosys /root/oss20261010/oss-cad-suite/bin/yosys /root/oss20261012/oss-cad-suite/bin/yosys /root/oss20261013/oss-cad-suite/bin/yosys
+{"version": "Yosys 0.68+120 (git sha1 a34d3baae-dirty, Release, Clang /usr/bin/clang++ 21.1.8)", "pytest": {"c432-techmap-51": "PASSED", "c432-nand-41": "PASSED", "c432-gates-27": "PASSED", "c880-techmap-41": "PASSED"}, "matches_expected": {"c432/techmap": true, "c432/nand": true, "c432/gates": true, "c880/techmap": true}}
+{"version": "Yosys 0.69+260 (git sha1 dcd59343b, Release, Clang /usr/bin/clang++ 21.1.8)", "pytest": {"c432-techmap-51": "PASSED", "c880-techmap-41": "PASSED", "c432-nand-41": "FAILED", "c432-gates-27": "FAILED"}, "matches_expected": {"c432/techmap": true, "c432/nand": false, "c432/gates": false, "c880/techmap": true}}
+{"version": "Yosys 0.69+272 (git sha1 230fb23f8, Release, Clang /usr/bin/clang++ 21.1.8)", "pytest": {"c432-techmap-51": "PASSED", "c880-techmap-41": "PASSED", "c432-nand-41": "FAILED", "c432-gates-27": "FAILED"}, "matches_expected": {"c432/techmap": true, "c432/nand": false, "c432/gates": false, "c880/techmap": true}}
+{"version": "Yosys 0.69+274 (git sha1 7513f8df8, Release, Clang /usr/bin/clang++ 21.1.8)", "pytest": {"c432-techmap-51": "PASSED", "c880-techmap-41": "PASSED", "c432-nand-41": "FAILED", "c432-gates-27": "FAILED"}, "matches_expected": {"c432/techmap": true, "c432/nand": false, "c432/gates": false, "c880/techmap": true}}
+{"version": "Yosys 0.69+276 (git sha1 e83399dcf, Release, Clang /usr/bin/clang++ 21.1.8)", "pytest": {"c432-techmap-51": "PASSED", "c880-techmap-41": "PASSED", "c432-nand-41": "FAILED", "c432-gates-27": "FAILED"}, "matches_expected": {"c432/techmap": true, "c432/nand": false, "c432/gates": false, "c880/techmap": true}}
+{"version": "Yosys 0.69+286 (git sha1 37f25dae9, Release, Clang /usr/bin/clang++ 21.1.8)", "pytest": {"c432-techmap-51": "PASSED", "c880-techmap-41": "PASSED", "c432-nand-41": "FAILED", "c432-gates-27": "FAILED"}, "matches_expected": {"c432/techmap": true, "c432/nand": false, "c432/gates": false, "c880/techmap": true}}
+YOSYS_VERSIONS_DONE
++ echo JOB_OK
+JOB_OK

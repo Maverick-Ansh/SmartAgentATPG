@@ -1,0 +1,7 @@
++ python scripts/stage65_eval.py --run smoke=results/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn.pt --sets test-circuit:c6288 test-circuit:c2670 synval:syn_rca12 --limit 40
+smoke test-circuit:c2670 det 0.250 best-of-32 0.625 (4s)
+smoke test-circuit:c6288 det 0.550 best-of-32 1.000 (6s)
+smoke synval:syn_rca12 det 1.000 best-of-32 1.000 (0s)
+SEARCH_DONE smoke 11s
++ echo JOB_OK
+JOB_OK

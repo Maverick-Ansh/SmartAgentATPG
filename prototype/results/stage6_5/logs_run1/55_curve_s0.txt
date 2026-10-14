@@ -1,0 +1,17 @@
+++ date +%s
++ end=1792002645
++ '[' '!' -e /kaggle/working/queue/10_A_s0.claim/rc ']'
+++ cat /kaggle/working/queue/10_A_s0.claim/rc
++ '[' 0 = 0 ']'
++ python scripts/stage65_curve.py --seed 0
+10k@2500 best best_step 2500 held-out 0.420 familiar 0.526 val 0.533 train 0.527 cube 0.308 care_acc 0.910
+10k@2500 current best_step 2500 held-out 0.420 familiar 0.526 val 0.533 train 0.527 cube 0.308 care_acc 0.910
+10k@5000 best best_step 4750 held-out 0.376 familiar 0.629 val 0.627 train 0.650 cube 0.377 care_acc 0.929
+10k@5000 current best_step 4750 held-out 0.386 familiar 0.590 val 0.589 train 0.639 cube 0.362 care_acc 0.929
+10k@7500 best best_step 7500 held-out 0.390 familiar 0.650 val 0.662 train 0.656 cube 0.395 care_acc 0.938
+10k@7500 current best_step 7500 held-out 0.390 familiar 0.650 val 0.662 train 0.656 cube 0.395 care_acc 0.938
+10k@10000 best best_step 7500 held-out 0.390 familiar 0.650 val 0.662 train 0.656 cube 0.395 care_acc 0.938
+5k best best_step 5000 held-out 0.369 familiar 0.613 val 0.598 train 0.622 cube 0.363 care_acc 0.930
+CURVE_DONE 0
++ echo JOB_OK
+JOB_OK

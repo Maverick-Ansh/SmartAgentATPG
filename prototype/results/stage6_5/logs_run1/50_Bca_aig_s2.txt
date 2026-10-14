@@ -1,0 +1,10 @@
+++ date +%s
++ end=1791995445
++ '[' '!' -e /kaggle/working/queue/15_flow_aig.claim/rc ']'
+++ cat /kaggle/working/queue/15_flow_aig.claim/rc
++ '[' 0 = 0 ']'
+++ date -u +%H%M
++ '[' 0830 -lt 0830 ']'
++ echo SKIPPED_FOR_TIME
+SKIPPED_FOR_TIME
++ exit 0

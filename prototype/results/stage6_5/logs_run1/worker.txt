@@ -1,0 +1,32 @@
+2026-10-14T04:30:41 w0 start 05_repro
+2026-10-14T04:30:41 w3 start 06_smoke
+2026-10-14T04:30:41 w1 start 10_A_s0
+2026-10-14T04:30:41 w2 start 11_A_s1
+2026-10-14T04:31:13 w3 end 06_smoke rc=0
+2026-10-14T04:31:13 w3 start 12_A_s2
+2026-10-14T05:10:07 w0 end 05_repro rc=0
+2026-10-14T05:10:07 w0 start 15_flow_aig
+2026-10-14T05:28:09 w0 end 15_flow_aig rc=0
+2026-10-14T05:28:09 w0 start 16_Bca_aig_s0
+2026-10-14T07:28:11 w0 end 16_Bca_aig_s0 rc=0
+2026-10-14T07:28:11 w0 start 17_Bca_aig_s1
+2026-10-14T08:00:48 w3 end 12_A_s2 rc=0
+2026-10-14T08:00:48 w3 start 18_Bf_aig_s0
+2026-10-14T08:02:10 w1 end 10_A_s0 rc=0
+2026-10-14T08:02:10 w1 start 19_Bf_aig_s1
+2026-10-14T08:04:38 w2 end 11_A_s1 rc=0
+2026-10-14T08:04:38 w2 start 20_random_techmap
+2026-10-14T08:06:35 w2 end 20_random_techmap rc=0
+2026-10-14T08:06:35 w2 start 25_yosys_versions
+2026-10-14T08:07:50 w2 end 25_yosys_versions rc=0
+2026-10-14T08:07:50 w2 start 30_search_CA
+2026-10-14T08:19:44 w2 end 30_search_CA rc=0
+2026-10-14T08:19:44 w2 start 31_search_F
+2026-10-14T08:30:45 w2 end 31_search_F rc=0
+2026-10-14T08:30:45 w2 start 50_Bca_aig_s2
+2026-10-14T08:30:45 w2 end 50_Bca_aig_s2 rc=0
+2026-10-14T08:30:45 w2 start 51_Bf_aig_s2
+2026-10-14T08:30:45 w2 end 51_Bf_aig_s2 rc=0
+2026-10-14T08:30:45 w2 start 55_curve_s0
+2026-10-14T08:51:39 w2 end 55_curve_s0 rc=0
+2026-10-14T08:51:39 w2 start 55_curve_s1

@@ -1,0 +1,17 @@
++ python scripts/stage65_eval.py --random-only
+random test-fault best-of-1 0.187 best-of-32 0.808
+random test-circuit:c2670 best-of-1 0.204 best-of-32 0.759
+random test-circuit:c3540 best-of-1 0.165 best-of-32 0.723
+random test-circuit:c5315 best-of-1 0.133 best-of-32 0.819
+random test-circuit:c7552 best-of-1 0.161 best-of-32 0.766
+random test-circuit:c6288 best-of-1 0.357 best-of-32 0.996
+random val best-of-1 0.178 best-of-32 0.816
+random synval:syn_rca12 best-of-1 0.434 best-of-32 1.000
+random synval:syn_mult5 best-of-1 0.375 best-of-32 0.970
+random synval:syn_cmp12 best-of-1 0.052 best-of-32 0.323
+random synval:syn_alu6 best-of-1 0.185 best-of-32 0.952
+random synval:syn_prio12 best-of-1 0.239 best-of-32 0.676
+random synval:syn_rand24_30x14_s21 best-of-1 0.365 best-of-32 0.736
+RANDOM_DONE techmap
++ echo JOB_OK
+JOB_OK

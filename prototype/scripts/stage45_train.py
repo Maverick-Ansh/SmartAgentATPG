@@ -312,6 +312,13 @@ def main():
     ap.add_argument("--snapshots", default="",
                     help="comma-separated steps (multiples of --eval-every) at which the "
                          "best-so-far and current weights are also saved (Stage 6.5 curves)")
+    ap.add_argument("--eval-only", default="",
+                    help="skip training: load the best weights this run already saved (its "
+                         "ckpt/<run>.pt) and redo only the final evaluation and the run JSON. "
+                         "For a run that trained to the end but died before writing its JSON")
+    ap.add_argument("--history-log", default="",
+                    help="with --eval-only: the dead run's stdout; its per-evaluation JSON lines "
+                         "become the history")
     a = ap.parse_args()
     snaps = {int(s) for s in a.snapshots.split(",") if s.strip()}
     if any(s % a.eval_every or s > a.steps for s in snaps):
@@ -364,7 +371,18 @@ def main():
     acc = dict(loss=[], sup=[], sur=[], s=[], gn=[])
     ck = BUILD / "ckpt"
     stopped_early = False
-    for step in range(1, a.steps + 1):
+    step = 0
+    if a.eval_only:
+        blob = torch.load(a.eval_only, map_location="cpu", weights_only=False)
+        if blob["args"]["seed"] != a.seed or blob["args"]["steps"] != a.steps:
+            raise ValueError(f"--eval-only {a.eval_only} was saved with different arguments")
+        best, best_step = blob["state"], blob["best_step"]
+        if a.history_log:
+            hist = [json.loads(line) for line in open(a.history_log, errors="replace")
+                    if line.startswith('{"step"')]
+        step = hist[-1]["step"] if hist else a.steps
+        print(f"eval-only: {a.eval_only}, best_step {best_step}, {len(hist)} history rows", flush=True)
+    for step in range(step + 1, (0 if a.eval_only else a.steps) + 1):
         model.train()
         batch = [train[rng.randrange(len(train))] for _ in range(a.batch)]
         if multi is not None:
@@ -431,10 +449,13 @@ def main():
                       f"{bad} evaluations", flush=True)
                 break
     train_minutes = (time.time() - t0) / 60
+    if a.eval_only:
+        train_minutes = hist[-1]["minutes"] if hist else float("nan")
     steps_run = step
     model.load_state_dict(best)
-    ck.mkdir(parents=True, exist_ok=True)
-    torch.save(dict(state=best, args=vars(a), best_step=best_step), ck / f"{run}.pt")
+    if not a.eval_only:
+        ck.mkdir(parents=True, exist_ok=True)
+        torch.save(dict(state=best, args=vars(a), best_step=best_step), ck / f"{run}.pt")
 
     # ---- final evaluation, best-on-validation weights, same protocol for every run ----
     t1 = time.time()
@@ -456,11 +477,17 @@ def main():
     perm_items = test + [e for s in heldout_sets.values() for e in s]
     diag = dict(permutation=permutation_check(model, perm_items, cdev, dev))
     fails, fail_examples = failure_report(sets, preds, circuits)
+    try:
+        lat = latency(model, by_c, cdev, dev)
+    except torch.OutOfMemoryError as e:     # a shared GPU; the idle-GPU latency is measured apart
+        torch.cuda.empty_cache()
+        lat = dict(error=f"CUDA out of memory on a shared GPU: {str(e)[:160]}")
     res = dict(run=run, args=vars(a), sizes=sizes, history=hist, best_step=best_step,
                steps_run=steps_run, stopped_early=stopped_early,
                train_minutes=train_minutes, ms_per_step=60000 * train_minutes / steps_run,
                eval_minutes=(time.time() - t1) / 60, results=results,
-               latency_shared_device=latency(model, by_c, cdev, dev),
+               eval_only=a.eval_only or None,
+               latency_shared_device=lat,
                diagnostics=diag, failures=fails, failure_examples=fail_examples,
                params=n_params, head_params=head_params, device=str(dev),
                gpu=torch.cuda.get_device_name(dev) if dev.type == "cuda" else "cpu")

@@ -88,14 +88,21 @@ def test_reward_of_the_policy_vector_is_detects(c17):
         assert r == [int(detects(g, ex.fault, to_pattern(g, v))) for v in vs]
 
 
-def test_detecting_flips_lie_in_the_support_of_the_fanout_cone(c17):
+def test_flipping_a_pi_outside_the_support_never_changes_detection(c17):
+    """For every fault and every vector: a PI outside relevant_pis() flips the
+    outcome of NO vector, so for a failing vector every detecting flip is a
+    relevant PI (the pruning loses nothing)."""
     g, ct, exs = c17
     reward = ExactReward({ct.name: ct})
     for ex in exs:
         rel = set(relevant_pis(g, ex.fault))
+        assert rel and rel < set(range(len(g.pis))) or len(rel) == len(g.pis)
         for v in all_vectors(len(g.pis)):
+            det = reward([ex], [[v]])[0][0]
             out = flip_outcomes(reward, ex, v)
-            assert {i for i, o in enumerate(out) if o} <= rel
+            assert all(out[i] == det for i in range(len(v)) if i not in rel)
+            if not det:
+                assert {i for i, o in enumerate(out) if o} <= rel
 
 
 # ---------------------------------------------------------------- accounting

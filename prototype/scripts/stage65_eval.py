@@ -227,6 +227,7 @@ def main():
     ap.add_argument("--no-search", action="store_true")
     ap.add_argument("--random-only", action="store_true")
     ap.add_argument("--sets", nargs="*", default=None, help="restrict to these set names")
+    ap.add_argument("--limit", type=int, default=0, help="first N faults per set (smoke tests)")
     ap.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
     torch.set_num_threads(1)
@@ -236,6 +237,8 @@ def main():
     circuits, train, sets = load_eval_sets(a.flow)
     if a.sets:
         sets = {k: v for k, v in sets.items() if k in a.sets}
+    if a.limit:
+        sets = {k: v[:a.limit] for k, v in sets.items()}
     keys = {e.key for e in train}
     for k, items in sets.items():
         if keys & {e.key for e in items}:

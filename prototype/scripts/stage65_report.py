@@ -651,11 +651,27 @@ def section_flows(summary):
     emit()
     table(["trained on", "evaluated on", "set", "F seeds", "F", "CA seeds", "CA", "CA - F (paired)"], rows)
     summary["flows"] = rows
+    C10 = {"techmap": [R / f"independent_care_sur0.1_1c_10000_s{s}_enc-topo_data-syn.json" for s in range(3)],
+           "aig": [R / f"search_CA10k_s{s}_onaig.json" for s in range(3)],
+           "gates": [R / f"search_CA10k_s{s}_ongates.json" for s in range(3)]}
+    rows = []
+    for ev in ("techmap", "aig", "gates"):
+        for setname, sets in (("held-out micro", HK), ("familiar test-fault", ["test-fault"])):
+            kb = [x for x in (runbits(p, sets) for p in C10[ev]) if x is not None]
+            cb = [x for x in (runbits(p, sets) for p in groups[("CA", "techmap", ev)]) if x is not None]
+            rows.append([ev, setname, len(kb), msd([x.mean() for x in kb]),
+                         fmt_paired(paired(kb, cb)) if kb and cb else "n/a"])
+    emit("CA trained 10,000 steps (techmap), evaluated on each flow's own faults, against CA 5k on the same faults:")
+    emit()
+    table(["evaluated on", "set", "seeds", "CA 10k", "CA 10k - CA 5k (paired)"], rows)
+    summary["flows_ca10k"] = rows
     for flow in ("aig", "gates"):
         on = f"_on{flow}"
         pats = [("F tm on tm", f"search_F_s{{s}}_map{'tm' if flow == 'aig' else flow}.json"),
                 ("CA tm on tm", f"search_CA_s{{s}}_map{'tm' if flow == 'aig' else flow}.json"),
+                ("CA10k tm on tm", f"search_CA10k_s{{s}}_map{'tm' if flow == 'aig' else flow}.json"),
                 (f"F tm on {flow}", f"search_F_s{{s}}{on}.json"), (f"CA tm on {flow}", f"search_CA_s{{s}}{on}.json"),
+                (f"CA10k tm on {flow}", f"search_CA10k_s{{s}}{on}.json"),
                 (f"F aig on {flow}", f"search_Faig_s{{s}}{on}.json"),
                 (f"CA aig on {flow}", f"search_CAaig_s{{s}}{on}.json")]
         if flow == "aig":
@@ -681,7 +697,8 @@ def section_flows(summary):
         for a_, b_ in (("CA tm on tm", "F tm on tm"), (f"CA tm on {flow}", f"F tm on {flow}"),
                        (f"CA aig on {flow}", f"F aig on {flow}"), (f"CA tm on {flow}", "CA tm on tm"),
                        (f"F tm on {flow}", "F tm on tm"), (f"CA aig on {flow}", "CA tm on tm"),
-                       ("CA aig on tm", "CA tm on tm")):
+                       ("CA aig on tm", "CA tm on tm"), (f"CA10k tm on {flow}", "CA10k tm on tm"),
+                       (f"CA10k tm on {flow}", f"CA tm on {flow}")):
             if a_ in mp and b_ in mp and len(mp[a_][0]) == len(mp[b_][0]):
                 pr.append([f"{a_} - {b_}", fmt_paired(paired(mp[a_], mp[b_]))])
         table(["paired difference", "points [95% CI], b/c, p"], pr)

@@ -49,8 +49,8 @@ def test_flip_and_candidates_do_not_touch_the_input():
 
 
 def test_flip_orders():
-    p = [0.9, 0.55, 0.5, 0.1, 0.45]
-    assert flip_order("confidence", p) == [2, 1, 4, 0, 3]       # |p-.5| .4 .05 0 .4 .05, ties by index
+    p = [0.875, 0.625, 0.5, 0.125, 0.375]                       # exact in binary
+    assert flip_order("confidence", p) == [2, 1, 4, 0, 3]       # |p-.5| .375 .125 0 .375 .125, ties by index
     assert flip_order("relevant", p, relevant=[0, 3, 4]) == [4, 0, 3]
     r0, r1 = flip_order("random", p, seed=1), flip_order("random", p, seed=1)
     assert r0 == r1 and sorted(r0) == list(range(5))

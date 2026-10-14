@@ -603,6 +603,17 @@ def flow_tables(flow):
         emit()
         table(["circuit", "PIs", "POs", "logical faults", "PI stem", "PO line", "unmatched (dedup differs)",
                "signature mismatches", "PODEM-detected in both", f"PO line as branch (techmap / {flow})"], rows)
+    it = load(R / f"flow_{flow}_internal.json")
+    if it:
+        rows = [[r["circuit"], r["techmap_gates"], r["flow_gates"], r["eliminated_or_renamed"], r["name_kept"],
+                 r["different_function"], r["same_function"], r["readers_changed"], r["stem_equivalent"]]
+                for r in it["circuits"]]
+        emit(f"Internal techmap nets in the {flow} netlist ({it['width']} random vectors; 'stem-equivalent' "
+             "= same function and identical SA0 and SA1 detection signatures, evidence only, never used "
+             "as a mapping):")
+        emit()
+        table(["circuit", "techmap gates", f"{flow} gates", "name gone", "name kept", "... different function",
+               "... same function", "... readers changed", "... stem-equivalent"], rows)
 
 
 def section_flows(summary):

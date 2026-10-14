@@ -77,6 +77,8 @@ def main():
                 probs, full, care = s45.predict(pol, items, cdev, dev)
                 rows = s45.score_rows(items, probs, circuits, prand if name == "val" else None)
                 res[name] = dict(loss_full=full, loss_care=care, **s45.summarise(rows),
+                                 per_circuit={c: s45.summarise([r for r in rows if r["circuit"] == c])
+                                              for c in sorted({r["circuit"] for r in rows})},
                                  det_bits="".join("1" if r["det"] else "0" for r in rows))
             out["points"][f"{label}/{which}"] = dict(step=step, best_step=blob.get("best_step"),
                                                      which=which, results=res)

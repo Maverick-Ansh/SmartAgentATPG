@@ -351,7 +351,7 @@ def section_near_miss(summary, prefix="CA", label="CA (5k, Stage 6)"):
                      pct((~act).mean()), pct((nfix[~act] >= 1).mean() if (~act).any() else None),
                      pct((nfix[act] >= 1).mean() if act.any() else None)])
     table(["set", "failures", ">= 1 fix", "exactly 1", "2-3", ">= 4", "not activated",
-           "fix rate | not activated", "fix rate | activated"], rows)
+           "fix rate (not activated)", "fix rate (activated)"], rows)
     # Stage 6 cross-check
     chk = []
     for d in G:
@@ -478,8 +478,8 @@ def section_refine(summary, prefix="CA", label="CA (5k)"):
         emit(f"{name}: detection % (mean simulator calls per fault). Max calls per fault = 1 + B "
              "for every column; 'all' = every PI of that order.")
         emit()
-        table(["B", "CA only (1 call)", "CA + flips, relevant", "CA + flips, confidence",
-               "CA + flips, random order", "CA + B random vectors", "1 + B random vectors",
+        table(["B", f"{prefix} only (1 call)", f"{prefix} + flips, relevant", f"{prefix} + flips, confidence",
+               f"{prefix} + flips, random order", f"{prefix} + B random vectors", "1 + B random vectors",
                "best of 1 + B samples"], rows)
     # at B*
     rows = []
@@ -497,13 +497,18 @@ def section_refine(summary, prefix="CA", label="CA (5k)"):
                      fmt_paired(paired([x[0] for x in rel], det)),
                      msd([x[0].mean() for x in ran]),
                      "n/a" if dpr is None else msd([x[0].mean() for x in dpr]),
+                     "n/a" if dpr is None else fmt_paired(paired([x[0] for x in rel], [x[0] for x in dpr])),
                      msd([x[ph].mean() for x in det]) if ph.any() else "n/a",
-                     msd([x[0][ph].mean() for x in rel]) if ph.any() else "n/a"])
-    emit(f"At B* = {'all' if Bstar is None else Bstar} (relevant order). CA-only and refined are separate "
-         "columns; the refined vector is a search result, not a policy output.")
+                     msd([x[0][ph].mean() for x in rel]) if ph.any() else "n/a",
+                     msd([x[0][ph].mean() for x in dpr]) if ph.any() and dpr is not None else "n/a"])
+    emit(f"At B* = {'all' if Bstar is None else Bstar} (relevant order). {prefix}-only and refined are separate "
+         "columns; the refined vector is a search result, not a policy output. "
+         f"'{prefix} + random vectors' spends the same budget (at most 1 + B* calls) on uniform random vectors "
+         "after the policy's vector.")
     emit()
-    table(["set", "CA only", "CA + refine", "calls / fault", "refine - CA only (paired)",
-           "random-order flips", "CA + random vectors", "hard: CA only", "hard: CA + refine"], rows)
+    table(["set", f"{prefix} only", f"{prefix} + refine", "calls / fault", f"refine - {prefix} only (paired)",
+           "random-order flips", f"{prefix} + random vectors", "refine - random vectors (paired)",
+           f"hard: {prefix} only", f"hard: {prefix} + refine", f"hard: {prefix} + random vectors"], rows)
     walls = []
     for d in G:
         for c in HELD:

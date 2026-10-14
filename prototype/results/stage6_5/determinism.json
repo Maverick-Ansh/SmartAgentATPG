@@ -1,0 +1,1538 @@
+{
+ "CA_s0": {
+  "ckpt": "results/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn.pt",
+  "reference": "cuda:0#0",
+  "runs": {
+   "cuda:0#0": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    }
+   },
+   "cuda:0#1": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.130866050720215e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7881393432617188e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.9802322387695312e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.632638931274414e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 1,
+     "det_changed": 1,
+     "max_abs_dp": 2.0563602447509766e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 9.5367431640625e-07
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.725290298461914e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.9371509552001953e-07
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.364418029785156e-07
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.341104507446289e-07
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.1457672119140625e-06
+    }
+   },
+   "cuda:0#2": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.175569534301758e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.4139881134033203e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.2186508178710938e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.202127456665039e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.175569534301758e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.519918441772461e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.3974647521972656e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.384185791015625e-07
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.556510925292969e-07
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.384185791015625e-07
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.933906555175781e-06
+    }
+   },
+   "cuda:0#3": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.0265579223632812e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.384185791015625e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.546476364135742e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.8312206268310547e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.7418136596679688e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.3709068298339844e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.0249357223510742e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.980232238769531e-07
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.556510925292969e-07
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.086162567138672e-07
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.562999725341797e-06
+    }
+   },
+   "cuda:0#4": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.995133399963379e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.7418136596679688e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.6226043701171875e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7285346984863281e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 1,
+     "det_changed": 1,
+     "max_abs_dp": 2.950429916381836e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.1324882507324219e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.3543834686279297e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.384185791015625e-07
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.682209014892578e-07
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7881393432617188e-07
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.8014183044433594e-06
+    }
+   },
+   "cpu#0": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.854534149169922e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.9141387939453125e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.22868537902832e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.380941390991211e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 1,
+     "det_changed": 0,
+     "max_abs_dp": 4.410743713378906e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.8014183044433594e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.155801773071289e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.606081008911133e-05
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.9371509552001953e-06
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7285346984863281e-06
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.814697265625e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.2351741790771484e-06
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.841255187988281e-06
+    }
+   },
+   "cpu#1": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.854534149169922e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.9141387939453125e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.22868537902832e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.380941390991211e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 1,
+     "det_changed": 0,
+     "max_abs_dp": 4.410743713378906e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.8014183044433594e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.155801773071289e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.606081008911133e-05
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.9371509552001953e-06
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7285346984863281e-06
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.814697265625e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.2351741790771484e-06
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.841255187988281e-06
+    }
+   }
+  },
+  "total": {
+   "cuda:0#0": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 0.0
+   },
+   "cuda:0#1": {
+    "bits": 1,
+    "det": 1,
+    "max_dp": 5.632638931274414e-06
+   },
+   "cuda:0#2": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 4.202127456665039e-06
+   },
+   "cuda:0#3": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 3.546476364135742e-06
+   },
+   "cuda:0#4": {
+    "bits": 1,
+    "det": 1,
+    "max_dp": 2.995133399963379e-06
+   },
+   "cpu#0": {
+    "bits": 1,
+    "det": 0,
+    "max_dp": 3.606081008911133e-05
+   },
+   "cpu#1": {
+    "bits": 1,
+    "det": 0,
+    "max_dp": 3.606081008911133e-05
+   }
+  }
+ },
+ "CA_s1": {
+  "ckpt": "results/stage6/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn.pt",
+  "reference": "cuda:0#0",
+  "runs": {
+   "cuda:0#0": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    }
+   },
+   "cuda:0#1": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.6656856536865234e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.8775463104248047e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.112720489501953e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7583370208740234e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.5033950805664062e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 8.046627044677734e-07
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.8312206268310547e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7881393432617188e-07
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.6093254089355469e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7881393432617188e-07
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.3245811462402344e-06
+    }
+   },
+   "cuda:0#2": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.318092346191406e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7285346984863281e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.159046173095703e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.0563602447509766e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.6391277313232422e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 7.152557373046875e-07
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.364418029785156e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7881393432617188e-07
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.3113021850585938e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.1920928955078125e-07
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.562999725341797e-06
+    }
+   },
+   "cuda:0#3": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.4437904357910156e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.8775463104248047e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.159046173095703e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.172325134277344e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.0265579223632812e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.0132789611816406e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.248453140258789e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7881393432617188e-07
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.4901161193847656e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7881393432617188e-07
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.473592758178711e-06
+    }
+   },
+   "cuda:0#4": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.2782554626464844e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.086162567138672e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.9206275939941406e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.1457672119140625e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.1457672119140625e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.1622905731201172e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.473592758178711e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7881393432617188e-07
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.1920928955078125e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 8.940696716308594e-08
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.6093254089355469e-06
+    }
+   },
+   "cpu#0": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 7.3015689849853516e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.827976226806641e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.7220458984375e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.635883331298828e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.1888484954833984e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.6689300537109375e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.1861324310302734e-05
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.6226043701171875e-06
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.0961971282958984e-06
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.430511474609375e-06
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.205371856689453e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.3709068298339844e-06
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.384185791015625e-06
+    }
+   },
+   "cpu#1": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 7.3015689849853516e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.827976226806641e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.7220458984375e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.635883331298828e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.1888484954833984e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.6689300537109375e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.1861324310302734e-05
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.6226043701171875e-06
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.0961971282958984e-06
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.430511474609375e-06
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.205371856689453e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.3709068298339844e-06
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.384185791015625e-06
+    }
+   }
+  },
+  "total": {
+   "cuda:0#0": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 0.0
+   },
+   "cuda:0#1": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 4.112720489501953e-06
+   },
+   "cuda:0#2": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 6.318092346191406e-06
+   },
+   "cuda:0#3": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 4.172325134277344e-06
+   },
+   "cuda:0#4": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 3.2782554626464844e-06
+   },
+   "cpu#0": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 1.1861324310302734e-05
+   },
+   "cpu#1": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 1.1861324310302734e-05
+   }
+  }
+ },
+ "F_s0": {
+  "ckpt": "results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt",
+  "reference": "cuda:0#0",
+  "runs": {
+   "cuda:0#0": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    }
+   },
+   "cuda:0#1": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.112720489501953e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.827976226806641e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.185604095458984e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.9637088775634766e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.112720489501953e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.3709068298339844e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 7.838010787963867e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.2649765014648438e-06
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.4868717193603516e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.900859832763672e-06
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.546476364135742e-06
+    }
+   },
+   "cuda:0#2": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.066394805908203e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.6226043701171875e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.066394805908203e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.6193599700927734e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.185604095458984e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.3113021850585938e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.245208740234375e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.086162567138672e-06
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.637505531311035e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.976987838745117e-06
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.7120113372802734e-06
+    }
+   },
+   "cuda:0#3": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.291534423828125e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.516674041748047e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.1425228118896484e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.516674041748047e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.9637088775634766e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.2516975402832031e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.32133674621582e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.115964889526367e-06
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.6673078536987305e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.649162292480469e-06
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.9637088775634766e-06
+    }
+   },
+   "cuda:0#4": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.781650543212891e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.76837158203125e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.7848949432373047e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.159046173095703e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 7.718801498413086e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.3113021850585938e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.4373016357421875e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.9073486328125e-06
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 0.0
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.5331974029541016e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.947185516357422e-06
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.2186508178710938e-06
+    }
+   },
+   "cpu#0": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.351139068603516e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.9173831939697266e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.735324859619141e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.844499588012695e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.513429641723633e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7285346984863281e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.139278411865234e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.904104232788086e-06
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.6226043701171875e-06
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.602836608886719e-06
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.947185516357422e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.351139068603516e-06
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.231929779052734e-06
+    }
+   },
+   "cpu#1": {
+    "test-fault": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.351139068603516e-06
+    },
+    "test-circuit:c2670": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.9173831939697266e-06
+    },
+    "test-circuit:c3540": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.735324859619141e-06
+    },
+    "test-circuit:c5315": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.844499588012695e-06
+    },
+    "test-circuit:c7552": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.513429641723633e-06
+    },
+    "test-circuit:c6288": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 1.7285346984863281e-06
+    },
+    "val": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 6.139278411865234e-06
+    },
+    "synval:syn_rca12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 3.904104232788086e-06
+    },
+    "synval:syn_mult5": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 2.6226043701171875e-06
+    },
+    "synval:syn_cmp12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 5.602836608886719e-06
+    },
+    "synval:syn_alu6": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.947185516357422e-06
+    },
+    "synval:syn_prio12": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.351139068603516e-06
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "bits_changed": 0,
+     "det_changed": 0,
+     "max_abs_dp": 4.231929779052734e-06
+    }
+   }
+  },
+  "total": {
+   "cuda:0#0": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 0.0
+   },
+   "cuda:0#1": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 7.838010787963867e-06
+   },
+   "cuda:0#2": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 5.245208740234375e-06
+   },
+   "cuda:0#3": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 4.649162292480469e-06
+   },
+   "cuda:0#4": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 7.718801498413086e-06
+   },
+   "cpu#0": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 6.735324859619141e-06
+   },
+   "cpu#1": {
+    "bits": 0,
+    "det": 0,
+    "max_dp": 6.735324859619141e-06
+   }
+  }
+ }
+}

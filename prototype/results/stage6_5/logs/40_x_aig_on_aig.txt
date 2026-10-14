@@ -1,0 +1,259 @@
+++ date +%s
++ end=1792024036
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988036 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988096 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988156 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988216 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988276 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988336 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988396 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988456 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988516 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988576 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988636 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988696 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988756 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988816 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988876 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988936 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791988996 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
+++ date +%s
++ '[' 1791989056 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/21_Bf_aig_s0.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/22_Bf_aig_s1.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/23_Bca_aig_s2.claim/rc ']'
+++ date +%s
++ '[' 1791989116 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/21_Bf_aig_s0.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/22_Bf_aig_s1.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/23_Bca_aig_s2.claim/rc ']'
+++ date +%s
++ '[' 1791989176 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/21_Bf_aig_s0.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/22_Bf_aig_s1.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/23_Bca_aig_s2.claim/rc ']'
+++ date +%s
++ '[' 1791989236 -lt 1792024036 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/20_Bca_aig_s1.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/21_Bf_aig_s0.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/22_Bf_aig_s1.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/23_Bca_aig_s2.claim/rc ']'
++ '[' '!' -e /kaggle/working/queue/24_Bf_aig_s2.claim/rc ']'
++ ARGS=
++ for s in 0 1 2
++ for pair in Faig:_enc-hgat_data-orig CAaig:_enc-topo_data-syn
++ nm=Faig
++ tg=_enc-hgat_data-orig
++ f=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt
++ '[' -e build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt ']'
++ ARGS=' Faig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt'
++ for pair in Faig:_enc-hgat_data-orig CAaig:_enc-topo_data-syn
++ nm=CAaig
++ tg=_enc-topo_data-syn
++ f=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig.pt
++ '[' -e build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig.pt ']'
++ ARGS=' Faig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt CAaig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig.pt'
++ for s in 0 1 2
++ for pair in Faig:_enc-hgat_data-orig CAaig:_enc-topo_data-syn
++ nm=Faig
++ tg=_enc-hgat_data-orig
++ f=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig.pt
++ '[' -e build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig.pt ']'
++ ARGS=' Faig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt CAaig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig.pt Faig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig.pt'
++ for pair in Faig:_enc-hgat_data-orig CAaig:_enc-topo_data-syn
++ nm=CAaig
++ tg=_enc-topo_data-syn
++ f=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn_flow-aig.pt
++ '[' -e build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn_flow-aig.pt ']'
++ ARGS=' Faig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt CAaig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig.pt Faig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig.pt CAaig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn_flow-aig.pt'
++ for s in 0 1 2
++ for pair in Faig:_enc-hgat_data-orig CAaig:_enc-topo_data-syn
++ nm=Faig
++ tg=_enc-hgat_data-orig
++ f=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-orig_flow-aig.pt
++ '[' -e build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-orig_flow-aig.pt ']'
++ ARGS=' Faig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt CAaig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig.pt Faig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig.pt CAaig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn_flow-aig.pt Faig_s2=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-orig_flow-aig.pt'
++ for pair in Faig:_enc-hgat_data-orig CAaig:_enc-topo_data-syn
++ nm=CAaig
++ tg=_enc-topo_data-syn
++ f=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn_flow-aig.pt
++ '[' -e build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn_flow-aig.pt ']'
++ ARGS=' Faig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt CAaig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig.pt Faig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig.pt CAaig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn_flow-aig.pt Faig_s2=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-orig_flow-aig.pt CAaig_s2=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn_flow-aig.pt'
++ echo Faig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt CAaig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig.pt Faig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig.pt CAaig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn_flow-aig.pt Faig_s2=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-orig_flow-aig.pt CAaig_s2=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn_flow-aig.pt
+Faig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt CAaig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig.pt Faig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig.pt CAaig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn_flow-aig.pt Faig_s2=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-orig_flow-aig.pt CAaig_s2=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn_flow-aig.pt
++ python scripts/stage65_eval.py --flow aig --mapped aig --no-search --tag _onaig --run Faig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig.pt CAaig_s0=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn_flow-aig.pt Faig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig.pt CAaig_s1=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn_flow-aig.pt Faig_s2=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-orig_flow-aig.pt CAaig_s2=build/stage65/aig/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn_flow-aig.pt
+Faig_s0 test-fault det 0.467 best-of-32 0.926 (28s)
+Faig_s0 test-circuit:c2670 det 0.368 best-of-32 0.658 (18s)
+Faig_s0 test-circuit:c3540 det 0.259 best-of-32 0.629 (16s)
+Faig_s0 test-circuit:c5315 det 0.330 best-of-32 0.826 (31s)
+Faig_s0 test-circuit:c7552 det 0.290 best-of-32 0.779 (36s)
+Faig_s0 test-circuit:c6288 det 0.487 best-of-32 0.924 (38s)
+Faig_s0 val det 0.464 best-of-32 0.937 (23s)
+Faig_s0 synval:syn_rca12 det 0.545 best-of-32 0.902 (3s)
+Faig_s0 synval:syn_mult5 det 0.537 best-of-32 0.895 (3s)
+Faig_s0 synval:syn_cmp12 det 0.090 best-of-32 0.258 (2s)
+Faig_s0 synval:syn_alu6 det 0.438 best-of-32 0.855 (3s)
+Faig_s0 synval:syn_prio12 det 0.545 best-of-32 0.825 (1s)
+Faig_s0 synval:syn_rand24_30x14_s21 det 0.413 best-of-32 0.711 (3s)
+Faig_s0 mapped:c2670 det 0.693 best-of-32 0.860 (17s)
+Faig_s0 mapped:c3540 det 0.569 best-of-32 0.819 (4s)
+Faig_s0 mapped:c5315 det 0.575 best-of-32 0.834 (33s)
+Faig_s0 mapped:c7552 det 0.609 best-of-32 0.946 (42s)
+Faig_s0 mapped:c6288 det 0.781 best-of-32 1.000 (9s)
+SEARCH_DONE Faig_s0 310s
+CAaig_s0 test-fault det 0.457 best-of-32 0.925 (25s)
+CAaig_s0 test-circuit:c2670 det 0.504 best-of-32 0.792 (15s)
+CAaig_s0 test-circuit:c3540 det 0.358 best-of-32 0.859 (18s)
+CAaig_s0 test-circuit:c5315 det 0.534 best-of-32 0.884 (27s)
+CAaig_s0 test-circuit:c7552 det 0.342 best-of-32 0.834 (33s)
+CAaig_s0 test-circuit:c6288 det 0.569 best-of-32 0.994 (41s)
+CAaig_s0 val det 0.465 best-of-32 0.941 (23s)
+CAaig_s0 synval:syn_rca12 det 0.715 best-of-32 1.000 (4s)
+CAaig_s0 synval:syn_mult5 det 0.745 best-of-32 1.000 (5s)
+CAaig_s0 synval:syn_cmp12 det 0.980 best-of-32 1.000 (2s)
+CAaig_s0 synval:syn_alu6 det 0.637 best-of-32 0.985 (3s)
+CAaig_s0 synval:syn_prio12 det 0.995 best-of-32 1.000 (1s)
+CAaig_s0 synval:syn_rand24_30x14_s21 det 0.747 best-of-32 0.923 (3s)
+CAaig_s0 mapped:c2670 det 0.831 best-of-32 0.924 (20s)
+CAaig_s0 mapped:c3540 det 0.632 best-of-32 0.951 (6s)
+CAaig_s0 mapped:c5315 det 0.919 best-of-32 0.992 (32s)
+CAaig_s0 mapped:c7552 det 0.572 best-of-32 0.954 (38s)
+CAaig_s0 mapped:c6288 det 0.859 best-of-32 0.992 (10s)
+SEARCH_DONE CAaig_s0 304s
+Faig_s1 test-fault det 0.462 best-of-32 0.916 (21s)
+Faig_s1 test-circuit:c2670 det 0.320 best-of-32 0.626 (13s)
+Faig_s1 test-circuit:c3540 det 0.189 best-of-32 0.470 (13s)
+Faig_s1 test-circuit:c5315 det 0.350 best-of-32 0.680 (24s)
+Faig_s1 test-circuit:c7552 det 0.237 best-of-32 0.712 (29s)
+Faig_s1 test-circuit:c6288 det 0.298 best-of-32 0.598 (30s)
+Faig_s1 val det 0.451 best-of-32 0.936 (20s)
+Faig_s1 synval:syn_rca12 det 0.530 best-of-32 0.810 (2s)
+Faig_s1 synval:syn_mult5 det 0.532 best-of-32 0.938 (3s)
+Faig_s1 synval:syn_cmp12 det 0.160 best-of-32 0.420 (2s)
+Faig_s1 synval:syn_alu6 det 0.300 best-of-32 0.527 (2s)
+Faig_s1 synval:syn_prio12 det 0.245 best-of-32 0.370 (1s)
+Faig_s1 synval:syn_rand24_30x14_s21 det 0.309 best-of-32 0.537 (2s)
+Faig_s1 mapped:c2670 det 0.700 best-of-32 0.847 (15s)
+Faig_s1 mapped:c3540 det 0.500 best-of-32 0.736 (4s)
+Faig_s1 mapped:c5315 det 0.681 best-of-32 0.934 (27s)
+Faig_s1 mapped:c7552 det 0.653 best-of-32 0.928 (29s)
+Faig_s1 mapped:c6288 det 0.633 best-of-32 0.930 (9s)
+SEARCH_DONE Faig_s1 247s
+CAaig_s1 test-fault det 0.474 best-of-32 0.914 (12s)
+CAaig_s1 test-circuit:c2670 det 0.462 best-of-32 0.768 (8s)
+CAaig_s1 test-circuit:c3540 det 0.320 best-of-32 0.837 (15s)
+CAaig_s1 test-circuit:c5315 det 0.616 best-of-32 0.934 (28s)
+CAaig_s1 test-circuit:c7552 det 0.286 best-of-32 0.740 (26s)
+CAaig_s1 test-circuit:c6288 det 0.527 best-of-32 0.994 (36s)
+CAaig_s1 val det 0.454 best-of-32 0.937 (15s)
+CAaig_s1 synval:syn_rca12 det 0.703 best-of-32 1.000 (2s)
+CAaig_s1 synval:syn_mult5 det 0.723 best-of-32 0.993 (3s)
+CAaig_s1 synval:syn_cmp12 det 0.983 best-of-32 1.000 (1s)
+CAaig_s1 synval:syn_alu6 det 0.630 best-of-32 0.993 (1s)
+CAaig_s1 synval:syn_prio12 det 0.995 best-of-32 1.000 (0s)
+CAaig_s1 synval:syn_rand24_30x14_s21 det 0.678 best-of-32 0.912 (1s)
+CAaig_s1 mapped:c2670 det 0.767 best-of-32 0.907 (14s)
+CAaig_s1 mapped:c3540 det 0.688 best-of-32 0.931 (3s)
+CAaig_s1 mapped:c5315 det 0.885 best-of-32 0.992 (22s)
+CAaig_s1 mapped:c7552 det 0.607 best-of-32 0.930 (30s)
+CAaig_s1 mapped:c6288 det 0.758 best-of-32 1.000 (8s)
+SEARCH_DONE CAaig_s1 226s
+Faig_s2 test-fault det 0.431 best-of-32 0.909 (16s)
+Faig_s2 test-circuit:c2670 det 0.344 best-of-32 0.626 (15s)
+Faig_s2 test-circuit:c3540 det 0.244 best-of-32 0.582 (14s)
+Faig_s2 test-circuit:c5315 det 0.282 best-of-32 0.678 (19s)
+Faig_s2 test-circuit:c7552 det 0.190 best-of-32 0.648 (31s)
+Faig_s2 test-circuit:c6288 det 0.449 best-of-32 0.976 (20s)
+Faig_s2 val det 0.448 best-of-32 0.922 (14s)
+Faig_s2 synval:syn_rca12 det 0.603 best-of-32 0.858 (2s)
+Faig_s2 synval:syn_mult5 det 0.438 best-of-32 0.738 (3s)
+Faig_s2 synval:syn_cmp12 det 0.120 best-of-32 0.388 (2s)
+Faig_s2 synval:syn_alu6 det 0.410 best-of-32 0.833 (3s)
+Faig_s2 synval:syn_prio12 det 0.195 best-of-32 0.290 (1s)
+Faig_s2 synval:syn_rand24_30x14_s21 det 0.231 best-of-32 0.474 (3s)
+Faig_s2 mapped:c2670 det 0.663 best-of-32 0.821 (14s)
+Faig_s2 mapped:c3540 det 0.562 best-of-32 0.771 (5s)
+Faig_s2 mapped:c5315 det 0.601 best-of-32 0.787 (19s)
+Faig_s2 mapped:c7552 det 0.486 best-of-32 0.839 (36s)
+Faig_s2 mapped:c6288 det 0.773 best-of-32 1.000 (5s)
+SEARCH_DONE Faig_s2 221s
+CAaig_s2 test-fault det 0.446 best-of-32 0.923 (13s)
+CAaig_s2 test-circuit:c2670 det 0.442 best-of-32 0.746 (7s)
+CAaig_s2 test-circuit:c3540 det 0.430 best-of-32 0.892 (8s)
+CAaig_s2 test-circuit:c5315 det 0.548 best-of-32 0.940 (14s)
+CAaig_s2 test-circuit:c7552 det 0.256 best-of-32 0.789 (16s)
+CAaig_s2 test-circuit:c6288 det 0.561 best-of-32 0.988 (21s)
+CAaig_s2 val det 0.449 best-of-32 0.930 (12s)
+CAaig_s2 synval:syn_rca12 det 0.733 best-of-32 1.000 (2s)
+CAaig_s2 synval:syn_mult5 det 0.713 best-of-32 0.995 (2s)
+CAaig_s2 synval:syn_cmp12 det 0.985 best-of-32 1.000 (1s)
+CAaig_s2 synval:syn_alu6 det 0.637 best-of-32 0.988 (1s)
+CAaig_s2 synval:syn_prio12 det 0.995 best-of-32 1.000 (0s)
+CAaig_s2 synval:syn_rand24_30x14_s21 det 0.708 best-of-32 0.953 (1s)
+CAaig_s2 mapped:c2670 det 0.784 best-of-32 0.887 (8s)
+CAaig_s2 mapped:c3540 det 0.611 best-of-32 0.972 (2s)
+CAaig_s2 mapped:c5315 det 0.897 best-of-32 0.988 (16s)
+CAaig_s2 mapped:c7552 det 0.567 best-of-32 0.962 (20s)
+CAaig_s2 mapped:c6288 det 0.766 best-of-32 1.000 (5s)
+SEARCH_DONE CAaig_s2 152s
++ echo JOB_OK
+JOB_OK

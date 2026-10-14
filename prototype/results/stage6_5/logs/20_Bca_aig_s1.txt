@@ -1,0 +1,127 @@
+++ date +%s
++ end=1792007710
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791978910 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791978970 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979030 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979090 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979150 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979210 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979270 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979330 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979390 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979450 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979510 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979570 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979630 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979690 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979750 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979810 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979870 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979930 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791979990 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791980050 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791980110 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ date +%s
++ '[' 1791980170 -lt 1792007710 ']'
++ sleep 60
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ cat /kaggle/working/queue/10_flow_aig.claim/rc
++ '[' 0 = 0 ']'
++ python scripts/stage65_train.py --flow aig --encoder topo --data syn -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --seed 1
+data=syn: 19768 training examples (9391 generated, 26 generated circuits)
+independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn_flow-aig: {"train": 19768, "val": 1296, "test_fault": 1291, "c2670": 500, "c3540": 491, "c5315": 500, "c7552": 489, "c6288": 497} | params 22673 (head 4225)
+/kaggle/working/SmartAgentATPG/prototype/scripts/stage45_train.py:384: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  acc["sur"].append(float(sl))
+{"step": 250, "train_loss": 0.8009901266098023, "train_sup": 0.5941632866859436, "val_loss": 0.742320125485644, "val_care_loss": 0.5938722417678362, "val_detection": 0.2966666666666667, "val_exact": 0.0, "val_cube": 0.1, "val_care_acc": 0.6388872554405378, "val_wrong_conf": 0.5847170173734814, "minutes": 8.06, "train_sur": 2.068268364112824, "train_soft_det": 0.27922172911884263, "grad_norm_mean": 0.8947678560316563, "grad_norm_max": 4.562743186950684, "clipped_frac": 0.296}
+{"step": 500, "train_loss": 0.6026808043718338, "train_sup": 0.4598003211021423, "val_loss": 0.6075358008161004, "val_care_loss": 0.543075140611625, "val_detection": 0.41333333333333333, "val_exact": 0.01, "val_cube": 0.15, "val_care_acc": 0.7047169747902746, "val_wrong_conf": 0.659559699993455, "minutes": 16.02, "train_sur": 1.4288048106394127, "train_soft_det": 0.43386722095310687, "grad_norm_mean": 0.9900171654224396, "grad_norm_max": 5.827563285827637, "clipped_frac": 0.328}
+{"step": 750, "train_loss": 0.5367035527229309, "train_sup": 0.41315870559215545, "val_loss": 0.6339838718190606, "val_care_loss": 0.480261747115924, "val_detection": 0.42333333333333334, "val_exact": 0.0033333333333333335, "val_cube": 0.17, "val_care_acc": 0.7627129023659184, "val_wrong_conf": 0.6644957384328065, "minutes": 23.44, "train_sur": 1.2354484590175943, "train_soft_det": 0.4990177064239979, "grad_norm_mean": 1.0180190362930297, "grad_norm_max": 5.979673385620117, "clipped_frac": 0.388}
+{"step": 1000, "train_loss": 0.5042651491165161, "train_sup": 0.3894811972379684, "val_loss": 0.6850145753519035, "val_care_loss": 0.47241949703958297, "val_detection": 0.43, "val_exact": 0.01, "val_cube": 0.16333333333333333, "val_care_acc": 0.7639740360076439, "val_wrong_conf": 0.6384154482185147, "minutes": 30.74, "train_sur": 1.1478394920623123, "train_soft_det": 0.5257977252453565, "grad_norm_mean": 0.9813878617286682, "grad_norm_max": 3.1563713550567627, "clipped_frac": 0.336}
+{"step": 1250, "train_loss": 0.4829876687526703, "train_sup": 0.3725861097574234, "val_loss": 0.6739715264167314, "val_care_loss": 0.4579971973542814, "val_detection": 0.4166666666666667, "val_exact": 0.01, "val_cube": 0.19, "val_care_acc": 0.7779396572959982, "val_wrong_conf": 0.6479326661195778, "minutes": 37.98, "train_sur": 1.1040155708495614, "train_soft_det": 0.566735925257206, "grad_norm_mean": 1.0489261053800583, "grad_norm_max": 15.085663795471191, "clipped_frac": 0.304}
+{"step": 1500, "train_loss": 0.4649466409683228, "train_sup": 0.3523884079456329, "val_loss": 0.7242838755066012, "val_care_loss": 0.44329255138650353, "val_detection": 0.44333333333333336, "val_exact": 0.01, "val_cube": 0.19, "val_care_acc": 0.7893400458400567, "val_wrong_conf": 0.6803217710833711, "minutes": 45.15, "train_sur": 1.1255823137603602, "train_soft_det": 0.5472205492705107, "grad_norm_mean": 1.0274541467428207, "grad_norm_max": 6.587368965148926, "clipped_frac": 0.368}
+{"step": 1750, "train_loss": 0.4411432464122772, "train_sup": 0.3406757115125656, "val_loss": 0.6676887016237518, "val_care_loss": 0.42555845869176184, "val_detection": 0.4166666666666667, "val_exact": 0.01, "val_cube": 0.20333333333333334, "val_care_acc": 0.8036164819827023, "val_wrong_conf": 0.671209566468229, "minutes": 52.39, "train_sur": 1.0046753333081408, "train_soft_det": 0.5958679458647966, "grad_norm_mean": 1.0575803871154785, "grad_norm_max": 9.361556053161621, "clipped_frac": 0.364}
+{"step": 2000, "train_loss": 0.43353167271614074, "train_sup": 0.332691903591156, "val_loss": 0.6966137871330167, "val_care_loss": 0.41662072068379247, "val_detection": 0.46, "val_exact": 0.01, "val_cube": 0.20666666666666667, "val_care_acc": 0.805353115221059, "val_wrong_conf": 0.6811118478109914, "minutes": 59.57, "train_sur": 1.0083976751047148, "train_soft_det": 0.5837269630134105, "grad_norm_mean": 1.1297313704490661, "grad_norm_max": 6.292487621307373, "clipped_frac": 0.408}
+{"step": 2250, "train_loss": 0.42967866218090056, "train_sup": 0.3211401174068451, "val_loss": 0.728834362677586, "val_care_loss": 0.4102049585845735, "val_detection": 0.42333333333333334, "val_exact": 0.01, "val_cube": 0.22, "val_care_acc": 0.8086011074078394, "val_wrong_conf": 0.6833493807417647, "minutes": 66.79, "train_sur": 1.0853854221630936, "train_soft_det": 0.5843706786036491, "grad_norm_mean": 1.0790001921653747, "grad_norm_max": 7.838744640350342, "clipped_frac": 0.412}
+{"step": 2500, "train_loss": 0.4243252915143967, "train_sup": 0.3124561645388603, "val_loss": 0.7523249755670995, "val_care_loss": 0.4127810996623687, "val_detection": 0.43, "val_exact": 0.01, "val_cube": 0.22, "val_care_acc": 0.8057639862871758, "val_wrong_conf": 0.6819454003511365, "minutes": 74.06, "train_sur": 1.118691255755226, "train_soft_det": 0.5610364589691162, "grad_norm_mean": 1.1074684207439423, "grad_norm_max": 10.191801071166992, "clipped_frac": 0.368}
+{"step": 2750, "train_loss": 0.4293528596162796, "train_sup": 0.310954562485218, "val_loss": 0.6811934724266147, "val_care_loss": 0.39324364378864385, "val_detection": 0.43666666666666665, "val_exact": 0.01, "val_cube": 0.23333333333333334, "val_care_acc": 0.8200137643683644, "val_wrong_conf": 0.6532479471819741, "minutes": 81.26, "train_sur": 1.183982963592734, "train_soft_det": 0.5575527683347463, "grad_norm_mean": 1.1011597579717636, "grad_norm_max": 8.908223152160645, "clipped_frac": 0.42}
+{"step": 3000, "train_loss": 0.40296155953407287, "train_sup": 0.29959127634763716, "val_loss": 0.7290606557587047, "val_care_loss": 0.38869948501204266, "val_detection": 0.43666666666666665, "val_exact": 0.01, "val_cube": 0.23666666666666666, "val_care_acc": 0.8266540462182123, "val_wrong_conf": 0.6910283749682947, "minutes": 88.41, "train_sur": 1.0337028119007203, "train_soft_det": 0.6000405354201793, "grad_norm_mean": 1.1159898074865342, "grad_norm_max": 10.825428009033203, "clipped_frac": 0.46}
+{"step": 3250, "train_loss": 0.40665615898370744, "train_sup": 0.3007106553316116, "val_loss": 0.7452197597350603, "val_care_loss": 0.3858523445180905, "val_detection": 0.46, "val_exact": 0.01, "val_cube": 0.22, "val_care_acc": 0.8208862553502864, "val_wrong_conf": 0.6646045946383822, "minutes": 95.49, "train_sur": 1.0594549991369877, "train_soft_det": 0.5881180936396122, "grad_norm_mean": 1.2815212893486023, "grad_norm_max": 32.790470123291016, "clipped_frac": 0.44}
+{"step": 3500, "train_loss": 0.3799107133150101, "train_sup": 0.2869673763513565, "val_loss": 0.7056251999772625, "val_care_loss": 0.37666069743809877, "val_detection": 0.46, "val_exact": 0.01, "val_cube": 0.23333333333333334, "val_care_acc": 0.8237105729928317, "val_wrong_conf": 0.6545871796836497, "minutes": 102.65, "train_sur": 0.9294333574570638, "train_soft_det": 0.6167812040150166, "grad_norm_mean": 1.1042779097557067, "grad_norm_max": 4.611384868621826, "clipped_frac": 0.448}
+{"step": 3750, "train_loss": 0.36546376419067383, "train_sup": 0.2810713453292847, "val_loss": 0.7098180349962211, "val_care_loss": 0.3868321180343628, "val_detection": 0.45666666666666667, "val_exact": 0.006666666666666667, "val_cube": 0.23666666666666666, "val_care_acc": 0.823212323482137, "val_wrong_conf": 0.6803429652520312, "minutes": 109.66, "train_sur": 0.8439241847850663, "train_soft_det": 0.6367646833062172, "grad_norm_mean": 1.2259744738340377, "grad_norm_max": 6.327208518981934, "clipped_frac": 0.492}
+{"step": 4000, "train_loss": 0.37781496572494505, "train_sup": 0.2823678771257401, "val_loss": 0.7636764542556104, "val_care_loss": 0.37333761321173775, "val_detection": 0.45666666666666667, "val_exact": 0.01, "val_cube": 0.25, "val_care_acc": 0.827437769975593, "val_wrong_conf": 0.6693424579664863, "minutes": 116.81, "train_sur": 0.9544708639281464, "train_soft_det": 0.6104094809293747, "grad_norm_mean": 1.2199050627946855, "grad_norm_max": 13.424322128295898, "clipped_frac": 0.436}
+{"step": 4250, "train_loss": 0.3774412961602211, "train_sup": 0.2786471117734909, "val_loss": 0.7400164383429068, "val_care_loss": 0.3685498958752479, "val_detection": 0.43333333333333335, "val_exact": 0.013333333333333334, "val_cube": 0.24, "val_care_acc": 0.8286793320744605, "val_wrong_conf": 0.6774280682551868, "minutes": 124.36, "train_sur": 0.9879418165381166, "train_soft_det": 0.6054717170596122, "grad_norm_mean": 1.3336907118558883, "grad_norm_max": 22.949825286865234, "clipped_frac": 0.408}
+{"step": 4500, "train_loss": 0.37024857592582705, "train_sup": 0.2758812221288681, "val_loss": 0.758614437079724, "val_care_loss": 0.36832490416220676, "val_detection": 0.4633333333333333, "val_exact": 0.01, "val_cube": 0.25666666666666665, "val_care_acc": 0.8308383657212904, "val_wrong_conf": 0.6812308790716446, "minutes": 131.84, "train_sur": 0.9436735223007233, "train_soft_det": 0.6211465238332748, "grad_norm_mean": 1.1528297938108445, "grad_norm_max": 7.143466472625732, "clipped_frac": 0.436}
+{"step": 4750, "train_loss": 0.37251090723276137, "train_sup": 0.27494179171323774, "val_loss": 0.7472285311899067, "val_care_loss": 0.36635366551302095, "val_detection": 0.46, "val_exact": 0.01, "val_cube": 0.25, "val_care_acc": 0.8296305349211607, "val_wrong_conf": 0.6690969519640703, "minutes": 136.86, "train_sur": 0.9756911452077193, "train_soft_det": 0.6051923019737006, "grad_norm_mean": 1.1656119002103806, "grad_norm_max": 5.163581371307373, "clipped_frac": 0.436}
+{"step": 5000, "train_loss": 0.3664826666712761, "train_sup": 0.2731831400990486, "val_loss": 0.7474005693270837, "val_care_loss": 0.3661601123986421, "val_detection": 0.45666666666666667, "val_exact": 0.01, "val_cube": 0.25, "val_care_acc": 0.8316504027999009, "val_wrong_conf": 0.6734184542053684, "minutes": 141.96, "train_sur": 0.9329952392487249, "train_soft_det": 0.6167556656450033, "grad_norm_mean": 1.135915337204933, "grad_norm_max": 22.638792037963867, "clipped_frac": 0.356}
+test-fault {"loss_full": 0.7630885781288885, "loss_care": 0.3569008040160379, "n": 1291, "detection": 0.4740511231603408, "exact": 0.0038729666924864447, "cube": 0.25561580170410536, "care_acc": 0.829420899325331, "wrong_bits": 7016, "wrong_conf_mean": 0.6820968628490393, "wrong_conf_gt_0p8": 0.17574116305587228, "hard_n": 132, "hard_detection": 0.44696969696969696, "hard_random": 0.003625118371212121, "random": 0.1560624031758327, "det_bits": "1111111111111111111111011111111111111001111111111111111111111111111111111111111111111111100110011000000110000110000000000001000000000000000000000011000000000010000000000000000110000001100000000000000000000000100000000000000000000000000000000000100000000000000000000000000000000001100000000000000000000000000000000000000000000000000000000000000000000000000000000000011101101000110101101000111110111011101100100110110110110101000101010110001111111111111111001111111110110011111111111111111111111011111111111111111111011111111111000111101111111111011111111111011111111101000010101100000100101101100000111100010011010010000100111111111111111111111111111111111111111111011110111111110000101101001100001111110010110011110000000010110000000000110000000000010110000000000111001100000000000000000001100000000000001000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110110000001111100110111111001110011100011111111111111111111111111111111111111100111111111111111111110000000011000001100111111110111111111111110111111101011011101011001111010111110011100011111001110000111010000101110101111011110011111110111111111111110111111111111011011100110111011111111111110011001111111111111100101011000100"}
+held-out similar scale {"n": 991, "detection": 0.39152371342078707, "exact": 0.0, "cube": 0.15338042381432895, "care_acc": 0.6986706933796336, "wrong_bits": 5349, "wrong_conf_mean": 0.8531317287771518, "wrong_conf_gt_0p8": 0.6825574873808189, "hard_n": 202, "hard_detection": 0.0891089108910891, "hard_random": 0.001875773514851485, "random": 0.1499678749369324}
+held-out larger {"n": 1486, "detection": 0.477792732166891, "exact": 0.0, "cube": 0.09286675639300135, "care_acc": 0.5576018464866602, "wrong_bits": 15145, "wrong_conf_mean": 0.8386361388099118, "wrong_conf_gt_0p8": 0.746847144272037, "hard_n": 56, "hard_detection": 0.07142857142857142, "hard_random": 0.004010881696428571, "random": 0.20815896281965007}
+held-out (all) {"n": 2477, "detection": 0.44327815906338314, "exact": 0.0, "cube": 0.11707710940654018, "care_acc": 0.6140407755423472, "wrong_bits": 20494, "wrong_conf_mean": 0.8424195344737533, "wrong_conf_gt_0p8": 0.730067336781497, "hard_n": 258, "hard_detection": 0.08527131782945736, "hard_random": 0.002339207848837209, "random": 0.18487782915320952}
+val {"loss_full": 0.758614437079724, "loss_care": 0.3683248989192056, "n": 1296, "detection": 0.45447530864197533, "exact": 0.0038580246913580245, "cube": 0.23996913580246915, "care_acc": 0.8212278266095544, "wrong_bits": 7331, "wrong_conf_mean": 0.6854885082065352, "wrong_conf_gt_0p8": 0.185513572500341, "hard_n": 113, "hard_detection": 0.4247787610619469, "hard_random": 0.003664269911504425, "random": 0.15678123191550927}
+RUN_DONE independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn_flow-aig
++ echo JOB_OK
+JOB_OK

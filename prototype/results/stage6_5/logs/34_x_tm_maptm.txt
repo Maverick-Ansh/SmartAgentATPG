@@ -1,0 +1,62 @@
+++ date +%s
++ end=1792013410
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ cat /kaggle/working/queue/10_flow_aig.claim/rc
++ '[' 0 = 0 ']'
++ python scripts/stage65_eval.py --flow techmap --mapped aig --sets mapped:c2670 mapped:c3540 mapped:c5315 mapped:c7552 mapped:c6288 --no-search --tag _maptm --run F_s0=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt F_s1=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s1.pt F_s2=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s2.pt CA_s0=results/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn.pt CA_s1=results/stage6/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn.pt CA_s2=results/stage6/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn.pt CA10k_s0=build/stage65/techmap/ckpt/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn.pt CA10k_s1=build/stage65/techmap/ckpt/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn.pt CA10k_s2=build/stage65/techmap/ckpt/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn.pt
+F_s0 mapped:c2670 det 0.678 best-of-32 0.850 (21s)
+F_s0 mapped:c3540 det 0.472 best-of-32 0.778 (5s)
+F_s0 mapped:c5315 det 0.548 best-of-32 0.799 (38s)
+F_s0 mapped:c7552 det 0.561 best-of-32 0.773 (51s)
+F_s0 mapped:c6288 det 0.859 best-of-32 1.000 (12s)
+SEARCH_DONE F_s0 128s
+F_s1 mapped:c2670 det 0.666 best-of-32 0.828 (20s)
+F_s1 mapped:c3540 det 0.521 best-of-32 0.757 (6s)
+F_s1 mapped:c5315 det 0.553 best-of-32 0.897 (37s)
+F_s1 mapped:c7552 det 0.562 best-of-32 0.842 (50s)
+F_s1 mapped:c6288 det 0.516 best-of-32 0.758 (12s)
+SEARCH_DONE F_s1 125s
+F_s2 mapped:c2670 det 0.619 best-of-32 0.703 (20s)
+F_s2 mapped:c3540 det 0.444 best-of-32 0.757 (5s)
+F_s2 mapped:c5315 det 0.515 best-of-32 0.914 (37s)
+F_s2 mapped:c7552 det 0.540 best-of-32 0.711 (50s)
+F_s2 mapped:c6288 det 0.641 best-of-32 1.000 (12s)
+SEARCH_DONE F_s2 126s
+CA_s0 mapped:c2670 det 0.791 best-of-32 0.927 (21s)
+CA_s0 mapped:c3540 det 0.576 best-of-32 0.833 (6s)
+CA_s0 mapped:c5315 det 0.757 best-of-32 0.950 (41s)
+CA_s0 mapped:c7552 det 0.688 best-of-32 0.990 (50s)
+CA_s0 mapped:c6288 det 0.672 best-of-32 1.000 (17s)
+SEARCH_DONE CA_s0 135s
+CA_s1 mapped:c2670 det 0.799 best-of-32 0.926 (20s)
+CA_s1 mapped:c3540 det 0.514 best-of-32 0.743 (6s)
+CA_s1 mapped:c5315 det 0.794 best-of-32 0.978 (41s)
+CA_s1 mapped:c7552 det 0.688 best-of-32 0.872 (49s)
+CA_s1 mapped:c6288 det 0.734 best-of-32 1.000 (16s)
+SEARCH_DONE CA_s1 132s
+CA_s2 mapped:c2670 det 0.629 best-of-32 0.921 (21s)
+CA_s2 mapped:c3540 det 0.521 best-of-32 0.938 (6s)
+CA_s2 mapped:c5315 det 0.791 best-of-32 0.973 (41s)
+CA_s2 mapped:c7552 det 0.565 best-of-32 0.887 (50s)
+CA_s2 mapped:c6288 det 0.789 best-of-32 0.992 (16s)
+SEARCH_DONE CA_s2 134s
+CA10k_s0 mapped:c2670 det 0.788 best-of-32 0.909 (19s)
+CA10k_s0 mapped:c3540 det 0.604 best-of-32 0.868 (6s)
+CA10k_s0 mapped:c5315 det 0.837 best-of-32 0.975 (40s)
+CA10k_s0 mapped:c7552 det 0.653 best-of-32 0.818 (50s)
+CA10k_s0 mapped:c6288 det 0.750 best-of-32 0.992 (16s)
+SEARCH_DONE CA10k_s0 132s
+CA10k_s1 mapped:c2670 det 0.766 best-of-32 0.870 (20s)
+CA10k_s1 mapped:c3540 det 0.535 best-of-32 0.757 (6s)
+CA10k_s1 mapped:c5315 det 0.842 best-of-32 0.972 (39s)
+CA10k_s1 mapped:c7552 det 0.682 best-of-32 0.914 (51s)
+CA10k_s1 mapped:c6288 det 0.750 best-of-32 1.000 (17s)
+SEARCH_DONE CA10k_s1 132s
+CA10k_s2 mapped:c2670 det 0.867 best-of-32 0.924 (20s)
+CA10k_s2 mapped:c3540 det 0.493 best-of-32 0.792 (6s)
+CA10k_s2 mapped:c5315 det 0.910 best-of-32 0.988 (41s)
+CA10k_s2 mapped:c7552 det 0.597 best-of-32 0.966 (51s)
+CA10k_s2 mapped:c6288 det 0.680 best-of-32 0.953 (17s)
+SEARCH_DONE CA10k_s2 135s
++ echo JOB_OK
+JOB_OK

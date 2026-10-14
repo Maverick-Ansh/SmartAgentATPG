@@ -1,0 +1,12 @@
++ python scripts/stage65_curve.py --seed 1
+10k@2500 best best_step 2500 held-out 0.438 familiar 0.569 val 0.575 train 0.556 cube 0.315 care_acc 0.916
+10k@2500 current best_step 2500 held-out 0.438 familiar 0.569 val 0.575 train 0.556 cube 0.315 care_acc 0.916
+10k@5000 best best_step 4750 held-out 0.424 familiar 0.615 val 0.613 train 0.630 cube 0.379 care_acc 0.930
+10k@5000 current best_step 4750 held-out 0.427 familiar 0.604 val 0.593 train 0.607 cube 0.373 care_acc 0.932
+10k@7500 best best_step 7500 held-out 0.410 familiar 0.678 val 0.678 train 0.677 cube 0.415 care_acc 0.942
+10k@7500 current best_step 7500 held-out 0.410 familiar 0.678 val 0.678 train 0.677 cube 0.415 care_acc 0.942
+10k@10000 best best_step 9750 held-out 0.407 familiar 0.684 val 0.683 train 0.690 cube 0.437 care_acc 0.946
+5k best best_step 3750 held-out 0.401 familiar 0.640 val 0.674 train 0.683 cube 0.365 care_acc 0.931
+CURVE_DONE 1
++ echo JOB_OK
+JOB_OK

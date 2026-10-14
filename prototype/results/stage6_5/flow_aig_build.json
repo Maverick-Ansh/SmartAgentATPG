@@ -1,8 +1,8 @@
 {
  "flow": "aig",
  "yosys": "Yosys 0.69+274 (git sha1 7513f8df8, Release, Clang /usr/bin/clang++ 21.1.8)",
- "wall_seconds_this_call": 846.4,
- "cpu_seconds_total": 1399.1,
+ "wall_seconds_this_call": 1018.0,
+ "cpu_seconds_total": 1691.9,
  "circuits": [
   {
    "detected": 48,
@@ -54,7 +54,7 @@
    "flow": "aig",
    "faults_total": 834,
    "faults_used": 834,
-   "seconds": 11.8,
+   "seconds": 14.8,
    "backtrack_limit": 2000,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -96,7 +96,7 @@
    "flow": "aig",
    "faults_total": 3630,
    "faults_used": 3630,
-   "seconds": 507.2,
+   "seconds": 622.1,
    "backtrack_limit": 2000,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -138,7 +138,7 @@
    "flow": "aig",
    "faults_total": 2378,
    "faults_used": 2378,
-   "seconds": 55.5,
+   "seconds": 66.2,
    "backtrack_limit": 2000,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -180,7 +180,7 @@
    "flow": "aig",
    "faults_total": 3738,
    "faults_used": 3738,
-   "seconds": 237.0,
+   "seconds": 293.5,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -222,7 +222,7 @@
    "flow": "aig",
    "faults_total": 2816,
    "faults_used": 2816,
-   "seconds": 97.5,
+   "seconds": 114.8,
    "backtrack_limit": 2000,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -264,7 +264,7 @@
    "flow": "aig",
    "faults_total": 4538,
    "faults_used": 500,
-   "seconds": 28.0,
+   "seconds": 29.8,
    "backtrack_limit": 2000,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -306,7 +306,7 @@
    "flow": "aig",
    "faults_total": 5956,
    "faults_used": 500,
-   "seconds": 53.8,
+   "seconds": 59.5,
    "backtrack_limit": 2000,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -348,7 +348,7 @@
    "flow": "aig",
    "faults_total": 10094,
    "faults_used": 500,
-   "seconds": 54.7,
+   "seconds": 66.3,
    "backtrack_limit": 2000,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -390,7 +390,7 @@
    "flow": "aig",
    "faults_total": 12222,
    "faults_used": 500,
-   "seconds": 80.6,
+   "seconds": 100.1,
    "backtrack_limit": 2000,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -432,7 +432,7 @@
    "flow": "aig",
    "faults_total": 14112,
    "faults_used": 500,
-   "seconds": 99.3,
+   "seconds": 118.7,
    "backtrack_limit": 2000,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -474,7 +474,7 @@
    "flow": "aig",
    "faults_total": 468,
    "faults_used": 400,
-   "seconds": 2.4,
+   "seconds": 2.5,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -516,7 +516,7 @@
    "flow": "aig",
    "faults_total": 932,
    "faults_used": 400,
-   "seconds": 4.5,
+   "seconds": 4.9,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -558,7 +558,7 @@
    "flow": "aig",
    "faults_total": 1860,
    "faults_used": 400,
-   "seconds": 8.1,
+   "seconds": 9.3,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -600,7 +600,7 @@
    "flow": "aig",
    "faults_total": 636,
    "faults_used": 400,
-   "seconds": 3.0,
+   "seconds": 3.5,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -642,7 +642,7 @@
    "flow": "aig",
    "faults_total": 1672,
    "faults_used": 400,
-   "seconds": 7.1,
+   "seconds": 9.3,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -684,7 +684,7 @@
    "flow": "aig",
    "faults_total": 3192,
    "faults_used": 400,
-   "seconds": 14.1,
+   "seconds": 16.6,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -726,7 +726,7 @@
    "flow": "aig",
    "faults_total": 302,
    "faults_used": 302,
-   "seconds": 1.5,
+   "seconds": 1.9,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -768,7 +768,7 @@
    "flow": "aig",
    "faults_total": 590,
    "faults_used": 400,
-   "seconds": 3.4,
+   "seconds": 4.3,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -810,7 +810,7 @@
    "flow": "aig",
    "faults_total": 890,
    "faults_used": 400,
-   "seconds": 5.2,
+   "seconds": 6.6,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -894,7 +894,7 @@
    "flow": "aig",
    "faults_total": 302,
    "faults_used": 302,
-   "seconds": 1.5,
+   "seconds": 1.7,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -936,7 +936,7 @@
    "flow": "aig",
    "faults_total": 594,
    "faults_used": 400,
-   "seconds": 2.8,
+   "seconds": 3.6,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -978,7 +978,7 @@
    "flow": "aig",
    "faults_total": 1268,
    "faults_used": 400,
-   "seconds": 5.7,
+   "seconds": 6.9,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1020,7 +1020,7 @@
    "flow": "aig",
    "faults_total": 4568,
    "faults_used": 400,
-   "seconds": 20.0,
+   "seconds": 23.1,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1062,7 +1062,7 @@
    "flow": "aig",
    "faults_total": 8198,
    "faults_used": 400,
-   "seconds": 31.8,
+   "seconds": 38.8,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1104,7 +1104,7 @@
    "flow": "aig",
    "faults_total": 454,
    "faults_used": 400,
-   "seconds": 2.5,
+   "seconds": 2.8,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1146,7 +1146,7 @@
    "flow": "aig",
    "faults_total": 874,
    "faults_used": 400,
-   "seconds": 3.8,
+   "seconds": 4.7,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1188,7 +1188,7 @@
    "flow": "aig",
    "faults_total": 1296,
    "faults_used": 400,
-   "seconds": 5.7,
+   "seconds": 6.2,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1230,7 +1230,7 @@
    "flow": "aig",
    "faults_total": 120,
    "faults_used": 120,
-   "seconds": 0.5,
+   "seconds": 0.7,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1272,7 +1272,7 @@
    "flow": "aig",
    "faults_total": 280,
    "faults_used": 280,
-   "seconds": 1.3,
+   "seconds": 2.0,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1314,7 +1314,7 @@
    "flow": "aig",
    "faults_total": 662,
    "faults_used": 400,
-   "seconds": 3.8,
+   "seconds": 4.6,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1356,7 +1356,7 @@
    "flow": "aig",
    "faults_total": 414,
    "faults_used": 400,
-   "seconds": 2.1,
+   "seconds": 2.7,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1398,7 +1398,7 @@
    "flow": "aig",
    "faults_total": 662,
    "faults_used": 400,
-   "seconds": 3.3,
+   "seconds": 3.9,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1440,7 +1440,7 @@
    "flow": "aig",
    "faults_total": 942,
    "faults_used": 400,
-   "seconds": 4.6,
+   "seconds": 5.5,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1482,7 +1482,7 @@
    "flow": "aig",
    "faults_total": 914,
    "faults_used": 400,
-   "seconds": 4.7,
+   "seconds": 5.4,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1524,7 +1524,7 @@
    "flow": "aig",
    "faults_total": 2118,
    "faults_used": 400,
-   "seconds": 10.0,
+   "seconds": 11.6,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1566,7 +1566,7 @@
    "flow": "aig",
    "faults_total": 700,
    "faults_used": 400,
-   "seconds": 2.9,
+   "seconds": 3.9,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1608,7 +1608,7 @@
    "flow": "aig",
    "faults_total": 1092,
    "faults_used": 400,
-   "seconds": 5.2,
+   "seconds": 5.7,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1650,7 +1650,7 @@
    "flow": "aig",
    "faults_total": 446,
    "faults_used": 400,
-   "seconds": 2.7,
+   "seconds": 3.0,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1692,7 +1692,7 @@
    "flow": "aig",
    "faults_total": 680,
    "faults_used": 400,
-   "seconds": 3.0,
+   "seconds": 3.2,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1734,7 +1734,7 @@
    "flow": "aig",
    "faults_total": 200,
    "faults_used": 200,
-   "seconds": 0.9,
+   "seconds": 1.0,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,
@@ -1776,7 +1776,7 @@
    "flow": "aig",
    "faults_total": 874,
    "faults_used": 400,
-   "seconds": 4.7,
+   "seconds": 5.3,
    "backtrack_limit": 200,
    "equivalence": {
     "flow_po_mismatch": 0,

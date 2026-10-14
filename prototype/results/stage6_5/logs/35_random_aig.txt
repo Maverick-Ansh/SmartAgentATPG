@@ -1,0 +1,27 @@
+++ date +%s
++ end=1792014618
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ cat /kaggle/working/queue/10_flow_aig.claim/rc
++ '[' 0 = 0 ']'
++ python scripts/stage65_eval.py --random-only --flow aig --mapped aig
+random test-fault best-of-1 0.153 best-of-32 0.776
+random test-circuit:c2670 best-of-1 0.186 best-of-32 0.734
+random test-circuit:c3540 best-of-1 0.153 best-of-32 0.692
+random test-circuit:c5315 best-of-1 0.134 best-of-32 0.872
+random test-circuit:c7552 best-of-1 0.153 best-of-32 0.773
+random test-circuit:c6288 best-of-1 0.330 best-of-32 0.996
+random val best-of-1 0.151 best-of-32 0.772
+random synval:syn_rca12 best-of-1 0.380 best-of-32 1.000
+random synval:syn_mult5 best-of-1 0.365 best-of-32 0.963
+random synval:syn_cmp12 best-of-1 0.050 best-of-32 0.315
+random synval:syn_alu6 best-of-1 0.240 best-of-32 0.938
+random synval:syn_prio12 best-of-1 0.180 best-of-32 0.565
+random synval:syn_rand24_30x14_s21 best-of-1 0.234 best-of-32 0.667
+random mapped:c2670 best-of-1 0.331 best-of-32 0.907
+random mapped:c3540 best-of-1 0.396 best-of-32 0.812
+random mapped:c5315 best-of-1 0.362 best-of-32 0.972
+random mapped:c7552 best-of-1 0.319 best-of-32 0.923
+random mapped:c6288 best-of-1 0.508 best-of-32 1.000
+RANDOM_DONE aig
++ echo JOB_OK
+JOB_OK

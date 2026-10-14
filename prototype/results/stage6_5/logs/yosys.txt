@@ -1,0 +1,2 @@
+Yosys 0.69+274 (git sha1 7513f8df8, Release, Clang /usr/bin/clang++ 21.1.8)
+YOSYS_OK

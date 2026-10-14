@@ -1,0 +1,14 @@
+++ date +%s
++ end=1792009824
++ '[' '!' -e /kaggle/working/queue/10_flow_aig.claim/rc ']'
+++ cat /kaggle/working/queue/10_flow_aig.claim/rc
++ '[' 0 = 0 ']'
++ python scripts/stage65_flow_internal.py --flow aig
+{"circuit": "c2670", "techmap_gates": 1040, "eliminated_or_renamed": 648, "name_kept": 392, "same_function": 50, "different_function": 342, "readers_changed": 12, "stem_equivalent": 50, "flow_gates": 1224}
+{"circuit": "c3540", "techmap_gates": 1403, "eliminated_or_renamed": 934, "name_kept": 469, "same_function": 22, "different_function": 447, "readers_changed": 10, "stem_equivalent": 22, "flow_gates": 1642}
+{"circuit": "c5315", "techmap_gates": 2413, "eliminated_or_renamed": 1478, "name_kept": 935, "same_function": 103, "different_function": 832, "readers_changed": 30, "stem_equivalent": 103, "flow_gates": 2777}
+{"circuit": "c7552", "techmap_gates": 3294, "eliminated_or_renamed": 2236, "name_kept": 1058, "same_function": 54, "different_function": 1004, "readers_changed": 2, "stem_equivalent": 54, "flow_gates": 3297}
+{"circuit": "c6288", "techmap_gates": 4432, "eliminated_or_renamed": 2667, "name_kept": 1765, "same_function": 32, "different_function": 1733, "readers_changed": 2, "stem_equivalent": 32, "flow_gates": 3734}
+FLOW_INTERNAL_DONE
++ echo JOB_OK
+JOB_OK

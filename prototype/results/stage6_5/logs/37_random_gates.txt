@@ -1,0 +1,27 @@
+++ date +%s
++ end=1792015532
++ '[' '!' -e /kaggle/working/queue/31_flow_gates.claim/rc ']'
+++ cat /kaggle/working/queue/31_flow_gates.claim/rc
++ '[' 0 = 0 ']'
++ python scripts/stage65_eval.py --random-only --flow gates --mapped gates
+random test-fault best-of-1 0.218 best-of-32 0.836
+random test-circuit:c2670 best-of-1 0.176 best-of-32 0.702
+random test-circuit:c3540 best-of-1 0.120 best-of-32 0.671
+random test-circuit:c5315 best-of-1 0.170 best-of-32 0.868
+random test-circuit:c7552 best-of-1 0.217 best-of-32 0.799
+random test-circuit:c6288 best-of-1 0.352 best-of-32 0.968
+random val best-of-1 0.224 best-of-32 0.815
+random synval:syn_rca12 best-of-1 0.448 best-of-32 1.000
+random synval:syn_mult5 best-of-1 0.373 best-of-32 0.967
+random synval:syn_cmp12 best-of-1 0.044 best-of-32 0.301
+random synval:syn_alu6 best-of-1 0.245 best-of-32 0.943
+random synval:syn_prio12 best-of-1 0.167 best-of-32 0.571
+random synval:syn_rand24_30x14_s21 best-of-1 0.226 best-of-32 0.659
+random mapped:c2670 best-of-1 0.337 best-of-32 0.904
+random mapped:c3540 best-of-1 0.368 best-of-32 0.812
+random mapped:c5315 best-of-1 0.384 best-of-32 0.973
+random mapped:c7552 best-of-1 0.318 best-of-32 0.923
+random mapped:c6288 best-of-1 0.532 best-of-32 1.000
+RANDOM_DONE gates
++ echo JOB_OK
+JOB_OK

@@ -1,0 +1,56 @@
+2026-10-14T11:55:10 w2 start 10_flow_aig
+2026-10-14T11:55:10 w0 start 11_curve_s1
+2026-10-14T11:55:10 w3 start 12_curve_s2
+2026-10-14T11:55:10 w4 start 13_search_CA10k
+2026-10-14T11:55:10 w1 start 20_Bca_aig_s1
+2026-10-14T11:55:10 w5 start 30_tests
+2026-10-14T12:10:20 w4 end 13_search_CA10k rc=0
+2026-10-14T12:10:20 w4 start 21_Bf_aig_s0
+2026-10-14T12:16:24 w2 end 10_flow_aig rc=0
+2026-10-14T12:16:24 w2 start 22_Bf_aig_s1
+2026-10-14T12:20:30 w5 end 30_tests rc=0
+2026-10-14T12:20:30 w5 start 31_flow_gates
+2026-10-14T12:20:48 w3 end 12_curve_s2 rc=0
+2026-10-14T12:20:48 w3 start 23_Bca_aig_s2
+2026-10-14T12:22:01 w0 end 11_curve_s1 rc=0
+2026-10-14T12:22:01 w0 start 24_Bf_aig_s2
+2026-10-14T12:30:24 w5 end 31_flow_gates rc=0
+2026-10-14T12:30:24 w5 start 32_internal_aig
+2026-10-14T12:30:53 w5 end 32_internal_aig rc=0
+2026-10-14T12:30:53 w5 start 33_x_tm_on_aig
+2026-10-14T13:29:50 w5 end 33_x_tm_on_aig rc=0
+2026-10-14T13:29:50 w5 start 05_report_partial
+2026-10-14T13:30:10 w5 end 05_report_partial rc=0
+2026-10-14T13:30:10 w5 start 34_x_tm_maptm
+2026-10-14T13:50:17 w5 end 34_x_tm_maptm rc=0
+2026-10-14T13:50:18 w5 start 35_random_aig
+2026-10-14T13:54:23 w5 end 35_random_aig rc=0
+2026-10-14T13:54:23 w5 start 36_x_tm_on_gates
+2026-10-14T14:05:32 w2 end 22_Bf_aig_s1 rc=0
+2026-10-14T14:05:32 w2 start 37_random_gates
+2026-10-14T14:06:17 w4 end 21_Bf_aig_s0 rc=0
+2026-10-14T14:06:17 w4 start 38_x_tm_mapgates
+2026-10-14T14:08:17 w2 end 37_random_gates rc=0
+2026-10-14T14:08:17 w2 start 39_internal_gates
+2026-10-14T14:08:44 w2 end 39_internal_gates rc=0
+2026-10-14T14:08:44 w2 start 39z_determinism
+2026-10-14T14:09:17 w0 end 24_Bf_aig_s2 rc=0
+2026-10-14T14:09:17 w0 start 39zz_repro_run2
+2026-10-14T14:22:13 w5 end 36_x_tm_on_gates rc=0
+2026-10-14T14:22:14 w5 start 25_finish_Bf_aig1
+2026-10-14T14:27:15 w4 end 38_x_tm_mapgates rc=0
+2026-10-14T14:27:16 w4 start 40_x_aig_on_aig
+2026-10-14T14:29:08 w5 end 25_finish_Bf_aig1 rc=0
+2026-10-14T14:29:08 w5 start 41_x_aig_on_tm
+2026-10-14T14:45:15 w1 end 20_Bca_aig_s1 rc=0
+2026-10-14T14:45:15 w1 start 42_x_aig_on_gates
+2026-10-14T14:47:35 w3 end 23_Bca_aig_s2 rc=0
+2026-10-14T14:47:35 w3 start 90_latency
+2026-10-14T14:51:34 w0 end 39zz_repro_run2 rc=0
+2026-10-14T14:51:34 w0 start 99_report
+2026-10-14T15:01:47 w1 end 42_x_aig_on_gates rc=0
+2026-10-14T15:10:25 w2 end 39z_determinism rc=0
+2026-10-14T15:11:13 w5 end 41_x_aig_on_tm rc=0
+2026-10-14T15:13:02 w4 end 40_x_aig_on_aig rc=0
+2026-10-14T15:14:52 w3 end 90_latency rc=0
+2026-10-14T15:15:53 w0 end 99_report rc=0

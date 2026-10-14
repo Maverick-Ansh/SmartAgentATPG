@@ -1,0 +1,8 @@
++ python scripts/stage65_report.py
++ cp results/stage6_5/tables.md /kaggle/working/logs65/tables_partial.txt
++ tail -3 /kaggle/working/logs65/report_partial_stdout.txt
+| Yosys 0.69+276 (git sha1 e83399dcf, Release, Clang /usr/bin/clang++ 21.1.8) | 51 | 45 | 28 | c432-gates-27: FAILED, c432-nand-41: FAILED, c432-techmap-51: PASSED, c880-techmap-41: PASSED |
+| Yosys 0.69+286 (git sha1 37f25dae9, Release, Clang /usr/bin/clang++ 21.1.8) | 51 | 45 | 28 | c432-gates-27: FAILED, c432-nand-41: FAILED, c432-techmap-51: PASSED, c880-techmap-41: PASSED |
+
++ echo JOB_OK
+JOB_OK

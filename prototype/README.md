@@ -20,7 +20,10 @@ reach, oversmoothing and the no-cone ablation.
 
 **Stage 4.5 is in [`Stage4_5.md`](Stage4_5.md); Stage 5 (exact-reward PPO from model F)
 is in [`Stage5.md`](Stage5.md); Stage 6 (generalization to unseen circuits) is in
-[`Stage6.md`](Stage6.md).** Still no adversary, no multi-step environment, no
+[`Stage6.md`](Stage6.md); Stage 6.5 (validating the CA baseline) is in
+[`Stage6_5.md`](Stage6_5.md); Stage 7 (a transfer-focused validation suite, the NAND /
+NOR cell-vocabulary test, structural diversity against longer training) is in
+[`Stage7.md`](Stage7.md).** Still no adversary, no multi-step environment, no
 search or classical fallback at inference.
 
 **Stage 4 (direct test-vector synthesis) is written up in [`Stage4.md`](Stage4.md).**
@@ -149,6 +152,13 @@ python scripts/stage6_build.py --jobs 2 --faults 400 --limit 200     # generated
 python scripts/stage6_train.py --encoder topo --data syn -- --head independent --loss care --surrogate 0.1 \
     --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --seed 0  # CA, the new baseline
 python scripts/stage6_compare.py
+
+# Stage 7 (Stage7.md "Reproduce" has every command)
+python scripts/stage7_build.py --what native_synth x7 v7 v7der reflow iscas_maps --jobs 2
+python scripts/stage7_train.py --data vocab -- --head independent --loss care --surrogate 0.1 \
+    --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --snapshots 1250,2500,3750 --seed 0
+python scripts/stage7_eval.py --mode val && python scripts/stage7_select.py --phase 2
+python scripts/stage7_eval.py --mode test && python scripts/stage7_report.py
 ```
 
 `--fault` takes `NODE:SA0` / `NODE:SA1` for a stem fault and `SRC->DST:SA1` for

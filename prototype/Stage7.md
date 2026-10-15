@@ -557,6 +557,32 @@ The two circuits fail differently.
 Neither circuit's difficulty is a NAND / NOR effect (both are tested in techmap, where
 every cell type is familiar).
 
+## Tests
+
+`tests/test_stage7.py` (24 tests) covers: the exact rewrites (merging techmap c17 gives
+the published 6-NAND netlist with its 34 faults; every fault maps both ways with an
+identical detection set over all input vectors, inner-net faults with flipped polarity;
+split-then-merge restores the cell multiset; broken netlists and wrong maps are caught);
+target transfer re-verification; the bit-parallel evaluator `simulate.detect_lanes`
+against `simulate.detects` pair by pair (c17 exhaustively, random stem and branch faults
+on techmap and gates netlists); composition variants computing the same function;
+exact correctness of the X7 arithmetic generators (adders, Wallace multipliers,
+popcount, sorting network, barrel shifter, single-error correction); pool disjointness
+and family coverage; no V7, held-out or Stage 6 validation circuit in any Stage 7
+training set, with the vocab data the same size as CA's; coverage-gap arithmetic;
+family-balanced aggregation; selection that reads validation only and refuses a record
+holding a test set; the Stage 7 trainer scoring no test set; test mode refusing to run
+before a frozen selection; the vocab half fixed by circuit and independent of the model
+seed; seed reproducibility of the policy; snapshot best and raw weights loading through
+the Stage 7 loader; and `stage45_train.py --eval-only` reproducing a run's final
+evaluation bit for bit.
+
+**The full suite after all Stage 7 changes, on the box: 1,063 passed, 2 failed** (10
+minutes, Yosys 0.69+274). The two failures are the known
+`test_depth_matches_the_iscas85_sweep[c432-nand-41]` and `[c432-gates-27]`, which pass on
+every build up to 0.69+24 and fail from 0.69+59 (section 1). Their expected values were
+not changed.
+
 ## 11. Limitations
 
 * **The suite does not solve fine-grained model selection.** It ranks model families

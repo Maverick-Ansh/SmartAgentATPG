@@ -13,3 +13,17 @@ s5/ppo_critic_400_s0_kl0.1_bestdet 148.3s
 s5/ppo_critic_400_s0_noanchor_bestdet 150.7s
 s5/ppo_critic_400_s1_kl0.1_bestdet 148.5s
 s5/ppo_critic_400_s1_noanchor_bestdet 148.0s
+s5/ppo_critic_400_s2_kl0.1_bestdet 130.6s
+s5/ppo_critic_400_s2_noanchor_bestdet 131.6s
+s5/slcontrol_3200_s0_bestdet 149.3s
+s5/slcontrol_3200_s1_bestdet 153.5s
+s5/slcontrol_3200_s2_bestdet 149.2s
+s6/independent_care_sur0.1_1c_5000_s0_enc-hgat64_data-orig 258.4s
+s6/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-matched 148.2s
+s6/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-syn 148.1s
+s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-orig 222.7s
+s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn 222.7s
+s6/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-matched 149.9s
+s6/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-syn 151.8s
+s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-orig 221.2s
+s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn 230.4s

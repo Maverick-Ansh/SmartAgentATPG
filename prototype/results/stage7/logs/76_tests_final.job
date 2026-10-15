@@ -1,0 +1,3 @@
+set -x
+# needs: 75_report
+python -m pytest -q -p no:cacheprovider tests -rf 2>&1 | tail -15; exit ${PIPESTATUS[0]}

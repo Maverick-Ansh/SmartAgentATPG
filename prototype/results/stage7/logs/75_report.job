@@ -1,0 +1,3 @@
+set -x
+# needs: 74_latency 73_flows_new 62_prand
+python scripts/stage7_report.py || exit 1

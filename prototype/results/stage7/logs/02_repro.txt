@@ -22,3 +22,15 @@ REPRO_DONE
 0 10k@7500/current held-out 0.3896 stored 0.3896 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
 0 10k@10000/best held-out 0.3896 stored 0.3896 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
 0 5k/best held-out 0.3693 stored 0.3693 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+1 10k@2500/best held-out 0.4380 stored 0.4380 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+1 10k@2500/current held-out 0.4380 stored 0.4380 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+1 10k@5000/best held-out 0.4237 stored 0.4237 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+1 10k@5000/current held-out 0.4274 stored 0.4274 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+1 10k@7500/best held-out 0.4099 stored 0.4099 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+1 10k@7500/current held-out 0.4099 stored 0.4099 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+1 10k@10000/best held-out 0.4067 stored 0.4067 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+1 5k/best held-out 0.4010 stored 0.4010 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+2 10k@2500/best held-out 0.4416 stored 0.4416 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+2 10k@2500/current held-out 0.4612 stored 0.4612 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+2 10k@5000/best held-out 0.4412 stored 0.4412 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+2 10k@5000/current held-out 0.4412 stored 0.4412 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}

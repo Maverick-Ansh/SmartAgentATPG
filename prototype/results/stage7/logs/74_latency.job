@@ -1,0 +1,3 @@
+set -x
+# needs: 20_vocab_s0 21_vocab_s1 22_x7_s0 24_vocab_s2 25_x7_s1 26_x7_s2 27_gm_s0 72_test_new_0 72_test_new_1
+python scripts/stage6_latency.py --out results/stage7/latency.json --run F=results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt CA=results/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn.pt CA10k=results/stage6_5/ckpt/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn.pt vocab=build/stage7/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-vocab.pt x7=build/stage7/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7.pt || exit 1

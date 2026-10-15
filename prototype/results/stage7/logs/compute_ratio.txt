@@ -1,0 +1,1 @@
+{"rule": "x7_s0 minutes@1000 / tsyn minutes@1000; C = CA (5000 steps) if <= 1.05", "x7_s0": 30.77, "tsyn": 33.45, "ratio": 0.9198804185351269, "vocab_s0": 26.4, "vocab_s1": 27.83}

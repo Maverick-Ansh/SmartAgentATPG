@@ -101,3 +101,4 @@
 2026-10-15T19:22:19 w2 start 75_report
 2026-10-15T19:23:06 w2 end 75_report rc=0
 2026-10-15T19:23:07 w2 start 76_tests_final
+2026-10-15T19:33:17 w2 end 76_tests_final rc=1

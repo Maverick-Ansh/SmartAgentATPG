@@ -477,14 +477,12 @@ def section_C():
 def spearman(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float)
 
-    def rank(a):
-        o = a.argsort()
+    def rank(a):                                  # average ranks for ties, vectorised
+        o = a.argsort(kind="mergesort")
         r = np.empty(len(a))
         r[o] = np.arange(len(a))
-        for v in np.unique(a):
-            m = a == v
-            r[m] = r[m].mean()
-        return r
+        _, inv, cnt = np.unique(a, return_inverse=True, return_counts=True)
+        return (np.bincount(inv, weights=r) / cnt)[inv]
     rx, ry = rank(x), rank(y)
     if rx.std() == 0 or ry.std() == 0:
         return float("nan")

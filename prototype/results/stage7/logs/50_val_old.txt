@@ -43,3 +43,8 @@ s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at7500 247.4s
 s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at7500#cur 250.8s
 s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn 271.3s
 s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500 267.1s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 266.2s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at5000 269.5s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at5000#cur 272.4s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at7500 264.2s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at7500#cur 275.4s

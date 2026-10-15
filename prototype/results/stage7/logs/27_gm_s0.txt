@@ -1,1 +1,9 @@
 + python scripts/stage7_train.py --data gatesmix -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --snapshots 1250,2500,3750 --seed 0
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage7 data=gatesmix: 15656 training examples (CA: 15656); 3906 in a non-techmap representation; 63 circuits
+independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix: {"train": 15656, "val": 973, "test_fault": 984, "c2670": 490, "c3540": 480, "c5315": 498, "c7552": 492, "c6288": 499} | params 22673 (head 4225)
+/kaggle/working/SmartAgentATPG/prototype/scripts/stage45_train.py:402: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  acc["sur"].append(float(sl))
+{"step": 250, "train_loss": 0.7062153922319412, "train_sup": 0.5090224667787552, "val_loss": 0.4376694193111784, "val_care_loss": 0.3990589372300661, "val_detection": 0.30666666666666664, "val_exact": 0.03666666666666667, "val_cube": 0.09666666666666666, "val_care_acc": 0.8101726998342236, "val_wrong_conf": 0.7005911298550158, "minutes": 8.5, "train_sur": 1.971929201636929, "train_soft_det": 0.33606788210198285, "grad_norm_mean": 1.0500648713707923, "grad_norm_max": 3.7451343536376953, "clipped_frac": 0.392}
+{"step": 500, "train_loss": 0.546112580537796, "train_sup": 0.39910750377178195, "val_loss": 0.3824588384743462, "val_care_loss": 0.3614483165103877, "val_detection": 0.35333333333333333, "val_exact": 0.043333333333333335, "val_cube": 0.14666666666666667, "val_care_acc": 0.8470407225550988, "val_wrong_conf": 0.7118854939512278, "minutes": 16.29, "train_sur": 1.4700507636368274, "train_soft_det": 0.4235074041187763, "grad_norm_mean": 1.2140689948797225, "grad_norm_max": 5.261050701141357, "clipped_frac": 0.476}

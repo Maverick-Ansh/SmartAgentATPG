@@ -1,0 +1,9 @@
++ STAGE7_VERIFY=0
++ python scripts/stage7_eval.py --mode val --only '^s7/independent_care_sur0\.1_1c_5000_s1_enc-topo_data-vocab(_at[0-9]+)?$'
+val 4 in shard, 4 to score
+{'val': 973, 'synval:syn_rca12': 362, 'synval:syn_mult5': 400, 'synval:syn_cmp12': 362, 'synval:syn_alu6': 399, 'synval:syn_prio12': 222} 112 sets 22365 examples
+s7/independent_care_sur0.1_1c_5000_s1_enc-topo_data-vocab 252.3s
+s7/independent_care_sur0.1_1c_5000_s1_enc-topo_data-vocab_at1250 255.4s
+s7/independent_care_sur0.1_1c_5000_s1_enc-topo_data-vocab_at2500 244.8s
+s7/independent_care_sur0.1_1c_5000_s1_enc-topo_data-vocab_at3750 252.5s
+EVAL7_DONE val 0/1

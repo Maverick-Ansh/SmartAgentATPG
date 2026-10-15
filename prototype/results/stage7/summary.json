@@ -1,0 +1,298 @@
+{
+ "repro": {
+  "F_s0": {
+   "micro": 28.222854819032126,
+   "macro": 28.16111106791216,
+   "familiar": 59.65447154471545,
+   "held_hard": 0.0,
+   "held_hard_n": 247
+  },
+  "F_s1": {
+   "micro": 28.10085400569337,
+   "macro": 28.074818794555455,
+   "familiar": 63.617886178861795,
+   "held_hard": 2.834008097165992,
+   "held_hard_n": 247
+  },
+  "F_s2": {
+   "micro": 25.213501423342823,
+   "macro": 25.14979889913502,
+   "familiar": 59.45121951219512,
+   "held_hard": 0.0,
+   "held_hard_n": 247
+  },
+  "C_s0": {
+   "micro": 27.124847498983325,
+   "macro": 27.049440845864996,
+   "familiar": 67.3780487804878,
+   "held_hard": 0.4048582995951417,
+   "held_hard_n": 247
+  },
+  "C_s1": {
+   "micro": 34.607564050427,
+   "macro": 34.53252291864259,
+   "familiar": 70.630081300813,
+   "held_hard": 3.2388663967611335,
+   "held_hard_n": 247
+  },
+  "C_s2": {
+   "micro": 29.239528263521755,
+   "macro": 29.215046636599318,
+   "familiar": 68.4959349593496,
+   "held_hard": 0.4048582995951417,
+   "held_hard_n": 247
+  },
+  "CA_s0": {
+   "micro": 36.92557950386336,
+   "macro": 36.78957064288199,
+   "familiar": 61.28048780487805,
+   "held_hard": 6.882591093117409,
+   "held_hard_n": 247
+  },
+  "CA_s1": {
+   "micro": 40.097600650671005,
+   "macro": 40.01124105275446,
+   "familiar": 64.02439024390245,
+   "held_hard": 4.4534412955465585,
+   "held_hard_n": 247
+  },
+  "CA_s2": {
+   "micro": 36.8035786905246,
+   "macro": 36.7245770169039,
+   "familiar": 63.109756097560975,
+   "held_hard": 9.7165991902834,
+   "held_hard_n": 247
+  }
+ },
+ "yosys_bisect": {
+  "last_passing": "2026-09-14",
+  "first_failing": "2026-09-15"
+ },
+ "coverage": {
+  "gap": {
+   "train(CA)": {
+    "unseen_type_share": 0.0,
+    "unseen_pair_share": 0.0,
+    "type_tv_distance": 0.0
+   },
+   "train-gen native (vocab)": {
+    "unseen_type_share": 0.18924633741126717,
+    "unseen_pair_share": 0.35713760388320953,
+    "type_tv_distance": 0.2703060022823643
+   },
+   "train-gen gates (gatesmix)": {
+    "unseen_type_share": 0.5017482517482518,
+    "unseen_pair_share": 0.5910264686894771,
+    "type_tv_distance": 0.5258976843483886
+   },
+   "X7 (expanded)": {
+    "unseen_type_share": 0.0,
+    "unseen_pair_share": 0.0,
+    "type_tv_distance": 0.15165866935726563
+   },
+   "old synval": {
+    "unseen_type_share": 0.0,
+    "unseen_pair_share": 0.0,
+    "type_tv_distance": 0.05709875293333489
+   },
+   "V7 techmap": {
+    "unseen_type_share": 0.0,
+    "unseen_pair_share": 0.0,
+    "type_tv_distance": 0.11528991858728564
+   },
+   "V7 aig": {
+    "unseen_type_share": 0.0,
+    "unseen_pair_share": 0.0,
+    "type_tv_distance": 0.3374571754853445
+   },
+   "V7 gates": {
+    "unseen_type_share": 0.5280545359202936,
+    "unseen_pair_share": 0.6245421245421245,
+    "type_tv_distance": 0.582898758785226
+   },
+   "V7 native": {
+    "unseen_type_share": 0.18212853119399164,
+    "unseen_pair_share": 0.29250871812108736,
+    "type_tv_distance": 0.3134560762850343
+   },
+   "V7 gatesdec": {
+    "unseen_type_share": 0.0,
+    "unseen_pair_share": 0.0015104219111871915,
+    "type_tv_distance": 0.24357932734323545
+   },
+   "reflow aig": {
+    "unseen_type_share": 0.0,
+    "unseen_pair_share": 0.0,
+    "type_tv_distance": 0.33745717548534454
+   },
+   "reflow gates": {
+    "unseen_type_share": 0.6217038539553753,
+    "unseen_pair_share": 0.7790697674418605,
+    "type_tv_distance": 0.6217038539553752
+   },
+   "held-out techmap": {
+    "unseen_type_share": 0.0,
+    "unseen_pair_share": 0.006731274168138636,
+    "type_tv_distance": 0.1677941920642761
+   },
+   "held-out aig": {
+    "unseen_type_share": 0.0,
+    "unseen_pair_share": 0.0070581168343595135,
+    "type_tv_distance": 0.33745717548534454
+   },
+   "held-out gates": {
+    "unseen_type_share": 0.6109154929577465,
+    "unseen_pair_share": 0.7878239329268293,
+    "type_tv_distance": 0.6109154929577465
+   },
+   "held-out native": {
+    "unseen_type_share": 0.386140795416988,
+    "unseen_pair_share": 0.4840614608416466,
+    "type_tv_distance": 0.386140795416988
+   },
+   "held-out gatesdec": {
+    "unseen_type_share": 0.0,
+    "unseen_pair_share": 0.012776268448491078,
+    "type_tv_distance": 0.16356525077374764
+   }
+  },
+  "untrained": {
+   "CA_s0": [
+    "CONST0",
+    "CONST1",
+    "CONSTX",
+    "BUF",
+    "NAND",
+    "NOR",
+    "XNOR",
+    "ANDNOT",
+    "ORNOT",
+    "MUX",
+    "NMUX",
+    "AOI3",
+    "OAI3",
+    "AOI4",
+    "OAI4",
+    "UNKNOWN"
+   ],
+   "CA_s1": [
+    "CONST0",
+    "CONST1",
+    "CONSTX",
+    "BUF",
+    "NAND",
+    "NOR",
+    "XNOR",
+    "ANDNOT",
+    "ORNOT",
+    "MUX",
+    "NMUX",
+    "AOI3",
+    "OAI3",
+    "AOI4",
+    "OAI4",
+    "UNKNOWN"
+   ],
+   "CA_s2": [
+    "CONST0",
+    "CONST1",
+    "CONSTX",
+    "BUF",
+    "NAND",
+    "NOR",
+    "XNOR",
+    "ANDNOT",
+    "ORNOT",
+    "MUX",
+    "NMUX",
+    "AOI3",
+    "OAI3",
+    "AOI4",
+    "OAI4",
+    "UNKNOWN"
+   ],
+   "CA10k_s0": [
+    "CONST0",
+    "CONST1",
+    "CONSTX",
+    "BUF",
+    "NAND",
+    "NOR",
+    "XNOR",
+    "ANDNOT",
+    "ORNOT",
+    "MUX",
+    "NMUX",
+    "AOI3",
+    "OAI3",
+    "AOI4",
+    "OAI4",
+    "UNKNOWN"
+   ],
+   "CA10k_s1": [
+    "CONST0",
+    "CONST1",
+    "CONSTX",
+    "BUF",
+    "NAND",
+    "NOR",
+    "XNOR",
+    "ANDNOT",
+    "ORNOT",
+    "MUX",
+    "NMUX",
+    "AOI3",
+    "OAI3",
+    "AOI4",
+    "OAI4",
+    "UNKNOWN"
+   ],
+   "CA10k_s2": [
+    "CONST0",
+    "CONST1",
+    "CONSTX",
+    "BUF",
+    "NAND",
+    "NOR",
+    "XNOR",
+    "ANDNOT",
+    "ORNOT",
+    "MUX",
+    "NMUX",
+    "AOI3",
+    "OAI3",
+    "AOI4",
+    "OAI4",
+    "UNKNOWN"
+   ]
+  }
+ },
+ "C": {
+  "A: CA (techmap data, 5,000 steps)": [
+   "A: CA (techmap data, 5,000 steps)",
+   3,
+   "74.1 \u00b1 1.4",
+   "50.5 \u00b1 6.4",
+   "38.9 \u00b1 0.6",
+   "37.6 \u00b1 1.9",
+   "63.4 \u00b1 3.8",
+   "n/a",
+   "n/a",
+   "n/a",
+   "n/a"
+  ],
+  "CA data, 10,000 steps (Stage 6.5)": [
+   "CA data, 10,000 steps (Stage 6.5)",
+   2,
+   "75.7 \u00b1 0.5",
+   "51.9 \u00b1 2.6",
+   "40.1 \u00b1 0.4",
+   "38.0 \u00b1 1.7",
+   "67.3 \u00b1 1.5",
+   "n/a",
+   "n/a",
+   "n/a",
+   "n/a"
+  ]
+ }
+}

@@ -218,7 +218,9 @@ def score(pol, sets, circuits, cdev, dev, activation=False):
 
 
 ORDER = {}
-VERIFY = [True]
+# STAGE7_VERIFY=0 skips the one-time pair-by-pair check (already passed on the same sets)
+import os as _os
+VERIFY = [_os.environ.get("STAGE7_VERIFY", "1") != "0"]
 
 
 def main():

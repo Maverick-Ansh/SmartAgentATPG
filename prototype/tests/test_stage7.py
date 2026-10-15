@@ -134,6 +134,27 @@ def test_transfer_verifies_the_target(c17_pair):
         transfer(ctn, "c17@native", ex, fm.to_merged(ex.fault))
 
 
+def test_detect_lanes_equals_detects_pair_by_pair(synth):
+    """The bit-parallel evaluator (one fault and one vector per lane) agrees with
+    simulate.detects on every (fault, vector) pair: c17 exhaustively, and random pairs
+    (stem and branch faults, both polarities) on the gates and techmap netlists."""
+    from src.simulate import detect_lanes
+    for circuit, flow, n in (("c17", "techmap", None), ("c17", "gates", None), ("mux_xor", "techmap", 300),
+                             ("mux_xor", "gates", 300)):
+        g = synth(circuit, flow)[0]
+        faults = enumerate_faults(g)
+        k = len(pi_order(g))
+        if n is None:
+            pairs = [(f, list(v)) for f in faults for v in itertools.product((0, 1), repeat=k)]
+        else:
+            rng = random.Random(7)
+            pairs = [(rng.choice(faults), [rng.getrandbits(1) for _ in range(k)]) for _ in range(n)]
+        got, good = detect_lanes(g, [f for f, _ in pairs], [v for _, v in pairs])
+        ref = [int(detects(g, f, to_pattern(g, v))) for f, v in pairs]
+        assert got == ref, (circuit, flow)
+        assert sum(ref) > 0 and sum(ref) < len(ref)
+
+
 # ---------------------------------------------------------------- generated circuits
 
 def eval_b(b, tmp_path, words, width):

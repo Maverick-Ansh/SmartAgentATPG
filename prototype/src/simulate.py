@@ -244,6 +244,65 @@ def simulate_words(
     return values
 
 
+def detect_lanes(
+    g: CircuitGraph,
+    faults: Sequence[Fault],
+    vectors: Sequence[Sequence[int]],
+    order: Optional[Sequence[int]] = None,
+) -> Tuple[List[int], Dict[int, int]]:
+    """Exact single-fault detection of MANY (fault, vector) pairs in one pass.
+
+    Lane i of every word carries pair i: PI words are packed from vectors[i]
+    (PI order = `pi_order`, the HeteroData row order), and fault i is injected
+    on its faulted edges in lane i ONLY (forced-0 and forced-1 masks per edge).
+    Lanes never interact, because every gate is evaluated bit by bit, so lane i
+    computes exactly the faulty circuit of fault i under vector i, which is what
+    `detects(g, faults[i], vectors[i])` computes one pair at a time. Returns
+    (one 0/1 per pair, the good-circuit words: lane i = vector i).
+    """
+    from .podem import pi_order
+    n = len(faults)
+    if n == 0:
+        return [], {}
+    mask = (1 << n) - 1
+    pis = pi_order(g)
+    words = {}
+    for j, p in enumerate(pis):
+        w = 0
+        for i, v in enumerate(vectors):
+            if v[j]:
+                w |= 1 << i
+        words[g.nodes[p].name] = w
+    order = order if order is not None else g.topo_order()
+    good = simulate_words(g, words, n, order=order)
+    f0: Dict[int, int] = {}
+    f1: Dict[int, int] = {}
+    for i, f in enumerate(faults):
+        tgt = f1 if int(f.stuck_at) else f0
+        for eid in faulted_edges(g, f):
+            tgt[eid] = tgt.get(eid, 0) | (1 << i)
+    bad: Dict[int, int] = {}
+    for nid in order:
+        node = g.nodes[nid]
+        if node.kind == PI:
+            bad[nid] = good[nid]
+            continue
+        pins: Dict[str, int] = {}
+        for eid in g.fanin[nid]:
+            e = g.edges[eid]
+            v = bad[e.src]
+            if eid in f0:
+                v &= ~f0[eid] & mask
+            if eid in f1:
+                v |= f1[eid]
+            pins[e.dst_port] = v
+        bad[nid] = _eval_words(node.gate_type, pins, mask)
+    diff = 0
+    for o in g.pos:
+        diff |= good[o] ^ bad[o]
+    return [(diff >> i) & 1 for i in range(n)], good
+
+
 def exhaustive_words(g: CircuitGraph, max_inputs: int = 20) -> Tuple[Dict[str, int], int]:
     """All 2^n patterns packed into one word per input, in `all_patterns` order."""
     names = [g.nodes[i].name for i in g.pis]

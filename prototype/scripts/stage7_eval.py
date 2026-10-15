@@ -190,22 +190,35 @@ def score(pol, sets, circuits, cdev, dev, activation=False):
     value on the faulted net differs from the stuck value): a failure that excites is
     blocked on the way to the outputs, one that does not never started."""
     import stage45_train as s45
-    from src.podem import to_pattern
-    from src.simulate import simulate
+    from src.simulate import detect_lanes
     res = {}
     for name, items in sets.items():
         probs, _, _ = s45.predict(pol, items, cdev, dev)
         vecs = [(p >= 0.5).long().tolist() for p in probs]
-        bits = "".join("1" if s45.detected_by(circuits[e.circuit], e.fault, v) else "0"
-                       for e, v in zip(items, vecs))
+        det, act = [0] * len(items), [0] * len(items)
+        by_c = {}
+        for i, e in enumerate(items):
+            by_c.setdefault(e.circuit, []).append(i)
+        for c, idx in by_c.items():          # one bit-parallel pass per circuit (simulate.detect_lanes)
+            g = circuits[c].graph
+            d, good = detect_lanes(g, [items[i].fault for i in idx], [vecs[i] for i in idx], order=ORDER.setdefault(c, g.topo_order()))
+            for k, i in enumerate(idx):
+                det[i] = d[k]
+                act[i] = int(((good[items[i].fault.node] >> k) & 1) != int(items[i].fault.stuck_at))
+        if VERIFY[0]:                         # the first checkpoint of every process: every pair, one at a time
+            ref = [int(s45.detected_by(circuits[e.circuit], e.fault, v)) for e, v in zip(items, vecs)]
+            if ref != det:
+                raise AssertionError(f"{name}: detect_lanes disagrees with simulate.detects")
+        bits = "".join("1" if x else "0" for x in det)
         res[name] = dict(n=len(bits), detection=bits.count("1") / max(1, len(bits)), det_bits=bits)
         if activation:
-            act = []
-            for e, v in zip(items, vecs):
-                g = circuits[e.circuit].graph
-                act.append("1" if simulate(g, to_pattern(g, v))[e.fault.node] != int(e.fault.stuck_at) else "0")
-            res[name]["act_bits"] = "".join(act)
+            res[name]["act_bits"] = "".join("1" if x else "0" for x in act)
+    VERIFY[0] = False
     return res
+
+
+ORDER = {}
+VERIFY = [True]
 
 
 def main():

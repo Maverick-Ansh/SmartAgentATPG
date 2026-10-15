@@ -517,7 +517,11 @@ def section_D():
     groups = {"all checkpoints": common,
               "CA architecture (eligible)": [i for i in common if sel.eligible(VAL[i]["spec"])],
               "earlier stages (not blind)": [i for i in common if not i.startswith("s7/")],
-              "Stage 7-trained (blind)": [i for i in common if i.startswith("s7/")]}
+              "Stage 7-trained (blind)": [i for i in common if i.startswith("s7/")],
+              "CA architecture, earlier stages": [i for i in common if sel.eligible(VAL[i]["spec"])
+                                                  and not i.startswith("s7/")],
+              "CA architecture, Stage 7-trained (blind)": [i for i in common if sel.eligible(VAL[i]["spec"])
+                                                           and i.startswith("s7/")]}
     rng = np.random.default_rng(0)
     res = {}
     rows = []
@@ -539,12 +543,16 @@ def section_D():
             lo, hi = (np.percentile(b, 2.5), np.percentile(b, 97.5)) if len(b) else (np.nan, np.nan)
             res.setdefault(gname, {})[k] = dict(rho=rho, lo=lo, hi=hi)
             line.append(f"{rho:+.2f} [{lo:+.2f}, {hi:+.2f}]")
-        d = np.array(boots["M"]) - np.array(boots["old_val"])
-        d = d[~np.isnan(d)]
-        res[gname]["M_minus_old_val"] = dict(lo=float(np.percentile(d, 2.5)), hi=float(np.percentile(d, 97.5)))
-        line.append(f"[{np.percentile(d, 2.5):+.2f}, {np.percentile(d, 97.5):+.2f}]")
+        for a, b in (("M", "old_val"), ("v7_all", "M"), ("v7_all", "old_val")):
+            d = np.array(boots[a]) - np.array(boots[b])
+            d = d[~np.isnan(d)]
+            point = res[gname][a]["rho"] - res[gname][b]["rho"]
+            res[gname][f"{a}_minus_{b}"] = dict(diff=point, lo=float(np.percentile(d, 2.5)),
+                                                  hi=float(np.percentile(d, 97.5)))
+            line.append(f"{point:+.2f} [{np.percentile(d, 2.5):+.2f}, {np.percentile(d, 97.5):+.2f}]")
         rows.append(line)
-    table(["checkpoints", "n", "runs"] + [f"rho {k}" for k in keys] + ["rho(M) - rho(old val), 95% CI"], rows)
+    table(["checkpoints", "n", "runs"] + [f"rho {k}" for k in keys]
+          + ["rho(M) - rho(old val)", "rho(V7 all) - rho(M) (addendum)", "rho(V7 all) - rho(old val) (addendum)"], rows)
     # within-run agreement
     rows = []
     for gname in ("CA architecture (eligible)", "Stage 7-trained (blind)"):

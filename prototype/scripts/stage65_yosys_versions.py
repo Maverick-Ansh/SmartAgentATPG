@@ -51,7 +51,13 @@ print("RESULT", json.dumps(res))
 
 
 def main():
-    exes = [Path(p) for p in sys.argv[1:]]
+    argv = sys.argv[1:]
+    out = ROOT / "results" / "stage6_5"
+    if "--out" in argv:                      # Stage 7 writes its own copy, never Stage 6.5's
+        i = argv.index("--out")
+        out = Path(argv[i + 1])
+        argv = argv[:i] + argv[i + 2:]
+    exes = [Path(p) for p in argv]
     rows = []
     for exe in exes:
         env = dict(os.environ, YOSYS=str(exe), PATH=f"{exe.parent}:{os.environ['PATH']}")
@@ -76,7 +82,6 @@ def main():
                                      for (c, f), d in EXPECTED.items()})
         rows.append(res)
         print(json.dumps({k: res[k] for k in ("version", "pytest", "matches_expected")}), flush=True)
-    out = ROOT / "results" / "stage6_5"
     out.mkdir(parents=True, exist_ok=True)
     (out / "yosys_versions.json").write_text(json.dumps(dict(expected={f"{c}/{f}": d for (c, f), d in
                                                                          EXPECTED.items()},

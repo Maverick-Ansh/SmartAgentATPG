@@ -1,0 +1,9 @@
++ STAGE7_VERIFY=0
++ python scripts/stage7_eval.py --mode flows --only '^s7/independent_care_sur0[.]1_1c_5000_s[0-2]_enc-topo_data-(vocab|gatesmix|x7)$' --shard 0/2
+flows 4 in shard, 4 to score
+{'native:test-fault': 984, 'techmap:test-fault': 984, 'native:test-circuit:c2670': 490, 'techmap:test-circuit:c2670': 490, 'native:test-circuit:c3540': 480, 'techmap:test-circuit:c3540': 480} 119 sets 38287 examples
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 297.6s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7 285.6s
+s7/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7 291.7s
+s7/independent_care_sur0.1_1c_5000_s2_enc-topo_data-x7 189.9s
+EVAL7_DONE flows 0/2

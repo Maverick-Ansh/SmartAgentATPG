@@ -12,3 +12,5 @@ s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500 245.5s
 s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn 291.2s
 s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500 299.6s
 s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn 273.5s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500 198.7s
+EVAL7_DONE flows 0/1

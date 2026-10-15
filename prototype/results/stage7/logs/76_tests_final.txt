@@ -1,0 +1,2 @@
++ python -m pytest -q -p no:cacheprovider tests -rf
++ tail -15

@@ -36,6 +36,29 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import stage7_data as d7  # noqa: E402
 
 
+def site_info(circuits, sets, features=False):
+    """Per fault: gate type of the faulted node, of the branch's reader ('' for a stem),
+    and (features=True) cone size / cone depth / site level / PO hops."""
+    from src.circuit_stats import fault_features, levels
+    out = {}
+    for name, items in sets.items():
+        lv = {}
+        rows = []
+        for e in items:
+            g = circuits[e.circuit].graph
+            f = e.fault
+            r = dict(site=g.nodes[f.node].gate_type,
+                     reader="" if f.branch_to is None else g.nodes[f.branch_to].gate_type)
+            if features:
+                if e.circuit not in lv:
+                    lv[e.circuit] = levels(g)
+                ff = fault_features(g, f, *lv[e.circuit])
+                r.update({k: ff[k] for k in ("cone", "cone_depth", "site_level", "po_hops")})
+            rows.append(r)
+        out[name] = rows
+    return out
+
+
 def prand_sets(circuits, sets):
     from src.vector_data import random_detect_prob
     out = {}
@@ -104,7 +127,7 @@ def duplication():
 def main():
     import stage7_eval as e7
     d7.OUT.mkdir(parents=True, exist_ok=True)
-    out = {}
+    out, info = {}, {}
     for mode, fn in (("val", e7.val_sets), ("test", e7.test_sets), ("flows", e7.flow_sets)):
         try:
             circuits, _, sets = fn()
@@ -112,7 +135,9 @@ def main():
             print("skip", mode, ex, flush=True)
             continue
         out.update({f"{mode}|{k}": v for k, v in prand_sets(circuits, sets).items()})
+        info.update({f"{mode}|{k}": v for k, v in site_info(circuits, sets, features=mode == "test").items()})
     (d7.OUT / "prand.json").write_text(json.dumps(out))
+    (d7.OUT / "siteinfo.json").write_text(json.dumps(info))
     (d7.OUT / "podem_reference.json").write_text(json.dumps(podem_reference(), indent=1))
     (d7.OUT / "dup.json").write_text(json.dumps(duplication(), indent=1))
     print("PRAND_DONE", flush=True)

@@ -407,7 +407,7 @@ V7_VARIANTS = {"v7_rca20_nand": "v7_rca20", "v7_cmp20_nor": "v7_cmp20", "v7_alu5
 
 def x7_catalogue() -> Dict[str, B]:
     fam = [("cla", [cla(8), cla(24), cla(48)]), ("ksa", [ksa(8), ksa(16), ksa(64)]),
-           ("wal", [wal(4), wal(6), wal(9)]), ("barrel", [barrel(8), barrel(16), barrel(64)]),
+           ("wal", [wal(3), wal(9), wal(11)]), ("barrel", [barrel(8), barrel(16), barrel(64)]),
            ("pop", [pop(7), pop(15), pop(48)]), ("ham", [ham(8), ham(16), ham(57)]),
            ("sort", [sort(8), sort(16), sort(32)]),
            ("randg", [randg(24, 250, 41), randg(40, 500, 42), randg(96, 1000, 43)])]

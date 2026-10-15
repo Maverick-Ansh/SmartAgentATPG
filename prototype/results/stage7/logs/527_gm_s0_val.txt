@@ -1,0 +1,9 @@
++ STAGE7_VERIFY=0
++ python scripts/stage7_eval.py --mode val --only '^s7/independent_care_sur0\.1_1c_5000_s0_enc-topo_data-gatesmix(_at[0-9]+)?$'
+val 4 in shard, 4 to score
+{'val': 973, 'synval:syn_rca12': 362, 'synval:syn_mult5': 400, 'synval:syn_cmp12': 362, 'synval:syn_alu6': 399, 'synval:syn_prio12': 222} 112 sets 22365 examples
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 117.6s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250 98.2s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500 101.9s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750 113.1s
+EVAL7_DONE val 0/1

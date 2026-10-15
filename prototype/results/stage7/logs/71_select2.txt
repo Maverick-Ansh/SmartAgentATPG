@@ -1,0 +1,27 @@
++ python scripts/stage7_select.py --phase 2
+{
+ "rule": "eligible = CA architecture+loss, techmap-trained, >=3 seeds; highest seed-mean M",
+ "chosen": "s65|syn|topo|independent|care|sur0.1|10000|@2500|current|techmap",
+ "chosen_ids": [
+  "s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur",
+  "s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur",
+  "s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur"
+ ],
+ "best_point_per_run_family": {
+  "s65|syn|topo|independent|care|sur0.1|10000": "s65|syn|topo|independent|care|sur0.1|10000|@2500|current|techmap",
+  "s6|orig|topo|independent|care|sur0.1|5000": "s6|orig|topo|independent|care|sur0.1|5000|@5000|best|techmap",
+  "s6|syn|topo|independent|care|sur0.1|5000": "s6|syn|topo|independent|care|sur0.1|5000|@5000|best|techmap",
+  "s7|vocab|topo|independent|care|sur0.1|5000": "s7|vocab|topo|independent|care|sur0.1|5000|@3750|best|techmap",
+  "s7|x7|topo|independent|care|sur0.1|5000": "s7|x7|topo|independent|care|sur0.1|5000|@3750|best|techmap"
+ },
+ "phase": 2,
+ "n_val_records": 90,
+ "v7_large_members": [
+  "v7_cmp48",
+  "v7_mux6",
+  "v7_mux6_nand",
+  "v7_parity96_24",
+  "v7_rca48",
+  "v7_rca64"
+ ]
+}

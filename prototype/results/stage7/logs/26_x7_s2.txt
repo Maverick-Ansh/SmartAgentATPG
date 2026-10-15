@@ -1,0 +1,8 @@
++ python scripts/stage7_train.py --data x7 -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --snapshots 1250,2500,3750 --seed 2
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage7 data=x7: 23898 training examples (CA: 15656); 0 in a non-techmap representation; 61 circuits
+independent_care_sur0.1_1c_5000_s2_enc-topo_data-x7: {"train": 23898, "val": 973, "test_fault": 984, "c2670": 490, "c3540": 480, "c5315": 498, "c7552": 492, "c6288": 499} | params 22673 (head 4225)
+/kaggle/working/SmartAgentATPG/prototype/scripts/stage45_train.py:402: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  acc["sur"].append(float(sl))
+{"step": 250, "train_loss": 0.730262443780899, "train_sup": 0.5015922585725784, "val_loss": 0.4328136944574785, "val_care_loss": 0.4500868363346127, "val_detection": 0.26666666666666666, "val_exact": 0.043333333333333335, "val_cube": 0.07666666666666666, "val_care_acc": 0.7872508932439808, "val_wrong_conf": 0.7262648619101479, "minutes": 9.44, "train_sur": 2.2867018058137036, "train_soft_det": 0.3053154973760247, "grad_norm_mean": 1.355333268404007, "grad_norm_max": 7.172236919403076, "clipped_frac": 0.484}

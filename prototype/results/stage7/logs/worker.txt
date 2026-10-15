@@ -44,3 +44,8 @@
 2026-10-15T14:49:07 w7 start 24_vocab_s2
 2026-10-15T15:39:05 w1 end 02_repro rc=0
 2026-10-15T15:39:05 w1 start 25_x7_s1
+2026-10-15T16:15:08 w2 end 20_vocab_s0 rc=0
+2026-10-15T16:15:08 w2 start 26_x7_s2
+2026-10-15T16:15:11 w5 start 520_vocab_s0_val
+2026-10-15T16:26:33 w3 end 21_vocab_s1 rc=0
+2026-10-15T16:26:33 w3 start 27_gm_s0

@@ -27,3 +27,6 @@ s6/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-matched 149.9s
 s6/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-syn 151.8s
 s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-orig 221.2s
 s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn 230.4s
+s6/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-matched 149.0s
+s6/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-syn 149.6s
+s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-orig 222.9s

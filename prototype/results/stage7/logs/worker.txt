@@ -42,3 +42,5 @@
 2026-10-15T14:28:48 w5 end 64_yosys_bisect rc=0
 2026-10-15T14:47:41 w6 end 23_tsyn rc=0
 2026-10-15T14:49:07 w7 start 24_vocab_s2
+2026-10-15T15:39:05 w1 end 02_repro rc=0
+2026-10-15T15:39:05 w1 start 25_x7_s1

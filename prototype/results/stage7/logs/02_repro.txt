@@ -34,3 +34,9 @@ REPRO_DONE
 2 10k@2500/current held-out 0.4612 stored 0.4612 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
 2 10k@5000/best held-out 0.4412 stored 0.4412 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
 2 10k@5000/current held-out 0.4412 stored 0.4412 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+2 10k@7500/best held-out 0.4412 stored 0.4412 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+2 10k@7500/current held-out 0.4457 stored 0.4457 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+2 10k@10000/best held-out 0.4457 stored 0.4457 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+2 5k/best held-out 0.3680 stored 0.3680 {'test-fault': 0, 'test-circuit:c2670': 0, 'test-circuit:c3540': 0, 'test-circuit:c5315': 0, 'test-circuit:c7552': 0, 'test-circuit:c6288': 0, 'val': 0}
+curve mismatches 0 {}
+STAGE7_REPRO_DONE

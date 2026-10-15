@@ -687,11 +687,19 @@ def section_hard_circuits(best_ids):
             ph = np.array([x["po_hops"] for x in info])
             p = np.array(pr)
             q = np.percentile(cd, [33, 67])
+            never = []
+            for r in tr:
+                s = r["sets"][f"test-circuit:{c}"]
+                if "act_bits" in s:
+                    d = np.array([x == "1" for x in s["det_bits"]])
+                    a = np.array([x == "1" for x in s["act_bits"]])
+                    never.append(float((~a[~d]).mean()) if (~d).any() else float("nan"))
             rows.append([name, c, pct(v.mean()), pct(v[cd <= q[0]].mean()), pct(v[(cd > q[0]) & (cd <= q[1])].mean()),
                          pct(v[cd > q[1]].mean()), pct(v[ph <= np.median(ph)].mean()), pct(v[ph > np.median(ph)].mean()),
-                         pct(v[p < HARD].mean()) if (p < HARD).any() else "n/a", pct(p.mean())])
+                         pct(v[p < HARD].mean()) if (p < HARD).any() else "n/a", pct(p.mean()), msd(never)])
     table(["model", "circuit", "detection", "cone depth: shallow third", "middle", "deep third",
-           "PO hops <= median", "> median", "hard (p_rand < 1%)", "one random vector"], rows)
+           "PO hops <= median", "> median", "hard (p_rand < 1%)", "one random vector",
+           "failures that never excite the fault"], rows)
 
 
 def main():

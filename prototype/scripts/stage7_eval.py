@@ -185,14 +185,26 @@ def flow_sets():
 # --------------------------------------------------------------------------
 
 
-def score(pol, sets, circuits, cdev, dev):
+def score(pol, sets, circuits, cdev, dev, activation=False):
+    """activation=True also records, per fault, whether the vector excites it (the good
+    value on the faulted net differs from the stuck value): a failure that excites is
+    blocked on the way to the outputs, one that does not never started."""
     import stage45_train as s45
+    from src.podem import to_pattern
+    from src.simulate import simulate
     res = {}
     for name, items in sets.items():
         probs, _, _ = s45.predict(pol, items, cdev, dev)
-        bits = "".join("1" if s45.detected_by(circuits[e.circuit], e.fault, (p >= 0.5).long().tolist())
-                       else "0" for e, p in zip(items, probs))
+        vecs = [(p >= 0.5).long().tolist() for p in probs]
+        bits = "".join("1" if s45.detected_by(circuits[e.circuit], e.fault, v) else "0"
+                       for e, v in zip(items, vecs))
         res[name] = dict(n=len(bits), detection=bits.count("1") / max(1, len(bits)), det_bits=bits)
+        if activation:
+            act = []
+            for e, v in zip(items, vecs):
+                g = circuits[e.circuit].graph
+                act.append("1" if simulate(g, to_pattern(g, v))[e.fault.node] != int(e.fault.stuck_at) else "0")
+            res[name]["act_bits"] = "".join(act)
     return res
 
 
@@ -240,7 +252,7 @@ def main():
         t0 = time.time()
         spec = cands[cid]
         pol = load_any_policy(spec, in_dim, dev)
-        res = score(pol, sets, circuits, cdev, dev)
+        res = score(pol, sets, circuits, cdev, dev, activation=a.mode == "test")
         rec = dict(id=cid, spec=spec, md5=md5(ROOT / spec["path"]), mode=a.mode, selection_md5=sel_md5,
                    seconds=round(time.time() - t0, 1), sets=res)
         (outdir / f"{cid.replace('/', '__')}.json").write_text(json.dumps(rec))

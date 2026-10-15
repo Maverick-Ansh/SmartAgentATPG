@@ -1,0 +1,2 @@
+set -x
+python -m pytest -q -p no:cacheprovider tests/test_stage7.py -k detect_lanes -rf 2>&1 | tail -5; exit ${PIPESTATUS[0]}

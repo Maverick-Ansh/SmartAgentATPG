@@ -1,0 +1,3 @@
+set -x
+# needs: 11_smoke
+python scripts/stage7_train.py --data syn -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --steps 1000 --tag _timing --seed 90 || exit 1

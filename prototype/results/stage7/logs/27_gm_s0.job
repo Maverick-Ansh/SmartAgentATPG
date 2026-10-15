@@ -1,0 +1,3 @@
+set -x
+# needs: 11_smoke 12_smoke_gm
+python scripts/stage7_train.py --data gatesmix -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --snapshots 1250,2500,3750 --seed 0 || exit 1

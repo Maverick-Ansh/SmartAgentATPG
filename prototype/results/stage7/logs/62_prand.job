@@ -1,0 +1,3 @@
+set -x
+# needs: 13_build_v7 14_build_maps 05_map_aig
+python scripts/stage7_prand.py || exit 1

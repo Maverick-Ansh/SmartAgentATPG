@@ -1,0 +1,17 @@
++ python scripts/stage7_train.py --data syn -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --steps 1000 --tag _timing --seed 90
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage7 data=syn: 15656 training examples (CA: 15656); 0 in a non-techmap representation; 37 circuits
+independent_care_sur0.1_1c_1000_s90_enc-topo_data-syn_timing: {"train": 15656, "val": 973, "test_fault": 984, "c2670": 490, "c3540": 480, "c5315": 498, "c7552": 492, "c6288": 499} | params 22673 (head 4225)
+/kaggle/working/SmartAgentATPG/prototype/scripts/stage45_train.py:402: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  acc["sur"].append(float(sl))
+{"step": 250, "train_loss": 0.6458592199087143, "train_sup": 0.46789555609226224, "val_loss": 0.4389285133406903, "val_care_loss": 0.4024871663713994, "val_detection": 0.29, "val_exact": 0.006666666666666667, "val_cube": 0.07, "val_care_acc": 0.8102353517477945, "val_wrong_conf": 0.6579389630392407, "minutes": 8.44, "train_sur": 1.7796365910731256, "train_soft_det": 0.3480478035584092, "grad_norm_mean": 1.2036986575126647, "grad_norm_max": 9.904228210449219, "clipped_frac": 0.488}
+{"step": 500, "train_loss": 0.4522488362193108, "train_sup": 0.3306659590601921, "val_loss": 0.5329412543516365, "val_care_loss": 0.3595970200120116, "val_detection": 0.36333333333333334, "val_exact": 0.043333333333333335, "val_cube": 0.12, "val_care_acc": 0.832113137585933, "val_wrong_conf": 0.6417061335255511, "minutes": 17.68, "train_sur": 1.2158287494743745, "train_soft_det": 0.5089722202420235, "grad_norm_mean": 1.4174534813165665, "grad_norm_max": 8.845592498779297, "clipped_frac": 0.616}
+{"step": 750, "train_loss": 0.38388491481542586, "train_sup": 0.27825195997953417, "val_loss": 0.45709642777094983, "val_care_loss": 0.3241306456056675, "val_detection": 0.37666666666666665, "val_exact": 0.07, "val_cube": 0.14666666666666667, "val_care_acc": 0.8531853302155219, "val_wrong_conf": 0.7099528339335589, "minutes": 25.46, "train_sur": 1.056329533001266, "train_soft_det": 0.5694494077414274, "grad_norm_mean": 1.3333772118091582, "grad_norm_max": 11.06452751159668, "clipped_frac": 0.512}
+{"step": 1000, "train_loss": 0.3598013604879379, "train_sup": 0.25973785370588304, "val_loss": 0.45432808171318345, "val_care_loss": 0.31372256915468844, "val_detection": 0.38666666666666666, "val_exact": 0.07, "val_cube": 0.15666666666666668, "val_care_acc": 0.8595527271854367, "val_wrong_conf": 0.6951785793185605, "minutes": 33.45, "train_sur": 1.0006350455222892, "train_soft_det": 0.5735615472495555, "grad_norm_mean": 1.2781889877319337, "grad_norm_max": 16.918010711669922, "clipped_frac": 0.472}
+test-fault {"loss_full": 0.0, "loss_care": 0.0, "n": 0, "det_bits": ""}
+held-out similar scale {"n": 0}
+held-out larger {"n": 0}
+held-out (all) {"n": 0}
+val {"loss_full": 0.45432807926283836, "loss_care": 0.3137225724932836, "n": 973, "detection": 0.37410071942446044, "exact": 0.05960945529290853, "cube": 0.16649537512846865, "care_acc": 0.8611943347336106, "wrong_bits": 3068, "wrong_conf_mean": 0.6931914635284316, "wrong_conf_gt_0p8": 0.264993481095176, "hard_n": 111, "hard_detection": 0.1891891891891892, "hard_random": 0.003519144144144144, "random": 0.18213944469424462}
+RUN_DONE independent_care_sur0.1_1c_1000_s90_enc-topo_data-syn_timing

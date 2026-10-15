@@ -1,0 +1,1089 @@
+{
+ "versions": {
+  "yosys": "Yosys 0.69+274 (git sha1 7513f8df8, Release, Clang /usr/bin/clang++ 21.1.8)",
+  "torch": "2.10.0+cu128",
+  "pyg": "2.8.1",
+  "python": "3.12.13",
+  "numpy": "2.0.2",
+  "gpu": "Tesla T4",
+  "git": "7b0d73ef498f3eb11a400fa781d13c37e4725353"
+ },
+ "isolation": {
+  "orig": {
+   "sizes": {
+    "train": 7838,
+    "val": 973,
+    "test": 984,
+    "c2670": 490,
+    "c3540": 480,
+    "c5315": 498,
+    "c7552": 492,
+    "c6288": 499
+   },
+   "key_overlaps": [
+    0,
+    0,
+    0
+   ],
+   "site_overlaps": [
+    0,
+    0,
+    0
+   ],
+   "heldout_in_train": [],
+   "synval_in_train": [],
+   "train_circuits": 6
+  },
+  "syn": {
+   "sizes": {
+    "train": 15656,
+    "val": 973,
+    "test": 984,
+    "c2670": 490,
+    "c3540": 480,
+    "c5315": 498,
+    "c7552": 492,
+    "c6288": 499
+   },
+   "key_overlaps": [
+    0,
+    0,
+    0
+   ],
+   "site_overlaps": [
+    0,
+    0,
+    0
+   ],
+   "heldout_in_train": [],
+   "synval_in_train": [],
+   "train_circuits": 32
+  }
+ },
+ "models": {
+  "F_s0": {
+   "ckpt": "results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt",
+   "md5": "df6040fa730a06cb1257fff644efdfe8",
+   "best_step": 4250,
+   "selection": {
+    "val_det": 300,
+    "eval_every": 250,
+    "steps": 5000
+   },
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "detection": 0.5965447154471545,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "detection": 0.3346938775510204,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "detection": 0.225,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "detection": 0.23694779116465864,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "detection": 0.1565040650406504,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "detection": 0.45490981963927857,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "val": {
+     "n": 973,
+     "detection": 0.591983556012333,
+     "repeat_identical": true,
+     "vs_stage6_failures": null,
+     "vs_run_json": null
+    },
+    "synval:syn_rca12": {
+     "n": 362,
+     "detection": 0.6270718232044199,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_mult5": {
+     "n": 400,
+     "detection": 0.56,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_cmp12": {
+     "n": 362,
+     "detection": 0.09392265193370165,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_alu6": {
+     "n": 399,
+     "detection": 0.3358395989974937,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_prio12": {
+     "n": 222,
+     "detection": 0.32882882882882886,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "n": 159,
+     "detection": 0.4591194968553459,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    }
+   },
+   "summary": {
+    "micro": 28.222854819032126,
+    "macro": 28.16111106791216,
+    "familiar": 59.65447154471545,
+    "held_hard": 0.0,
+    "held_hard_n": 247
+   }
+  },
+  "F_s1": {
+   "ckpt": "results/stage45/ckpt/independent_care_sur0.1_1c_5000_s1.pt",
+   "md5": "1f4eee55991e6768da190a2bd5563598",
+   "best_step": 5000,
+   "selection": {
+    "val_det": 300,
+    "eval_every": 250,
+    "steps": 5000
+   },
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "detection": 0.6361788617886179,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "detection": 0.3653061224489796,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "detection": 0.24791666666666667,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "detection": 0.24497991967871485,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "detection": 0.17479674796747968,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "detection": 0.37074148296593185,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "val": {
+     "n": 973,
+     "detection": 0.6433710174717369,
+     "repeat_identical": true,
+     "vs_stage6_failures": null,
+     "vs_run_json": null
+    },
+    "synval:syn_rca12": {
+     "n": 362,
+     "detection": 0.5331491712707183,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_mult5": {
+     "n": 400,
+     "detection": 0.58,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_cmp12": {
+     "n": 362,
+     "detection": 0.12430939226519337,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_alu6": {
+     "n": 399,
+     "detection": 0.38095238095238093,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_prio12": {
+     "n": 222,
+     "detection": 0.26576576576576577,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "n": 159,
+     "detection": 0.4591194968553459,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    }
+   },
+   "summary": {
+    "micro": 28.10085400569337,
+    "macro": 28.074818794555455,
+    "familiar": 63.617886178861795,
+    "held_hard": 2.834008097165992,
+    "held_hard_n": 247
+   }
+  },
+  "F_s2": {
+   "ckpt": "results/stage45/ckpt/independent_care_sur0.1_1c_5000_s2.pt",
+   "md5": "757d52eec4e609a0a8e36ec59ae12b0b",
+   "best_step": 3250,
+   "selection": {
+    "val_det": 300,
+    "eval_every": 250,
+    "steps": 5000
+   },
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "detection": 0.5945121951219512,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "detection": 0.32653061224489793,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "detection": 0.16666666666666666,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "detection": 0.17269076305220885,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "detection": 0.17276422764227642,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "detection": 0.4188376753507014,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "val": {
+     "n": 973,
+     "detection": 0.5899280575539568,
+     "repeat_identical": true,
+     "vs_stage6_failures": null,
+     "vs_run_json": null
+    },
+    "synval:syn_rca12": {
+     "n": 362,
+     "detection": 0.5939226519337016,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_mult5": {
+     "n": 400,
+     "detection": 0.5375,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_cmp12": {
+     "n": 362,
+     "detection": 0.494475138121547,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_alu6": {
+     "n": 399,
+     "detection": 0.3032581453634085,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_prio12": {
+     "n": 222,
+     "detection": 0.3108108108108108,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "n": 159,
+     "detection": 0.4591194968553459,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    }
+   },
+   "summary": {
+    "micro": 25.213501423342823,
+    "macro": 25.14979889913502,
+    "familiar": 59.45121951219512,
+    "held_hard": 0.0,
+    "held_hard_n": 247
+   }
+  },
+  "C_s0": {
+   "ckpt": "results/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-orig.pt",
+   "md5": "dad0263a1ec4de256ee4c93ef5476895",
+   "best_step": 4750,
+   "selection": {
+    "val_det": 300,
+    "eval_every": 250,
+    "steps": 5000
+   },
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "detection": 0.6737804878048781,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "detection": 0.27755102040816326,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "detection": 0.19583333333333333,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "detection": 0.1566265060240964,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "detection": 0.21544715447154472,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "detection": 0.5070140280561122,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "val": {
+     "n": 973,
+     "detection": 0.65775950668037,
+     "repeat_identical": true,
+     "vs_stage6_failures": null,
+     "vs_run_json": null
+    },
+    "synval:syn_rca12": {
+     "n": 362,
+     "detection": 0.7292817679558011,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_mult5": {
+     "n": 400,
+     "detection": 0.62,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_cmp12": {
+     "n": 362,
+     "detection": 0.06629834254143646,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_alu6": {
+     "n": 399,
+     "detection": 0.42857142857142855,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_prio12": {
+     "n": 222,
+     "detection": 0.25225225225225223,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "n": 159,
+     "detection": 0.4968553459119497,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    }
+   },
+   "summary": {
+    "micro": 27.124847498983325,
+    "macro": 27.049440845864996,
+    "familiar": 67.3780487804878,
+    "held_hard": 0.4048582995951417,
+    "held_hard_n": 247
+   }
+  },
+  "C_s1": {
+   "ckpt": "results/stage6/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-orig.pt",
+   "md5": "13dea26b4b66cdec3ef0999c36113863",
+   "best_step": 4500,
+   "selection": {
+    "val_det": 300,
+    "eval_every": 250,
+    "steps": 5000
+   },
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "detection": 0.7063008130081301,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "detection": 0.3653061224489796,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "detection": 0.28125,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "detection": 0.3614457831325301,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "detection": 0.22764227642276422,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "detection": 0.4909819639278557,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "val": {
+     "n": 973,
+     "detection": 0.7173689619732785,
+     "repeat_identical": true,
+     "vs_stage6_failures": null,
+     "vs_run_json": null
+    },
+    "synval:syn_rca12": {
+     "n": 362,
+     "detection": 0.6878453038674033,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_mult5": {
+     "n": 400,
+     "detection": 0.635,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_cmp12": {
+     "n": 362,
+     "detection": 0.22099447513812154,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_alu6": {
+     "n": 399,
+     "detection": 0.41102756892230574,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_prio12": {
+     "n": 222,
+     "detection": 0.23873873873873874,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "n": 159,
+     "detection": 0.48427672955974843,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    }
+   },
+   "summary": {
+    "micro": 34.607564050427,
+    "macro": 34.53252291864259,
+    "familiar": 70.630081300813,
+    "held_hard": 3.2388663967611335,
+    "held_hard_n": 247
+   }
+  },
+  "C_s2": {
+   "ckpt": "results/stage6/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-orig.pt",
+   "md5": "0ad6d0cde1e06aea2fb3054ad8ddd662",
+   "best_step": 4250,
+   "selection": {
+    "val_det": 300,
+    "eval_every": 250,
+    "steps": 5000
+   },
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "detection": 0.6849593495934959,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "detection": 0.39183673469387753,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "detection": 0.2520833333333333,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "detection": 0.19076305220883535,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "detection": 0.20121951219512196,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "detection": 0.4248496993987976,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "val": {
+     "n": 973,
+     "detection": 0.68448098663926,
+     "repeat_identical": true,
+     "vs_stage6_failures": null,
+     "vs_run_json": null
+    },
+    "synval:syn_rca12": {
+     "n": 362,
+     "detection": 0.6298342541436464,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_mult5": {
+     "n": 400,
+     "detection": 0.6,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_cmp12": {
+     "n": 362,
+     "detection": 0.48342541436464087,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_alu6": {
+     "n": 399,
+     "detection": 0.49373433583959897,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_prio12": {
+     "n": 222,
+     "detection": 0.44144144144144143,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "n": 159,
+     "detection": 0.46540880503144655,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    }
+   },
+   "summary": {
+    "micro": 29.239528263521755,
+    "macro": 29.215046636599318,
+    "familiar": 68.4959349593496,
+    "held_hard": 0.4048582995951417,
+    "held_hard_n": 247
+   }
+  },
+  "CA_s0": {
+   "ckpt": "results/stage6/ckpt/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn.pt",
+   "md5": "f58de773b26fb8f54191fe96672991d1",
+   "best_step": 5000,
+   "selection": {
+    "val_det": 300,
+    "eval_every": 250,
+    "steps": 5000
+   },
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "detection": 0.6128048780487805,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "detection": 0.4020408163265306,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "detection": 0.20625,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "detection": 0.42771084337349397,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "detection": 0.2764227642276423,
+     "repeat_identical": false,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "detection": 0.5270541082164328,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "val": {
+     "n": 973,
+     "detection": 0.5981500513874615,
+     "repeat_identical": true,
+     "vs_stage6_failures": null,
+     "vs_run_json": null
+    },
+    "synval:syn_rca12": {
+     "n": 362,
+     "detection": 0.7707182320441989,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_mult5": {
+     "n": 400,
+     "detection": 0.8725,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_cmp12": {
+     "n": 362,
+     "detection": 0.850828729281768,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_alu6": {
+     "n": 399,
+     "detection": 0.7368421052631579,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_prio12": {
+     "n": 222,
+     "detection": 0.963963963963964,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "n": 159,
+     "detection": 0.49056603773584906,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    }
+   },
+   "summary": {
+    "micro": 36.92557950386336,
+    "macro": 36.78957064288199,
+    "familiar": 61.28048780487805,
+    "held_hard": 6.882591093117409,
+    "held_hard_n": 247
+   }
+  },
+  "CA_s1": {
+   "ckpt": "results/stage6/ckpt/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn.pt",
+   "md5": "b2494250528f9f3c74f7855e1da959cb",
+   "best_step": 3750,
+   "selection": {
+    "val_det": 300,
+    "eval_every": 250,
+    "steps": 5000
+   },
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "detection": 0.6402439024390244,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "detection": 0.42244897959183675,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "detection": 0.30833333333333335,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "detection": 0.4859437751004016,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "detection": 0.3048780487804878,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "detection": 0.4789579158316633,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "val": {
+     "n": 973,
+     "detection": 0.6742034943473793,
+     "repeat_identical": true,
+     "vs_stage6_failures": null,
+     "vs_run_json": null
+    },
+    "synval:syn_rca12": {
+     "n": 362,
+     "detection": 0.7707182320441989,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_mult5": {
+     "n": 400,
+     "detection": 0.8975,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_cmp12": {
+     "n": 362,
+     "detection": 0.8756906077348067,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_alu6": {
+     "n": 399,
+     "detection": 0.7343358395989975,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_prio12": {
+     "n": 222,
+     "detection": 0.9504504504504504,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "n": 159,
+     "detection": 0.5031446540880503,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    }
+   },
+   "summary": {
+    "micro": 40.097600650671005,
+    "macro": 40.01124105275446,
+    "familiar": 64.02439024390245,
+    "held_hard": 4.4534412955465585,
+    "held_hard_n": 247
+   }
+  },
+  "CA_s2": {
+   "ckpt": "results/stage6/ckpt/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn.pt",
+   "md5": "3d5d9f3b6566fe48c7e787a05ebde187",
+   "best_step": 4750,
+   "selection": {
+    "val_det": 300,
+    "eval_every": 250,
+    "steps": 5000
+   },
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "detection": 0.6310975609756098,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "detection": 0.3795918367346939,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "detection": 0.3104166666666667,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "detection": 0.45582329317269077,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "detection": 0.21544715447154472,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "detection": 0.4749498997995992,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": 0
+    },
+    "val": {
+     "n": 973,
+     "detection": 0.6300102774922919,
+     "repeat_identical": true,
+     "vs_stage6_failures": null,
+     "vs_run_json": null
+    },
+    "synval:syn_rca12": {
+     "n": 362,
+     "detection": 0.7707182320441989,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_mult5": {
+     "n": 400,
+     "detection": 0.8825,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_cmp12": {
+     "n": 362,
+     "detection": 0.8701657458563536,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_alu6": {
+     "n": 399,
+     "detection": 0.7167919799498746,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_prio12": {
+     "n": 222,
+     "detection": 0.972972972972973,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    },
+    "synval:syn_rand24_30x14_s21": {
+     "n": 159,
+     "detection": 0.46540880503144655,
+     "repeat_identical": true,
+     "vs_stage6_failures": 0,
+     "vs_run_json": null
+    }
+   },
+   "summary": {
+    "micro": 36.8035786905246,
+    "macro": 36.7245770169039,
+    "familiar": 63.109756097560975,
+    "held_hard": 9.7165991902834,
+    "held_hard_n": 247
+   }
+  }
+ },
+ "reported_vs_recomputed": {
+  "F": {
+   "reported": {
+    "micro": 27.2,
+    "familiar": 60.9
+   },
+   "recomputed": {
+    "micro": 27.17907008268944,
+    "familiar": 60.90785907859078
+   }
+  },
+  "C": {
+   "reported": {
+    "micro": 30.3,
+    "familiar": 68.8
+   },
+   "recomputed": {
+    "micro": 30.323979937644026,
+    "familiar": 68.83468834688347
+   }
+  },
+  "CA": {
+   "reported": {
+    "micro": 37.9,
+    "familiar": 62.8,
+    "held_hard": 7.0
+   },
+   "recomputed": {
+    "micro": 37.942252948352994,
+    "familiar": 62.804878048780495,
+    "held_hard": 7.017543859649122
+   }
+  }
+ }
+}

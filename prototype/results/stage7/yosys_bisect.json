@@ -1,0 +1,276 @@
+{
+ "expected": {
+  "nand": 41,
+  "gates": 27
+ },
+ "last_passing": "2026-09-14",
+ "first_failing": "2026-09-15",
+ "probes": {
+  "2026-08-22": {
+   "version": "Yosys 0.68+120 (git sha1 a34d3baae-dirty, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "techmap": {
+     "fwd": 51,
+     "nodes": 325
+    },
+    "nand": {
+     "fwd": 41,
+     "nodes": 229
+    },
+    "gates": {
+     "fwd": 27,
+     "nodes": 188
+    }
+   },
+   "abc_script": [
+    "ABC: + read_blif <abc-temp-dir>/input.blif",
+    "ABC: + read_library <abc-temp-dir>/stdcells.genlib",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &fraig -x",
+    "ABC: + &put",
+    "ABC: + scorr",
+    "ABC: + dc2",
+    "ABC: + dretime",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &dch -f",
+    "ABC: + &nf",
+    "ABC: + &put",
+    "ABC: + write_blif <abc-temp-dir>/output.blif"
+   ],
+   "abc_version": [
+    "======== ABC command line \"version\""
+   ],
+   "passes": true
+  },
+  "2026-10-08": {
+   "version": "Yosys 0.69+260 (git sha1 dcd59343b, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "techmap": {
+     "fwd": 51,
+     "nodes": 325
+    },
+    "nand": {
+     "fwd": 45,
+     "nodes": 229
+    },
+    "gates": {
+     "fwd": 28,
+     "nodes": 186
+    }
+   },
+   "abc_script": [
+    "ABC: + read_blif <abc-temp-dir>/input.blif",
+    "ABC: + read_library <abc-temp-dir>/stdcells.genlib",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &fraig -x",
+    "ABC: + &put",
+    "ABC: + scorr",
+    "ABC: + dc2",
+    "ABC: + dretime",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &dch -f",
+    "ABC: + &nf",
+    "ABC: + &put",
+    "ABC: + write_blif <abc-temp-dir>/output.blif"
+   ],
+   "abc_version": [
+    "======== ABC command line \"version\""
+   ],
+   "passes": false
+  },
+  "2026-09-14": {
+   "version": "Yosys 0.69+24 (git sha1 d0e71cfb7-dirty, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "techmap": {
+     "fwd": 51,
+     "nodes": 325
+    },
+    "nand": {
+     "fwd": 41,
+     "nodes": 229
+    },
+    "gates": {
+     "fwd": 27,
+     "nodes": 188
+    }
+   },
+   "abc_script": [
+    "ABC: + read_blif <abc-temp-dir>/input.blif",
+    "ABC: + read_library <abc-temp-dir>/stdcells.genlib",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &fraig -x",
+    "ABC: + &put",
+    "ABC: + scorr",
+    "ABC: + dc2",
+    "ABC: + dretime",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &dch -f",
+    "ABC: + &nf",
+    "ABC: + &put",
+    "ABC: + write_blif <abc-temp-dir>/output.blif"
+   ],
+   "abc_version": [
+    "======== ABC command line \"version\""
+   ],
+   "passes": true
+  },
+  "2026-09-26": {
+   "version": "Yosys 0.69+154 (git sha1 30d62572e-dirty, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "techmap": {
+     "fwd": 51,
+     "nodes": 325
+    },
+    "nand": {
+     "fwd": 45,
+     "nodes": 229
+    },
+    "gates": {
+     "fwd": 28,
+     "nodes": 186
+    }
+   },
+   "abc_script": [
+    "ABC: + read_blif <abc-temp-dir>/input.blif",
+    "ABC: + read_library <abc-temp-dir>/stdcells.genlib",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &fraig -x",
+    "ABC: + &put",
+    "ABC: + scorr",
+    "ABC: + dc2",
+    "ABC: + dretime",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &dch -f",
+    "ABC: + &nf",
+    "ABC: + &put",
+    "ABC: + write_blif <abc-temp-dir>/output.blif"
+   ],
+   "abc_version": [
+    "======== ABC command line \"version\""
+   ],
+   "passes": false
+  },
+  "2026-09-20": {
+   "version": "Yosys 0.69+75 (git sha1 f0b945f63-dirty, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "techmap": {
+     "fwd": 51,
+     "nodes": 325
+    },
+    "nand": {
+     "fwd": 45,
+     "nodes": 229
+    },
+    "gates": {
+     "fwd": 28,
+     "nodes": 186
+    }
+   },
+   "abc_script": [
+    "ABC: + read_blif <abc-temp-dir>/input.blif",
+    "ABC: + read_library <abc-temp-dir>/stdcells.genlib",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &fraig -x",
+    "ABC: + &put",
+    "ABC: + scorr",
+    "ABC: + dc2",
+    "ABC: + dretime",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &dch -f",
+    "ABC: + &nf",
+    "ABC: + &put",
+    "ABC: + write_blif <abc-temp-dir>/output.blif"
+   ],
+   "abc_version": [
+    "======== ABC command line \"version\""
+   ],
+   "passes": false
+  },
+  "2026-09-17": {
+   "version": "Yosys 0.69+71 (git sha1 150c32b03-dirty, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "techmap": {
+     "fwd": 51,
+     "nodes": 325
+    },
+    "nand": {
+     "fwd": 45,
+     "nodes": 229
+    },
+    "gates": {
+     "fwd": 28,
+     "nodes": 186
+    }
+   },
+   "abc_script": [
+    "ABC: + read_blif <abc-temp-dir>/input.blif",
+    "ABC: + read_library <abc-temp-dir>/stdcells.genlib",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &fraig -x",
+    "ABC: + &put",
+    "ABC: + scorr",
+    "ABC: + dc2",
+    "ABC: + dretime",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &dch -f",
+    "ABC: + &nf",
+    "ABC: + &put",
+    "ABC: + write_blif <abc-temp-dir>/output.blif"
+   ],
+   "abc_version": [
+    "======== ABC command line \"version\""
+   ],
+   "passes": false
+  },
+  "2026-09-15": {
+   "version": "Yosys 0.69+59 (git sha1 d85872386-dirty, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "depth": {
+    "techmap": {
+     "fwd": 51,
+     "nodes": 325
+    },
+    "nand": {
+     "fwd": 45,
+     "nodes": 229
+    },
+    "gates": {
+     "fwd": 28,
+     "nodes": 186
+    }
+   },
+   "abc_script": [
+    "ABC: + read_blif <abc-temp-dir>/input.blif",
+    "ABC: + read_library <abc-temp-dir>/stdcells.genlib",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &fraig -x",
+    "ABC: + &put",
+    "ABC: + scorr",
+    "ABC: + dc2",
+    "ABC: + dretime",
+    "ABC: + strash",
+    "ABC: + &get -n",
+    "ABC: + &dch -f",
+    "ABC: + &nf",
+    "ABC: + &put",
+    "ABC: + write_blif <abc-temp-dir>/output.blif"
+   ],
+   "abc_version": [
+    "======== ABC command line \"version\""
+   ],
+   "passes": false
+  }
+ }
+}

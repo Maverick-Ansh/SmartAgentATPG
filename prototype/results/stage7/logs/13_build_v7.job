@@ -1,0 +1,2 @@
+set -x
+python scripts/stage7_build.py --what v7 v7der --jobs 2 || exit 1

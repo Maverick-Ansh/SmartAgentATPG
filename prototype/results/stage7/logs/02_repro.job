@@ -1,0 +1,2 @@
+set -x
+python scripts/stage7_repro.py || exit 1

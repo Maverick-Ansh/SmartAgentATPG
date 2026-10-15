@@ -1,0 +1,2 @@
+set -x
+python -m pytest -q -p no:cacheprovider tests -rf 2>&1 | tail -40

@@ -1,0 +1,53 @@
++ python scripts/stage7_build.py --what native_synth x7 --jobs 2
+native_synth {"n": 242, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 66, "dst_nodes": 66, "circuit": "syn_rca8", "rep": "native", "seconds": 12.2}
+native_synth {"n": 400, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 130, "dst_nodes": 130, "circuit": "syn_rca16", "rep": "native", "seconds": 13.8}
+native_synth {"n": 367, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 80, "dst_nodes": 80, "circuit": "syn_mult4", "rep": "native", "seconds": 1.5}
+native_synth {"n": 400, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 258, "dst_nodes": 258, "circuit": "syn_rca32", "rep": "native", "seconds": 4.1}
+native_synth {"n": 400, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 192, "dst_nodes": 192, "circuit": "syn_mult6", "rep": "native", "seconds": 3.5}
+native_synth {"n": 242, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 18, "rewritten_cells": 9, "src_nodes": 74, "dst_nodes": 65, "circuit": "syn_cmp8", "rep": "native", "seconds": 0.8}
+native_synth {"n": 400, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 29, "rewritten_cells": 17, "src_nodes": 146, "dst_nodes": 129, "circuit": "syn_cmp16", "rep": "native", "seconds": 2.3}
+native_synth {"n": 396, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 352, "dst_nodes": 352, "circuit": "syn_mult8", "rep": "native", "seconds": 6.3}
+native_synth {"n": 148, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 45, "dst_nodes": 45, "circuit": "syn_mux3", "rep": "native", "seconds": 0.4}
+native_synth {"n": 310, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 90, "dst_nodes": 90, "circuit": "syn_mux4", "rep": "native", "seconds": 1.3}
+native_synth {"n": 400, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 26, "rewritten_cells": 25, "src_nodes": 218, "dst_nodes": 193, "circuit": "syn_cmp24", "rep": "native", "seconds": 3.1}
+native_synth {"n": 208, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 63, "dst_nodes": 63, "circuit": "syn_parity16_6", "rep": "native", "seconds": 0.8}
+native_synth {"n": 400, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 177, "dst_nodes": 177, "circuit": "syn_mux5", "rep": "native", "seconds": 2.8}
+native_synth {"n": 400, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 186, "dst_nodes": 186, "circuit": "syn_parity32_10", "rep": "native", "seconds": 3.3}
+native_synth {"n": 321, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 2, "rewritten_cells": 1, "src_nodes": 80, "dst_nodes": 79, "circuit": "syn_alu4", "rep": "native", "seconds": 1.4}
+native_synth {"n": 400, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 329, "dst_nodes": 329, "circuit": "syn_parity48_12", "rep": "native", "seconds": 5.6}
+native_synth {"n": 399, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 2, "rewritten_cells": 1, "src_nodes": 148, "dst_nodes": 147, "circuit": "syn_alu8", "rep": "native", "seconds": 2.8}
+native_synth {"n": 130, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 39, "dst_nodes": 39, "circuit": "syn_prio8", "rep": "native", "seconds": 0.4}
+native_synth {"n": 320, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 88, "dst_nodes": 88, "circuit": "syn_prio16", "rep": "native", "seconds": 1.3}
+native_synth {"n": 399, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 1, "src_nodes": 216, "dst_nodes": 215, "circuit": "syn_alu12", "rep": "native", "seconds": 3.9}
+native_synth {"n": 396, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 193, "dst_nodes": 193, "circuit": "syn_prio32", "rep": "native", "seconds": 3.2}
+native_synth {"n": 222, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 27, "rewritten_cells": 54, "src_nodes": 279, "dst_nodes": 225, "circuit": "syn_rand16_10x12_s11", "rep": "native", "seconds": 2.3}
+native_synth {"n": 151, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 10, "rewritten_cells": 129, "src_nodes": 725, "dst_nodes": 596, "circuit": "syn_rand24_20x16_s12", "rep": "native", "seconds": 4.1}
+native_synth {"n": 113, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 16, "rewritten_cells": 273, "src_nodes": 1337, "dst_nodes": 1064, "circuit": "syn_rand32_40x16_s13", "rep": "native", "seconds": 5.8}
+native_synth {"n": 114, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 17, "rewritten_cells": 326, "src_nodes": 1595, "dst_nodes": 1269, "circuit": "syn_rand32_60x12_s14", "rep": "native", "seconds": 7.6}
+native_synth {"n": 140, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 20, "rewritten_cells": 417, "src_nodes": 2048, "dst_nodes": 1631, "circuit": "syn_rand48_30x30_s15", "rep": "native", "seconds": 10.2}
+BUILD7_DONE native_synth 56s
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ksa64", "rep": "techmap", "faults_total": 5924, "faults_used": 400, "backtrack_limit": 200, "seconds": 22.7}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_barrel64", "rep": "techmap", "faults_total": 5540, "faults_used": 400, "backtrack_limit": 200, "seconds": 24.3}
+x7 {"detected": 395, "redundant": 0, "aborted": 5, "circuit": "x7_wal11", "rep": "techmap", "faults_total": 3618, "faults_used": 400, "backtrack_limit": 200, "seconds": 15.2}
+x7 {"detected": 248, "redundant": 65, "aborted": 87, "circuit": "x7_randg40_500_s42", "rep": "techmap", "faults_total": 4846, "faults_used": 400, "backtrack_limit": 200, "seconds": 46.2}
+x7 {"detected": 388, "redundant": 0, "aborted": 12, "circuit": "x7_sort32", "rep": "techmap", "faults_total": 2944, "faults_used": 400, "backtrack_limit": 200, "seconds": 13.0}
+x7 {"detected": 253, "redundant": 24, "aborted": 123, "circuit": "x7_randg96_1000_s43", "rep": "techmap", "faults_total": 10450, "faults_used": 400, "backtrack_limit": 200, "seconds": 85.4}
+x7 {"detected": 396, "redundant": 0, "aborted": 4, "circuit": "x7_wal9", "rep": "techmap", "faults_total": 2338, "faults_used": 400, "backtrack_limit": 200, "seconds": 9.6}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_cla48", "rep": "techmap", "faults_total": 2378, "faults_used": 400, "backtrack_limit": 200, "seconds": 9.5}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ham57", "rep": "techmap", "faults_total": 1592, "faults_used": 400, "backtrack_limit": 200, "seconds": 11.6}
+x7 {"detected": 389, "redundant": 0, "aborted": 11, "circuit": "x7_pop48", "rep": "techmap", "faults_total": 1236, "faults_used": 400, "backtrack_limit": 200, "seconds": 7.3}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_barrel16", "rep": "techmap", "faults_total": 952, "faults_used": 400, "backtrack_limit": 200, "seconds": 4.3}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ksa16", "rep": "techmap", "faults_total": 996, "faults_used": 400, "backtrack_limit": 200, "seconds": 4.1}
+x7 {"detected": 226, "redundant": 157, "aborted": 17, "circuit": "x7_randg24_250_s41", "rep": "techmap", "faults_total": 2478, "faults_used": 400, "backtrack_limit": 200, "seconds": 19.5}
+x7 {"detected": 394, "redundant": 0, "aborted": 6, "circuit": "x7_sort16", "rep": "techmap", "faults_total": 992, "faults_used": 400, "backtrack_limit": 200, "seconds": 4.9}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_cla24", "rep": "techmap", "faults_total": 1190, "faults_used": 400, "backtrack_limit": 200, "seconds": 4.7}
+x7 {"detected": 370, "redundant": 0, "aborted": 0, "circuit": "x7_barrel8", "rep": "techmap", "faults_total": 370, "faults_used": 370, "backtrack_limit": 200, "seconds": 1.9}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ham16", "rep": "techmap", "faults_total": 504, "faults_used": 400, "backtrack_limit": 200, "seconds": 3.3}
+x7 {"detected": 388, "redundant": 0, "aborted": 0, "circuit": "x7_ksa8", "rep": "techmap", "faults_total": 388, "faults_used": 388, "backtrack_limit": 200, "seconds": 1.8}
+x7 {"detected": 345, "redundant": 0, "aborted": 5, "circuit": "x7_pop15", "rep": "techmap", "faults_total": 350, "faults_used": 350, "backtrack_limit": 200, "seconds": 1.9}
+x7 {"detected": 304, "redundant": 0, "aborted": 0, "circuit": "x7_sort8", "rep": "techmap", "faults_total": 304, "faults_used": 304, "backtrack_limit": 200, "seconds": 1.3}
+x7 {"detected": 398, "redundant": 0, "aborted": 0, "circuit": "x7_cla8", "rep": "techmap", "faults_total": 398, "faults_used": 398, "backtrack_limit": 200, "seconds": 2.2}
+x7 {"detected": 176, "redundant": 4, "aborted": 0, "circuit": "x7_wal3", "rep": "techmap", "faults_total": 180, "faults_used": 180, "backtrack_limit": 200, "seconds": 0.7}
+x7 {"detected": 254, "redundant": 0, "aborted": 0, "circuit": "x7_ham8", "rep": "techmap", "faults_total": 254, "faults_used": 254, "backtrack_limit": 200, "seconds": 1.2}
+x7 {"detected": 118, "redundant": 0, "aborted": 0, "circuit": "x7_pop7", "rep": "techmap", "faults_total": 118, "faults_used": 118, "backtrack_limit": 200, "seconds": 0.4}
+BUILD7_DONE x7 163s

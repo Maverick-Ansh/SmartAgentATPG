@@ -1,0 +1,2 @@
+set -x
+python scripts/stage7_build.py --what native_synth x7 --jobs 2 || exit 1

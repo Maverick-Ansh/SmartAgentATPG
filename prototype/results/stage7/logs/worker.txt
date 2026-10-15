@@ -1,0 +1,43 @@
+2026-10-15T13:21:14 w2 start 01_tests
+2026-10-15T13:21:14 w1 start 02_repro
+2026-10-15T13:21:14 w0 start 03_flow_aig
+2026-10-15T13:21:14 w3 start 04_flow_gates
+2026-10-15T13:27:37 w3 end 04_flow_gates rc=0
+2026-10-15T13:27:37 w3 start 06_map_gates
+2026-10-15T13:31:47 w3 end 06_map_gates rc=0
+2026-10-15T13:31:48 w3 start 10_build_ns
+2026-10-15T13:31:53 w3 end 10_build_ns rc=99
+2026-10-15T13:31:53 w3 start 13_build_v7
+2026-10-15T13:31:58 w3 end 13_build_v7 rc=99
+2026-10-15T13:33:59 w3 start 10_build_ns
+2026-10-15T13:37:42 w3 end 10_build_ns rc=0
+2026-10-15T13:37:42 w3 start 11_smoke
+2026-10-15T13:39:40 w0 end 03_flow_aig rc=0
+2026-10-15T13:39:40 w0 start 05_map_aig
+2026-10-15T13:44:00 w3 end 11_smoke rc=0
+2026-10-15T13:44:00 w3 start 12_smoke_gm
+2026-10-15T13:44:09 w5 start 13_build_v7
+2026-10-15T13:44:11 w0 end 05_map_aig rc=0
+2026-10-15T13:44:11 w0 start 14_build_maps
+2026-10-15T13:48:25 w4 start 15b_test7
+2026-10-15T13:48:45 w2 end 01_tests rc=0
+2026-10-15T13:48:45 w2 start 20_vocab_s0
+2026-10-15T13:48:57 w3 end 12_smoke_gm rc=0
+2026-10-15T13:48:57 w3 start 21_vocab_s1
+2026-10-15T13:50:50 w4 end 15b_test7 rc=0
+2026-10-15T13:55:52 w5 end 13_build_v7 rc=0
+2026-10-15T13:57:04 w0 end 14_build_maps rc=0
+2026-10-15T13:57:04 w0 start 15_coverage
+2026-10-15T13:57:23 w5 start 50_val_old
+2026-10-15T13:58:39 w0 end 15_coverage rc=0
+2026-10-15T13:58:39 w0 start 22_x7_s0
+2026-10-15T14:09:50 w5 end 50_val_old rc=1
+2026-10-15T14:09:50 w5 start 62_prand
+2026-10-15T14:10:34 w4 start 15c_lanes
+2026-10-15T14:10:45 w4 end 15c_lanes rc=0
+2026-10-15T14:10:45 w4 start 50_val_old
+2026-10-15T14:11:05 w6 start 23_tsyn
+2026-10-15T14:18:10 w5 end 62_prand rc=0
+2026-10-15T14:21:43 w5 start 64_yosys_bisect
+2026-10-15T14:28:48 w5 end 64_yosys_bisect rc=0
+2026-10-15T14:47:41 w6 end 23_tsyn rc=0

@@ -1,0 +1,311 @@
++ python scripts/stage7_coverage.py
+train(CA) c17@techmap 19 7
+train(CA) c432@techmap 325 51
+train(CA) c499@techmap 273 16
+train(CA) c880@techmap 567 41
+train(CA) c1355@techmap 993 44
+train(CA) c1908@techmap 797 54
+train(CA) syn_rca8@techmap 66 18
+train(CA) syn_rca16@techmap 130 34
+train(CA) syn_rca32@techmap 258 66
+train(CA) syn_mult4@techmap 80 17
+train(CA) syn_mult6@techmap 192 29
+train(CA) syn_mult8@techmap 352 41
+train(CA) syn_cmp8@techmap 74 19
+train(CA) syn_cmp16@techmap 146 35
+train(CA) syn_cmp24@techmap 218 51
+train(CA) syn_mux3@techmap 45 8
+train(CA) syn_mux4@techmap 90 10
+train(CA) syn_mux5@techmap 177 12
+train(CA) syn_parity16_6@techmap 63 4
+train(CA) syn_parity32_10@techmap 186 5
+train(CA) syn_parity48_12@techmap 329 6
+train(CA) syn_alu4@techmap 80 13
+train(CA) syn_alu8@techmap 148 21
+train(CA) syn_alu12@techmap 216 29
+train(CA) syn_prio8@techmap 39 9
+train(CA) syn_prio16@techmap 88 17
+train(CA) syn_prio32@techmap 193 33
+train(CA) syn_rand16_10x12_s11@techmap 279 30
+train(CA) syn_rand24_20x16_s12@techmap 725 56
+train(CA) syn_rand32_40x16_s13@techmap 1337 106
+train(CA) syn_rand32_60x12_s14@techmap 1595 152
+train(CA) syn_rand48_30x30_s15@techmap 2048 83
+train-gen native (vocab) syn_rca8@native 66 18
+train-gen native (vocab) syn_rca16@native 130 34
+train-gen native (vocab) syn_rca32@native 258 66
+train-gen native (vocab) syn_mult4@native 80 17
+train-gen native (vocab) syn_mult6@native 192 29
+train-gen native (vocab) syn_mult8@native 352 41
+train-gen native (vocab) syn_cmp8@native 65 18
+train-gen native (vocab) syn_cmp16@native 129 34
+train-gen native (vocab) syn_cmp24@native 193 50
+train-gen native (vocab) syn_mux3@native 45 8
+train-gen native (vocab) syn_mux4@native 90 10
+train-gen native (vocab) syn_mux5@native 177 12
+train-gen native (vocab) syn_parity16_6@native 63 4
+train-gen native (vocab) syn_parity32_10@native 186 5
+train-gen native (vocab) syn_parity48_12@native 329 6
+train-gen native (vocab) syn_alu4@native 79 12
+train-gen native (vocab) syn_alu8@native 147 20
+train-gen native (vocab) syn_alu12@native 215 28
+train-gen native (vocab) syn_prio8@native 39 9
+train-gen native (vocab) syn_prio16@native 88 17
+train-gen native (vocab) syn_prio32@native 193 33
+train-gen native (vocab) syn_rand16_10x12_s11@native 225 23
+train-gen native (vocab) syn_rand24_20x16_s12@native 596 46
+train-gen native (vocab) syn_rand32_40x16_s13@native 1064 82
+train-gen native (vocab) syn_rand32_60x12_s14@native 1269 118
+train-gen native (vocab) syn_rand48_30x30_s15@native 1631 65
+train-gen gates (gatesmix) syn_rca8@gates 66 18
+train-gen gates (gatesmix) syn_rca16@gates 130 34
+train-gen gates (gatesmix) syn_rca32@gates 258 66
+train-gen gates (gatesmix) syn_mult4@gates 82 18
+train-gen gates (gatesmix) syn_mult6@gates 194 30
+train-gen gates (gatesmix) syn_mult8@gates 354 42
+train-gen gates (gatesmix) syn_cmp8@gates 67 11
+train-gen gates (gatesmix) syn_cmp16@gates 134 16
+train-gen gates (gatesmix) syn_cmp24@gates 199 21
+train-gen gates (gatesmix) syn_mux3@gates 41 8
+train-gen gates (gatesmix) syn_mux4@gates 81 10
+train-gen gates (gatesmix) syn_mux5@gates 157 12
+train-gen gates (gatesmix) syn_parity16_6@gates 60 4
+train-gen gates (gatesmix) syn_parity32_10@gates 179 5
+train-gen gates (gatesmix) syn_parity48_12@gates 315 6
+train-gen gates (gatesmix) syn_alu4@gates 76 13
+train-gen gates (gatesmix) syn_alu8@gates 148 21
+train-gen gates (gatesmix) syn_alu12@gates 214 28
+train-gen gates (gatesmix) syn_prio8@gates 30 6
+train-gen gates (gatesmix) syn_prio16@gates 65 10
+train-gen gates (gatesmix) syn_prio32@gates 152 21
+train-gen gates (gatesmix) syn_rand16_10x12_s11@gates 94 7
+train-gen gates (gatesmix) syn_rand24_20x16_s12@gates 149 12
+train-gen gates (gatesmix) syn_rand32_40x16_s13@gates 216 13
+train-gen gates (gatesmix) syn_rand32_60x12_s14@gates 222 13
+train-gen gates (gatesmix) syn_rand48_30x30_s15@gates 464 15
+X7 (expanded) x7_cla8@techmap 102 10
+X7 (expanded) x7_cla24@techmap 302 18
+X7 (expanded) x7_cla48@techmap 602 30
+X7 (expanded) x7_ksa8@techmap 96 10
+X7 (expanded) x7_ksa16@techmap 232 12
+X7 (expanded) x7_ksa64@techmap 1288 16
+X7 (expanded) x7_wal3@techmap 42 11
+X7 (expanded) x7_wal9@techmap 462 30
+X7 (expanded) x7_wal11@techmap 706 35
+X7 (expanded) x7_barrel8@techmap 94 8
+X7 (expanded) x7_barrel16@techmap 232 10
+X7 (expanded) x7_barrel64@techmap 1292 14
+X7 (expanded) x7_pop7@techmap 30 9
+X7 (expanded) x7_pop15@techmap 80 13
+X7 (expanded) x7_pop48@techmap 272 20
+X7 (expanded) x7_ham8@techmap 71 9
+X7 (expanded) x7_ham16@techmap 136 11
+X7 (expanded) x7_ham57@techmap 419 13
+X7 (expanded) x7_sort8@techmap 64 7
+X7 (expanded) x7_sort16@techmap 192 11
+X7 (expanded) x7_sort32@techmap 544 16
+X7 (expanded) x7_randg24_250_s41@techmap 646 73
+X7 (expanded) x7_randg40_500_s42@techmap 1247 73
+X7 (expanded) x7_randg96_1000_s43@techmap 2695 113
+old synval syn_rca12@techmap 98 26
+old synval syn_mult5@techmap 130 23
+old synval syn_cmp12@techmap 110 27
+old synval syn_alu6@techmap 114 17
+old synval syn_prio12@techmap 63 13
+old synval syn_rand24_30x14_s21@techmap 959 86
+V7 techmap v7_rca20@techmap 162 42
+V7 techmap v7_rca48@techmap 386 98
+V7 techmap v7_rca64@techmap 514 130
+V7 techmap v7_mult7@techmap 266 35
+V7 techmap v7_mult10@techmap 560 53
+V7 techmap v7_mult12@techmap 816 65
+V7 techmap v7_cmp20@techmap 182 43
+V7 techmap v7_cmp32@techmap 290 67
+V7 techmap v7_cmp48@techmap 434 99
+V7 techmap v7_mux2@techmap 22 6
+V7 techmap v7_mux6@techmap 350 14
+V7 techmap v7_parity24_8@techmap 119 5
+V7 techmap v7_parity64_16@techmap 562 6
+V7 techmap v7_parity96_24@techmap 1215 7
+V7 techmap v7_alu5@techmap 97 15
+V7 techmap v7_alu16@techmap 284 37
+V7 techmap v7_alu24@techmap 420 53
+V7 techmap v7_prio20@techmap 112 21
+V7 techmap v7_prio48@techmap 305 49
+V7 techmap v7_prio64@techmap 418 65
+V7 techmap v7_rand20_15x10_s31@techmap 357 44
+V7 techmap v7_rand40_40x20_s32@techmap 1780 103
+V7 techmap v7_rand64_40x24_s33@techmap 2194 117
+V7 techmap v7_rca20_nand@techmap 422 89
+V7 techmap v7_cmp20_nor@techmap 339 83
+V7 techmap v7_alu5_nand@techmap 201 33
+V7 techmap v7_mult7_nand@techmap 763 114
+V7 techmap v7_prio20_nor@techmap 130 21
+V7 techmap v7_mux6_nand@techmap 415 16
+V7 techmap v7_randx40_30x16_s35@techmap 892 66
+V7 techmap v7_randw32_30x16_s36@techmap 1090 81
+V7 aig v7_rca20@aig 363 85
+V7 aig v7_rca48@aig 867 197
+V7 aig v7_rca64@aig 1155 261
+V7 aig v7_mult7@aig 645 89
+V7 aig v7_mult10@aig 1401 137
+V7 aig v7_mult12@aig 2065 169
+V7 aig v7_cmp20@aig 246 30
+V7 aig v7_cmp32@aig 392 57
+V7 aig v7_cmp48@aig 584 93
+V7 aig v7_mux2@aig 30 9
+V7 aig v7_mux6@aig 376 16
+V7 aig v7_parity24_8@aig 755 16
+V7 aig v7_parity64_16@aig 4478 21
+V7 aig v7_parity96_24@aig 9890 24
+V7 aig v7_alu5@aig 167 22
+V7 aig v7_alu16@aig 519 66
+V7 aig v7_alu24@aig 763 103
+V7 aig v7_prio20@aig 126 15
+V7 aig v7_prio48@aig 318 33
+V7 aig v7_prio64@aig 427 45
+V7 aig v7_rand20_15x10_s31@aig 128 13
+V7 aig v7_rand40_40x20_s32@aig 426 20
+V7 aig v7_rand64_40x24_s33@aig 513 25
+V7 aig v7_rca20_nand@aig 363 85
+V7 aig v7_cmp20_nor@aig 245 38
+V7 aig v7_alu5_nand@aig 172 23
+V7 aig v7_mult7_nand@aig 645 89
+V7 aig v7_prio20_nor@aig 126 15
+V7 aig v7_mux6_nand@aig 376 16
+V7 aig v7_randx40_30x16_s35@aig 1969 84
+V7 aig v7_randw32_30x16_s36@aig 456 38
+V7 gates v7_rca20@gates 162 42
+V7 gates v7_rca48@gates 386 98
+V7 gates v7_rca64@gates 514 130
+V7 gates v7_mult7@gates 268 36
+V7 gates v7_mult10@gates 562 54
+V7 gates v7_mult12@gates 818 66
+V7 gates v7_cmp20@gates 167 17
+V7 gates v7_cmp32@gates 263 30
+V7 gates v7_cmp48@gates 393 48
+V7 gates v7_mux2@gates 21 5
+V7 gates v7_mux6@gates 309 14
+V7 gates v7_parity24_8@gates 113 5
+V7 gates v7_parity64_16@gates 548 6
+V7 gates v7_parity96_24@gates 1175 7
+V7 gates v7_alu5@gates 90 15
+V7 gates v7_alu16@gates 285 37
+V7 gates v7_alu24@gates 424 53
+V7 gates v7_prio20@gates 88 12
+V7 gates v7_prio48@gates 233 30
+V7 gates v7_prio64@gates 322 42
+V7 gates v7_rand20_15x10_s31@gates 90 8
+V7 gates v7_rand40_40x20_s32@gates 317 12
+V7 gates v7_rand64_40x24_s33@gates 366 14
+V7 gates v7_rca20_nand@gates 162 42
+V7 gates v7_cmp20_nor@gates 167 21
+V7 gates v7_alu5_nand@gates 94 15
+V7 gates v7_mult7_nand@gates 268 36
+V7 gates v7_prio20_nor@gates 83 11
+V7 gates v7_mux6_nand@gates 309 14
+V7 gates v7_randx40_30x16_s35@gates 597 34
+V7 gates v7_randw32_30x16_s36@gates 290 20
+V7 native v7_rca20@native 162 42
+V7 native v7_rca48@native 386 98
+V7 native v7_rca64@native 514 130
+V7 native v7_mult7@native 266 35
+V7 native v7_mult10@native 560 53
+V7 native v7_mult12@native 816 65
+V7 native v7_cmp20@native 161 42
+V7 native v7_cmp32@native 257 66
+V7 native v7_cmp48@native 385 98
+V7 native v7_mux2@native 22 6
+V7 native v7_mux6@native 350 14
+V7 native v7_parity24_8@native 119 5
+V7 native v7_parity64_16@native 562 6
+V7 native v7_parity96_24@native 1215 7
+V7 native v7_alu5@native 96 14
+V7 native v7_alu16@native 283 36
+V7 native v7_alu24@native 419 52
+V7 native v7_prio20@native 112 21
+V7 native v7_prio48@native 305 49
+V7 native v7_prio64@native 418 65
+V7 native v7_rand20_15x10_s31@native 297 35
+V7 native v7_rand40_40x20_s32@native 1434 83
+V7 native v7_rand64_40x24_s33@native 1770 93
+V7 native v7_rca20_nand@native 242 45
+V7 native v7_cmp20_nor@native 221 43
+V7 native v7_alu5_nand@native 136 19
+V7 native v7_mult7_nand@native 427 59
+V7 native v7_prio20_nor@native 112 20
+V7 native v7_mux6_nand@native 350 14
+V7 native v7_randx40_30x16_s35@native 701 52
+V7 native v7_randw32_30x16_s36@native 865 61
+V7 gatesdec v7_rca20@gatesdec 222 82
+V7 gatesdec v7_rca48@gatesdec 530 194
+V7 gatesdec v7_rca64@gatesdec 706 258
+V7 gatesdec v7_mult7@gatesdec 380 57
+V7 gatesdec v7_mult10@gatesdec 809 87
+V7 gatesdec v7_mult12@gatesdec 1185 107
+V7 gatesdec v7_cmp20@gatesdec 208 29
+V7 gatesdec v7_cmp32@gatesdec 328 57
+V7 gatesdec v7_cmp48@gatesdec 489 93
+V7 gatesdec v7_mux2@gatesdec 27 8
+V7 gatesdec v7_mux6@gatesdec 405 20
+V7 gatesdec v7_parity24_8@gatesdec 178 9
+V7 gatesdec v7_parity64_16@gatesdec 901 11
+V7 gatesdec v7_parity96_24@gatesdec 1965 13
+V7 gatesdec v7_alu5@gatesdec 133 24
+V7 gatesdec v7_alu16@gatesdec 407 64
+V7 gatesdec v7_alu24@gatesdec 593 100
+V7 gatesdec v7_prio20@gatesdec 110 17
+V7 gatesdec v7_prio48@gatesdec 294 43
+V7 gatesdec v7_prio64@gatesdec 399 59
+V7 gatesdec v7_rand20_15x10_s31@gatesdec 107 11
+V7 gatesdec v7_rand40_40x20_s32@gatesdec 391 21
+V7 gatesdec v7_rand64_40x24_s33@gatesdec 442 20
+V7 gatesdec v7_rca20_nand@gatesdec 222 82
+V7 gatesdec v7_cmp20_nor@gatesdec 207 37
+V7 gatesdec v7_alu5_nand@gatesdec 128 23
+V7 gatesdec v7_mult7_nand@gatesdec 380 57
+V7 gatesdec v7_prio20_nor@gatesdec 113 17
+V7 gatesdec v7_mux6_nand@gatesdec 404 20
+V7 gatesdec v7_randx40_30x16_s35@gatesdec 870 56
+V7 gatesdec v7_randw32_30x16_s36@gatesdec 379 33
+reflow aig c17@aig 20 7
+reflow aig c432@aig 263 40
+reflow aig c499@aig 1063 32
+reflow aig c880@aig 710 43
+reflow aig c1355@aig 1085 30
+reflow aig c1908@aig 801 40
+reflow gates c17@gates 13 4
+reflow gates c432@gates 186 28
+reflow gates c499@gates 256 14
+reflow gates c880@gates 343 26
+reflow gates c1355@gates 255 12
+reflow gates c1908@gates 273 21
+held-out techmap c2670@techmap 1414 28
+held-out techmap c3540@techmap 1475 60
+held-out techmap c5315@techmap 2714 63
+held-out techmap c7552@techmap 3609 52
+held-out techmap c6288@techmap 4496 240
+held-out aig c2670@aig 1598 38
+held-out aig c3540@aig 1714 53
+held-out aig c5315@aig 3078 47
+held-out aig c7552@aig 3612 60
+held-out aig c6288@aig 3798 175
+held-out gates c2670@gates 864 22
+held-out gates c3540@gates 958 29
+held-out gates c5315@gates 1515 26
+held-out gates c7552@gates 1430 36
+held-out gates c6288@gates 1471 74
+held-out native c2670@native 1245 26
+held-out native c3540@native 1284 51
+held-out native c5315@native 2387 51
+held-out native c7552@native 2886 41
+held-out native c6288@native 2401 121
+held-out gatesdec c2670@gatesdec 1120 38
+held-out gatesdec c3540@gatesdec 1450 47
+held-out gatesdec c5315@gatesdec 2299 46
+held-out gatesdec c7552@gatesdec 2066 57
+held-out gatesdec c6288@gatesdec 2426 130
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+COVERAGE_DONE

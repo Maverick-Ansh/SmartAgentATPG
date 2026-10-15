@@ -1,0 +1,3 @@
+set -x
+# needs: 60_select1 05_map_aig 14_build_maps
+python scripts/stage7_eval.py --mode flows --only '^s6/independent_care_sur0\.1_1c_5000_s[0-2]_enc-topo_data-syn$|^s65/independent_care_sur0\.1_1c_10000_s[0-2]_enc-topo_data-syn(_at2500)?$|^s45/independent_care_sur0\.1_1c_5000_s[0-2]$' || exit 1

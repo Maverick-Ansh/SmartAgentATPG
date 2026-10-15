@@ -1,0 +1,15 @@
++ python scripts/stage7_eval.py --mode val --only '^s(45|5|6|65)/'
+val 62 in shard, 60 to score
+{'val': 973, 'synval:syn_rca12': 362, 'synval:syn_mult5': 400, 'synval:syn_cmp12': 362, 'synval:syn_alu6': 399, 'synval:syn_prio12': 222} 112 sets 22365 examples
+s45/independent_care_5000_s1 381.0s
+s45/independent_care_sur0.1_1c_5000_s0 153.7s
+s45/independent_care_sur0.1_1c_5000_s1 155.9s
+s45/independent_care_sur0.1_1c_5000_s2 163.2s
+s45/independent_multi-min_5000_s0 170.6s
+s45/independent_multi-min_5000_s1 148.7s
+s45/interaction_care_5000_s0 156.8s
+s45/interaction_care_5000_s1 151.8s
+s5/ppo_critic_400_s0_kl0.1_bestdet 148.3s
+s5/ppo_critic_400_s0_noanchor_bestdet 150.7s
+s5/ppo_critic_400_s1_kl0.1_bestdet 148.5s
+s5/ppo_critic_400_s1_noanchor_bestdet 148.0s

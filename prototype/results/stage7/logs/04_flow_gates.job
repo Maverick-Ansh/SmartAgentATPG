@@ -1,0 +1,3 @@
+set -x
+python scripts/stage65_flow_build.py --flow gates --jobs 2 || exit 1
+cp results/stage6_5/flow_gates_build.json /kaggle/working/logs7/flow_gates_build_box.json; git checkout -- results/stage6_5/flow_gates_build.json

@@ -1,0 +1,5 @@
++ python -m pytest -q -p no:cacheprovider tests/test_stage7.py -k detect_lanes -rf
++ tail -5
+.                                                                        [100%]
+1 passed, 23 deselected in 5.62s
++ exit 0

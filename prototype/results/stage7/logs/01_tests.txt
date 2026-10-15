@@ -1,0 +1,42 @@
++ python -m pytest -q -p no:cacheprovider tests -rf
++ tail -40
+
+iscas = <function iscas.<locals>._get at 0x7e34e7ce07c0>, circuit = 'c432'
+flow = 'gates', depth = 27
+
+    @pytest.mark.parametrize("circuit,flow,depth", [
+        ("c432", "techmap", 51), ("c432", "nand", 41), ("c432", "gates", 27),
+        ("c880", "techmap", 41),
+    ])
+    def test_depth_matches_the_iscas85_sweep(iscas, circuit, flow, depth):
+        """Same number results/iscas85_sweep.md reports, by a different route."""
+        fwd, rev = levels(iscas(circuit, flow))
+>       assert fwd.max() == rev.max() == depth
+E       assert np.int64(28) == 27
+E        +  where np.int64(28) = <built-in method max of numpy.ndarray object at 0x7e34def59ad0>()
+E        +    where <built-in method max of numpy.ndarray object at 0x7e34def59ad0> = array([26, 25, 19, 26, 11, 25, 21, 28, 11, 27, 20, 28, 12, 27, 19, 28, 13,\n       27, 20, 28, 13, 27, 21, 27, 14, 26, ...12, 14, 13, 12, 14, 13, 12, 12, 11, 10, 13, 14,\n       13, 12, 14, 13, 12, 14, 13, 12,  9,  0,  0,  0,  0,  0,  0,  0]).max
+
+tests/test_probes.py:76: AssertionError
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480
+../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_ppo_atpg.py::test_logprob_entropy_kl_stay_finite_when_saturated
+  /kaggle/working/SmartAgentATPG/prototype/tests/test_ppo_atpg.py:153: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    assert float(lp[0, 0]) == pytest.approx(-LOGIT_CLAMP, abs=1e-3)   # clamped, not -inf
+
+tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-nand-41]
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-nand-41]
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-nand-41]
+FAILED tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-gates-27]
+2 failed, 1039 passed, 5 warnings in 1641.06s (0:27:21)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

@@ -83,3 +83,7 @@
 2026-10-15T18:42:14 w2 end 71_select2 rc=0
 2026-10-15T18:42:14 w2 start 72_test_new_0
 2026-10-15T18:42:17 w3 start 72_test_new_1
+2026-10-15T18:57:49 w3 end 72_test_new_1 rc=0
+2026-10-15T18:57:53 w2 end 72_test_new_0 rc=0
+2026-10-15T18:59:24 w2 start 65_report_preview
+2026-10-15T19:00:09 w2 end 65_report_preview rc=0

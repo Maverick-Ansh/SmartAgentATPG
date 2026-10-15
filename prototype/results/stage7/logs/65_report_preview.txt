@@ -1,6 +1,6 @@
 + python scripts/stage7_report.py
-REPORT7_DONE 296 lines
+REPORT7_DONE 346 lines
 
-real	0m48.356s
-user	0m36.891s
-sys	0m1.485s
+real	0m45.095s
+user	0m43.233s
+sys	0m2.071s

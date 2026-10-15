@@ -1,1 +1,5 @@
 + python scripts/stage7_eval.py --mode flows --only '^s6/independent_care_sur0\.1_1c_5000_s[0-2]_enc-topo_data-syn$|^s65/independent_care_sur0\.1_1c_10000_s[0-2]_enc-topo_data-syn(_at2500)?$|^s45/independent_care_sur0\.1_1c_5000_s[0-2]$'
+flows 12 in shard, 12 to score
+{'native:test-fault': 984, 'techmap:test-fault': 984, 'native:test-circuit:c2670': 490, 'techmap:test-circuit:c2670': 490, 'native:test-circuit:c3540': 480, 'techmap:test-circuit:c3540': 480} 119 sets 38287 examples
+s45/independent_care_sur0.1_1c_5000_s0 884.6s
+s45/independent_care_sur0.1_1c_5000_s1 232.5s

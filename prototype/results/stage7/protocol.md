@@ -45,21 +45,3 @@ The selection rules themselves are code: `scripts/stage7_select.py` (committed i
 Per-fault paired tests: 95% bootstrap interval of the seed-averaged difference (10,000
 resamples) and exact McNemar over seed-matched pairs. Correlations across checkpoints:
 Spearman, with intervals that resample whole training runs.
-
-## Addendum (2026-10-15, about 18:25 UTC)
-
-Written after the 62 earlier-stage checkpoints were scored on test (not blind) and
-BEFORE any Stage 7-trained checkpoint was scored on test (no s7 file exists in
-results/stage7/test at this time; phase 2 has not run).
-
-Exploratory finding on the non-blind pool: across all checkpoints the primary metric M
-(V7 techmap) tracks held-out detection far better than the old validation set
-(Spearman +0.83 against +0.25), but within the CA architecture M is weak (+0.17) while
-the cross-flow components are strong (V7 aig +0.85, V7 all +0.82).
-
-The selection rules are NOT changed: phase 2 selects on M as registered.
-
-Confirmatory hypothesis for the blind pool (Stage 7-trained checkpoints, CA
-architecture): rho(v7_all, held-out) > rho(M, held-out) and rho(v7_all, held-out) >
-rho(old_val, held-out). It is judged on the blind pool only and reported whichever way
-it comes out.

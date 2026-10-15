@@ -1,0 +1,2 @@
+set -x
+time python scripts/stage7_report.py || exit 1

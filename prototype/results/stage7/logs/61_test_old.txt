@@ -19,3 +19,17 @@ s6/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-matched 29.1s
 s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-orig 57.7s
 s6/interaction_care_sur0.1_1c_5000_s0 28.8s
 s6/interaction_care_sur0.1_1c_5000_s2 28.4s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500 57.3s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at5000 55.5s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at7500 57.1s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn 55.6s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 55.0s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at5000#cur 55.7s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at7500#cur 54.9s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500 56.1s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at5000 56.2s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at7500 55.8s
+s65/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig 27.6s
+s65/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig 28.0s
+s65/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-orig_flow-aig 28.1s
+EVAL7_DONE test 0/2

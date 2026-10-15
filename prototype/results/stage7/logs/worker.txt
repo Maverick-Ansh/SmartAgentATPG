@@ -65,3 +65,10 @@
 2026-10-15T17:44:45 w5 start 61_test_old
 2026-10-15T17:57:02 w0 end 61b_test_old rc=0
 2026-10-15T17:57:02 w0 start 63_flows_old
+2026-10-15T18:07:22 w5 end 61_test_old rc=0
+2026-10-15T18:17:06 w1 end 25_x7_s1 rc=0
+2026-10-15T18:17:07 w1 start 525_x7_s1_val
+2026-10-15T18:17:32 w5 start 65_report_preview
+2026-10-15T18:17:54 w5 end 65_report_preview rc=1
+2026-10-15T18:18:56 w5 start 65_report_preview
+2026-10-15T18:19:44 w5 end 65_report_preview rc=0

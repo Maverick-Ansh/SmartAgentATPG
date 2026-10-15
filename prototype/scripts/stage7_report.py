@@ -663,9 +663,9 @@ def section_eval(best_ids):
     if lat:
         rows = []
         for name, v in lat.items():
-            if isinstance(v, dict) and "latency" in v:
-                rows.append([name, v.get("params")] + [f"{v['latency'][c]['ms_one']:.1f} / {v['latency'][c]['ms_batched']:.1f}"
-                                                       for c in HELD if c in v["latency"]])
+            if isinstance(v, dict) and "ms" in v:
+                rows.append([name, v.get("params")] + [f"{v['ms'][c]['ms_one']:.1f} / {v['ms'][c]['ms_batched']:.1f}"
+                                                       if c in v["ms"] else "" for c in HELD])
         table(["model (idle T4)", "params"] + [f"{c} ms one / batched" for c in HELD], rows)
 
 

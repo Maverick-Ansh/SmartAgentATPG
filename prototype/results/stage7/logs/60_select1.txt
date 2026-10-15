@@ -1,0 +1,25 @@
++ python scripts/stage7_select.py --phase 1
+{
+ "rule": "highest seed-mean M (V7 techmap, family-balanced macro)",
+ "chosen": "CA10k@2500",
+ "per_seed_choice": {
+  "0": "CA10k",
+  "1": "CA10k@2500",
+  "2": "CA10k@2500"
+ },
+ "bootstrap_win_share": {
+  "CA10k@2500": 0.7045,
+  "CA5k": 0.0,
+  "CA10k": 0.2955
+ },
+ "phase": 1,
+ "n_val_records": 74,
+ "v7_large_members": [
+  "v7_cmp48",
+  "v7_mux6",
+  "v7_mux6_nand",
+  "v7_parity96_24",
+  "v7_rca48",
+  "v7_rca64"
+ ]
+}

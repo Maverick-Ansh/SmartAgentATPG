@@ -3,3 +3,7 @@
 val 4 in shard, 4 to score
 {'val': 973, 'synval:syn_rca12': 362, 'synval:syn_mult5': 400, 'synval:syn_cmp12': 362, 'synval:syn_alu6': 399, 'synval:syn_prio12': 222} 112 sets 22365 examples
 s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7 252.8s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7_at1250 209.4s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7_at2500 214.6s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7_at3750 207.7s
+EVAL7_DONE val 0/1

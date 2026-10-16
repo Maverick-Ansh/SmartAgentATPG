@@ -1,0 +1,49 @@
++ ls build/stage8/ckpt/
+independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at1250.pt
+independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at2500.pt
+independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at1250.pt
+independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at2500.pt
+independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at1250.pt
+independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at2500.pt
+independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at1250.pt
+independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at2500.pt
++ python scripts/stage8_eval.py --mode r8 --rep techmap --only '^s8/.*_at(1250|2500)(#cur)?$'
+r8 techmap 16 in shard, 16 to score
+18 sets 3572 examples
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at1250 123.9s
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at1250#cur 38.9s
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at2500 39.1s
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at2500#cur 39.5s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at1250 39.3s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at1250#cur 38.4s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at2500 38.4s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at2500#cur 39.1s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at1250 38.7s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at1250#cur 38.0s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at2500 38.4s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at2500#cur 38.6s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at1250 38.2s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at1250#cur 38.3s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at2500 38.0s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at2500#cur 38.3s
+EVAL8_DONE r8 0/1
++ python scripts/stage8_eval.py --mode val7 --only '^s8/.*_at(1250|2500)(#cur)?$' --sets '^(val$|synval:|v7:techmap:)'
+val7  16 in shard, 16 to score
+38 sets 8385 examples
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at1250 102.2s
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at1250#cur 67.7s
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at2500 68.2s
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at2500#cur 67.0s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at1250 65.2s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at1250#cur 66.5s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at2500 65.3s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at2500#cur 66.7s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at1250 67.1s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at1250#cur 66.8s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at2500 67.3s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at2500#cur 75.1s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at1250 78.2s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at1250#cur 76.5s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at2500 77.1s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at2500#cur 76.6s
+EVAL8_DONE val7 0/1

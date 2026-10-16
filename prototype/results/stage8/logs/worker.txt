@@ -39,3 +39,16 @@
 2026-10-16T06:16:27 b0 end 0w_report7 rc=0
 2026-10-16T06:16:27 b0 start 0t3_test8
 2026-10-16T06:17:48 b0 end 0t3_test8 rc=1
+2026-10-16T06:22:32 b1 end 0s_r8g_old rc=0
+2026-10-16T06:22:32 b1 start 0z_report_preview
+2026-10-16T06:23:34 b1 end 0z_report_preview rc=0
+2026-10-16T06:23:53 b0 start 0t4_test8
+2026-10-16T06:25:02 b0 end 0t4_test8 rc=0
+2026-10-16T06:26:03 b0 start 0x_s8_early
+2026-10-16T06:28:07 b1 start 0y_s8_mid
+2026-10-16T06:58:12 b0 end 0x_s8_early rc=0
+2026-10-16T07:09:45 t0 end 21_gm_s1 rc=0
+2026-10-16T07:10:15 t1 end 22_gm_s2 rc=0
+2026-10-16T07:10:16 t1 start 25_gm_final_r8
+2026-10-16T07:10:16 t0 start 26_gm_final_val7
+2026-10-16T07:10:22 b1 end 0y_s8_mid rc=0

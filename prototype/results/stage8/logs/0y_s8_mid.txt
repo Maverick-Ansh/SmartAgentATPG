@@ -1,0 +1,319 @@
+++ seq 150
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=0
++ '[' 0 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=1
++ '[' 1 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=2
++ '[' 2 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=3
++ '[' 3 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=3
++ '[' 3 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=3
++ '[' 3 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
+++ wc -l
++ n=3
++ '[' 3 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=3
++ '[' 3 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=3
++ '[' 3 -ge 4 ']'
++ sleep 30
++ for i in $(seq 150)
+++ wc -l
+++ find build/stage8/ckpt -name '*_at3750.pt' -mmin +1
++ n=4
++ '[' 4 -ge 4 ']'
++ break
++ python scripts/stage8_eval.py --mode r8 --rep techmap --only '^s8/.*_at3750(#cur)?$'
+r8 techmap 8 in shard, 8 to score
+18 sets 3572 examples
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at3750 152.0s
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at3750#cur 46.8s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at3750 46.5s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at3750#cur 45.5s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at3750 44.9s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at3750#cur 40.6s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at3750 40.0s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at3750#cur 39.2s
+EVAL8_DONE r8 0/1
++ python scripts/stage8_eval.py --mode val7 --only '^s8/.*_at3750(#cur)?$' --sets '^(val$|synval:|v7:techmap:)'
+val7  8 in shard, 8 to score
+38 sets 8385 examples
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at3750 103.6s
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm_at3750#cur 66.8s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at3750 66.1s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at3750#cur 67.3s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at3750 65.9s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm_at3750#cur 66.4s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at3750 63.0s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at3750#cur 60.0s
+EVAL8_DONE val7 0/1

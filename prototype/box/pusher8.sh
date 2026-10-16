@@ -19,7 +19,7 @@ while true; do
     cd $X || exit 1
     git fetch -q origin main && git checkout -q --detach -f origin/main && git clean -qfd prototype/results/stage8 2>/dev/null
     mkdir -p prototype/results/stage8/logs prototype/results/stage8/ckpt
-    rsync -a --exclude 'ckpt/' --exclude 'logs/' $REPO/prototype/results/stage8/ prototype/results/stage8/ 2>/dev/null
+    rsync -a --exclude 'ckpt/' --exclude 'logs/' --exclude 'protocol.md' $REPO/prototype/results/stage8/ prototype/results/stage8/ 2>/dev/null
     rsync -a $REPO/prototype/build/stage8/ckpt/ prototype/results/stage8/ckpt/ 2>/dev/null
     rsync -a --include '*.txt' --include '*.json' --exclude '*' $LOG/ prototype/results/stage8/logs/ 2>/dev/null
     cp $Q/*.job $Q/*.done prototype/results/stage8/logs/ 2>/dev/null

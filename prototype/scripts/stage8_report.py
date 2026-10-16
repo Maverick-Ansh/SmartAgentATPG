@@ -140,6 +140,8 @@ def r8_metrics(rec, rep="techmap") -> dict:
              R_micro=float(np.concatenate(list(pc.values())).mean()))
     for k, v in sz.items():
         m[f"R_{k}"] = float(np.mean(v))
+    for k, v in suites.items():
+        m[f"R_{k}"] = float(np.mean(v))
     return m
 
 
@@ -387,7 +389,8 @@ def section_selection():
         met[i] = m
     hv = {i: test_micro(i) for i in common}
     run_of = {i: RTM[i]["spec"]["stage"].replace("s8", "s7") + "/" + RTM[i]["spec"]["run"] for i in common}
-    keys = ["R", "R_suite", "R_act", "R_prop", "R_small", "R_medium", "R_large", "M", "v7_all", "old_val"]
+    keys = ["R", "R_suite", "R_iscas89", "R_itc99", "R_act", "R_prop", "R_small", "R_medium", "R_large", "M",
+            "old_val"]
     elig = lambda i: s7sel.eligible(RTM[i]["spec"])
     groups = {"all checkpoints": common,
               "CA architecture": [i for i in common if elig(i)],
@@ -486,6 +489,11 @@ def section_selected():
     SUMMARY["selection"] = dict(chosen=sel["chosen"], ids=sel["chosen_ids"], share=sel["winner_share"],
                                 resolved=sel["resolved"])
     named = dict(G)
+    for tag in ("gatesmix", "x7gm"):
+        cfgs = [k for k in sel["configs"] if f"|{tag}|" in k and len(set(sel["configs"][k]["seeds"])) >= 2]
+        if cfgs:
+            b = max(cfgs, key=lambda k: sel["configs"][k]["R"])
+            named[f"best-R {tag} point: {b.split('|@')[1]}"] = sel["configs"][b]["ids"]
     named["Stage 8 selected"] = sel["chosen_ids"]
     rows = []
     for g, gi in named.items():
@@ -499,6 +507,22 @@ def section_selected():
                      msd([bits(r, "test-fault").mean() for r in t])])
     table(["checkpoint", "seeds", "R (R8 techmap)", "R8 gates", "R8 activation", "R8 propagation", "M (V7 techmap)",
            "held-out (test)", "familiar (test)"], rows)
+    # R8 per circuit (validation detail: suite, size, depth, gate composition)
+    b8 = load(R8 / "build_r8.json")
+    if b8:
+        from src import real8
+        st = {r["circuit"]: r["structure"] for r in b8["rows"] if r["rep"] == "techmap"}
+        show = ["CA (Stage 6, 5k)", "CA10k (Stage 6.5)", "CA10k@2500 raw (Stage 7 selected)",
+                "gatesmix (s0 Stage 7, s1-2 Stage 8)", "x7gm (Stage 8)", "Stage 8 selected"]
+        rows = []
+        for c in sorted(st, key=lambda c: st[c]["nodes"]):
+            line = [c, real8.suite_of(c), st[c]["nodes"], st[c]["depth"]]
+            for g in show:
+                v = [s8sel.per_circuit(RTM[i]).get(c) for i in named.get(g, []) if i in RTM]
+                v = [x.mean() for x in v if x is not None]
+                line.append(pct(np.mean(v)) if v else "")
+            rows.append(line)
+        table(["R8 circuit (techmap)", "suite", "nodes", "depth"] + show, rows)
     ref = "CA10k@2500 raw (Stage 7 selected)"
     rows = []
     for g, gi in named.items():

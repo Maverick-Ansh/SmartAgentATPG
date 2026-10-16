@@ -1,0 +1,5 @@
+set -x
+# needs: 0s_r8g_old
+ls build/stage8/ckpt/
+python scripts/stage8_eval.py --mode r8 --rep techmap --only '^s8/.*_at(1250|2500)(#cur)?$' || exit 1
+python scripts/stage8_eval.py --mode val7 --only '^s8/.*_at(1250|2500)(#cur)?$' --sets '^(val$|synval:|v7:techmap:)' || exit 1

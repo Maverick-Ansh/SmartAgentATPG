@@ -128,6 +128,33 @@ which is also true of the five held-out ISCAS-85 circuits (c6288 is 2,128 NOR + 
 The generated V7 circuits, by contrast, are adder / multiplier / parity families full of XOR. The
 largest R8 depth (108, b14) is still below c6288's 240. Full table in `tables.md` section 3.
 
+
+## 4. Checkpoint selection: does R8 predict transfer?
+
+R (R8 techmap, circuit-macro detection) and its pre-registered secondary parts were computed for
+Stage 7's 90 checkpoints (every stage from 4.5 to 7) and for the 28 Stage 8 checkpoints, and
+correlated (Spearman, run-level bootstrap) with held-out detection on the five ISCAS-85 test
+circuits. The metric was fixed in `protocol.md` before any checkpoint was scored on R8. The 90
+older checkpoints had been scored on test by Stage 7, so for them R is a new metric meeting old
+test numbers; the Stage 8 checkpoints are scored on test only after the selection was frozen.
+
+[[SELECTION-TABLE]]
+
+* **Across model families R8 is the best validation signal this project has had.** Over all 90
+  Stage 4.5-7 checkpoints, rho(R, held-out) = **+0.90 [+0.76, +0.95]**, against +0.73 for V7's M
+  and +0.09 for the old familiar validation set; R beats M by +0.17 [+0.03, +0.33]. H1 is confirmed.
+* **Among CA-architecture checkpoints R tracks transfer where M did not.** On the 55 CA-type
+  checkpoints of Stages 6-7, rho(R) = **+0.62 [+0.13, +0.84]**, an interval above zero for the
+  first time in the project, while M sits at +0.11 [-0.24, +0.59] and the old set at -0.04. The
+  registered H2 (rho(R) - rho(M) above zero) misses narrowly: +0.51 [-0.04, +0.85]. The large R8
+  circuits alone track best (R large +0.74 [+0.45, +0.87]).
+* **Within one run R does not order the snapshots.** Kendall's tau between R and held-out across
+  the snapshots of a single CA run averages -0.19 over 10 runs (M +0.16, old val -0.10). R ranks
+  runs and recipes; it does not say which step of one run to keep.
+* **Selection regret.** The single CA-architecture checkpoint with the best R scores 44.1% held-out
+  (the best of all 55 is 46.1%); the best-M checkpoint scores 35.9% and the best old-val checkpoint
+  34.6%. So R would have picked a near-best checkpoint where V7 and the old set picked poor ones.
+
 <!-- REPRODUCE-START -->
 ## Reproduce
 

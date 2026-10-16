@@ -59,7 +59,7 @@ def levels_and_po_dist(g):
         readers.setdefault(e.src, []).append(e.dst)
     lvl = {}
     for nid in order:
-        ins = [g.edges[eid].src for eid in g.fanin[nid]]
+        ins = [g.edges[eid].src for eid in g.fanin.get(nid, [])]
         lvl[nid] = 1 + max((lvl[i] for i in ins), default=-1)
     dist = {o: 0 for o in g.pos}
     q = deque(g.pos)

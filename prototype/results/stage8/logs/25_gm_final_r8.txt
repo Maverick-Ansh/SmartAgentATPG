@@ -1,2 +1,12 @@
 + python scripts/stage8_eval.py --mode r8 --rep techmap --only '^s8/independent_care_sur0[.]1_1c_5000_s[12]_enc-topo_data-gatesmix$'
 r8 techmap 2 in shard, 2 to score
+18 sets 3572 examples
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 97.7s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 30.3s
+EVAL8_DONE r8 0/1
++ python scripts/stage8_eval.py --mode r8 --rep gates --only '^s8/independent_care_sur0[.]1_1c_5000_s[12]_enc-topo_data-gatesmix$'
+r8 gates 2 in shard, 2 to score
+18 sets 3582 examples
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 39.7s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 13.9s
+EVAL8_DONE r8 0/1

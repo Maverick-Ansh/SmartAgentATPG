@@ -1,0 +1,6 @@
++ python scripts/stage8_eval.py --mode val7 --only '^s8/' --sets '^(val$|synval:|v7:techmap:)' --shard 0/2
+val7  14 in shard, 2 to score
+38 sets 8385 examples
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm 78.6s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm 51.5s
+EVAL8_DONE val7 0/2

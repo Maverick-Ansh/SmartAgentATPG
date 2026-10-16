@@ -1,0 +1,6 @@
++ python scripts/stage8_eval.py --mode r8 --rep techmap --only '^s8/' --shard 0/2
+r8 techmap 14 in shard, 2 to score
+18 sets 3572 examples
+s8/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7gm 108.9s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7gm 27.2s
+EVAL8_DONE r8 0/2

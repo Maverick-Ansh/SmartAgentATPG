@@ -1,2 +1,6 @@
 + python scripts/stage8_eval.py --mode val7 --only '^s8/independent_care_sur0[.]1_1c_5000_s[12]_enc-topo_data-gatesmix$' --sets '^(val$|synval:|v7:techmap:)'
 val7  2 in shard, 2 to score
+38 sets 8385 examples
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 80.0s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 50.7s
+EVAL8_DONE val7 0/1

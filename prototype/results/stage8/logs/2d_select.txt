@@ -1,0 +1,32 @@
++ python scripts/stage8_select.py
+{
+ "rule": "eligible = CA architecture+loss, techmap-trained, no PPO, >=2 seeds; highest seed-mean R (R8 techmap circuit-macro); unresolved if the winner wins < 80% of 2,000 fault resamples",
+ "chosen": "s7/8|gatesmix|topo|independent|care|sur0.1|5000|@2500|current|techmap",
+ "chosen_ids": [
+  "s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at2500#cur",
+  "s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at2500#cur"
+ ],
+ "bootstrap_win_share_top8": {
+  "s7/8|gatesmix|topo|independent|care|sur0.1|5000|@2500|current|techmap": 0.9295,
+  "s7/8|gatesmix|topo|independent|care|sur0.1|5000|@2500|best|techmap": 0.0615,
+  "s7/8|gatesmix|topo|independent|care|sur0.1|5000|@3750|best|techmap": 0.004,
+  "s7/8|gatesmix|topo|independent|care|sur0.1|5000|@5000|best|techmap": 0.005,
+  "s7/8|gatesmix|topo|independent|care|sur0.1|5000|@3750|current|techmap": 0.0,
+  "s7/8|x7gm|topo|independent|care|sur0.1|5000|@3750|current|techmap": 0.0,
+  "s65|syn|topo|independent|care|sur0.1|10000|@5000|current|techmap": 0.0,
+  "s65|syn|topo|independent|care|sur0.1|10000|@7500|best|techmap": 0.0
+ },
+ "winner_share": 0.9295,
+ "resolved": true,
+ "n_records": 118
+}
+45.81 s7/8|gatesmix|topo|independent|care|sur0.1|5000|@2500|current|techmap [1, 2]
+45.33 s7/8|gatesmix|topo|independent|care|sur0.1|5000|@2500|best|techmap [0, 1, 2]
+44.86 s7/8|gatesmix|topo|independent|care|sur0.1|5000|@3750|best|techmap [0, 1, 2]
+44.77 s7/8|gatesmix|topo|independent|care|sur0.1|5000|@5000|best|techmap [0, 1, 2]
+44.02 s7/8|gatesmix|topo|independent|care|sur0.1|5000|@3750|current|techmap [1, 2]
+43.61 s7/8|x7gm|topo|independent|care|sur0.1|5000|@3750|current|techmap [0, 1]
+43.38 s65|syn|topo|independent|care|sur0.1|10000|@5000|current|techmap [0, 1, 2]
+43.02 s65|syn|topo|independent|care|sur0.1|10000|@7500|best|techmap [0, 1, 2]
+42.62 s65|syn|topo|independent|care|sur0.1|10000|@5000|best|techmap [0, 1, 2]
+42.17 s7/8|x7gm|topo|independent|care|sur0.1|5000|@3750|best|techmap [0, 1]

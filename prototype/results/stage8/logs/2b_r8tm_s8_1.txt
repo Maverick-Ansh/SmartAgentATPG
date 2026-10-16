@@ -1,0 +1,2 @@
++ python scripts/stage8_eval.py --mode r8 --rep techmap --only '^s8/' --shard 1/2
+r8 techmap 14 in shard, 0 to score

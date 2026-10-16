@@ -1,0 +1,2 @@
++ python scripts/stage8_eval.py --mode val7 --only '^s8/' --sets '^(val$|synval:|v7:techmap:)' --shard 1/2
+val7  14 in shard, 0 to score

@@ -1,0 +1,4 @@
+set -x
+# needs: 06_map_gates
+python scripts/stage7_build.py --what v7 v7der --jobs 2 || exit 1
+for f in v7 v7der; do cp results/stage7/build_$f.json /kaggle/working/logs8/build_${f}_box.json; git checkout -- results/stage7/build_$f.json; done

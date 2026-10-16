@@ -12,8 +12,8 @@
 # to job ids matching that grep pattern. `touch $Q/STOP` ends every worker
 # after its current job.
 GPU=$1; NAME=$2; PAT=${3:-.}
-Q=/kaggle/working/q
-LOG=/kaggle/working/logs7
+Q=${Q:-/kaggle/working/q}
+LOG=${LOG:-/kaggle/working/logs7}   # Stage 8: Q=/kaggle/working/q8 LOG=/kaggle/working/logs8
 mkdir -p $Q $LOG
 cd /kaggle/working/SmartAgentATPG/prototype
 export PATH=/root/oss-cad-suite/bin:$PATH

@@ -1,0 +1,3 @@
+set -x
+# needs: 03_flow_gates
+python scripts/stage8_train.py --data gatesmix -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --snapshots 1250,2500,3750 --seed 1 || exit 1

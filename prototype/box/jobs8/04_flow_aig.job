@@ -1,0 +1,4 @@
+set -x
+# needs: 03_flow_gates 05_build_x7
+python scripts/stage65_flow_build.py --flow aig --jobs 2 || exit 1
+cp results/stage6_5/flow_aig_build.json /kaggle/working/logs8/flow_aig_build_box.json; git checkout -- results/stage6_5/flow_aig_build.json

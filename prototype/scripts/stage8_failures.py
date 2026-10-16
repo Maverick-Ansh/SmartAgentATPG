@@ -126,6 +126,8 @@ def lanes(g, faults, vectors, order, po_dist=None):
 
 def flips_detect(g, order, faults, vecs, k):
     """For each (fault, vector): does some k-input change of the vector detect the fault?"""
+    if not faults:
+        return np.zeros(0, dtype=bool)
     npi = len(vecs[0])
     combos = [(j,) for j in range(npi)] if k == 1 else list(combinations(range(npi), 2))
     out = np.zeros(len(faults), dtype=bool)

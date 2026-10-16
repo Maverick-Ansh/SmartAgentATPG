@@ -1,0 +1,3 @@
+set -x
+# needs: 0u_audit
+python scripts/stage8_audit.py || exit 1

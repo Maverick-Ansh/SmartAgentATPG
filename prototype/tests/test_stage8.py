@@ -140,9 +140,11 @@ def test_no_test_or_validation_circuit_in_any_stage8_training_set():
         bases = {d7.split_key(e.circuit)[0] for e in train}
         assert not bases & forbidden
         assert {d7.split_key(e.circuit)[0] for e in train if "@" in e.circuit} <= syn_train
-        sites = {(e.circuit, e.fault.node) for e in train}
-        assert not sites & {(e.circuit, e.fault.node) for e in test}
-        assert not sites & {(e.circuit, e.fault.node) for e in val}
+        sites = {e.site for e in train}                       # the split's own unit: one wire
+        assert not sites & {e.site for e in test}             # (stem and each branch are separate wires)
+        assert not sites & {e.site for e in val}
+        keys = {e.key for e in train}
+        assert not keys & {e.key for e in test} and not keys & {e.key for e in val}
         if data == "gatesmix":
             assert len(train) == n_ca
 

@@ -65,10 +65,15 @@ def split_check(lists):
         nontech = {d7.split_key(e.circuit)[0] for e in train if "@" in e.circuit}
         tkeys = {(e.circuit, e.fault.node, int(e.fault.stuck_at), e.fault.branch_to) for e in train
                  if "@" not in e.circuit}
-        tsites = {(e.circuit, e.fault.node) for e in train if "@" not in e.circuit}
+        tsites = {e.site for e in train if "@" not in e.circuit}
+        tnodes = {(e.circuit, e.fault.node) for e in train if "@" not in e.circuit}
         def keys(xs):
             return {(e.circuit, e.fault.node, int(e.fault.stuck_at), e.fault.branch_to) for e in xs}
         def sites(xs):
+            # the split's unit (vector_data.split_by_site): one WIRE = (circuit, node, branch);
+            # a stem and each of its branches are different wires
+            return {e.site for e in xs}
+        def nodes(xs):
             return {(e.circuit, e.fault.node) for e in xs}
         r = dict(n=len(train), reps=dict(reps), circuits=len(bases),
                  forbidden_circuits=sorted(bases & forbidden),
@@ -76,6 +81,7 @@ def split_check(lists):
                  r8_in_training=sorted(b for b in bases if b.startswith(real8.PREFIX)),
                  test_key_overlap=len(tkeys & keys(test)), val_key_overlap=len(tkeys & keys(val)),
                  test_site_overlap=len(tsites & sites(test)), val_site_overlap=len(tsites & sites(val)),
+                 test_node_overlap_info=len(tnodes & nodes(test)), test_nodes=len(nodes(test)),
                  heldout_in_circuits=sorted(c for c in held if c in bases))
         r["ok"] = not (r["forbidden_circuits"] or r["nontechmap_outside_syn_train"] or r["r8_in_training"]
                        or r["test_key_overlap"] or r["val_key_overlap"] or r["test_site_overlap"]

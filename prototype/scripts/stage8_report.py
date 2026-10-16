@@ -185,10 +185,12 @@ def section_audit():
             rows.append([data, v["n"], v["circuits"], ", ".join(f"{k} {n}" for k, n in sorted(v["reps"].items())),
                          len(v["forbidden_circuits"]), len(v["nontechmap_outside_syn_train"]),
                          v["test_key_overlap"] + v["val_key_overlap"], v["test_site_overlap"] + v["val_site_overlap"],
+                         f"{v.get('test_node_overlap_info', '')} / {v.get('test_nodes', '')}",
                          "ok" if v["ok"] else "**FAIL**"])
         table(["training condition", "examples", "circuits", "representations", "test / validation / R8 circuits",
                "non-techmap outside generated training", "fault-key overlap (test+val)",
-               "wire-site overlap (test+val)", "verdict"], rows)
+               "wire-site overlap (test+val)", "familiar test faults whose NODE has another wire in training (info)",
+               "verdict"], rows)
         sd = au["same_data"]
         if sd.get("available"):
             emit(f"* Stage 8 gatesmix training list vs Stage 7's: n {sd['n_train'][0]} / {sd['n_train'][1]}, "

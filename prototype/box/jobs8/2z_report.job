@@ -1,4 +1,4 @@
 set -x
-# needs: 2a_val7_0 2a_val7_1 2b_r8tm_s8_1 2c_r8g_s8 2e_test_0 2e_test_1 2f_flows_0 2f_flows_1 2g_failures 0s_r8g_old 0u_audit 0v_repro
+# needs: 2a_val7_0 2a_val7_1 2b_r8tm_s8_1 2c_r8g_s8 2e_test_0 2e_test_1 2f_flows_0 2f_flows_1 2g_failures 0s_r8g_old 0u2_audit 0v_repro
 mkdir -p results/stage8/logs && cp /kaggle/working/logs8/*.txt results/stage8/logs/ 2>/dev/null
 python scripts/stage8_report.py || exit 1

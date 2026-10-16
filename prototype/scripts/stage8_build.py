@@ -9,6 +9,8 @@
          Every netlist is checked against its .bench file on 4,096 random patterns at
          every output before anything is labelled (stage8_data.bench_equivalence).
          No fault is mapped between flows: a gates fault is a fault of the gates netlist.
+  diag   generated 14x14 and 16x16 array multipliers (d8_mult14, d8_mult16; sizes no pool
+         contains), techmap, 200 sampled faults: Task 5's multiplier-size diagnosis only.
   audit  every circuit of every pool (ISCAS-85 training / held-out, Stage 6 generated
          training / validation, V7, X7, R8) fingerprinted from its .bench file
          (inputs, outputs, gate-type multiset) and from a structural hash of the
@@ -40,6 +42,10 @@ import stage7_data as d7  # noqa: E402
 def t_r8(args):
     base, rep = args
     return b7.podem_set(base, rep, d8.R8_FAULTS, d8.BUILD / "r8" / rep / f"{base}.pt")
+
+
+def t_diag(base):
+    return b7.podem_set(base, "techmap", d8.R8_FAULTS, d8.BUILD / "diag" / f"{base}.pt")
 
 
 def fingerprint(path: Path) -> dict:
@@ -98,7 +104,7 @@ def audit() -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--what", nargs="+", required=True, choices=("r8", "audit"))
+    ap.add_argument("--what", nargs="+", required=True, choices=("r8", "audit", "diag"))
     ap.add_argument("--jobs", type=int, default=2)
     a = ap.parse_args()
     from src import real8
@@ -109,6 +115,16 @@ def main():
         print("AUDIT", res["n"], "circuits,", len(res["clashes"]), "cross-pool fingerprint clashes", flush=True)
         for c in res["clashes"]:
             print("  CLASH", c, flush=True)
+    if "diag" in a.what:
+        from src.synth7 import write
+        write(d8.diag_catalogue(), d8.DIAG_DIR)
+        rows = []
+        with Pool(a.jobs) as pool:
+            for st in pool.imap_unordered(t_diag, sorted(d8.diag_catalogue())):
+                print("diag", json.dumps({k: v for k, v in st.items() if k != "structure"}), flush=True)
+                rows.append(st)
+        (d8.OUT / "build_diag.json").write_text(json.dumps(dict(what="diag", rows=rows), indent=1))
+        print("BUILD8_DONE diag", flush=True)
     if "r8" in a.what:
         scan = real8.write_all()
         t0 = time.time()

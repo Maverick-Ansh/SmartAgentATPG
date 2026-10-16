@@ -29,19 +29,38 @@ R8_BUILD = ROOT / "build" / "real8"
 R8_REPS = ("techmap", "gates")
 R8_FAULTS = 200
 
+DIAG_DIR = ROOT / "circuits" / "diag8"
 _base_json7 = d7.base_json
 _bench_eq7 = b7.bench_equivalence
 
 
+def bench_dir(base: str):
+    """R8 (`r8_`) and the Stage 8 diagnostic circuits (`d8_`, generated multipliers)."""
+    if base.startswith(real8.PREFIX):
+        return real8.DIR
+    if base.startswith("d8_"):
+        return DIAG_DIR
+    return None
+
+
+def diag_catalogue():
+    """Generated array multipliers at sizes no pool contains (Task 5 diagnosis only)."""
+    from src.synth_circuits import mult
+    out = {}
+    for n in (14, 16):
+        out[f"d8_mult{n}"] = mult(n)
+    return out
+
+
 def base_json(base: str, flow: str) -> Path:
-    if not base.startswith(real8.PREFIX):
+    if bench_dir(base) is None:
         return _base_json7(base, flow)
     from src.bench import bench_to_verilog, parse_bench
     from src.yosys_parser import synthesize
     R8_BUILD.mkdir(parents=True, exist_ok=True)
     path = R8_BUILD / f"{base}_{flow}.json"
     if not path.exists():
-        src, _ = bench_to_verilog(parse_bench(real8.DIR / f"{base}.bench"))
+        src, _ = bench_to_verilog(parse_bench(bench_dir(base) / f"{base}.bench"))
         v = R8_BUILD / f"{base}.v"
         if not v.exists():
             v.write_text(src)
@@ -52,12 +71,12 @@ def base_json(base: str, flow: str) -> Path:
 def bench_equivalence(base: str, g) -> int:
     """Stage 7's check (4,096 random patterns, every primary output against the .bench
     file evaluated directly), with R8's directory."""
-    if not base.startswith(real8.PREFIX):
+    if bench_dir(base) is None:
         return _bench_eq7(base, g)
     from src.bench import bench_to_verilog, eval_bench_words, parse_bench
     from src.podem import pi_order
     from src.simulate import simulate_words
-    b = parse_bench(real8.DIR / f"{base}.bench")
+    b = parse_bench(bench_dir(base) / f"{base}.bench")
     _, po_map = bench_to_verilog(b)
     rng = random.Random(0)
     words = {i: rng.getrandbits(b7.WIDTH) for i in b.inputs}

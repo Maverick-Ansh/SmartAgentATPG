@@ -275,7 +275,7 @@ def test_r_is_circuit_macro_and_selection_reads_r8_only(tmp_path, monkeypatch):
     with pytest.raises(AssertionError):
         sel.load_r8(tmp_path)
     src = (ROOT / "scripts" / "stage8_select.py").read_text()
-    assert '"test"' not in src and "test_sets" not in src
+    assert '/ "test"' not in src and "test_sets" not in src and "TEST" not in src   # never opens a test record
 
 
 def test_stage8_test_mode_refuses_without_a_frozen_selection(tmp_path, monkeypatch):

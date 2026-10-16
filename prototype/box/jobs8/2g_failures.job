@@ -1,0 +1,8 @@
+set -x
+# needs: 2d_select 0d_build_diag 08_build_v7
+SEL=$(python -c "import json; print(' '.join(json.load(open('results/stage8/selection.json'))['chosen_ids']))")
+P=independent_care_sur0.1_1c_
+python scripts/stage8_failures.py --ids $SEL \
+  "s65/${P}10000_s0_enc-topo_data-syn_at2500#cur" "s65/${P}10000_s1_enc-topo_data-syn_at2500#cur" "s65/${P}10000_s2_enc-topo_data-syn_at2500#cur" \
+  "s7/${P}5000_s0_enc-topo_data-gatesmix" "s8/${P}5000_s1_enc-topo_data-gatesmix" "s8/${P}5000_s2_enc-topo_data-gatesmix" \
+  "s6/${P}5000_s0_enc-topo_data-syn" "s6/${P}5000_s1_enc-topo_data-syn" "s6/${P}5000_s2_enc-topo_data-syn" || exit 1

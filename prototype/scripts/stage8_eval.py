@@ -68,6 +68,7 @@ def main():
     ap.add_argument("--rep", default="techmap", choices=d8.R8_REPS)
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--only", default="")
+    ap.add_argument("--sets", default="", help="regex on set names (val7: the parts the report reads)")
     ap.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
     torch.set_num_threads(1)
@@ -99,6 +100,10 @@ def main():
         circuits["c17"] = c0["c17"]
     else:
         circuits, train, sets = {"val7": e7.val_sets, "test": e7.test_sets, "flows": e7.flow_sets}[a.mode]()
+    if a.sets:
+        if a.mode == "test":
+            raise SystemExit("--sets is not allowed in test mode: the test record is always complete")
+        sets = {k: v for k, v in sets.items() if re.search(a.sets, k)}
     print(len(sets), "sets", sum(len(v) for v in sets.values()), "examples", flush=True)
     dev = torch.device(a.device)
     cdev = {c: ct.to(dev) for c, ct in circuits.items()}
@@ -112,7 +117,7 @@ def main():
         after = e7.md5(ROOT / spec["path"])
         if before != after:
             raise AssertionError(f"{cid}: checkpoint file changed during evaluation")
-        rec = dict(id=cid, spec=spec, md5=before, mode=a.mode, rep=a.rep if a.mode == "r8" else None,
+        rec = dict(id=cid, spec=spec, md5=before, mode=a.mode, rep=a.rep if a.mode == "r8" else None, set_filter=a.sets,
                    selection_md5=sel_md5, seconds=round(time.time() - t0, 1), sets=res)
         (outdir / f"{cid.replace('/', '__')}.json").write_text(json.dumps(rec))
         print(cid, f"{rec['seconds']}s", flush=True)

@@ -1,0 +1,3 @@
+set -x
+# needs: 0r_r8tm_0 0r_r8tm_1
+python scripts/stage8_eval.py --mode r8 --rep gates --only '^(s6/independent_care_sur0[.]1_1c_5000_s[0-2]_enc-topo_data-syn|s65/independent_care_sur0[.]1_1c_10000_s[0-2]_enc-topo_data-syn(_at2500#cur)?|s7/independent_care_sur0[.]1_1c_5000_s[0-2]_enc-topo_data-(vocab|x7|gatesmix)(_at[0-9]+)?(#cur)?)$' || exit 1

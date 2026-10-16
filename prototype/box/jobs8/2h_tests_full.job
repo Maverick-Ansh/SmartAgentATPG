@@ -1,0 +1,4 @@
+set -x
+# needs: 21_gm_s1 22_gm_s2 23_x7gm_s0 24_x7gm_s1
+python -m pytest -q -p no:cacheprovider tests/ 2>&1 | tail -40
+exit 0

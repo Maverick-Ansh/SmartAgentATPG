@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -166,8 +167,9 @@ def weights():
         for data in ("vocab", "x7", "gatesmix"):
             paths[f"{data}_s{s}"] = ROOT / f"results/stage7/ckpt/independent_care_sur0.1_1c_5000_s{s}_enc-topo_data-{data}.pt"
     for p in sorted((ROOT / "build" / "stage8" / "ckpt").glob("*_5000_s?_enc-topo_data-*.pt")):
-        tag = p.stem.split("data-")[1]
-        paths[f"{tag}_s{p.stem.split('_5000_s')[1][0]}_stage8"] = p
+        m = re.search(r"_5000_s(\d)_enc-topo_data-(gatesmix|x7gm)$", p.stem)
+        if m:                                                   # final weights only
+            paths[f"{m.group(2)}_s{m.group(1)}_stage8"] = p
     rows = {}
     nt = len(GATE_TYPES)
     for name, p in paths.items():

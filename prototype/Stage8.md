@@ -25,6 +25,52 @@ written before any R8 score existed and before any Stage 8 run had taken a step)
 
 (sections 0-9 are written from the tables once the runs land)
 
+## 1. Reproduction and audit of Stage 7
+
+**Everything reproduces, to the fault.** The box was a fresh Kaggle container. All data was rebuilt
+from scratch (`box/setup.sh`, then the Stage 6.5 / 7 build scripts, 7 + ~40 minutes) and compared
+with the committed build records: all 10 records (gates and aig flow builds and maps, X7, V7, V7
+derived, re-flowed training circuits, ISCAS native and gates-dec maps) match per circuit (detected,
+redundant, aborted counts and every mapping check). Every cross-representation map was re-verified
+while rebuilding (detection signature on 2,048 random vectors per mapped fault, equivalence on
+4,096 patterns per netlist pair, every transferred PODEM target re-simulated): 0 mismatches.
+`scripts/stage8_repro.py` then re-scored Stage 7's headline checkpoints from the committed `.pt`
+files (md5 identical to Stage 7's records) and compared every per-fault bit with Stage 7's stored
+records: **0 mismatches in 43,877 scored faults** (test sets: Stage 6's CA x 3, the Stage 7
+selected CA10k@2500 raw weights x 3, gatesmix seed 0; cross-flow sets: CA x 3 and gatesmix seed 0
+on gates and gates-dec). The headline numbers come out exactly:
+
+| Stage 7 claim | Stage 7 | recomputed |
+|---|---|---|
+| CA, held-out gates-flow faults | 25.4 | 25.4 |
+| CA, the same faults in gates-dec (NAND / NOR / XNOR split) | 43.6 | 43.6 |
+| Stage 7 selected (CA10k@2500 raw), held-out | 44.0 | 44.0 |
+| CA, held-out | 37.9 | 37.9 |
+| gatesmix seed 0, held-out gates | 51.1 | 51.1 |
+
+Stage 7's `tables.md` and `summary.json` also regenerate byte for byte from the committed result
+files (`stage7_report.py`, `git diff --exit-code` rc 0).
+
+**Leakage audit** (`scripts/stage8_audit.py`, `results/stage8/audit.json`), for every Stage 8
+training condition (syn, gatesmix, x7, x7gm; vocab was asserted by Stage 7's tests):
+
+* no training example comes from a held-out test circuit, a Stage 6 validation circuit, a V7,
+  R8 or diagnostic circuit, in any representation;
+* every gates-flow training example belongs to one of the 26 generated TRAINING circuits (no
+  synthesis flow of a test or validation circuit is trained on);
+* fault keys and wire sites are disjoint between training and the familiar test and validation
+  sets (0 overlaps in every condition);
+* Stage 8's gatesmix list equals Stage 7's exactly (15,656 examples, the same 63 circuit keys, the
+  same per-circuit techmap / gates split), so seeds 1 and 2 complete the same condition.
+
+One thing worth stating plainly, because the split unit matters: the Stage 4 split is by WIRE
+(`vector_data.split_by_site`: node plus branch, both polarities together), so a stem and its
+branches are different wires and may land in different splits. 233 of the 463 nodes that carry a
+familiar test fault also carry a training fault on another wire. My first version of the Stage 8
+test checked node-level disjointness and failed for that reason; the split itself is as designed
+(wire-level disjoint, tested), and the familiar test set was already known to be a measure of
+fitting, not transfer (Stage 7 section 8). The held-out circuits share nothing with training.
+
 ## 2a. Why the NAND / NOR / XNOR parameters never trained
 
 The mechanism is exact, and it is tested (`test_a_cell_type_absent_from_training_gets_exactly_zero_gradient`).

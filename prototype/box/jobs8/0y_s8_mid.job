@@ -1,0 +1,10 @@
+set -x
+# needs: 0z_report_preview
+# wait (bounded, 75 min) until all four 3,750-step snapshots exist and are a minute old
+for i in $(seq 150); do
+  n=$(find build/stage8/ckpt -name '*_at3750.pt' -mmin +1 | wc -l)
+  [ "$n" -ge 4 ] && break
+  sleep 30
+done
+python scripts/stage8_eval.py --mode r8 --rep techmap --only '^s8/.*_at3750(#cur)?$' || exit 1
+python scripts/stage8_eval.py --mode val7 --only '^s8/.*_at3750(#cur)?$' --sets '^(val$|synval:|v7:techmap:)' || exit 1

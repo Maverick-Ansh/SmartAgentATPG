@@ -155,6 +155,27 @@ test numbers; the Stage 8 checkpoints are scored on test only after the selectio
   (the best of all 55 is 46.1%); the best-M checkpoint scores 35.9% and the best old-val checkpoint
   34.6%. So R would have picked a near-best checkpoint where V7 and the old set picked poor ones.
 
+
+## 6. What causes the c7552 and c6288 failures
+
+`scripts/stage8_failures.py` takes every sampled held-out fault of c7552 and c6288, the model's
+vector (threshold 0.5, as every evaluation), and simulates each (fault, vector) pair exactly in its
+own lane of a bit-parallel pass (checked against `simulate.detects` pair by pair in the tests).
+Each miss falls in exactly one of two classes, by construction:
+
+* **never activated**: the good value on the faulted line equals the stuck value, so the fault is
+  invisible under this vector;
+* **activated, not propagated**: the line is flipped but the difference dies before any primary
+  output. For these the lane also records how close the error got: the fewest hops from any line
+  carrying the error to a primary output, against the fault site's own distance.
+
+Cross-cut: **close to a detecting vector**, tested exhaustively: does any single-input change of
+the vector detect the fault (all 207 / 32 inputs tried), and on c6288 any two-input change (all
+496 pairs). There is no "other" class: exact simulation decides every miss. The diagnosis ran after
+the Stage 8 selection was frozen and feeds no selection.
+
+[[FAILURE-TABLES]]
+
 <!-- REPRODUCE-START -->
 ## Reproduce
 

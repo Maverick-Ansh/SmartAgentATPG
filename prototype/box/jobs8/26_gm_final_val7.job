@@ -1,0 +1,3 @@
+set -x
+# needs: 21_gm_s1 22_gm_s2
+python scripts/stage8_eval.py --mode val7 --only '^s8/independent_care_sur0[.]1_1c_5000_s[12]_enc-topo_data-gatesmix$' --sets '^(val$|synval:|v7:techmap:)' || exit 1

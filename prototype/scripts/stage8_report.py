@@ -538,6 +538,7 @@ def section_failures():
                 na, npg = miss & ~a, miss & a
                 reach = np.array(s["reach"], float)
                 pod = np.array(s["po_dist"], float)
+                reach = np.where(reach < 0, pod, reach)      # error never left the site: covered 0
                 frac = 1 - reach[npg] / np.maximum(pod[npg], 1)
                 agg.append(dict(det=d.mean(), na=na.sum() / max(1, miss.sum()), np_=npg.sum() / max(1, miss.sum()),
                                 one_na=one[na].mean() if na.any() else np.nan,

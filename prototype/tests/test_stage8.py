@@ -332,6 +332,7 @@ def test_failure_lanes_equal_detects_and_flips_are_exhaustive(synth):
         assert d == int(detects(g, f, to_pattern(g, v)))
         if d:
             assert r == 0                                       # the error reached an output
+    assert f8.flips_detect(g, order, [], [], 1).shape == (0,)  # nothing missed: nothing to search
     one = f8.flips_detect(g, order, faults, vecs, 1)
     for i, (f, v) in enumerate(zip(faults, vecs)):
         brute = any(detects(g, f, to_pattern(g, [b ^ (j == k) for k, b in enumerate(v)])) for j in range(npi))

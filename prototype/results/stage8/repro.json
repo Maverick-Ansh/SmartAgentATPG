@@ -1,0 +1,595 @@
+{
+ "test": {
+  "s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn": {
+   "md5_now": "f58de773b26fb8f54191fe96672991d1",
+   "md5_stored": "f58de773b26fb8f54191fe96672991d1",
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "mismatches": 0,
+     "detection_now": 0.6128048780487805,
+     "detection_stored": 0.6128048780487805
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "mismatches": 0,
+     "detection_now": 0.4020408163265306,
+     "detection_stored": 0.4020408163265306
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "mismatches": 0,
+     "detection_now": 0.20625,
+     "detection_stored": 0.20625
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "mismatches": 0,
+     "detection_now": 0.42771084337349397,
+     "detection_stored": 0.42771084337349397
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.2764227642276423,
+     "detection_stored": 0.2764227642276423
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "mismatches": 0,
+     "detection_now": 0.5270541082164328,
+     "detection_stored": 0.5270541082164328
+    }
+   },
+   "mismatches": 0,
+   "n": 3443
+  },
+  "s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn": {
+   "md5_now": "b2494250528f9f3c74f7855e1da959cb",
+   "md5_stored": "b2494250528f9f3c74f7855e1da959cb",
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "mismatches": 0,
+     "detection_now": 0.6402439024390244,
+     "detection_stored": 0.6402439024390244
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "mismatches": 0,
+     "detection_now": 0.42244897959183675,
+     "detection_stored": 0.42244897959183675
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "mismatches": 0,
+     "detection_now": 0.30833333333333335,
+     "detection_stored": 0.30833333333333335
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "mismatches": 0,
+     "detection_now": 0.4859437751004016,
+     "detection_stored": 0.4859437751004016
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.3048780487804878,
+     "detection_stored": 0.3048780487804878
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "mismatches": 0,
+     "detection_now": 0.4789579158316633,
+     "detection_stored": 0.4789579158316633
+    }
+   },
+   "mismatches": 0,
+   "n": 3443
+  },
+  "s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn": {
+   "md5_now": "3d5d9f3b6566fe48c7e787a05ebde187",
+   "md5_stored": "3d5d9f3b6566fe48c7e787a05ebde187",
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "mismatches": 0,
+     "detection_now": 0.6310975609756098,
+     "detection_stored": 0.6310975609756098
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "mismatches": 0,
+     "detection_now": 0.3795918367346939,
+     "detection_stored": 0.3795918367346939
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "mismatches": 0,
+     "detection_now": 0.3104166666666667,
+     "detection_stored": 0.3104166666666667
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "mismatches": 0,
+     "detection_now": 0.45582329317269077,
+     "detection_stored": 0.45582329317269077
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.21544715447154472,
+     "detection_stored": 0.21544715447154472
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "mismatches": 0,
+     "detection_now": 0.4749498997995992,
+     "detection_stored": 0.4749498997995992
+    }
+   },
+   "mismatches": 0,
+   "n": 3443
+  },
+  "s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur": {
+   "md5_now": "c3a8922d57e2eb0ba6be582acac8cf87",
+   "md5_stored": "c3a8922d57e2eb0ba6be582acac8cf87",
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "mismatches": 0,
+     "detection_now": 0.5264227642276422,
+     "detection_stored": 0.5264227642276422
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "mismatches": 0,
+     "detection_now": 0.46938775510204084,
+     "detection_stored": 0.46938775510204084
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "mismatches": 0,
+     "detection_now": 0.30625,
+     "detection_stored": 0.30625
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "mismatches": 0,
+     "detection_now": 0.44377510040160645,
+     "detection_stored": 0.44377510040160645
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.3333333333333333,
+     "detection_stored": 0.3333333333333333
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "mismatches": 0,
+     "detection_now": 0.5450901803607214,
+     "detection_stored": 0.5450901803607214
+    }
+   },
+   "mismatches": 0,
+   "n": 3443
+  },
+  "s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur": {
+   "md5_now": "8627f0a60c1e7495735527764fa28c8c",
+   "md5_stored": "8627f0a60c1e7495735527764fa28c8c",
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "mismatches": 0,
+     "detection_now": 0.5691056910569106,
+     "detection_stored": 0.5691056910569106
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "mismatches": 0,
+     "detection_now": 0.5081632653061224,
+     "detection_stored": 0.5081632653061224
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "mismatches": 0,
+     "detection_now": 0.3125,
+     "detection_stored": 0.3125
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "mismatches": 0,
+     "detection_now": 0.5481927710843374,
+     "detection_stored": 0.5481927710843374
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.32926829268292684,
+     "detection_stored": 0.32926829268292684
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "mismatches": 0,
+     "detection_now": 0.48697394789579157,
+     "detection_stored": 0.48697394789579157
+    }
+   },
+   "mismatches": 0,
+   "n": 3443
+  },
+  "s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur": {
+   "md5_now": "6b080c950f2260ea0b88a7d7fe13a428",
+   "md5_stored": "6b080c950f2260ea0b88a7d7fe13a428",
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "mismatches": 0,
+     "detection_now": 0.532520325203252,
+     "detection_stored": 0.532520325203252
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "mismatches": 0,
+     "detection_now": 0.5346938775510204,
+     "detection_stored": 0.5346938775510204
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "mismatches": 0,
+     "detection_now": 0.4083333333333333,
+     "detection_stored": 0.4083333333333333
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "mismatches": 0,
+     "detection_now": 0.6044176706827309,
+     "detection_stored": 0.6044176706827309
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.26422764227642276,
+     "detection_stored": 0.26422764227642276
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "mismatches": 0,
+     "detection_now": 0.4909819639278557,
+     "detection_stored": 0.4909819639278557
+    }
+   },
+   "mismatches": 0,
+   "n": 3443
+  },
+  "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix": {
+   "md5_now": "39826b428b15586d4b2f529ae221a650",
+   "md5_stored": "39826b428b15586d4b2f529ae221a650",
+   "sets": {
+    "test-fault": {
+     "n": 984,
+     "mismatches": 0,
+     "detection_now": 0.6239837398373984,
+     "detection_stored": 0.6239837398373984
+    },
+    "test-circuit:c2670": {
+     "n": 490,
+     "mismatches": 0,
+     "detection_now": 0.49183673469387756,
+     "detection_stored": 0.49183673469387756
+    },
+    "test-circuit:c3540": {
+     "n": 480,
+     "mismatches": 0,
+     "detection_now": 0.29791666666666666,
+     "detection_stored": 0.29791666666666666
+    },
+    "test-circuit:c5315": {
+     "n": 498,
+     "mismatches": 0,
+     "detection_now": 0.5401606425702812,
+     "detection_stored": 0.5401606425702812
+    },
+    "test-circuit:c7552": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.23983739837398374,
+     "detection_stored": 0.23983739837398374
+    },
+    "test-circuit:c6288": {
+     "n": 499,
+     "mismatches": 0,
+     "detection_now": 0.42685370741482964,
+     "detection_stored": 0.42685370741482964
+    }
+   },
+   "mismatches": 0,
+   "n": 3443
+  }
+ },
+ "flows": {
+  "s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn": {
+   "md5_now": "f58de773b26fb8f54191fe96672991d1",
+   "md5_stored": "f58de773b26fb8f54191fe96672991d1",
+   "sets": {
+    "gates:test-circuit:c2670": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.308,
+     "detection_stored": 0.308
+    },
+    "gatesdec:test-circuit:c2670": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.522,
+     "detection_stored": 0.522
+    },
+    "gates:test-circuit:c3540": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.13617886178861788,
+     "detection_stored": 0.13617886178861788
+    },
+    "gatesdec:test-circuit:c3540": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.18902439024390244,
+     "detection_stored": 0.18902439024390244
+    },
+    "gates:test-circuit:c5315": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.248,
+     "detection_stored": 0.248
+    },
+    "gatesdec:test-circuit:c5315": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.484,
+     "detection_stored": 0.484
+    },
+    "gates:test-circuit:c7552": {
+     "n": 483,
+     "mismatches": 0,
+     "detection_now": 0.2360248447204969,
+     "detection_stored": 0.2360248447204969
+    },
+    "gatesdec:test-circuit:c7552": {
+     "n": 483,
+     "mismatches": 0,
+     "detection_now": 0.37267080745341613,
+     "detection_stored": 0.37267080745341613
+    },
+    "gates:test-circuit:c6288": {
+     "n": 497,
+     "mismatches": 0,
+     "detection_now": 0.27565392354124746,
+     "detection_stored": 0.27565392354124746
+    },
+    "gatesdec:test-circuit:c6288": {
+     "n": 497,
+     "mismatches": 0,
+     "detection_now": 0.5814889336016097,
+     "detection_stored": 0.5814889336016097
+    }
+   },
+   "mismatches": 0,
+   "n": 4944
+  },
+  "s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn": {
+   "md5_now": "b2494250528f9f3c74f7855e1da959cb",
+   "md5_stored": "b2494250528f9f3c74f7855e1da959cb",
+   "sets": {
+    "gates:test-circuit:c2670": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.284,
+     "detection_stored": 0.284
+    },
+    "gatesdec:test-circuit:c2670": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.49,
+     "detection_stored": 0.49
+    },
+    "gates:test-circuit:c3540": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.16666666666666666,
+     "detection_stored": 0.16666666666666666
+    },
+    "gatesdec:test-circuit:c3540": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.22764227642276422,
+     "detection_stored": 0.22764227642276422
+    },
+    "gates:test-circuit:c5315": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.302,
+     "detection_stored": 0.302
+    },
+    "gatesdec:test-circuit:c5315": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.55,
+     "detection_stored": 0.55
+    },
+    "gates:test-circuit:c7552": {
+     "n": 483,
+     "mismatches": 0,
+     "detection_now": 0.2525879917184265,
+     "detection_stored": 0.2525879917184265
+    },
+    "gatesdec:test-circuit:c7552": {
+     "n": 483,
+     "mismatches": 0,
+     "detection_now": 0.4409937888198758,
+     "detection_stored": 0.4409937888198758
+    },
+    "gates:test-circuit:c6288": {
+     "n": 497,
+     "mismatches": 0,
+     "detection_now": 0.36016096579476864,
+     "detection_stored": 0.36016096579476864
+    },
+    "gatesdec:test-circuit:c6288": {
+     "n": 497,
+     "mismatches": 0,
+     "detection_now": 0.48490945674044267,
+     "detection_stored": 0.48490945674044267
+    }
+   },
+   "mismatches": 0,
+   "n": 4944
+  },
+  "s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn": {
+   "md5_now": "3d5d9f3b6566fe48c7e787a05ebde187",
+   "md5_stored": "3d5d9f3b6566fe48c7e787a05ebde187",
+   "sets": {
+    "gates:test-circuit:c2670": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.312,
+     "detection_stored": 0.312
+    },
+    "gatesdec:test-circuit:c2670": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.562,
+     "detection_stored": 0.562
+    },
+    "gates:test-circuit:c3540": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.15447154471544716,
+     "detection_stored": 0.15447154471544716
+    },
+    "gatesdec:test-circuit:c3540": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.2540650406504065,
+     "detection_stored": 0.2540650406504065
+    },
+    "gates:test-circuit:c5315": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.292,
+     "detection_stored": 0.292
+    },
+    "gatesdec:test-circuit:c5315": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.504,
+     "detection_stored": 0.504
+    },
+    "gates:test-circuit:c7552": {
+     "n": 483,
+     "mismatches": 0,
+     "detection_now": 0.2505175983436853,
+     "detection_stored": 0.2505175983436853
+    },
+    "gatesdec:test-circuit:c7552": {
+     "n": 483,
+     "mismatches": 0,
+     "detection_now": 0.36853002070393376,
+     "detection_stored": 0.36853002070393376
+    },
+    "gates:test-circuit:c6288": {
+     "n": 497,
+     "mismatches": 0,
+     "detection_now": 0.23340040241448692,
+     "detection_stored": 0.23340040241448692
+    },
+    "gatesdec:test-circuit:c6288": {
+     "n": 497,
+     "mismatches": 0,
+     "detection_now": 0.4909456740442656,
+     "detection_stored": 0.4909456740442656
+    }
+   },
+   "mismatches": 0,
+   "n": 4944
+  },
+  "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix": {
+   "md5_now": "39826b428b15586d4b2f529ae221a650",
+   "md5_stored": "39826b428b15586d4b2f529ae221a650",
+   "sets": {
+    "gates:test-circuit:c2670": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.576,
+     "detection_stored": 0.576
+    },
+    "gatesdec:test-circuit:c2670": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.552,
+     "detection_stored": 0.552
+    },
+    "gates:test-circuit:c3540": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.3150406504065041,
+     "detection_stored": 0.3150406504065041
+    },
+    "gatesdec:test-circuit:c3540": {
+     "n": 492,
+     "mismatches": 0,
+     "detection_now": 0.23170731707317074,
+     "detection_stored": 0.23170731707317074
+    },
+    "gates:test-circuit:c5315": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.638,
+     "detection_stored": 0.638
+    },
+    "gatesdec:test-circuit:c5315": {
+     "n": 500,
+     "mismatches": 0,
+     "detection_now": 0.482,
+     "detection_stored": 0.482
+    },
+    "gates:test-circuit:c7552": {
+     "n": 483,
+     "mismatches": 0,
+     "detection_now": 0.38509316770186336,
+     "detection_stored": 0.38509316770186336
+    },
+    "gatesdec:test-circuit:c7552": {
+     "n": 483,
+     "mismatches": 0,
+     "detection_now": 0.37681159420289856,
+     "detection_stored": 0.37681159420289856
+    },
+    "gates:test-circuit:c6288": {
+     "n": 497,
+     "mismatches": 0,
+     "detection_now": 0.6317907444668008,
+     "detection_stored": 0.6317907444668008
+    },
+    "gatesdec:test-circuit:c6288": {
+     "n": 497,
+     "mismatches": 0,
+     "detection_now": 0.5774647887323944,
+     "detection_stored": 0.5774647887323944
+    }
+   },
+   "mismatches": 0,
+   "n": 4944
+  }
+ },
+ "claims": {
+  "CA held-out gates (Stage 7: 25.4)": 0.2544498381877023,
+  "CA held-out gates-dec, same faults (Stage 7: 43.6)": 0.43567961165048547,
+  "Stage 7 selected held-out micro (Stage 7: 44.0)": 0.4398807103158466,
+  "CA held-out micro (Stage 7: 37.9)": 0.3794225294835299,
+  "gatesmix s0 held-out gates (Stage 7: 51.1)": 0.5105177993527508
+ },
+ "total_mismatches": 0,
+ "total_scored": 43877
+}

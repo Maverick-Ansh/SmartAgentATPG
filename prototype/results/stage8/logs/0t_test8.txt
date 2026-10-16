@@ -1,0 +1,33 @@
++ python -m pytest -q -x tests/test_stage8.py
++ tail -30
+        from stage4_build import HELDOUT_CIRCUITS
+        from src.synth7 import v7_catalogue
+        from src.synth_circuits import VALIDATION, catalogue
+        forbidden = set(d7.HELDOUT) | set(VALIDATION) | set(v7_catalogue()) | set(d8.names())
+        syn_train = {c for c in catalogue() if c not in VALIDATION}
+        for data in ("gatesmix", "x7gm"):
+            circuits, train, val, test, held, _ = s6.patched_load_data("syn")(list(HELDOUT_CIRCUITS))
+            n_ca = len(train)
+            train, _ = t8.build_train(data, circuits, train)
+            bases = {d7.split_key(e.circuit)[0] for e in train}
+            assert not bases & forbidden
+            assert {d7.split_key(e.circuit)[0] for e in train if "@" in e.circuit} <= syn_train
+            sites = {(e.circuit, e.fault.node) for e in train}
+>           assert not sites & {(e.circuit, e.fault.node) for e in test}
+E           AssertionError: assert not ({('c1355', 0), ('c1355', 1), ('c1355', 2), ('c1355', 3), ('c1355', 4), ('c1355', 5), ...} & {('c1355', 0), ('c1355', 1), ('c1355', 2), ('c1355', 9), ('c1355', 10), ('c1355', 13), ...})
+
+tests/test_stage8.py:144: AssertionError
+----------------------------- Captured stdout call -----------------------------
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+=============================== warnings summary ===============================
+tests/test_stage8.py::test_r8_fault_sets_belong_to_their_own_netlist_and_targets_detect
+tests/test_stage8.py::test_r8_fault_sets_belong_to_their_own_netlist_and_targets_detect
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_stage8.py::test_no_test_or_validation_circuit_in_any_stage8_training_set
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 5 passed, 2 warnings in 49.24s
++ exit 1

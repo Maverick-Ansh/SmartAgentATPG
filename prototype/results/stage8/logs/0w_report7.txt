@@ -1,0 +1,9 @@
++ python scripts/stage7_report.py
+REPORT7_DONE 386 lines
++ git diff --stat --exit-code results/stage7/tables.md results/stage7/summary.json
++ rc=0
++ echo 'report7 diff rc=0'
++ head -60
++ git diff results/stage7/tables.md
++ git checkout -- results/stage7/tables.md results/stage7/summary.json
++ exit 0

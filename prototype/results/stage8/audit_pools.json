@@ -1,0 +1,1495 @@
+{
+ "n": 116,
+ "clashes": [],
+ "circuits": {
+  "iscas_train:c17": {
+   "inputs": 5,
+   "outputs": 2,
+   "gates": 6,
+   "types": {
+    "NAND": 6
+   },
+   "count_key": "5/2/NAND6",
+   "dag": "04b3b7c5229c7f2f47d2ce2e851fb6ce"
+  },
+  "iscas_train:c432": {
+   "inputs": 36,
+   "outputs": 7,
+   "gates": 160,
+   "types": {
+    "AND": 4,
+    "NAND": 79,
+    "NOR": 19,
+    "NOT": 40,
+    "XOR": 18
+   },
+   "count_key": "36/7/AND4,NAND79,NOR19,NOT40,XOR18",
+   "dag": "dd4936cd3cab5f90084cb3a8692e4985"
+  },
+  "iscas_train:c499": {
+   "inputs": 41,
+   "outputs": 32,
+   "gates": 202,
+   "types": {
+    "AND": 56,
+    "NOT": 40,
+    "OR": 2,
+    "XOR": 104
+   },
+   "count_key": "41/32/AND56,NOT40,OR2,XOR104",
+   "dag": "daf7513df5f99157b153990824c8fcae"
+  },
+  "iscas_train:c880": {
+   "inputs": 60,
+   "outputs": 26,
+   "gates": 383,
+   "types": {
+    "AND": 117,
+    "BUFF": 26,
+    "NAND": 87,
+    "NOR": 61,
+    "NOT": 63,
+    "OR": 29
+   },
+   "count_key": "60/26/AND117,BUFF26,NAND87,NOR61,NOT63,OR29",
+   "dag": "d4a84fd3e8b818ae47a2902fb64057ac"
+  },
+  "iscas_train:c1355": {
+   "inputs": 41,
+   "outputs": 32,
+   "gates": 546,
+   "types": {
+    "AND": 56,
+    "BUFF": 32,
+    "NAND": 416,
+    "NOT": 40,
+    "OR": 2
+   },
+   "count_key": "41/32/AND56,BUFF32,NAND416,NOT40,OR2",
+   "dag": "17aba5a696938e43614343b12c883a02"
+  },
+  "iscas_train:c1908": {
+   "inputs": 33,
+   "outputs": 25,
+   "gates": 880,
+   "types": {
+    "AND": 63,
+    "BUFF": 162,
+    "NAND": 377,
+    "NOR": 1,
+    "NOT": 277
+   },
+   "count_key": "33/25/AND63,BUFF162,NAND377,NOR1,NOT277",
+   "dag": "e5a184e9c504fd0c27b0c4ff1af48a55"
+  },
+  "iscas_heldout_TEST:c2670": {
+   "inputs": 233,
+   "outputs": 140,
+   "gates": 1193,
+   "types": {
+    "AND": 333,
+    "BUFF": 196,
+    "NAND": 254,
+    "NOR": 12,
+    "NOT": 321,
+    "OR": 77
+   },
+   "count_key": "233/140/AND333,BUFF196,NAND254,NOR12,NOT321,OR77",
+   "dag": "09b57bfbd5ff4c49984086e63d511575"
+  },
+  "iscas_heldout_TEST:c3540": {
+   "inputs": 50,
+   "outputs": 22,
+   "gates": 1669,
+   "types": {
+    "AND": 498,
+    "BUFF": 223,
+    "NAND": 298,
+    "NOR": 68,
+    "NOT": 490,
+    "OR": 92
+   },
+   "count_key": "50/22/AND498,BUFF223,NAND298,NOR68,NOT490,OR92",
+   "dag": "aff2eb641ff61f554d29aee61b5b8ddb"
+  },
+  "iscas_heldout_TEST:c5315": {
+   "inputs": 178,
+   "outputs": 123,
+   "gates": 2307,
+   "types": {
+    "AND": 718,
+    "BUFF": 313,
+    "NAND": 454,
+    "NOR": 27,
+    "NOT": 581,
+    "OR": 214
+   },
+   "count_key": "178/123/AND718,BUFF313,NAND454,NOR27,NOT581,OR214",
+   "dag": "33f75f44650a7f9bb0bc597659f46a94"
+  },
+  "iscas_heldout_TEST:c7552": {
+   "inputs": 207,
+   "outputs": 108,
+   "gates": 3512,
+   "types": {
+    "AND": 776,
+    "BUFF": 534,
+    "NAND": 1028,
+    "NOR": 54,
+    "NOT": 876,
+    "OR": 244
+   },
+   "count_key": "207/108/AND776,BUFF534,NAND1028,NOR54,NOT876,OR244",
+   "dag": "2585999792ce15930233f61006171207"
+  },
+  "iscas_heldout_TEST:c6288": {
+   "inputs": 32,
+   "outputs": 32,
+   "gates": 2416,
+   "types": {
+    "AND": 256,
+    "NOR": 2128,
+    "NOT": 32
+   },
+   "count_key": "32/32/AND256,NOR2128,NOT32",
+   "dag": "edbc759c7a31fcfe24bf0ac4c054350d"
+  },
+  "syn_train:syn_rca8": {
+   "inputs": 17,
+   "outputs": 9,
+   "gates": 40,
+   "types": {
+    "AND": 16,
+    "OR": 8,
+    "XOR": 16
+   },
+   "count_key": "17/9/AND16,OR8,XOR16",
+   "dag": "56929ef19aa0dc8173e2cca363405454"
+  },
+  "syn_train:syn_rca16": {
+   "inputs": 33,
+   "outputs": 17,
+   "gates": 80,
+   "types": {
+    "AND": 32,
+    "OR": 16,
+    "XOR": 32
+   },
+   "count_key": "33/17/AND32,OR16,XOR32",
+   "dag": "c5e6798c01e72a431714740c9efa5c0a"
+  },
+  "syn_train:syn_rca32": {
+   "inputs": 65,
+   "outputs": 33,
+   "gates": 160,
+   "types": {
+    "AND": 64,
+    "OR": 32,
+    "XOR": 64
+   },
+   "count_key": "65/33/AND64,OR32,XOR64",
+   "dag": "4e4cbc078300872afa3ffde20414ac90"
+  },
+  "syn_train:syn_mult4": {
+   "inputs": 8,
+   "outputs": 8,
+   "gates": 64,
+   "types": {
+    "AND": 36,
+    "OR": 8,
+    "XOR": 20
+   },
+   "count_key": "8/8/AND36,OR8,XOR20",
+   "dag": "17a914d44cd500c771cab44d88b3b64b"
+  },
+  "syn_train:syn_mult6": {
+   "inputs": 12,
+   "outputs": 12,
+   "gates": 168,
+   "types": {
+    "AND": 90,
+    "OR": 24,
+    "XOR": 54
+   },
+   "count_key": "12/12/AND90,OR24,XOR54",
+   "dag": "35b14c87f34e178f37f5ea45fbe4fade"
+  },
+  "syn_train:syn_mult8": {
+   "inputs": 16,
+   "outputs": 16,
+   "gates": 320,
+   "types": {
+    "AND": 168,
+    "OR": 48,
+    "XOR": 104
+   },
+   "count_key": "16/16/AND168,OR48,XOR104",
+   "dag": "9c56eec1925fda286da3ac52684e661a"
+  },
+  "syn_train:syn_cmp8": {
+   "inputs": 16,
+   "outputs": 3,
+   "gates": 46,
+   "types": {
+    "AND": 22,
+    "NOR": 1,
+    "NOT": 8,
+    "OR": 7,
+    "XNOR": 8
+   },
+   "count_key": "16/3/AND22,NOR1,NOT8,OR7,XNOR8",
+   "dag": "262ec8a48b301e694ffa8b142b4a1e0d"
+  },
+  "syn_train:syn_cmp16": {
+   "inputs": 32,
+   "outputs": 3,
+   "gates": 94,
+   "types": {
+    "AND": 46,
+    "NOR": 1,
+    "NOT": 16,
+    "OR": 15,
+    "XNOR": 16
+   },
+   "count_key": "32/3/AND46,NOR1,NOT16,OR15,XNOR16",
+   "dag": "19c6ad210530e15c38f2fc0208c0a251"
+  },
+  "syn_train:syn_cmp24": {
+   "inputs": 48,
+   "outputs": 3,
+   "gates": 142,
+   "types": {
+    "AND": 70,
+    "NOR": 1,
+    "NOT": 24,
+    "OR": 23,
+    "XNOR": 24
+   },
+   "count_key": "48/3/AND70,NOR1,NOT24,OR23,XNOR24",
+   "dag": "edeae36dfca7b1638541f2ba714c39c3"
+  },
+  "syn_train:syn_mux3": {
+   "inputs": 11,
+   "outputs": 4,
+   "gates": 26,
+   "types": {
+    "AND": 16,
+    "NOT": 3,
+    "OR": 7
+   },
+   "count_key": "11/4/AND16,NOT3,OR7",
+   "dag": "06713572faae6f85eabd63f6e23a9b61"
+  },
+  "syn_train:syn_mux4": {
+   "inputs": 20,
+   "outputs": 7,
+   "gates": 51,
+   "types": {
+    "AND": 32,
+    "NOT": 4,
+    "OR": 15
+   },
+   "count_key": "20/7/AND32,NOT4,OR15",
+   "dag": "09b117705576d3a77f8760a75d6cc381"
+  },
+  "syn_train:syn_mux5": {
+   "inputs": 37,
+   "outputs": 12,
+   "gates": 100,
+   "types": {
+    "AND": 64,
+    "NOT": 5,
+    "OR": 31
+   },
+   "count_key": "37/12/AND64,NOT5,OR31",
+   "dag": "0a0fb551eba134b5a28cc158912f8edb"
+  },
+  "syn_train:syn_parity16_6": {
+   "inputs": 16,
+   "outputs": 6,
+   "gates": 42,
+   "types": {
+    "XOR": 42
+   },
+   "count_key": "16/6/XOR42",
+   "dag": "71da77fd4ae507ad5c486b06df363b3b"
+  },
+  "syn_train:syn_parity32_10": {
+   "inputs": 32,
+   "outputs": 10,
+   "gates": 150,
+   "types": {
+    "XOR": 150
+   },
+   "count_key": "32/10/XOR150",
+   "dag": "8c457c04d29682ec1d69394ec8e28287"
+  },
+  "syn_train:syn_parity48_12": {
+   "inputs": 48,
+   "outputs": 12,
+   "gates": 276,
+   "types": {
+    "XOR": 276
+   },
+   "count_key": "48/12/XOR276",
+   "dag": "b3bc79c760111a76f55a3de9f40c2c8e"
+  },
+  "syn_train:syn_alu4": {
+   "inputs": 11,
+   "outputs": 6,
+   "gates": 63,
+   "types": {
+    "AND": 33,
+    "NOT": 3,
+    "OR": 15,
+    "XOR": 12
+   },
+   "count_key": "11/6/AND33,NOT3,OR15,XOR12",
+   "dag": "e5f89936449bd571169cfbecd3f56ff9"
+  },
+  "syn_train:syn_alu8": {
+   "inputs": 19,
+   "outputs": 10,
+   "gates": 119,
+   "types": {
+    "AND": 61,
+    "NOT": 3,
+    "OR": 31,
+    "XOR": 24
+   },
+   "count_key": "19/10/AND61,NOT3,OR31,XOR24",
+   "dag": "a72dff5ad528bf1ea9728a7a002c33e3"
+  },
+  "syn_train:syn_alu12": {
+   "inputs": 27,
+   "outputs": 14,
+   "gates": 175,
+   "types": {
+    "AND": 89,
+    "NOT": 3,
+    "OR": 47,
+    "XOR": 36
+   },
+   "count_key": "27/14/AND89,NOT3,OR47,XOR36",
+   "dag": "dda99c2b7c9e13a0f93e920e4a486806"
+  },
+  "syn_train:syn_prio8": {
+   "inputs": 8,
+   "outputs": 4,
+   "gates": 30,
+   "types": {
+    "AND": 7,
+    "NOT": 7,
+    "OR": 16
+   },
+   "count_key": "8/4/AND7,NOT7,OR16",
+   "dag": "0df4412b8dae861b8d15ef227b33f81e"
+  },
+  "syn_train:syn_prio16": {
+   "inputs": 16,
+   "outputs": 5,
+   "gates": 73,
+   "types": {
+    "AND": 15,
+    "NOT": 15,
+    "OR": 43
+   },
+   "count_key": "16/5/AND15,NOT15,OR43",
+   "dag": "8eaf0834a61701c9763c80f796838127"
+  },
+  "syn_train:syn_prio32": {
+   "inputs": 32,
+   "outputs": 6,
+   "gates": 168,
+   "types": {
+    "AND": 31,
+    "NOT": 31,
+    "OR": 106
+   },
+   "count_key": "32/6/AND31,NOT31,OR106",
+   "dag": "08de32c0d8fac7f0d6cc65335bab5ee0"
+  },
+  "syn_train:syn_rand16_10x12_s11": {
+   "inputs": 16,
+   "outputs": 25,
+   "gates": 120,
+   "types": {
+    "AND": 25,
+    "NAND": 37,
+    "NOR": 20,
+    "NOT": 5,
+    "OR": 21,
+    "XOR": 12
+   },
+   "count_key": "16/25/AND25,NAND37,NOR20,NOT5,OR21,XOR12",
+   "dag": "2c63a02b1ee2ad8671b740f7952b82c8"
+  },
+  "syn_train:syn_rand24_20x16_s12": {
+   "inputs": 24,
+   "outputs": 45,
+   "gates": 320,
+   "types": {
+    "AND": 73,
+    "NAND": 81,
+    "NOR": 49,
+    "NOT": 15,
+    "OR": 58,
+    "XOR": 44
+   },
+   "count_key": "24/45/AND73,NAND81,NOR49,NOT15,OR58,XOR44",
+   "dag": "169517f1077529ce23d21b531698f697"
+  },
+  "syn_train:syn_rand32_40x16_s13": {
+   "inputs": 32,
+   "outputs": 81,
+   "gates": 640,
+   "types": {
+    "AND": 113,
+    "NAND": 195,
+    "NOR": 117,
+    "NOT": 30,
+    "OR": 115,
+    "XOR": 70
+   },
+   "count_key": "32/81/AND113,NAND195,NOR117,NOT30,OR115,XOR70",
+   "dag": "a1536abf9b94dffa461b9562fffdd160"
+  },
+  "syn_train:syn_rand32_60x12_s14": {
+   "inputs": 32,
+   "outputs": 93,
+   "gates": 720,
+   "types": {
+    "AND": 138,
+    "NAND": 203,
+    "NOR": 142,
+    "NOT": 40,
+    "OR": 111,
+    "XOR": 86
+   },
+   "count_key": "32/93/AND138,NAND203,NOR142,NOT40,OR111,XOR86",
+   "dag": "2e58d8259e0bc5769d6b90a51ac083cd"
+  },
+  "syn_train:syn_rand48_30x30_s15": {
+   "inputs": 48,
+   "outputs": 157,
+   "gates": 900,
+   "types": {
+    "AND": 160,
+    "NAND": 253,
+    "NOR": 185,
+    "NOT": 54,
+    "OR": 143,
+    "XOR": 105
+   },
+   "count_key": "48/157/AND160,NAND253,NOR185,NOT54,OR143,XOR105",
+   "dag": "3469df35656bf0c1e5102f6417cd5d91"
+  },
+  "syn_val:syn_rca12": {
+   "inputs": 25,
+   "outputs": 13,
+   "gates": 60,
+   "types": {
+    "AND": 24,
+    "OR": 12,
+    "XOR": 24
+   },
+   "count_key": "25/13/AND24,OR12,XOR24",
+   "dag": "82046a9193ef80d3b5468bc5ad1be405"
+  },
+  "syn_val:syn_mult5": {
+   "inputs": 10,
+   "outputs": 10,
+   "gates": 110,
+   "types": {
+    "AND": 60,
+    "OR": 15,
+    "XOR": 35
+   },
+   "count_key": "10/10/AND60,OR15,XOR35",
+   "dag": "cead23a5d6cc20eb2488b5de1e12bccb"
+  },
+  "syn_val:syn_cmp12": {
+   "inputs": 24,
+   "outputs": 3,
+   "gates": 70,
+   "types": {
+    "AND": 34,
+    "NOR": 1,
+    "NOT": 12,
+    "OR": 11,
+    "XNOR": 12
+   },
+   "count_key": "24/3/AND34,NOR1,NOT12,OR11,XNOR12",
+   "dag": "f081d2b972b38e59f998b571eaa3e0d5"
+  },
+  "syn_val:syn_alu6": {
+   "inputs": 15,
+   "outputs": 8,
+   "gates": 91,
+   "types": {
+    "AND": 47,
+    "NOT": 3,
+    "OR": 23,
+    "XOR": 18
+   },
+   "count_key": "15/8/AND47,NOT3,OR23,XOR18",
+   "dag": "7d6bc710e5f372888eabfca0c52339a5"
+  },
+  "syn_val:syn_prio12": {
+   "inputs": 12,
+   "outputs": 5,
+   "gates": 49,
+   "types": {
+    "AND": 11,
+    "NOT": 11,
+    "OR": 27
+   },
+   "count_key": "12/5/AND11,NOT11,OR27",
+   "dag": "ada338f75695647ac476249cde57e851"
+  },
+  "syn_val:syn_rand24_30x14_s21": {
+   "inputs": 24,
+   "outputs": 56,
+   "gates": 420,
+   "types": {
+    "AND": 71,
+    "NAND": 137,
+    "NOR": 67,
+    "NOT": 27,
+    "OR": 63,
+    "XOR": 55
+   },
+   "count_key": "24/56/AND71,NAND137,NOR67,NOT27,OR63,XOR55",
+   "dag": "47ddbee32b40c3e09e0b6abb4f75d7c9"
+  },
+  "v7_val:v7_rca20": {
+   "inputs": 41,
+   "outputs": 21,
+   "gates": 100,
+   "types": {
+    "AND": 40,
+    "OR": 20,
+    "XOR": 40
+   },
+   "count_key": "41/21/AND40,OR20,XOR40",
+   "dag": "443a569ec5c8cfa9dd5d52d468da2052"
+  },
+  "v7_val:v7_rca48": {
+   "inputs": 97,
+   "outputs": 49,
+   "gates": 240,
+   "types": {
+    "AND": 96,
+    "OR": 48,
+    "XOR": 96
+   },
+   "count_key": "97/49/AND96,OR48,XOR96",
+   "dag": "a78bbebee348e90b01e0633f65e4d9c1"
+  },
+  "v7_val:v7_rca64": {
+   "inputs": 129,
+   "outputs": 65,
+   "gates": 320,
+   "types": {
+    "AND": 128,
+    "OR": 64,
+    "XOR": 128
+   },
+   "count_key": "129/65/AND128,OR64,XOR128",
+   "dag": "edb1459d5203b187cad13216442f79cc"
+  },
+  "v7_val:v7_mult7": {
+   "inputs": 14,
+   "outputs": 14,
+   "gates": 238,
+   "types": {
+    "AND": 126,
+    "OR": 35,
+    "XOR": 77
+   },
+   "count_key": "14/14/AND126,OR35,XOR77",
+   "dag": "28b4cf9a6d9eb8c24e782e3aa6c93634"
+  },
+  "v7_val:v7_mult10": {
+   "inputs": 20,
+   "outputs": 20,
+   "gates": 520,
+   "types": {
+    "AND": 270,
+    "OR": 80,
+    "XOR": 170
+   },
+   "count_key": "20/20/AND270,OR80,XOR170",
+   "dag": "abc9d911e1f78e4c74c88ed8ad4269b9"
+  },
+  "v7_val:v7_mult12": {
+   "inputs": 24,
+   "outputs": 24,
+   "gates": 768,
+   "types": {
+    "AND": 396,
+    "OR": 120,
+    "XOR": 252
+   },
+   "count_key": "24/24/AND396,OR120,XOR252",
+   "dag": "8c7b7892a9b499841fbb71d0c0dc90e8"
+  },
+  "v7_val:v7_cmp20": {
+   "inputs": 40,
+   "outputs": 3,
+   "gates": 118,
+   "types": {
+    "AND": 58,
+    "NOR": 1,
+    "NOT": 20,
+    "OR": 19,
+    "XNOR": 20
+   },
+   "count_key": "40/3/AND58,NOR1,NOT20,OR19,XNOR20",
+   "dag": "3f883ec9cb3c4bb927b4c97bfda964db"
+  },
+  "v7_val:v7_cmp32": {
+   "inputs": 64,
+   "outputs": 3,
+   "gates": 190,
+   "types": {
+    "AND": 94,
+    "NOR": 1,
+    "NOT": 32,
+    "OR": 31,
+    "XNOR": 32
+   },
+   "count_key": "64/3/AND94,NOR1,NOT32,OR31,XNOR32",
+   "dag": "530423fe270124c44a8290235a37827c"
+  },
+  "v7_val:v7_cmp48": {
+   "inputs": 96,
+   "outputs": 3,
+   "gates": 286,
+   "types": {
+    "AND": 142,
+    "NOR": 1,
+    "NOT": 48,
+    "OR": 47,
+    "XNOR": 48
+   },
+   "count_key": "96/3/AND142,NOR1,NOT48,OR47,XNOR48",
+   "dag": "0871f83cb9d6b4eef3af6bd8ff9c434a"
+  },
+  "v7_val:v7_mux2": {
+   "inputs": 6,
+   "outputs": 3,
+   "gates": 13,
+   "types": {
+    "AND": 8,
+    "NOT": 2,
+    "OR": 3
+   },
+   "count_key": "6/3/AND8,NOT2,OR3",
+   "dag": "69de577b2cb3d7dcbf7d9ec073e4d9cc"
+  },
+  "v7_val:v7_mux6": {
+   "inputs": 70,
+   "outputs": 23,
+   "gates": 197,
+   "types": {
+    "AND": 128,
+    "NOT": 6,
+    "OR": 63
+   },
+   "count_key": "70/23/AND128,NOT6,OR63",
+   "dag": "993d24893e8aeea35518e4d172ba9a63"
+  },
+  "v7_val:v7_parity24_8": {
+   "inputs": 24,
+   "outputs": 8,
+   "gates": 88,
+   "types": {
+    "XOR": 88
+   },
+   "count_key": "24/8/XOR88",
+   "dag": "5dee21f23145d9ec07235fee6400e9a5"
+  },
+  "v7_val:v7_parity64_16": {
+   "inputs": 64,
+   "outputs": 16,
+   "gates": 496,
+   "types": {
+    "XOR": 496
+   },
+   "count_key": "64/16/XOR496",
+   "dag": "1652701f26b700b656088b9e20466367"
+  },
+  "v7_val:v7_parity96_24": {
+   "inputs": 96,
+   "outputs": 24,
+   "gates": 1128,
+   "types": {
+    "XOR": 1128
+   },
+   "count_key": "96/24/XOR1128",
+   "dag": "05f42dd4ece7d6a5c2e5eaa14dc12688"
+  },
+  "v7_val:v7_alu5": {
+   "inputs": 13,
+   "outputs": 7,
+   "gates": 77,
+   "types": {
+    "AND": 40,
+    "NOT": 3,
+    "OR": 19,
+    "XOR": 15
+   },
+   "count_key": "13/7/AND40,NOT3,OR19,XOR15",
+   "dag": "66ed3a8066df0e4b3bcbc6edf14d446d"
+  },
+  "v7_val:v7_alu16": {
+   "inputs": 35,
+   "outputs": 18,
+   "gates": 231,
+   "types": {
+    "AND": 117,
+    "NOT": 3,
+    "OR": 63,
+    "XOR": 48
+   },
+   "count_key": "35/18/AND117,NOT3,OR63,XOR48",
+   "dag": "2806eef3779e1bebe12eba7826e04585"
+  },
+  "v7_val:v7_alu24": {
+   "inputs": 51,
+   "outputs": 26,
+   "gates": 343,
+   "types": {
+    "AND": 173,
+    "NOT": 3,
+    "OR": 95,
+    "XOR": 72
+   },
+   "count_key": "51/26/AND173,NOT3,OR95,XOR72",
+   "dag": "fc4642ec2fcafdf01b2c0511fbfc8fc5"
+  },
+  "v7_val:v7_prio20": {
+   "inputs": 20,
+   "outputs": 6,
+   "gates": 92,
+   "types": {
+    "AND": 19,
+    "NOT": 19,
+    "OR": 54
+   },
+   "count_key": "20/6/AND19,NOT19,OR54",
+   "dag": "4fa006433d8849bd8bfb0a5616721469"
+  },
+  "v7_val:v7_prio48": {
+   "inputs": 48,
+   "outputs": 7,
+   "gates": 263,
+   "types": {
+    "AND": 47,
+    "NOT": 47,
+    "OR": 169
+   },
+   "count_key": "48/7/AND47,NOT47,OR169",
+   "dag": "9bbb9fc716add4fe99f08fd711d3bd7b"
+  },
+  "v7_val:v7_prio64": {
+   "inputs": 64,
+   "outputs": 7,
+   "gates": 375,
+   "types": {
+    "AND": 63,
+    "NOT": 63,
+    "OR": 249
+   },
+   "count_key": "64/7/AND63,NOT63,OR249",
+   "dag": "9af38e3eb4e659bd311a2a9412f6abac"
+  },
+  "v7_val:v7_rand20_15x10_s31": {
+   "inputs": 20,
+   "outputs": 24,
+   "gates": 150,
+   "types": {
+    "AND": 31,
+    "NAND": 39,
+    "NOR": 23,
+    "NOT": 7,
+    "OR": 32,
+    "XOR": 18
+   },
+   "count_key": "20/24/AND31,NAND39,NOR23,NOT7,OR32,XOR18",
+   "dag": "04ba9e8a3ba913cf6b5c6e3654a32236"
+  },
+  "v7_val:v7_rand40_40x20_s32": {
+   "inputs": 40,
+   "outputs": 119,
+   "gates": 800,
+   "types": {
+    "AND": 142,
+    "NAND": 235,
+    "NOR": 134,
+    "NOT": 50,
+    "OR": 150,
+    "XOR": 89
+   },
+   "count_key": "40/119/AND142,NAND235,NOR134,NOT50,OR150,XOR89",
+   "dag": "e7bbbfaa60221831f130498768df3926"
+  },
+  "v7_val:v7_rand64_40x24_s33": {
+   "inputs": 64,
+   "outputs": 124,
+   "gates": 960,
+   "types": {
+    "AND": 164,
+    "NAND": 289,
+    "NOR": 165,
+    "NOT": 67,
+    "OR": 171,
+    "XOR": 104
+   },
+   "count_key": "64/124/AND164,NAND289,NOR165,NOT67,OR171,XOR104",
+   "dag": "1fc206f174f3fdcec6d69c331b725303"
+  },
+  "v7_val:v7_rca20_nand": {
+   "inputs": 41,
+   "outputs": 21,
+   "gates": 300,
+   "types": {
+    "NAND": 220,
+    "NOT": 80
+   },
+   "count_key": "41/21/NAND220,NOT80",
+   "dag": "9654eae5e7ba3236024f0e210eace110"
+  },
+  "v7_val:v7_cmp20_nor": {
+   "inputs": 40,
+   "outputs": 3,
+   "gates": 353,
+   "types": {
+    "NOR": 158,
+    "NOT": 195
+   },
+   "count_key": "40/3/NOR158,NOT195",
+   "dag": "ea132e90cc3d11f6e20de1463bde3aa0"
+  },
+  "v7_val:v7_alu5_nand": {
+   "inputs": 13,
+   "outputs": 7,
+   "gates": 210,
+   "types": {
+    "NAND": 119,
+    "NOT": 91
+   },
+   "count_key": "13/7/NAND119,NOT91",
+   "dag": "396705eb42fdf4a9d6b1451981a631af"
+  },
+  "v7_val:v7_mult7_nand": {
+   "inputs": 14,
+   "outputs": 14,
+   "gates": 665,
+   "types": {
+    "NAND": 469,
+    "NOT": 196
+   },
+   "count_key": "14/14/NAND469,NOT196",
+   "dag": "c550940e4ca5a8950f7142abf1465bb8"
+  },
+  "v7_val:v7_prio20_nor": {
+   "inputs": 20,
+   "outputs": 6,
+   "gates": 184,
+   "types": {
+    "NOR": 73,
+    "NOT": 111
+   },
+   "count_key": "20/6/NOR73,NOT111",
+   "dag": "d36a6b624081318ec14003b799b9ba35"
+  },
+  "v7_val:v7_mux6_nand": {
+   "inputs": 70,
+   "outputs": 23,
+   "gates": 451,
+   "types": {
+    "NAND": 191,
+    "NOT": 260
+   },
+   "count_key": "70/23/NAND191,NOT260",
+   "dag": "d1ff6d0d93f003a44e1eaea6e375d4f9"
+  },
+  "v7_val:v7_randx40_30x16_s35": {
+   "inputs": 40,
+   "outputs": 75,
+   "gates": 480,
+   "types": {
+    "AND": 32,
+    "NAND": 67,
+    "NOR": 26,
+    "NOT": 44,
+    "OR": 32,
+    "XNOR": 114,
+    "XOR": 165
+   },
+   "count_key": "40/75/AND32,NAND67,NOR26,NOT44,OR32,XNOR114,XOR165",
+   "dag": "8ab0b073a0efd34405e72afa7bc426e0"
+  },
+  "v7_val:v7_randw32_30x16_s36": {
+   "inputs": 32,
+   "outputs": 73,
+   "gates": 480,
+   "types": {
+    "AND": 68,
+    "NAND": 138,
+    "NOR": 98,
+    "NOT": 23,
+    "OR": 88,
+    "XOR": 65
+   },
+   "count_key": "32/73/AND68,NAND138,NOR98,NOT23,OR88,XOR65",
+   "dag": "e687a14704520a3d0bb7fdf872387920"
+  },
+  "x7_train:x7_cla8": {
+   "inputs": 17,
+   "outputs": 9,
+   "gates": 52,
+   "types": {
+    "AND": 28,
+    "OR": 8,
+    "XOR": 16
+   },
+   "count_key": "17/9/AND28,OR8,XOR16",
+   "dag": "8bdf82949790f230da6b7fd5d6107332"
+  },
+  "x7_train:x7_cla24": {
+   "inputs": 49,
+   "outputs": 25,
+   "gates": 156,
+   "types": {
+    "AND": 84,
+    "OR": 24,
+    "XOR": 48
+   },
+   "count_key": "49/25/AND84,OR24,XOR48",
+   "dag": "3848e425bdf6ac7ba130c8e5f6da72fb"
+  },
+  "x7_train:x7_cla48": {
+   "inputs": 97,
+   "outputs": 49,
+   "gates": 312,
+   "types": {
+    "AND": 168,
+    "OR": 48,
+    "XOR": 96
+   },
+   "count_key": "97/49/AND168,OR48,XOR96",
+   "dag": "362021598f935a66f79f1a1ee91bf271"
+  },
+  "x7_train:x7_ksa8": {
+   "inputs": 17,
+   "outputs": 9,
+   "gates": 70,
+   "types": {
+    "AND": 36,
+    "OR": 18,
+    "XOR": 16
+   },
+   "count_key": "17/9/AND36,OR18,XOR16",
+   "dag": "bfe089d004cd671dd170d1910efdf470"
+  },
+  "x7_train:x7_ksa16": {
+   "inputs": 33,
+   "outputs": 17,
+   "gates": 182,
+   "types": {
+    "AND": 100,
+    "OR": 50,
+    "XOR": 32
+   },
+   "count_key": "33/17/AND100,OR50,XOR32",
+   "dag": "7ee8db9ee1b76cba1d6153e5c44c2de4"
+  },
+  "x7_train:x7_ksa64": {
+   "inputs": 129,
+   "outputs": 65,
+   "gates": 1094,
+   "types": {
+    "AND": 644,
+    "OR": 322,
+    "XOR": 128
+   },
+   "count_key": "129/65/AND644,OR322,XOR128",
+   "dag": "24ce88496d70e91ceb193fbf28ed2788"
+  },
+  "x7_train:x7_wal3": {
+   "inputs": 6,
+   "outputs": 6,
+   "gates": 30,
+   "types": {
+    "AND": 18,
+    "OR": 3,
+    "XOR": 9
+   },
+   "count_key": "6/6/AND18,OR3,XOR9",
+   "dag": "0c183b0a1984c93aab841e3194d3e662"
+  },
+  "x7_train:x7_wal9": {
+   "inputs": 18,
+   "outputs": 19,
+   "gates": 425,
+   "types": {
+    "AND": 222,
+    "OR": 62,
+    "XOR": 141
+   },
+   "count_key": "18/19/AND222,OR62,XOR141",
+   "dag": "f3b94eb624ca6eddaa83651bda139637"
+  },
+  "x7_train:x7_wal11": {
+   "inputs": 22,
+   "outputs": 23,
+   "gates": 661,
+   "types": {
+    "AND": 342,
+    "OR": 98,
+    "XOR": 221
+   },
+   "count_key": "22/23/AND342,OR98,XOR221",
+   "dag": "9ac99977a36a0fd5950476b0d36b7b16"
+  },
+  "x7_train:x7_barrel8": {
+   "inputs": 11,
+   "outputs": 8,
+   "gates": 75,
+   "types": {
+    "AND": 48,
+    "NOT": 3,
+    "OR": 24
+   },
+   "count_key": "11/8/AND48,NOT3,OR24",
+   "dag": "7e72b856516cd2a723504bfa6bd9c41b"
+  },
+  "x7_train:x7_barrel16": {
+   "inputs": 20,
+   "outputs": 16,
+   "gates": 196,
+   "types": {
+    "AND": 128,
+    "NOT": 4,
+    "OR": 64
+   },
+   "count_key": "20/16/AND128,NOT4,OR64",
+   "dag": "ad667f9c096c882c3c40ad316ffe64f0"
+  },
+  "x7_train:x7_barrel64": {
+   "inputs": 70,
+   "outputs": 64,
+   "gates": 1158,
+   "types": {
+    "AND": 768,
+    "NOT": 6,
+    "OR": 384
+   },
+   "count_key": "70/64/AND768,NOT6,OR384",
+   "dag": "24183b60695711071fe0650b156e9ebe"
+  },
+  "x7_train:x7_pop7": {
+   "inputs": 7,
+   "outputs": 3,
+   "gates": 20,
+   "types": {
+    "AND": 8,
+    "OR": 4,
+    "XOR": 8
+   },
+   "count_key": "7/3/AND8,OR4,XOR8",
+   "dag": "b5c300de1d97c475eea8360cd0465dec"
+  },
+  "x7_train:x7_pop15": {
+   "inputs": 15,
+   "outputs": 5,
+   "gates": 60,
+   "types": {
+    "AND": 25,
+    "OR": 10,
+    "XOR": 25
+   },
+   "count_key": "15/5/AND25,OR10,XOR25",
+   "dag": "c72212e4829467ff8fa42ea437a39aa8"
+  },
+  "x7_train:x7_pop48": {
+   "inputs": 48,
+   "outputs": 6,
+   "gates": 218,
+   "types": {
+    "AND": 88,
+    "OR": 42,
+    "XOR": 88
+   },
+   "count_key": "48/6/AND88,OR42,XOR88",
+   "dag": "59e2fb51899f65516c985dcd5ed2b26d"
+  },
+  "x7_train:x7_ham8": {
+   "inputs": 12,
+   "outputs": 9,
+   "gates": 39,
+   "types": {
+    "AND": 8,
+    "NOT": 4,
+    "OR": 1,
+    "XOR": 26
+   },
+   "count_key": "12/9/AND8,NOT4,OR1,XOR26",
+   "dag": "afcc4ce17cd5f6daef9e1c83818e81e7"
+  },
+  "x7_train:x7_ham16": {
+   "inputs": 21,
+   "outputs": 17,
+   "gates": 78,
+   "types": {
+    "AND": 16,
+    "NOT": 5,
+    "OR": 1,
+    "XOR": 56
+   },
+   "count_key": "21/17/AND16,NOT5,OR1,XOR56",
+   "dag": "191fd1582f901873d8f15549ccc6d9cd"
+  },
+  "x7_train:x7_ham57": {
+   "inputs": 63,
+   "outputs": 58,
+   "gates": 307,
+   "types": {
+    "AND": 57,
+    "NOT": 6,
+    "OR": 1,
+    "XOR": 243
+   },
+   "count_key": "63/58/AND57,NOT6,OR1,XOR243",
+   "dag": "893a9a6048200c9cd149a1c57507f02e"
+  },
+  "x7_train:x7_sort8": {
+   "inputs": 8,
+   "outputs": 8,
+   "gates": 48,
+   "types": {
+    "AND": 24,
+    "OR": 24
+   },
+   "count_key": "8/8/AND24,OR24",
+   "dag": "639407234973cf11500eed25da262256"
+  },
+  "x7_train:x7_sort16": {
+   "inputs": 16,
+   "outputs": 16,
+   "gates": 160,
+   "types": {
+    "AND": 80,
+    "OR": 80
+   },
+   "count_key": "16/16/AND80,OR80",
+   "dag": "08490b390cf816fd4376403f6550416f"
+  },
+  "x7_train:x7_sort32": {
+   "inputs": 32,
+   "outputs": 32,
+   "gates": 480,
+   "types": {
+    "AND": 240,
+    "OR": 240
+   },
+   "count_key": "32/32/AND240,OR240",
+   "dag": "f759b85e2115f00c93602e2535b54878"
+  },
+  "x7_train:x7_randg24_250_s41": {
+   "inputs": 24,
+   "outputs": 57,
+   "gates": 250,
+   "types": {
+    "AND": 36,
+    "NAND": 62,
+    "NOR": 42,
+    "NOT": 15,
+    "OR": 44,
+    "XNOR": 15,
+    "XOR": 36
+   },
+   "count_key": "24/57/AND36,NAND62,NOR42,NOT15,OR44,XNOR15,XOR36",
+   "dag": "6a3f3b80e3fff1cc07e904a9264dbdf9"
+  },
+  "x7_train:x7_randg40_500_s42": {
+   "inputs": 40,
+   "outputs": 100,
+   "gates": 500,
+   "types": {
+    "AND": 84,
+    "NAND": 115,
+    "NOR": 79,
+    "NOT": 46,
+    "OR": 83,
+    "XNOR": 27,
+    "XOR": 66
+   },
+   "count_key": "40/100/AND84,NAND115,NOR79,NOT46,OR83,XNOR27,XOR66",
+   "dag": "286e044b22293784aa2d6c7376ffd2c6"
+  },
+  "x7_train:x7_randg96_1000_s43": {
+   "inputs": 96,
+   "outputs": 203,
+   "gates": 1000,
+   "types": {
+    "AND": 178,
+    "NAND": 213,
+    "NOR": 176,
+    "NOT": 50,
+    "OR": 195,
+    "XNOR": 80,
+    "XOR": 108
+   },
+   "count_key": "96/203/AND178,NAND213,NOR176,NOT50,OR195,XNOR80,XOR108",
+   "dag": "1b42b838a9f8909ba48bffd3e610b7f3"
+  },
+  "r8_val:r8_s386": {
+   "inputs": 13,
+   "outputs": 13,
+   "gates": 159,
+   "types": {
+    "AND": 83,
+    "NOT": 41,
+    "OR": 35
+   },
+   "count_key": "13/13/AND83,NOT41,OR35",
+   "dag": "2078e4ad65c9e2a6e5c328b16f6a8a79"
+  },
+  "r8_val:r8_s510": {
+   "inputs": 25,
+   "outputs": 13,
+   "gates": 211,
+   "types": {
+    "AND": 34,
+    "NAND": 61,
+    "NOR": 55,
+    "NOT": 32,
+    "OR": 29
+   },
+   "count_key": "25/13/AND34,NAND61,NOR55,NOT32,OR29",
+   "dag": "4d4bfe39ae731a70e309f0ad0768b295"
+  },
+  "r8_val:r8_s526": {
+   "inputs": 24,
+   "outputs": 27,
+   "gates": 193,
+   "types": {
+    "AND": 56,
+    "NAND": 22,
+    "NOR": 35,
+    "NOT": 52,
+    "OR": 28
+   },
+   "count_key": "24/27/AND56,NAND22,NOR35,NOT52,OR28",
+   "dag": "3412a4e64eba354b1c6bdcad7ddae300"
+  },
+  "r8_val:r8_s641": {
+   "inputs": 54,
+   "outputs": 42,
+   "gates": 379,
+   "types": {
+    "AND": 90,
+    "NAND": 4,
+    "NOT": 272,
+    "OR": 13
+   },
+   "count_key": "54/42/AND90,NAND4,NOT272,OR13",
+   "dag": "ec8c674ea40a8cf35dd268d28f0c86d6"
+  },
+  "r8_val:r8_s820": {
+   "inputs": 23,
+   "outputs": 24,
+   "gates": 289,
+   "types": {
+    "AND": 76,
+    "NAND": 54,
+    "NOR": 66,
+    "NOT": 33,
+    "OR": 60
+   },
+   "count_key": "23/24/AND76,NAND54,NOR66,NOT33,OR60",
+   "dag": "15a6e3983e326159121cefba520313ae"
+  },
+  "r8_val:r8_s953": {
+   "inputs": 45,
+   "outputs": 52,
+   "gates": 395,
+   "types": {
+    "AND": 49,
+    "NAND": 114,
+    "NOR": 112,
+    "NOT": 84,
+    "OR": 36
+   },
+   "count_key": "45/52/AND49,NAND114,NOR112,NOT84,OR36",
+   "dag": "27b174110e53412cb47ee9ca092c3c74"
+  },
+  "r8_val:r8_s1196": {
+   "inputs": 32,
+   "outputs": 32,
+   "gates": 529,
+   "types": {
+    "AND": 118,
+    "NAND": 119,
+    "NOR": 50,
+    "NOT": 141,
+    "OR": 101
+   },
+   "count_key": "32/32/AND118,NAND119,NOR50,NOT141,OR101",
+   "dag": "64b1247e9b891edac0668330b7cdab23"
+  },
+  "r8_val:r8_s1423": {
+   "inputs": 91,
+   "outputs": 79,
+   "gates": 657,
+   "types": {
+    "AND": 197,
+    "NAND": 64,
+    "NOR": 92,
+    "NOT": 167,
+    "OR": 137
+   },
+   "count_key": "91/79/AND197,NAND64,NOR92,NOT167,OR137",
+   "dag": "f8f367c7b5b6aa230a4ceda242d59621"
+  },
+  "r8_val:r8_s1488": {
+   "inputs": 14,
+   "outputs": 25,
+   "gates": 653,
+   "types": {
+    "AND": 350,
+    "NOT": 103,
+    "OR": 200
+   },
+   "count_key": "14/25/AND350,NOT103,OR200",
+   "dag": "b30d748d06d07846a25f804b33eb6734"
+  },
+  "r8_val:r8_s5378": {
+   "inputs": 214,
+   "outputs": 213,
+   "gates": 2779,
+   "types": {
+    "NOR": 765,
+    "NOT": 1775,
+    "OR": 239
+   },
+   "count_key": "214/213/NOR765,NOT1775,OR239",
+   "dag": "02e583652bfdce169df445b53ad6254c"
+  },
+  "r8_val:r8_s9234": {
+   "inputs": 247,
+   "outputs": 250,
+   "gates": 5597,
+   "types": {
+    "AND": 955,
+    "NAND": 528,
+    "NOR": 113,
+    "NOT": 3570,
+    "OR": 431
+   },
+   "count_key": "247/250/AND955,NAND528,NOR113,NOT3570,OR431",
+   "dag": "05774bd9863ddd224575a4b366a6beab"
+  },
+  "r8_val:r8_s13207": {
+   "inputs": 700,
+   "outputs": 790,
+   "gates": 7951,
+   "types": {
+    "AND": 1114,
+    "NAND": 849,
+    "NOR": 98,
+    "NOT": 5378,
+    "OR": 512
+   },
+   "count_key": "700/790/AND1114,NAND849,NOR98,NOT5378,OR512",
+   "dag": "7bb8727b22154c8e85aadc444e32b3c7"
+  },
+  "r8_val:r8_s15850": {
+   "inputs": 611,
+   "outputs": 684,
+   "gates": 9772,
+   "types": {
+    "AND": 1619,
+    "NAND": 968,
+    "NOR": 151,
+    "NOT": 6324,
+    "OR": 710
+   },
+   "count_key": "611/684/AND1619,NAND968,NOR151,NOT6324,OR710",
+   "dag": "ac294a2060cd0d8cdaf1c5565c35c1f1"
+  },
+  "r8_val:r8_b04": {
+   "inputs": 77,
+   "outputs": 74,
+   "gates": 652,
+   "types": {
+    "AND": 35,
+    "NAND": 482,
+    "NOT": 105,
+    "OR": 30
+   },
+   "count_key": "77/74/AND35,NAND482,NOT105,OR30",
+   "dag": "2188f415b0a9b493f03c4c9330b612e9"
+  },
+  "r8_val:r8_b07": {
+   "inputs": 50,
+   "outputs": 57,
+   "gates": 383,
+   "types": {
+    "AND": 21,
+    "NAND": 291,
+    "NOR": 1,
+    "NOT": 61,
+    "OR": 9
+   },
+   "count_key": "50/57/AND21,NAND291,NOR1,NOT61,OR9",
+   "dag": "aa63720be1ab19bde118c9e86ca443f5"
+  },
+  "r8_val:r8_b11": {
+   "inputs": 38,
+   "outputs": 37,
+   "gates": 726,
+   "types": {
+    "AND": 54,
+    "NAND": 515,
+    "NOR": 5,
+    "NOT": 148,
+    "OR": 4
+   },
+   "count_key": "38/37/AND54,NAND515,NOR5,NOT148,OR4",
+   "dag": "25d1d8d2d1d3d4878364ee0d984613fd"
+  },
+  "r8_val:r8_b12": {
+   "inputs": 126,
+   "outputs": 125,
+   "gates": 944,
+   "types": {
+    "AND": 93,
+    "NAND": 729,
+    "NOR": 4,
+    "NOT": 113,
+    "OR": 5
+   },
+   "count_key": "126/125/AND93,NAND729,NOR4,NOT113,OR5",
+   "dag": "552ad39ccb92f387f9fcdd948c53254f"
+  },
+  "r8_val:r8_b14": {
+   "inputs": 277,
+   "outputs": 299,
+   "gates": 9767,
+   "types": {
+    "AND": 1281,
+    "NAND": 6721,
+    "NOR": 18,
+    "NOT": 1531,
+    "OR": 216
+   },
+   "count_key": "277/299/AND1281,NAND6721,NOR18,NOT1531,OR216",
+   "dag": "f2d8d0867e0d5402802e0eb85430853a"
+  }
+ }
+}

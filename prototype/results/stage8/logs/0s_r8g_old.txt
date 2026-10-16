@@ -1,0 +1,6 @@
++ python scripts/stage8_eval.py --mode r8 --rep gates --only '^(s6/independent_care_sur0[.]1_1c_5000_s[0-2]_enc-topo_data-syn|s65/independent_care_sur0[.]1_1c_10000_s[0-2]_enc-topo_data-syn(_at2500#cur)?|s7/independent_care_sur0[.]1_1c_5000_s[0-2]_enc-topo_data-(vocab|x7|gatesmix))$'
+r8 gates 16 in shard, 16 to score
+18 sets 3582 examples
+s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn 84.7s
+s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn 27.6s
+s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn 25.5s

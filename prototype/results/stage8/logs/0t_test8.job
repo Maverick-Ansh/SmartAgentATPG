@@ -1,0 +1,4 @@
+set -x
+# needs: 03_flow_gates 05_build_x7 05b_build_r8
+python -m pytest -q -x tests/test_stage8.py 2>&1 | tail -30
+exit ${PIPESTATUS[0]}

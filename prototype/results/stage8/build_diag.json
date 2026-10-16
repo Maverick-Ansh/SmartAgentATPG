@@ -1,0 +1,85 @@
+{
+ "what": "diag",
+ "rows": [
+  {
+   "detected": 190,
+   "redundant": 0,
+   "aborted": 10,
+   "circuit": "d8_mult14",
+   "rep": "techmap",
+   "faults_total": 5768,
+   "faults_used": 200,
+   "backtrack_limit": 200,
+   "structure": {
+    "nodes": 1120,
+    "gates": 1064,
+    "edges": 2156,
+    "pis": 28,
+    "pos": 28,
+    "depth": 77,
+    "gate_types": {
+     "AND": 546,
+     "OR": 168,
+     "XOR": 350
+    },
+    "xor_share": 0.32894736842105265,
+    "fanin": {
+     "n": 1064,
+     "mean": 2.0,
+     "median": 2.0,
+     "p90": 2.0,
+     "max": 2.0
+    },
+    "fanout": {
+     "n": 1092,
+     "mean": 1.9743589743589745,
+     "median": 2.0,
+     "p90": 2.0,
+     "max": 14.0
+    },
+    "fanout_stems": 728
+   },
+   "seconds": 15.3
+  },
+  {
+   "detected": 192,
+   "redundant": 0,
+   "aborted": 8,
+   "circuit": "d8_mult16",
+   "rep": "techmap",
+   "faults_total": 7616,
+   "faults_used": 200,
+   "backtrack_limit": 200,
+   "structure": {
+    "nodes": 1472,
+    "gates": 1408,
+    "edges": 2848,
+    "pis": 32,
+    "pos": 32,
+    "depth": 89,
+    "gate_types": {
+     "AND": 720,
+     "OR": 224,
+     "XOR": 464
+    },
+    "xor_share": 0.32954545454545453,
+    "fanin": {
+     "n": 1408,
+     "mean": 2.0,
+     "median": 2.0,
+     "p90": 2.0,
+     "max": 2.0
+    },
+    "fanout": {
+     "n": 1440,
+     "mean": 1.9777777777777779,
+     "median": 2.0,
+     "p90": 2.0,
+     "max": 16.0
+    },
+    "fanout_stems": 960
+   },
+   "seconds": 20.9
+  }
+ ]
+}

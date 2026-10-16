@@ -1,0 +1,49 @@
++ python scripts/stage8_eval.py --mode r8 --rep techmap --only '^s(45|5|6|65|7)/' --shard 0/2
+r8 techmap 45 in shard, 45 to score
+18 sets 3572 examples
+s45/independent_care_10000_s0 137.6s
+s45/independent_care_5000_s1 33.9s
+s45/independent_care_sur0.1_1c_5000_s1 33.2s
+s45/independent_multi-min_5000_s0 34.2s
+s45/interaction_care_5000_s0 37.0s
+s5/ppo_critic_400_s0_kl0.1_bestdet 35.6s
+s5/ppo_critic_400_s1_kl0.1_bestdet 35.8s
+s5/ppo_critic_400_s2_kl0.1_bestdet 35.4s
+s5/slcontrol_3200_s0_bestdet 35.8s
+s5/slcontrol_3200_s2_bestdet 33.1s
+s6/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-matched 36.9s
+s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-orig 46.0s
+s6/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-matched 37.5s
+s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-orig 55.4s
+s6/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-matched 35.0s
+s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-orig 45.4s
+s6/interaction_care_sur0.1_1c_5000_s0 35.9s
+s6/interaction_care_sur0.1_1c_5000_s2 35.6s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500 50.3s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at5000 52.5s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at7500 57.8s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn 52.1s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 53.6s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at5000#cur 52.9s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at7500#cur 53.8s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500 44.9s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at5000 45.5s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at7500 45.1s
+s65/independent_care_sur0.1_1c_5000_s0_enc-hgat_data-orig_flow-aig 33.7s
+s65/independent_care_sur0.1_1c_5000_s1_enc-hgat_data-orig_flow-aig 33.1s
+s65/independent_care_sur0.1_1c_5000_s2_enc-hgat_data-orig_flow-aig 35.0s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 45.7s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500 45.2s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-vocab 44.4s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-vocab_at2500 44.4s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7 45.0s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-x7_at2500 44.4s
+s7/independent_care_sur0.1_1c_5000_s1_enc-topo_data-vocab 42.7s
+s7/independent_care_sur0.1_1c_5000_s1_enc-topo_data-vocab_at2500 45.4s
+s7/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7 46.3s
+s7/independent_care_sur0.1_1c_5000_s1_enc-topo_data-x7_at2500 46.5s
+s7/independent_care_sur0.1_1c_5000_s2_enc-topo_data-vocab 46.7s
+s7/independent_care_sur0.1_1c_5000_s2_enc-topo_data-vocab_at2500 44.6s
+s7/independent_care_sur0.1_1c_5000_s2_enc-topo_data-x7 45.2s
+s7/independent_care_sur0.1_1c_5000_s2_enc-topo_data-x7_at2500 46.5s
+EVAL8_DONE r8 0/2

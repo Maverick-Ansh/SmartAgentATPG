@@ -1,0 +1,3 @@
+set -x
+# needs: 2b_r8tm_s8 2b_r8tm_s8_1 0r_r8tm_0 0r_r8tm_1
+python scripts/stage8_select.py || exit 1

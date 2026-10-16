@@ -1,0 +1,9 @@
+set -x
+# needs: 00_setup
+# Task 1: every Stage 7 table regenerates from the committed result files alone
+python scripts/stage7_report.py || exit 1
+git diff --stat --exit-code results/stage7/tables.md results/stage7/summary.json > /kaggle/working/logs8/report7_diff.txt 2>&1; rc=$?
+echo "report7 diff rc=$rc" >> /kaggle/working/logs8/report7_diff.txt
+git diff results/stage7/tables.md | head -60 >> /kaggle/working/logs8/report7_diff.txt
+git checkout -- results/stage7/tables.md results/stage7/summary.json
+exit 0

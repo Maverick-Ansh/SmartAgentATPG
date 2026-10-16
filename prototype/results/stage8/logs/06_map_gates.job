@@ -1,0 +1,4 @@
+set -x
+# needs: 03_flow_gates
+python scripts/stage65_flow_map.py --flow gates --jobs 2 || exit 1
+cp results/stage6_5/flow_gates_map.json /kaggle/working/logs8/flow_gates_map_box.json; git checkout -- results/stage6_5/flow_gates_map.json

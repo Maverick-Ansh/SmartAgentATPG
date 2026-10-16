@@ -1,0 +1,41 @@
+2026-10-16T04:56:21 b1 start 03_flow_gates
+2026-10-16T04:56:21 b0 start 05_build_x7
+2026-10-16T04:58:25 b0 end 05_build_x7 rc=0
+2026-10-16T04:58:25 b0 start 05b_build_r8
+2026-10-16T05:00:06 b1 end 03_flow_gates rc=0
+2026-10-16T05:00:06 b1 start 04_flow_aig
+2026-10-16T05:00:22 t0 start 21_gm_s1
+2026-10-16T05:00:22 t1 start 22_gm_s2
+2026-10-16T05:00:22 t3 start 23_x7gm_s0
+2026-10-16T05:00:22 t2 start 24_x7gm_s1
+2026-10-16T05:03:03 b0 end 05b_build_r8 rc=0
+2026-10-16T05:03:03 b0 start 06_map_gates
+2026-10-16T05:07:56 b0 end 06_map_gates rc=0
+2026-10-16T05:07:57 b0 start 08_build_v7
+2026-10-16T05:18:42 b0 end 08_build_v7 rc=0
+2026-10-16T05:18:43 b0 start 0d_build_diag
+2026-10-16T05:19:24 b0 end 0d_build_diag rc=0
+2026-10-16T05:19:25 b0 start 0r_r8tm_0
+2026-10-16T05:23:19 b1 end 04_flow_aig rc=0
+2026-10-16T05:23:19 b1 start 07_map_aig
+2026-10-16T05:28:44 b1 end 07_map_aig rc=0
+2026-10-16T05:28:44 b1 start 09_build_maps
+2026-10-16T05:39:50 b1 end 09_build_maps rc=0
+2026-10-16T05:39:50 b1 start 0r_r8tm_1
+2026-10-16T05:53:44 b0 end 0r_r8tm_0 rc=0
+2026-10-16T05:53:44 b0 start 0t_test8
+2026-10-16T05:54:45 b0 end 0t_test8 rc=1
+2026-10-16T05:54:45 b0 start 0u_audit
+2026-10-16T05:56:30 b0 end 0u_audit rc=0
+2026-10-16T05:56:30 b0 start 0v_repro
+2026-10-16T06:11:18 b0 end 0v_repro rc=0
+2026-10-16T06:11:18 b0 start 0t2_test8
+2026-10-16T06:12:42 b0 end 0t2_test8 rc=1
+2026-10-16T06:12:42 b0 start 0u2_audit
+2026-10-16T06:14:29 b0 end 0u2_audit rc=0
+2026-10-16T06:14:29 b0 start 0w_report7
+2026-10-16T06:14:47 b1 end 0r_r8tm_1 rc=0
+2026-10-16T06:14:47 b1 start 0s_r8g_old
+2026-10-16T06:16:27 b0 end 0w_report7 rc=0
+2026-10-16T06:16:27 b0 start 0t3_test8
+2026-10-16T06:17:48 b0 end 0t3_test8 rc=1

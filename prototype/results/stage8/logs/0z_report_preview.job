@@ -1,0 +1,4 @@
+set -x
+# needs: 0r_r8tm_0 0r_r8tm_1 0s_r8g_old 0u2_audit 0v_repro 0w_report7
+mkdir -p results/stage8/logs && cp /kaggle/working/logs8/*.txt results/stage8/logs/ 2>/dev/null
+python scripts/stage8_report.py || exit 1

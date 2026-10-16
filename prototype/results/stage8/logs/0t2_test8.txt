@@ -1,0 +1,33 @@
++ tail -30
++ python -m pytest -q -x tests/test_stage8.py
+        torch.set_num_threads(a.threads)
+        OUT.mkdir(parents=True, exist_ok=True)
+        from stage4_build import HELDOUT_CIRCUITS
+        heldout = [c for c in HELDOUT_CIRCUITS if (DATA / f"{c}.pt").exists()]
+        circuits, train, val, test, heldout_sets, stats = load_data(heldout)
+        sets = eval_sets(test, heldout_sets)
+        keys = [{e.key for e in s} for s in (train, val, test)]
+>       assert not (keys[0] & keys[1] or keys[0] & keys[2] or keys[1] & keys[2]), "split leak"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: split leak
+
+scripts/stage45_train.py:334: AssertionError
+=============================== warnings summary ===============================
+tests/test_stage8.py::test_r8_fault_sets_belong_to_their_own_netlist_and_targets_detect
+tests/test_stage8.py::test_r8_fault_sets_belong_to_their_own_netlist_and_targets_detect
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_stage8.py::test_a_cell_type_absent_from_training_gets_exactly_zero_gradient
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_stage8.py::test_a_cell_type_absent_from_training_gets_exactly_zero_gradient
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_stage8.py::test_a_cell_type_absent_from_training_gets_exactly_zero_gradient
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 6 passed, 4 warnings in 76.19s (0:01:16)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
++ exit 1

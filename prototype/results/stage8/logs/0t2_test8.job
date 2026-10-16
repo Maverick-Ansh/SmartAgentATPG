@@ -1,0 +1,4 @@
+set -x
+# needs: 0u_audit
+python -m pytest -q -x tests/test_stage8.py 2>&1 | tail -30
+exit ${PIPESTATUS[0]}

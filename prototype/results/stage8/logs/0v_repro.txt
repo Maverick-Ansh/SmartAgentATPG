@@ -1,0 +1,20 @@
++ python scripts/stage8_repro.py
+test s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn 0 / 3443
+test s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn 0 / 3443
+test s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn 0 / 3443
+test s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur 0 / 3443
+test s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 0 / 3443
+test s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur 0 / 3443
+test s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 0 / 3443
+flows s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn 0 / 4944
+flows s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn 0 / 4944
+flows s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn 0 / 4944
+flows s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 0 / 4944
+{
+ "CA held-out gates (Stage 7: 25.4)": 0.2544498381877023,
+ "CA held-out gates-dec, same faults (Stage 7: 43.6)": 0.43567961165048547,
+ "Stage 7 selected held-out micro (Stage 7: 44.0)": 0.4398807103158466,
+ "CA held-out micro (Stage 7: 37.9)": 0.3794225294835299,
+ "gatesmix s0 held-out gates (Stage 7: 51.1)": 0.5105177993527508
+} 0 / 43877
+REPRO8_DONE

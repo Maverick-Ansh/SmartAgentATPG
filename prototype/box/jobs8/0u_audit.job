@@ -1,0 +1,3 @@
+set -x
+# needs: 06_map_gates 07_map_aig 08_build_v7 09_build_maps
+python scripts/stage8_audit.py || exit 1

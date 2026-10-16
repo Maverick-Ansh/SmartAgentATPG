@@ -44,7 +44,7 @@ def training_lists():
     import stage8_train as t8
     from stage4_build import HELDOUT_CIRCUITS
     out = {}
-    for data in ("syn", "vocab", "gatesmix", "x7", "x7gm"):
+    for data in ("syn", "gatesmix", "x7", "x7gm"):   # vocab: Stage 7 asserted it (native data not rebuilt here)
         circuits, train, val, test, held, _ = s6.patched_load_data("syn")(list(HELDOUT_CIRCUITS))
         train, info = t8.build_train(data, circuits, train)
         out[data] = (circuits, train, val, test, held, info)

@@ -25,6 +25,63 @@ written before any R8 score existed and before any Stage 8 run had taken a step)
 
 (sections 0-9 are written from the tables once the runs land)
 
+## 2a. Why the NAND / NOR / XNOR parameters never trained
+
+The mechanism is exact, and it is tested (`test_a_cell_type_absent_from_training_gets_exactly_zero_gradient`).
+A node type enters the topological encoder in two places: its one-hot column of the input
+projection, and its rows of the type-pair embedding phi in the forward and backward sweeps.
+
+* The input projection has no bias. Its output for node v is W x_v, so the gradient of the loss
+  with respect to column t of W is the sum over nodes of (upstream gradient at v) x (x_v)_t. The
+  one-hot entry (x_v)_t is 0 on every node whose type is not t. If no training graph contains a
+  node of type t, every term is 0 and the column's gradient is exactly 0.
+* A phi row for the pair (t_v, t_u) is read only when an edge joins nodes of those types. A row
+  that no edge indexes is never in the computation graph and gets no gradient (an embedding's
+  gradient is non-zero only on the rows it looked up).
+* Adam turns a zero gradient into a zero step: the first and second moments stay 0, so the update
+  is 0 / (sqrt(0) + eps) = 0. There is no weight decay. So the parameter stays at its initial value
+  to the bit, for any number of steps.
+
+The techmap flow writes every NAND as AND + NOT, NOR as OR + NOT and XNOR as XOR + NOT, so CA's 32
+training netlists contain zero NAND, NOR and XNOR nodes (counted from the training graphs, below).
+On c17 the test reproduces it in six steps: trained on techmap c17 (AND / NOT) the NAND column and
+NAND phi rows are bit-identical to their initial values while AND's move; trained on the native c17
+(six NAND cells) the NAND parameters move.
+
+
+## 3. R8: a validation tier of real circuits
+
+**What was available.** The repository holds 11 real circuits, all ISCAS-85, and every one is
+already spoken for: c17, c432, c499, c880, c1355 and c1908 are training circuits (their unseen
+faults are the "familiar" test and the old validation set), and c2670, c3540, c5315, c7552 and
+c6288 are the final held-out test. The held-out circuits have been scored in every stage since
+Stage 4, so decisions across the project were made seeing them; only checkpoints trained in
+Stage 8 are scored on them blind. No real circuit was free for validation. Moving a test circuit
+into validation would have destroyed the test, so R8 comes from two other benchmark suites.
+
+**What R8 is.** 13 ISCAS-89 and 5 ITC'99 circuits as full-scan combinational cores (`src/real8.py`):
+every flip-flop `Q = DFF(D)` is cut, Q becomes a pseudo-primary input and D a pseudo-primary
+output. That is the circuit scan-based ATPG actually targets, and a test for the core is a test for
+the circuit under full scan. The 18 .bench files are vendored unchanged in `circuits/real8/raw/`
+(Tallinn University of Technology mirror, md5 recorded). The list was fixed from file headers
+alone before any model was scored on them (`protocol.md`): base circuits only, one per
+near-duplicate group (s1238 ~ s1196, s1494 ~ s1488, s832 ~ s820, s713 ~ s641, s420 / s838 = scaled
+s208), about 100 to 9,000 gates, both suites. A test checks the cut on a toy sequential circuit: one
+evaluation of the core equals one clock of the sequential circuit for every state and input.
+
+Each core is synthesized in techmap (the test flow) and gates (abc multi-gate cells), checked
+against its .bench file on 4,096 random patterns at every output, and labelled by PODEM (limit
+200) on 200 of that flow's OWN sampled faults. No fault is mapped between flows: a gates fault is a
+fault of the gates netlist, and its target is re-simulated there (tested). The duplicate audit over
+all 116 circuits of every pool (gate-type counts and a name-free hash of the gate DAG) found **no
+shared fingerprint**: R8 overlaps nothing.
+
+R8 spans 207 to 11,197 techmap nodes, depth 12 to 108, and 13 to 700 inputs (s13207 has 638 scan
+flip-flops, three times c7552's 207 inputs). Its cells are AND, OR, NAND, NOR and NOT only, no XOR,
+which is also true of the five held-out ISCAS-85 circuits (c6288 is 2,128 NOR + 256 AND + 32 NOT).
+The generated V7 circuits, by contrast, are adder / multiplier / parity families full of XOR. The
+largest R8 depth (108, b14) is still below c6288's 240. Full table in `tables.md` section 3.
+
 <!-- REPRODUCE-START -->
 ## Reproduce
 

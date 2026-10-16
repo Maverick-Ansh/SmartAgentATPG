@@ -154,13 +154,14 @@ def test_no_test_or_validation_circuit_in_any_stage8_training_set():
 def _train_on(graph, tmp_path, monkeypatch, tag):
     import stage45_train as s45
     import stage6_train as s6
-    from src.vector_data import build_examples, circuit_tensors
+    from src.vector_data import build_examples, circuit_tensors, split_by_site
     ct = circuit_tensors(graph)
     ct.name = "c17"
     exs = [e for e in build_examples(ct, enumerate_faults(graph)) if e.status == "detected"]
     for e in exs:
         e.circuit = "c17"
-    monkeypatch.setattr(s45, "load_data", lambda held: ({"c17": ct}, exs, exs[:8], exs[:8], {}, {}))
+    tr, va, te = split_by_site(exs, seed=0)                  # the trainer refuses overlapping splits
+    monkeypatch.setattr(s45, "load_data", lambda held: ({"c17": ct}, tr, va, te, {}, {}))
     monkeypatch.setattr(s45, "make_policy", lambda head, in_dim, seed: s6.make_policy("topo", head, in_dim, seed))
     monkeypatch.setattr(s45, "OUT", tmp_path)
     monkeypatch.setattr(s45, "BUILD", tmp_path)

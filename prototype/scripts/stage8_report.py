@@ -366,7 +366,7 @@ def section_r8():
                      f"{g.get('detected', '')} / {g.get('redundant', '')} / {g.get('aborted', '')}"])
     table(["circuit", "suite", "PIs", "flip-flops (scan)", "POs", "techmap nodes", "depth", "gates nodes", "depth",
            "techmap faults det / red / abort", "gates faults"], rows)
-    emit(f"Yosys {b['yosys'].split(' (')[0]}; every netlist checked against its .bench file on 4,096 random patterns "
+    emit(f"{b['yosys'].split(' (')[0]}; every netlist checked against its .bench file on 4,096 random patterns "
          f"at every output before labelling.")
     emit()
 

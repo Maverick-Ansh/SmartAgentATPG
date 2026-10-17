@@ -1,0 +1,3 @@
+set -x
+# needs: 10_act_s0 11_act_s1 12_act_s2 02b_build_r8
+python scripts/stage9_eval.py --mode r8 --rep techmap --only '^s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix' --shard 0/2 || exit 1

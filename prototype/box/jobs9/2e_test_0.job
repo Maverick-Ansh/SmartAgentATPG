@@ -1,0 +1,3 @@
+set -x
+# needs: 2d_select
+STAGE7_VERIFY=0 python scripts/stage9_eval.py --mode test --only '^s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix' --shard 0/2 || exit 1

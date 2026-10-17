@@ -1,0 +1,12 @@
++ CK=build/stage9/ckpt
++ P=independent_care_sur0.1_1c_act0.1_5000
+++ date +%s
++ end=1792260581
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792255781 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792255811 -gt 1792260581 ']'
++ sleep 30

@@ -1,0 +1,39 @@
++ python scripts/stage8_build.py --what audit r8 --jobs 2
+AUDIT 116 circuits, 0 cross-pool fingerprint clashes
+r8 {"detected": 199, "redundant": 0, "aborted": 1, "circuit": "r8_s15850", "rep": "gates", "faults_total": 13108, "faults_used": 200, "backtrack_limit": 200, "seconds": 37.3}
+r8 {"detected": 194, "redundant": 6, "aborted": 0, "circuit": "r8_s15850", "rep": "techmap", "faults_total": 20676, "faults_used": 200, "backtrack_limit": 200, "seconds": 54.5}
+r8 {"detected": 195, "redundant": 0, "aborted": 5, "circuit": "r8_b14", "rep": "gates", "faults_total": 18792, "faults_used": 200, "backtrack_limit": 200, "seconds": 50.5}
+r8 {"detected": 199, "redundant": 0, "aborted": 1, "circuit": "r8_b14", "rep": "techmap", "faults_total": 37868, "faults_used": 200, "backtrack_limit": 200, "seconds": 145.9}
+r8 {"detected": 196, "redundant": 3, "aborted": 1, "circuit": "r8_s13207", "rep": "techmap", "faults_total": 16918, "faults_used": 200, "backtrack_limit": 200, "seconds": 92.4}
+r8 {"detected": 198, "redundant": 2, "aborted": 0, "circuit": "r8_s13207", "rep": "gates", "faults_total": 10716, "faults_used": 200, "backtrack_limit": 200, "seconds": 60.0}
+r8 {"detected": 195, "redundant": 3, "aborted": 2, "circuit": "r8_s9234", "rep": "techmap", "faults_total": 11316, "faults_used": 200, "backtrack_limit": 200, "seconds": 55.7}
+r8 {"detected": 198, "redundant": 1, "aborted": 1, "circuit": "r8_s9234", "rep": "gates", "faults_total": 6488, "faults_used": 200, "backtrack_limit": 200, "seconds": 34.7}
+r8 {"detected": 199, "redundant": 1, "aborted": 0, "circuit": "r8_s5378", "rep": "techmap", "faults_total": 8886, "faults_used": 200, "backtrack_limit": 200, "seconds": 46.4}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s5378", "rep": "gates", "faults_total": 4878, "faults_used": 200, "backtrack_limit": 200, "seconds": 25.9}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_b12", "rep": "gates", "faults_total": 4972, "faults_used": 200, "backtrack_limit": 200, "seconds": 20.5}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_b12", "rep": "techmap", "faults_total": 6582, "faults_used": 200, "backtrack_limit": 200, "seconds": 31.8}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_b11", "rep": "gates", "faults_total": 2018, "faults_used": 200, "backtrack_limit": 200, "seconds": 9.0}
+r8 {"detected": 193, "redundant": 7, "aborted": 0, "circuit": "r8_b11", "rep": "techmap", "faults_total": 4078, "faults_used": 200, "backtrack_limit": 200, "seconds": 18.9}
+r8 {"detected": 197, "redundant": 0, "aborted": 3, "circuit": "r8_s1423", "rep": "techmap", "faults_total": 2774, "faults_used": 200, "backtrack_limit": 200, "seconds": 11.8}
+r8 {"detected": 199, "redundant": 0, "aborted": 1, "circuit": "r8_s1423", "rep": "gates", "faults_total": 2188, "faults_used": 200, "backtrack_limit": 200, "seconds": 9.0}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s1488", "rep": "gates", "faults_total": 2630, "faults_used": 200, "backtrack_limit": 200, "seconds": 10.8}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s1488", "rep": "techmap", "faults_total": 3004, "faults_used": 200, "backtrack_limit": 200, "seconds": 13.2}
+r8 {"detected": 196, "redundant": 0, "aborted": 4, "circuit": "r8_b04", "rep": "gates", "faults_total": 2416, "faults_used": 200, "backtrack_limit": 200, "seconds": 11.4}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_b04", "rep": "techmap", "faults_total": 3686, "faults_used": 200, "backtrack_limit": 200, "seconds": 16.8}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s1196", "rep": "techmap", "faults_total": 2676, "faults_used": 200, "backtrack_limit": 200, "seconds": 12.0}
+r8 {"detected": 197, "redundant": 3, "aborted": 0, "circuit": "r8_s1196", "rep": "gates", "faults_total": 2164, "faults_used": 200, "backtrack_limit": 200, "seconds": 9.9}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s953", "rep": "gates", "faults_total": 1714, "faults_used": 200, "backtrack_limit": 200, "seconds": 7.8}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s953", "rep": "techmap", "faults_total": 2262, "faults_used": 200, "backtrack_limit": 200, "seconds": 10.4}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_b07", "rep": "gates", "faults_total": 1704, "faults_used": 200, "backtrack_limit": 200, "seconds": 7.7}
+r8 {"detected": 199, "redundant": 0, "aborted": 1, "circuit": "r8_b07", "rep": "techmap", "faults_total": 2514, "faults_used": 200, "backtrack_limit": 200, "seconds": 11.2}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s641", "rep": "techmap", "faults_total": 866, "faults_used": 200, "backtrack_limit": 200, "seconds": 4.4}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s641", "rep": "gates", "faults_total": 714, "faults_used": 200, "backtrack_limit": 200, "seconds": 4.0}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s820", "rep": "gates", "faults_total": 1270, "faults_used": 200, "backtrack_limit": 200, "seconds": 5.5}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s820", "rep": "techmap", "faults_total": 1922, "faults_used": 200, "backtrack_limit": 200, "seconds": 8.7}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s510", "rep": "techmap", "faults_total": 1274, "faults_used": 200, "backtrack_limit": 200, "seconds": 5.1}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s510", "rep": "gates", "faults_total": 1004, "faults_used": 200, "backtrack_limit": 200, "seconds": 4.4}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s526", "rep": "gates", "faults_total": 608, "faults_used": 200, "backtrack_limit": 200, "seconds": 2.7}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s526", "rep": "techmap", "faults_total": 1222, "faults_used": 200, "backtrack_limit": 200, "seconds": 4.5}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s386", "rep": "gates", "faults_total": 602, "faults_used": 200, "backtrack_limit": 200, "seconds": 2.3}
+r8 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "r8_s386", "rep": "techmap", "faults_total": 786, "faults_used": 200, "backtrack_limit": 200, "seconds": 3.6}
+BUILD8_DONE r8 444s

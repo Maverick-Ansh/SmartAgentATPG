@@ -1,0 +1,30 @@
+2026-10-17T16:08:00 b1 start 00_setup
+2026-10-17T16:14:47 b1 end 00_setup rc=0
+2026-10-17T16:14:47 b1 start 01_flow_gates
+2026-10-17T16:15:02 t1 start 10_test9
+2026-10-17T16:15:02 b0 start 02_build_x7
+2026-10-17T16:15:37 t1 end 10_test9 rc=0
+2026-10-17T16:16:13 b2 start 0c_repro_test
+2026-10-17T16:17:41 b0 end 02_build_x7 rc=0
+2026-10-17T16:17:41 b0 start 02b_build_r8
+2026-10-17T16:19:16 b1 end 01_flow_gates rc=0
+2026-10-17T16:19:16 b1 start 03_map_gates
+2026-10-17T16:19:34 t0 start 10_act_s0
+2026-10-17T16:19:35 t3 start 11_act_s1
+2026-10-17T16:19:35 t2 start 12_act_s2
+2026-10-17T16:19:40 t1 start 13_gm_rerun_s1
+2026-10-17T16:25:11 b0 end 02b_build_r8 rc=0
+2026-10-17T16:25:11 b0 start 04_flow_aig
+2026-10-17T16:25:26 b1 end 03_map_gates rc=0
+2026-10-17T16:25:26 b1 start 06_build_v7
+2026-10-17T16:30:59 b2 end 0c_repro_test rc=0
+2026-10-17T16:30:59 b2 start 0a_r8_base_gates
+2026-10-17T16:38:55 b2 end 0a_r8_base_gates rc=0
+2026-10-17T16:38:55 b2 start 0a_r8_base_techmap
+2026-10-17T16:39:23 b1 end 06_build_v7 rc=0
+2026-10-17T16:39:24 b1 start 08_build_diag
+2026-10-17T16:40:23 b1 end 08_build_diag rc=0
+2026-10-17T16:49:41 b2 end 0a_r8_base_techmap rc=0
+2026-10-17T16:49:41 b2 start 0e_pilot
+2026-10-17T16:50:26 b0 end 04_flow_aig rc=0
+2026-10-17T16:50:26 b0 start 05_map_aig

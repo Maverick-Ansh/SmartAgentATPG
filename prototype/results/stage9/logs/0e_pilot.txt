@@ -10,3 +10,174 @@
 ++ date +%s
 + '[' 1792255811 -gt 1792260581 ']'
 + sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792255841 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792255871 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792255901 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792255931 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792255961 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792255991 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256021 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256051 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256081 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256111 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256141 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256171 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256201 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256231 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256261 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256291 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256321 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
+++ date +%s
++ '[' 1792256351 -gt 1792260581 ']'
++ sleep 30
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250.pt ']'
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix_at1250.pt ']'
++ '[' -f build/stage9/ckpt/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at1250.pt ']'
++ sleep 30
++ for rep in techmap gates
++ python scripts/stage9_eval.py --mode r8 --rep techmap --only '^s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix_at1250#cur$'
+r8 techmap 3 in shard, 3 to score
+18 sets 3572 examples
+s9/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250#cur 215.4s
+s9/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix_at1250#cur 58.6s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at1250#cur 54.5s
+EVAL9_DONE r8 0/1
++ for rep in techmap gates
++ python scripts/stage9_eval.py --mode r8 --rep gates --only '^s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix_at1250#cur$'
+r8 gates 3 in shard, 3 to score
+18 sets 3582 examples
+s9/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250#cur 87.1s
+s9/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix_at1250#cur 21.9s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at1250#cur 21.5s
+EVAL9_DONE r8 0/1
++ python scripts/stage9_pilot.py
+{
+ "rule": "continue iff D > 0, D = mean over {techmap, gates} of seed-mean (act - gatesmix) R8 circuit-macro detection, raw weights at step 1,250",
+ "step": 1250,
+ "per_seed": [
+  {
+   "seed": 0,
+   "techmap": {
+    "act": 0.4298051223221034,
+    "base": 0.409093336002893,
+    "act_activation": 0.8310346158763523,
+    "base_activation": 0.7941176536534077
+   },
+   "gates": {
+    "act": 0.5156444296584294,
+    "base": 0.4473028211637866,
+    "act_activation": 0.837495767537097,
+    "base_activation": 0.7875799131691233
+   }
+  },
+  {
+   "seed": 1,
+   "techmap": {
+    "act": 0.43056896441688874,
+    "base": 0.43292814687852477,
+    "act_activation": 0.7942695338395289,
+    "base_activation": 0.8020790834654784
+   },
+   "gates": {
+    "act": 0.520675505968778,
+    "base": 0.5016361702789764,
+    "act_activation": 0.8116069784416533,
+    "base_activation": 0.8012126646470047
+   }
+  },
+  {
+   "seed": 2,
+   "techmap": {
+    "act": 0.4165536246868297,
+    "base": 0.4038536388347749,
+    "act_activation": 0.7904160180025472,
+    "base_activation": 0.7724837025322349
+   },
+   "gates": {
+    "act": 0.4706375578558009,
+    "base": 0.4685614881589071,
+    "act_activation": 0.7884466967405015,
+    "base_activation": 0.7903821230632773
+   }
+  }
+ ],
+ "diff_per_flow": {
+  "techmap": 0.01035086323654307,
+  "gates": 0.029819004627112716
+ },
+ "D": 0.020084933931827892,
+ "complete": true,
+ "decision": "continue",
+ "rerun_seed1_vs_committed": {
+  "techmap": {
+   "rerun": 0.3929975730465982,
+   "committed": 0.43292814687852477,
+   "faults_differing": 757,
+   "faults": 3572
+  },
+  "gates": {
+   "rerun": 0.50086512519748,
+   "committed": 0.5016361702789764,
+   "faults_differing": 841,
+   "faults": 3582
+  }
+ }
+}
+PILOT_DECISION continue
++ grep -q '"decision": "stop"' results/stage9/pilot.json
++ grep -q '"decision": "continue"' results/stage9/pilot.json
++ echo PILOT_CONTINUE
+PILOT_CONTINUE
++ exit 0

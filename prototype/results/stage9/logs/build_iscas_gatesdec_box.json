@@ -1,0 +1,227 @@
+{
+ "what": "iscas_gatesdec",
+ "yosys": "Yosys 0.69+274 (git sha1 7513f8df8, Release, Clang /usr/bin/clang++ 21.1.8)",
+ "disjointness": {
+  "stage6&v7": 0,
+  "stage6&x7": 0,
+  "v7&x7": 0
+ },
+ "wall_seconds": 413.5,
+ "rows": [
+  {
+   "n": 500,
+   "equivalence_po_mismatch": 0,
+   "signature_mismatch": 0,
+   "polarity_flipped": 0,
+   "rewritten_cells": 256,
+   "src_nodes": 864,
+   "dst_nodes": 1120,
+   "circuit": "c2670",
+   "rep": "gatesdec",
+   "structure": {
+    "nodes": 1120,
+    "gates": 746,
+    "edges": 1346,
+    "pis": 233,
+    "pos": 140,
+    "depth": 38,
+    "gate_types": {
+     "AND": 327,
+     "NOT": 286,
+     "OR": 85,
+     "XOR": 48
+    },
+    "xor_share": 0.064343163538874,
+    "fanin": {
+     "n": 746,
+     "mean": 1.616621983914209,
+     "median": 2.0,
+     "p90": 2.0,
+     "max": 2.0
+    },
+    "fanout": {
+     "n": 980,
+     "mean": 1.373469387755102,
+     "median": 1.0,
+     "p90": 2.0,
+     "max": 19.0
+    },
+    "fanout_stems": 126
+   },
+   "seconds": 39.3,
+   "mapped": 593
+  },
+  {
+   "n": 492,
+   "equivalence_po_mismatch": 0,
+   "signature_mismatch": 0,
+   "polarity_flipped": 0,
+   "rewritten_cells": 492,
+   "src_nodes": 958,
+   "dst_nodes": 1450,
+   "circuit": "c3540",
+   "rep": "gatesdec",
+   "structure": {
+    "nodes": 1450,
+    "gates": 1378,
+    "edges": 2262,
+    "pis": 50,
+    "pos": 22,
+    "depth": 47,
+    "gate_types": {
+     "AND": 705,
+     "NOT": 516,
+     "OR": 113,
+     "XOR": 44
+    },
+    "xor_share": 0.03193033381712627,
+    "fanin": {
+     "n": 1378,
+     "mean": 1.625544267053701,
+     "median": 2.0,
+     "p90": 2.0,
+     "max": 2.0
+    },
+    "fanout": {
+     "n": 1428,
+     "mean": 1.584033613445378,
+     "median": 1.0,
+     "p90": 2.0,
+     "max": 25.0
+    },
+    "fanout_stems": 254
+   },
+   "seconds": 52.5,
+   "mapped": 144
+  },
+  {
+   "n": 500,
+   "equivalence_po_mismatch": 0,
+   "signature_mismatch": 0,
+   "polarity_flipped": 0,
+   "rewritten_cells": 784,
+   "src_nodes": 1515,
+   "dst_nodes": 2299,
+   "circuit": "c5315",
+   "rep": "gatesdec",
+   "structure": {
+    "nodes": 2299,
+    "gates": 1998,
+    "edges": 3276,
+    "pis": 178,
+    "pos": 123,
+    "depth": 46,
+    "gate_types": {
+     "AND": 864,
+     "NOT": 843,
+     "OR": 189,
+     "XOR": 102
+    },
+    "xor_share": 0.05105105105105105,
+    "fanin": {
+     "n": 1998,
+     "mean": 1.578078078078078,
+     "median": 2.0,
+     "p90": 2.0,
+     "max": 2.0
+    },
+    "fanout": {
+     "n": 2176,
+     "mean": 1.505514705882353,
+     "median": 1.0,
+     "p90": 2.0,
+     "max": 30.0
+    },
+    "fanout_stems": 331
+   },
+   "seconds": 62.5,
+   "mapped": 602
+  },
+  {
+   "n": 497,
+   "equivalence_po_mismatch": 0,
+   "signature_mismatch": 0,
+   "polarity_flipped": 0,
+   "rewritten_cells": 955,
+   "src_nodes": 1471,
+   "dst_nodes": 2426,
+   "circuit": "c6288",
+   "rep": "gatesdec",
+   "structure": {
+    "nodes": 2426,
+    "gates": 2362,
+    "edges": 3801,
+    "pis": 32,
+    "pos": 32,
+    "depth": 130,
+    "gate_types": {
+     "AND": 944,
+     "NOT": 955,
+     "OR": 1,
+     "XOR": 462
+    },
+    "xor_share": 0.1955969517358171,
+    "fanin": {
+     "n": 2362,
+     "mean": 1.5956816257408974,
+     "median": 2.0,
+     "p90": 2.0,
+     "max": 2.0
+    },
+    "fanout": {
+     "n": 2394,
+     "mean": 1.587719298245614,
+     "median": 1.0,
+     "p90": 2.0,
+     "max": 17.0
+    },
+    "fanout_stems": 954
+   },
+   "seconds": 74.7,
+   "mapped": 126
+  },
+  {
+   "n": 483,
+   "equivalence_po_mismatch": 0,
+   "signature_mismatch": 0,
+   "polarity_flipped": 0,
+   "rewritten_cells": 636,
+   "src_nodes": 1430,
+   "dst_nodes": 2066,
+   "circuit": "c7552",
+   "rep": "gatesdec",
+   "structure": {
+    "nodes": 2066,
+    "gates": 1751,
+    "edges": 2934,
+    "pis": 207,
+    "pos": 108,
+    "depth": 57,
+    "gate_types": {
+     "AND": 687,
+     "NOT": 676,
+     "OR": 181,
+     "XOR": 207
+    },
+    "xor_share": 0.1182181610508281,
+    "fanin": {
+     "n": 1751,
+     "mean": 1.613934894346088,
+     "median": 2.0,
+     "p90": 2.0,
+     "max": 2.0
+    },
+    "fanout": {
+     "n": 1958,
+     "mean": 1.498467824310521,
+     "median": 1.0,
+     "p90": 3.0,
+     "max": 136.0
+    },
+    "fanout_stems": 428
+   },
+   "seconds": 55.3,
+   "mapped": 626
+  }
+ ]
+}

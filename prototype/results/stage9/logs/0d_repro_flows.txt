@@ -1,0 +1,5 @@
++ python scripts/stage9_eval.py --mode flows --only '^((s7/independent_care_sur0[.]1_1c_5000_s0|s8/independent_care_sur0[.]1_1c_5000_s[12])_enc-topo_data-gatesmix|s65/independent_care_sur0[.]1_1c_10000_s[0-2]_enc-topo_data-syn_at2500#cur|s6/independent_care_sur0[.]1_1c_5000_s[0-2]_enc-topo_data-syn)$'
+flows  9 in shard, 9 to score
+119 sets 38287 examples
+s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn 1071.0s
+s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn 413.7s

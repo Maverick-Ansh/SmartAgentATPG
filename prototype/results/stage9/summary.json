@@ -1,0 +1,36 @@
+{
+ "repro": {
+  "records": 27,
+  "with_reference": 23,
+  "faults": 81055,
+  "det_mismatches": 0,
+  "act_mismatches": 0,
+  "md5_all_equal": true
+ },
+ "pilot": {
+  "D": 0.020084933931827892,
+  "decision": "continue",
+  "diff_per_flow": {
+   "techmap": 0.01035086323654307,
+   "gates": 0.029819004627112716
+  }
+ },
+ "test_act_minus_gatesmix": {
+  "techmap held-out (the test)": null,
+  "gates held-out (own faults)": null,
+  "gates-dec (same faults)": null,
+  "native (techmap faults)": null,
+  "PI/PO-mapped, gates": null,
+  "aig held-out (own faults)": null,
+  "familiar (techmap)": null
+ },
+ "test_addendum_two_level": {
+  "techmap held-out (the test)": null,
+  "gates held-out (own faults)": null,
+  "gates-dec (same faults)": null,
+  "native (techmap faults)": null,
+  "PI/PO-mapped, gates": null,
+  "aig held-out (own faults)": null,
+  "familiar (techmap)": null
+ }
+}

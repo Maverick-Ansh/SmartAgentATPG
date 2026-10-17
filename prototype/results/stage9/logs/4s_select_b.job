@@ -1,0 +1,3 @@
+set -x
+# needs: 41_r8_gmbox_s0 41_r8_gmbox_s1 41_r8_gmbox_s2 41_r8_gmbox_s3 41_r8_gmbox_s4 41_r8_act_s3 41_r8_act_s4 2d_select
+python scripts/stage9_select_b.py || exit 1

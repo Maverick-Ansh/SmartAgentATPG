@@ -1,0 +1,100 @@
++ for rep in techmap gates
++ python scripts/stage9_eval.py --mode r8 --rep techmap --only '_rerun_at1250#cur$'
+r8 techmap 1 in shard, 1 to score
+18 sets 3572 examples
+s9/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_rerun_at1250#cur 209.8s
+EVAL9_DONE r8 0/1
++ for rep in techmap gates
++ python scripts/stage9_eval.py --mode r8 --rep gates --only '_rerun_at1250#cur$'
+r8 gates 1 in shard, 1 to score
+18 sets 3582 examples
+s9/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_rerun_at1250#cur 100.8s
+EVAL9_DONE r8 0/1
++ python scripts/stage9_pilot.py
+{
+ "rule": "continue iff D > 0, D = mean over {techmap, gates} of seed-mean (act - gatesmix) R8 circuit-macro detection, raw weights at step 1,250",
+ "step": 1250,
+ "per_seed": [
+  {
+   "seed": 0,
+   "techmap": {
+    "act": 0.4298051223221034,
+    "base": 0.409093336002893,
+    "act_activation": 0.8310346158763523,
+    "base_activation": 0.7941176536534077
+   },
+   "gates": null
+  },
+  {
+   "seed": 1,
+   "techmap": {
+    "act": 0.43056896441688874,
+    "base": 0.43292814687852477,
+    "act_activation": 0.7942695338395289,
+    "base_activation": 0.8020790834654784
+   },
+   "gates": null
+  },
+  {
+   "seed": 2,
+   "techmap": {
+    "act": 0.4165536246868297,
+    "base": 0.4038536388347749,
+    "act_activation": 0.7904160180025472,
+    "base_activation": 0.7724837025322349
+   },
+   "gates": null
+  }
+ ],
+ "diff_per_flow": {
+  "techmap": 0.01035086323654307,
+  "gates": null
+ },
+ "D": null,
+ "complete": false,
+ "decision": null,
+ "rerun_seed1_vs_committed": {
+  "techmap": {
+   "rerun": 0.3929975730465982,
+   "committed": 0.43292814687852477,
+   "faults_differing": 757,
+   "faults": 3572
+  },
+  "gates": {
+   "rerun": 0.50086512519748,
+   "committed": 0.5016361702789764,
+   "faults_differing": 841,
+   "faults": 3582
+  }
+ }
+}
+PILOT_DECISION None
++ python scripts/stage9_repro.py
+{"records": 27, "with_reference": 23, "faults": 81055, "det_mismatches": 0, "act_mismatches": 0, "md5_all_equal": true}
+test s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur 0 / 3443 
+test s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 0 / 3443 
+test s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur 0 / 3443 
+test s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn 0 / 3443 
+test s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn 0 / 3443 
+test s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn 0 / 3443 
+test s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 0 / 3443 
+test s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 0 / 3443 
+test s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 0 / 3443 
+r8_techmap s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur 0 / 3572 
+r8_techmap s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 0 / 3572 
+r8_techmap s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur 0 / 3572 
+r8_techmap s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 0 / 3572 
+r8_techmap s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250#cur None / None 
+r8_techmap s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 0 / 3572 
+r8_techmap s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at1250#cur 0 / 3572 
+r8_techmap s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 0 / 3572 
+r8_techmap s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at1250#cur 0 / 3572 
+r8_gates s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur 0 / 3582 
+r8_gates s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 0 / 3582 
+r8_gates s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur 0 / 3582 
+r8_gates s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 0 / 3582 
+r8_gates s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250#cur None / None 
+r8_gates s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 0 / 3582 
+r8_gates s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at1250#cur None / None 
+r8_gates s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 0 / 3582 
+r8_gates s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at1250#cur None / None 

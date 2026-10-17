@@ -1,0 +1,4 @@
+set -x
+# needs: 05_map_aig 07_build_maps 06_build_v7
+# Task 1 / 2: the same checkpoints on Stage 7's flow sets (gates / gates-dec / native / mapped / aig held-out)
+python scripts/stage9_eval.py --mode flows --only '^((s7/independent_care_sur0[.]1_1c_5000_s0|s8/independent_care_sur0[.]1_1c_5000_s[12])_enc-topo_data-gatesmix|s65/independent_care_sur0[.]1_1c_10000_s[0-2]_enc-topo_data-syn_at2500#cur|s6/independent_care_sur0[.]1_1c_5000_s[0-2]_enc-topo_data-syn)$' || exit 1

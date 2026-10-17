@@ -1,0 +1,21 @@
+set -x
+# needs: 0a_r8_base_techmap 0a_r8_base_gates
+# Pilot (protocol.md): wait (at most 80 min) for the three act runs' 1,250-step snapshots,
+# score their raw weights on R8 techmap + gates, apply the rule; on "stop", end the act runs.
+CK=build/stage9/ckpt; P=independent_care_sur0.1_1c_act0.1_5000
+end=$(( $(date +%s) + 4800 ))
+until [ -f $CK/${P}_s0_enc-topo_data-gatesmix_at1250.pt ] && [ -f $CK/${P}_s1_enc-topo_data-gatesmix_at1250.pt ] && [ -f $CK/${P}_s2_enc-topo_data-gatesmix_at1250.pt ]; do
+  [ $(date +%s) -gt $end ] && { echo PILOT_TIMEOUT; exit 1; }
+  sleep 30
+done
+sleep 30
+for rep in techmap gates; do
+  python scripts/stage9_eval.py --mode r8 --rep $rep --only '^s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix_at1250#cur$' || exit 1
+done
+python scripts/stage9_pilot.py || exit 1
+if grep -q '"decision": "stop"' results/stage9/pilot.json; then
+  echo PILOT_STOP: ending the act runs
+  pkill -f 'stage9_train[.]py.*--activation' ; true
+fi
+grep -q '"decision": "continue"' results/stage9/pilot.json && echo PILOT_CONTINUE
+exit 0

@@ -1,0 +1,13 @@
++ python scripts/stage9_eval.py --mode r8 --rep techmap --only '^s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix' --shard 1/2
+r8 techmap 10 in shard, 9 to score
+18 sets 3572 examples
+s9/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at1250 246.0s
+s9/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at2500 63.5s
+s9/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at3750 64.3s
+s9/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix 61.8s
+s9/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix_at2500#cur 64.4s
+s9/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix_at3750#cur 64.2s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at1250 65.2s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at2500 66.3s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at3750 65.6s
+EVAL9_DONE r8 1/2

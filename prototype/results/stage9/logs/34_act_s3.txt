@@ -1,0 +1,10 @@
++ python scripts/stage9_train.py --data gatesmix -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --activation 0.1 --steps 5000 --snapshots 1250,2500,3750 --seed 3
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage8 data=gatesmix: 15656 training examples (CA: 15656); 3906 in a non-techmap representation; 63 circuits
+stage9 data check: {"checked": true, "n_train": 15656, "circuits": 58}
+independent_care_sur0.1_1c_act0.1_5000_s3_enc-topo_data-gatesmix: {"train": 15656, "val": 973, "test_fault": 984, "c2670": 490, "c3540": 480, "c5315": 498, "c7552": 492, "c6288": 499} | params 22673 (head 4225)
+/kaggle/working/SmartAgentATPG/prototype/scripts/stage45_train.py:430: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  acc["sur"].append(float(sl))
+{"step": 250, "train_loss": 0.8390602349042893, "train_sup": 0.530013009428978, "val_loss": 0.46082969804706947, "val_care_loss": 0.41458473948020974, "val_detection": 0.31666666666666665, "val_exact": 0.02, "val_cube": 0.07666666666666666, "val_care_acc": 0.8071904014158117, "val_wrong_conf": 0.672372027458573, "minutes": 9.31, "train_sur": 2.1813371275030096, "train_soft_det": 0.28874709126353265, "train_act": 0.909135053681648, "train_soft_act": 0.554431041174801, "grad_norm_mean": 1.1639531037807465, "grad_norm_max": 8.202383041381836, "clipped_frac": 0.444}
+{"step": 500, "train_loss": 0.6721939984560013, "train_sup": 0.4289522159099579, "val_loss": 0.48784701484815435, "val_care_loss": 0.3760514504985476, "val_detection": 0.4166666666666667, "val_exact": 0.06, "val_cube": 0.14333333333333334, "val_care_acc": 0.8268272331045713, "val_wrong_conf": 0.7540714994700485, "minutes": 18.74, "train_sur": 1.75771777837623, "train_soft_det": 0.4003781400471926, "train_act": 0.6746999929380004, "train_soft_act": 0.6619286698698997, "grad_norm_mean": 1.3247650713920593, "grad_norm_max": 11.095826148986816, "clipped_frac": 0.452}

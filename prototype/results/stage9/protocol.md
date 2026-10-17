@@ -87,3 +87,38 @@ flows, for gatesmix (3 seeds), act (if trained) and the Stage 7 selection; each 
 class); 1-flip exhaustive on every circuit; 2-flip exhaustive on c6288 (32 inputs) and on a
 fixed random sample of misses elsewhere if the budget allows. On R8 (validation) the same
 split from the activation bits. Diagnostic only: it selects nothing.
+
+## Addendum 1 (2026-10-17, about 17:20 UTC)
+
+Written after the pilot verdict (continue, D = +2.0) and before any run below took a step, and
+before any final Stage 9 weights existed.
+
+**Why.** The same-box retrain of gatesmix seed 1 (identical code, data, seed and schedule; its loss
+curve tracks the committed run to the third decimal) scores 39.3 on R8 techmap at step 1,250
+against 43.3 for the committed run of the same seed (757 of 3,572 faults scored differently; R8
+gates 50.1 vs 50.2). Training is not bit-reproducible on GPU, and the run-to-run spread at a fixed
+seed is as large as the pilot's effect. The registered baselines were also trained on other boxes.
+A seed-matched pair therefore shares no training noise, and a fault-only bootstrap does not cover
+it. Ansh lifted the 5-hour budget for this stage ("free hand", more Kaggle time).
+
+**Added runs (this box, identical recipe, nothing else changed):**
+
+* gatesmix seeds 0-4 retrained here (`--tag _box`): the same-box baseline;
+* act seeds 3 and 4 (act then has seeds 0-4, all on this box).
+
+**H1b (same box).** Final weights, R8 circuit-macro detection, techmap and gates: D_b = mean over the
+two flows of (mean over act seeds 0-4) - (mean over gatesmix-box seeds 0-4). Its 95% interval is a
+two-level bootstrap (2,000 resamples): seeds resampled with replacement within each arm, and R8
+faults resampled within each circuit (the same fault resample for every checkpoint). H1b holds if
+D_b > 0 and the interval excludes 0. The same two-level interval is also reported for H1 (it does
+not change H1's registered rule).
+
+**Stage 10 recommendation (replaces the registered rule; stricter only).** act is recommended only
+if H1 AND H1b both hold; otherwise gatesmix. Within the chosen arm, the final checkpoint with the
+highest mean of R8 techmap and R8 gates detection among all of that arm's final weights with R8
+records (act: seeds 0-4; gatesmix: committed seeds 0-2 and box seeds 0-4). Written to
+`results/stage9/selection_final.json`. `selection.json` (the registered rule) is still produced
+and frozen before the act seeds 0-2 are scored on test.
+
+**Blind test for the added runs** only after `selection_final.json`. **Budget:** experiments end by
+01:30 UTC; the 19:45 UTC hard stop is replaced by that.

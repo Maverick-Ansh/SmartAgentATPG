@@ -23,6 +23,12 @@ half of that pin is the stuck value, the good half is the driver's good value,
 so P(good = v, faulty = stuck) = P(driver good = v). The site's own value is
 untouched.
 
+Activation (Stage 9): a_b = P(good value on the faulted net != stuck value), read
+from the good half of the fault node's own state in the same pass (the fault is
+injected on its out-edges, so the node itself is never poisoned). With every p in
+{0, 1} it equals exact activation (`simulate`'s good value differs from the stuck
+value). `detect_and_activation` returns (s, a) from one simulation.
+
 Detection surrogate: per PO, d_o = P(good != faulty) = P(01) + P(10). The
 fault-level score is s = 1 - prod_o (1 - d_o), which treats POs as independent
 (also returned: max_o d_o). With every p in {0, 1} nothing is random, every
@@ -163,7 +169,7 @@ class SoftCircuit:
         """d with no fault injected (must be exactly 0 at every PO)."""
         return self._run(p, None)
 
-    def _run(self, p: Tensor, poison) -> Tensor:
+    def _run(self, p: Tensor, poison, sites=None):
         if p.dim() != 2 or p.size(1) != len(self.pi_ids):
             raise ValueError(f"p must be [B, {len(self.pi_ids)}], got {tuple(p.shape)}")
         B = p.size(0)
@@ -209,7 +215,13 @@ class SoftCircuit:
                     out = out[..., perm]
             S[:, ids] = out.clamp(0.0, 1.0)
         po = S[:, self._po_t.to(dev)]                          # [B, O, 4]
-        return (po[..., 1] + po[..., 2]).clamp(0.0, 1.0)
+        d = (po[..., 1] + po[..., 2]).clamp(0.0, 1.0)
+        if sites is None:
+            return d
+        node_ids, site_stuck = sites                           # [B], [B]
+        st = S[torch.arange(B, device=dev), node_ids]          # [B, 4] the fault node's state
+        good0, good1 = st[:, 0] + st[:, 1], st[:, 2] + st[:, 3]
+        return d, torch.where(site_stuck == 1, good0, good1).clamp(0.0, 1.0)
 
     # -- public --------------------------------------------------------------
     def detect_parts(self, p: Tensor, faults: Sequence[Fault]) -> Tuple[Tensor, Tensor, Tensor]:
@@ -219,6 +231,17 @@ class SoftCircuit:
         d = self.po_diff(p, faults)
         s = 1.0 - torch.prod(1.0 - d, dim=1)
         return s.clamp(0.0, 1.0), d.max(dim=1).values, d
+
+    def detect_and_activation(self, p: Tensor, faults: Sequence[Fault]) -> Tuple[Tensor, Tensor]:
+        """(s, a) from one pass: s as `detect_prob`, a[b] = P(good value on fault b's net
+        != its stuck value)."""
+        if len(faults) != p.size(0):
+            raise ValueError("need one fault per row of p")
+        poison = self._poison(faults, p.device)
+        nodes = torch.tensor([f.node for f in faults], device=p.device)
+        d, a = self._run(p, poison, sites=(nodes, poison[1]))
+        s = 1.0 - torch.prod(1.0 - d, dim=1)
+        return s.clamp(0.0, 1.0), a
 
     def detect_prob(self, p: Tensor, faults: Sequence[Fault]) -> Tensor:
         """s[b] = 1 - prod_o (1 - d_o) for fault b under PI probabilities p[b]."""

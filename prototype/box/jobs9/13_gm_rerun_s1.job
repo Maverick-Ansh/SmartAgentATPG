@@ -1,0 +1,4 @@
+set -x
+# needs: 01_flow_gates 10_test9
+# same-box reproduction of Stage 8 gatesmix seed 1 to step 1,250 (same schedule: --steps 5000)
+python scripts/stage9_train.py --data gatesmix -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --snapshots 1250 --stop-at 1250 --seed 1 --tag _rerun || exit 1

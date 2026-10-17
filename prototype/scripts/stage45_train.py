@@ -13,6 +13,10 @@ by the same code. Exactly one thing changes per ablation:
               independent-wide the same, widened to the interaction head's size
               interaction      PI embeddings attend to each other first
   --surrogate W   add W * -log(soft detection probability) to the loss
+  --activation W  (Stage 9) also add W * -log(soft activation probability): P(good value
+                  on the faulted net != stuck value), from the same soft-sim pass and the
+                  same examples as the surrogate (needs --surrogate > 0)
+  --stop-at N     (Stage 9) stop after step N's evaluation, schedule still set by --steps
   --snapshots S1,S2,...   also save best-so-far + current weights at these steps
                   (Stage 6.5 learning curves; changes nothing else)
 
@@ -220,7 +224,7 @@ class Surrogate:
         self.sim_device = None if sim_device is None else torch.device(sim_device)
         self.one_circuit = one_circuit
 
-    def __call__(self, logits, b, items, eps=1e-6):
+    def _scores(self, logits, b, items, activation=False):
         p = torch.sigmoid(logits)
         counts = torch.bincount(b["pi_graph"], minlength=len(items)).tolist()
         parts = list(torch.split(p, counts))
@@ -228,11 +232,28 @@ class Surrogate:
                if not self.one_circuit or e.circuit == items[0].circuit]
         dev = self.sim_device or logits.device
         s = torch.zeros(len(use), device=dev)
+        act = torch.zeros(len(use), device=dev) if activation else None
         for c in {items[i].circuit for i in use}:
             idx = [j for j, i in enumerate(use) if items[i].circuit == c]
-            s[idx] = self.sc[c].detect_prob(torch.stack([parts[use[j]] for j in idx]).to(dev),
-                                            [items[use[j]].fault for j in idx])
+            pp = torch.stack([parts[use[j]] for j in idx]).to(dev)
+            fs = [items[use[j]].fault for j in idx]
+            if activation:
+                s[idx], act[idx] = self.sc[c].detect_and_activation(pp, fs)
+            else:
+                s[idx] = self.sc[c].detect_prob(pp, fs)
+        return s, act
+
+    def __call__(self, logits, b, items, eps=1e-6):
+        s, _ = self._scores(logits, b, items)
         return -torch.log(s.clamp_min(0) + eps).mean().to(logits.device), s.detach()
+
+    def parts(self, logits, b, items, eps=1e-6):
+        """Stage 9: (surrogate loss, s, activation loss, a) from one soft-sim pass. The
+        surrogate loss is exactly what __call__ returns."""
+        s, act = self._scores(logits, b, items, activation=True)
+        sl = -torch.log(s.clamp_min(0) + eps).mean().to(logits.device)
+        al = -torch.log(act.clamp_min(0) + eps).mean().to(logits.device)
+        return sl, s.detach(), al, act.detach()
 
 
 # --------------------------------------------------------------------------
@@ -296,6 +317,10 @@ def main():
                     help="device for the soft simulator (cpu is faster: it is launch-bound)")
     ap.add_argument("--surrogate-one-circuit", action="store_true",
                     help="surrogate on one circuit's examples per step (unbiased, ~1/6 the cost)")
+    ap.add_argument("--activation", type=float, default=0.0,
+                    help="Stage 9: weight of -log(soft activation probability); needs --surrogate")
+    ap.add_argument("--stop-at", type=int, default=0,
+                    help="Stage 9: stop after this step's evaluation (0 = run --steps)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=2500)
     ap.add_argument("--batch", type=int, default=64)
@@ -324,6 +349,8 @@ def main():
     if any(s % a.eval_every or s > a.steps for s in snaps):
         raise ValueError(f"--snapshots {sorted(snaps)} must be multiples of --eval-every "
                          f"{a.eval_every} and at most --steps {a.steps}")
+    if a.activation and not a.surrogate:
+        raise ValueError("--activation shares the surrogate's soft-sim pass: it needs --surrogate > 0")
     torch.set_num_threads(a.threads)
     OUT.mkdir(parents=True, exist_ok=True)
     from stage4_build import HELDOUT_CIRCUITS
@@ -364,11 +391,12 @@ def main():
 
     run = (f"{a.head}_{a.loss}{'_sur' + str(a.surrogate) if a.surrogate else ''}"
            f"{'_1c' if a.surrogate and a.surrogate_one_circuit else ''}"
+           f"{'_act' + str(a.activation) if a.activation else ''}"
            f"_{a.steps}_s{a.seed}{a.tag}")
     print(f"{run}: {json.dumps(sizes)} | params {n_params} (head {head_params})", flush=True)
 
     hist, best, best_key, best_step, t0, bad = [], None, None, 0, time.time(), 0
-    acc = dict(loss=[], sup=[], sur=[], s=[], gn=[])
+    acc = dict(loss=[], sup=[], sur=[], s=[], gn=[], act=[], a=[])
     ck = BUILD / "ckpt"
     stopped_early = False
     step = 0
@@ -396,7 +424,14 @@ def main():
             sup = vector_loss(logits, b["target"], b["pi_graph"], b["num_graphs"],
                               care=b["care"] if a.loss == "care" else None)
         loss = sup
-        if sur is not None:
+        if sur is not None and a.activation:
+            sl, s, al, am = sur.parts(logits, b, batch)
+            loss = sup + a.surrogate * sl + a.activation * al
+            acc["sur"].append(float(sl))
+            acc["s"].append(float(s.mean()))
+            acc["act"].append(float(al))
+            acc["a"].append(float(am.mean()))
+        elif sur is not None:
             sl, s = sur(logits, b, batch)
             loss = sup + a.surrogate * sl
             acc["sur"].append(float(sl))
@@ -423,6 +458,8 @@ def main():
                      minutes=round((time.time() - t0) / 60, 2))
             if acc["sur"]:
                 h.update(train_sur=float(np.mean(acc["sur"])), train_soft_det=float(np.mean(acc["s"])))
+            if acc["act"]:
+                h.update(train_act=float(np.mean(acc["act"])), train_soft_act=float(np.mean(acc["a"])))
             if acc["gn"]:
                 g_ = np.array(acc["gn"])
                 h.update(grad_norm_mean=float(g_.mean()), grad_norm_max=float(g_.max()),
@@ -443,6 +480,10 @@ def main():
                                 args=vars(a), best_step=best_step, step=step,
                                 minutes=(time.time() - t0) / 60),
                            ck / f"{run}_at{step}.pt")
+            if a.stop_at and step >= a.stop_at:
+                stopped_early = True
+                print(f"stop at {step} (--stop-at)", flush=True)
+                break
             if bad and a.patience and bad >= a.patience:
                 stopped_early = True
                 print(f"early stop at {step}: no better validation detection for "

@@ -1,0 +1,89 @@
+# Stage 9 pre-registration
+
+Written 2026-10-17 at about 16:15 UTC, before any Stage 9 run took a training step and
+before any Stage 9 checkpoint was scored on anything. The rules below are fixed; any later
+change is an addendum with its own commit and reason.
+
+Box: one Kaggle box (2 x T4, 4 vCPU), first cell 16:05 UTC. Budget: everything ends by
+21:05 UTC; experiments stop by 20:35 UTC; any training still running at **19:45 UTC** is
+stopped and its latest snapshot is reported as a partial run, labelled as such.
+
+## The one intervention
+
+`--activation 0.1` (`scripts/stage45_train.py`, `src/soft_sim.py`): the loss gains
+0.1 x mean(-log(a + 1e-6)), where a = P(good value on the faulted net != stuck value),
+read from the soft simulator's own pass on the surrogate's examples (one circuit per step).
+Zero new parameters, no new labels (the stuck value is part of the fault), no extra
+simulation, and a equals exact activation when every input probability is 0 or 1 (tested).
+
+Why this one: Stage 8 found that 72% of c6288 misses never activate the fault and a third
+of gatesmix's R8 misses are never activated (R8 activation 81.9%, detection 44.8%), and the
+existing surrogate's -log(s + 1e-6) has almost no gradient once s < 1e-6, which is where a
+never-activated fault sits. The weight 0.1 is fixed a priori (equal to the surrogate's own
+weight, so activation's total weight in log space doubles); it is not tuned.
+
+Everything else is the gatesmix recipe unchanged: Stage 7's gatesmix list (asserted equal
+to Stage 8's data record), topological encoder, independent head, care-bit loss + 0.1 x
+surrogate (CPU, one circuit), Adam 2e-3, warm-up 100, cosine over 5,000 steps, batch 64,
+clip 1.0, snapshots at 1,250 / 2,500 / 3,750, final weights = best on the fixed 300-fault
+familiar validation sample (every run since Stage 4.5). Seeds 0, 1, 2: the same initial
+weights and the same batch sequence as the gatesmix run of that seed.
+
+## Baseline
+
+gatesmix final weights, 3 seeds: Stage 7 seed 0 (`results/stage7/ckpt`), Stage 8 seeds 1 and
+2 (`results/stage8/ckpt`). Not retrained. Every comparison is seed-matched (act seed k vs
+gatesmix seed k).
+
+## Pilot (stop rule)
+
+At step 1,250, the raw weights (`#cur`) of the three act runs against the raw 1,250-step
+weights of the three gatesmix runs, scored on this box on R8 techmap and R8 gates
+(circuit-macro exact detection, Stage 8's R8 sets). D = seed-mean of (act - gatesmix),
+averaged over the two flows. **Continue only if D > 0.** Otherwise the act runs are stopped
+and the pilot is the result. No test set is read by the pilot.
+
+## Validation (the claim)
+
+Final weights, seed-matched, act - gatesmix:
+
+* primary: R8 circuit-macro detection, techmap and gates, each with a 95% bootstrap interval
+  (R8 faults resampled within each circuit, 2,000 resamples, seed-mean difference);
+* **H1**: act improves validation detection beyond gatesmix if the mean over the two flows of
+  the seed-mean difference is > 0, its interval excludes 0, and all three seeds agree in sign;
+* secondary (reported, no decision): R8 activation rate (the mechanism), V7 techmap / gates /
+  aig detection, the familiar validation set.
+
+## Stage 10 starting checkpoint (validation only)
+
+Candidates: gatesmix final (3 seeds) and act final (3 seeds). act is recommended only if H1
+is confirmed; otherwise gatesmix. Within the chosen configuration, the seed with the highest
+mean of R8 techmap and R8 gates detection. Written to `results/stage9/selection.json` before
+any Stage 9 checkpoint is scored on test. Stage 7's selected CA10k@2500 raw stays the
+reference for techmap-only transfer.
+
+## Blind test (after selection.json)
+
+Stage 7's test sets unchanged (held-out techmap: 2,459 sampled faults of c2670, c3540, c5315,
+c7552, c6288; familiar: 984), and Stage 7's flow sets (held-out gates / gates-dec / native /
+PI-PO-mapped / aig). Reported per circuit, per flow and per difficulty (hard = p_rand < 1%,
+Stage 4's 1,024 uniform vectors); paired per fault, seed-matched (bootstrap interval of the
+seed-mean difference + exact McNemar). Nothing on test changes any choice above.
+
+## Reproduction (Task 1 / 2)
+
+* Re-score on this box, from committed files: CA (Stage 6, 3 seeds), Stage 7 selected
+  (CA10k@2500 raw, 3 seeds), gatesmix final (3 seeds) on the test and flow sets; compare
+  every per-fault bit with the committed Stage 7 / 8 records. Expected: 0 mismatches
+  (GPU scoring has shown at most 1 differing fault in 6,300 before).
+* Retrain gatesmix seed 1 on this box to step 1,250 (same schedule) and compare its training
+  history and its raw 1,250-step R8 score with Stage 8's committed run.
+
+## Failure diagnosis (Task 3)
+
+After selection.json: every sampled held-out fault of the five circuits, techmap and gates
+flows, for gatesmix (3 seeds), act (if trained) and the Stage 7 selection; each miss is
+"never activated" or "activated, not propagated" by exact simulation (there is no third
+class); 1-flip exhaustive on every circuit; 2-flip exhaustive on c6288 (32 inputs) and on a
+fixed random sample of misses elsewhere if the budget allows. On R8 (validation) the same
+split from the activation bits. Diagnostic only: it selects nothing.

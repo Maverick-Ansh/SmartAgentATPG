@@ -73,7 +73,30 @@ G = {
     "act": [act(k) for k in range(3)],
     "Stage 7 selected": [f"s65/{P}10000_s{k}_enc-topo_data-syn_at2500#cur" for k in range(3)],
     "CA": [f"s6/{P}5000_s{k}_enc-topo_data-syn" for k in range(3)],
+    # protocol addendum 1: everything trained on this box
+    "act (5, this box)": [act(k) for k in range(5)],
+    "gatesmix (5, this box)": [f"s9/{P}5000_s{k}_enc-topo_data-gatesmix_box" for k in range(5)],
 }
+
+
+def two_level_test(A, B, n_boot=2000, seed=0):
+    """Pooled-fault detection difference mean(A) - mean(B) with a two-level bootstrap interval:
+    runs resampled within each arm, faults resampled (shared by every run)."""
+    if len(A) < 2 or len(B) < 2:
+        return None
+    rng = np.random.default_rng(seed)
+    A, B = np.stack(A), np.stack(B)
+    d0 = float(A.mean() - B.mean())
+    out = []
+    for _ in range(n_boot):
+        f = rng.integers(0, A.shape[1], A.shape[1])
+        ia, ib = rng.integers(0, len(A), len(A)), rng.integers(0, len(B), len(B))
+        out.append(A[ia][:, f].mean() - B[ib][:, f].mean())
+    return d0, float(np.percentile(out, 2.5)), float(np.percentile(out, 97.5))
+
+
+def fmt2(t):
+    return "n/a" if t is None else f"{100 * t[0]:+.1f} [{100 * t[1]:+.1f}, {100 * t[2]:+.1f}]"
 RTM, RG, VAL, TEST, FLOWS, FAIL = ({} for _ in range(6))
 
 
@@ -232,7 +255,7 @@ def section_training():
     emit("## 4. Training curves (familiar validation sample, every run's own log)")
     emit()
     rows = []
-    for gname in ("gatesmix", "act"):
+    for gname in ("gatesmix", "act (5, this box)", "gatesmix (5, this box)"):
         for cid in G[gname]:
             r = run_record(cid)
             if not r:
@@ -252,8 +275,10 @@ def section_validation():
     emit("## 5. Validation: does the activation term beat gatesmix? (R8, V7)")
     emit()
     rows = []
-    for gname in ("gatesmix", "act", "Stage 7 selected"):
+    for gname in ("gatesmix", "act (5, this box)", "gatesmix (5, this box)", "Stage 7 selected"):
         for seed, cid in enumerate(G[gname]):
+            if cid not in RTM and cid not in RG:
+                continue
             a, b = RTM.get(cid), RG.get(cid)
             rows.append([gname, seed,
                          pct(r8_macro(a, "techmap")) if a else "n/a", pct(r8_macro(a, "techmap", "act_bits")) if a else "n/a",
@@ -277,7 +302,7 @@ def section_validation():
                              per_flow=sel["diff_per_flow"], ci_per_flow=sel["ci_per_flow"])
     # R8 misses split (validation)
     rows = []
-    for gname in ("gatesmix", "act"):
+    for gname in ("gatesmix", "act", "act (5, this box)", "gatesmix (5, this box)"):
         for rep, recs in (("techmap", RTM), ("gates", RG)):
             na, npg, tot = [], [], []
             for r in have(recs, gname):
@@ -309,6 +334,55 @@ def section_validation():
         emit("Secondary validation (circuit-macro detection on V7 per flow; the familiar validation set, micro):")
         emit()
         table(["model", "seeds", "V7 techmap", "V7 gates", "V7 aig", "familiar val"], rows)
+
+
+def section_addendum():
+    emit("## 6a. Protocol addendum 1: run-to-run noise, the same-box baseline, H1b")
+    emit()
+    sf = load(R9 / "selection_final.json")
+    if not sf:
+        emit("selection_final.json not available.")
+        emit()
+        return
+    rows = []
+    for arm, sc in sf["scores"].items():
+        for cid, v in sc.items():
+            rows.append([arm, cid.split("/")[1].replace(P, "…"), pct(v["techmap"]), pct(v["gates"]),
+                         pct((v["techmap"] + v["gates"]) / 2)])
+    table(["arm", "final checkpoint", "R8 techmap R", "R8 gates R", "mean"], rows)
+    sd = sf["run_to_run_sd"]
+    emit("Run-to-run standard deviation of R across seeds (final weights): " + "; ".join(
+        f"{arm} techmap {100 * v['techmap']:.1f}, gates {100 * v['gates']:.1f}" for arm, v in sd.items()
+        if v.get("techmap") is not None) + ".")
+    emit()
+    h = sf.get("H1b", {})
+    rows = []
+    if "D_b" in h:
+        rows.append(["H1b: act (this box) - gatesmix (this box)", f"{h['n_act']} vs {h['n_box']}",
+                     f"{100 * h['D_b']:+.2f}", f"[{100 * h['ci_two_level'][0]:+.2f}, {100 * h['ci_two_level'][1]:+.2f}]",
+                     f"[{100 * h['ci_fault_only'][0]:+.2f}, {100 * h['ci_fault_only'][1]:+.2f}]",
+                     f"{100 * h['per_flow']['techmap']:+.2f} / {100 * h['per_flow']['gates']:+.2f}"])
+    h1 = sf.get("H1_two_level")
+    if h1:
+        rows.append(["H1 comparison: act seeds 0-2 - committed gatesmix", "3 vs 3", f"{100 * h1['D']:+.2f}",
+                     f"[{100 * h1['ci_two_level'][0]:+.2f}, {100 * h1['ci_two_level'][1]:+.2f}]",
+                     f"[{100 * h1['ci_fault_only'][0]:+.2f}, {100 * h1['ci_fault_only'][1]:+.2f}]",
+                     f"{100 * h1['per_flow']['techmap']:+.2f} / {100 * h1['per_flow']['gates']:+.2f}"])
+    ag = sf.get("act_vs_all_gatesmix")
+    if ag:
+        rows.append(["act (all) - every gatesmix final (reported only)", f"{ag['n_act']} vs {ag['n_gatesmix']}",
+                     f"{100 * ag['D']:+.2f}", f"[{100 * ag['ci_two_level'][0]:+.2f}, {100 * ag['ci_two_level'][1]:+.2f}]", "",
+                     f"{100 * ag['per_flow']['techmap']:+.2f} / {100 * ag['per_flow']['gates']:+.2f}"])
+    table(["comparison (R8, final weights, mean of the two flows)", "runs", "difference", "95% CI, runs + faults",
+           "95% CI, faults only", "techmap / gates"], rows)
+    emit(f"**H1b (addendum 1): {'CONFIRMED' if h.get('holds') else 'NOT confirmed'}"
+         f"{' (partial: not every run finished)' if h.get('partial') else ''}. H1 (registered): {sf['H1_registered']}.**")
+    emit()
+    emit(f"Final recommendation (addendum rule: act only if H1 and H1b): **{sf['recommended_arm']}**, "
+         f"`{sf['recommended_id']}` (R8 techmap {pct(sf['recommended_val']['techmap'])}, gates "
+         f"{pct(sf['recommended_val']['gates'])}; best of {sf['recommended_pool_size']} finals of that arm).")
+    emit()
+    SUMMARY["addendum1"] = dict(H1b=h, H1_two_level=h1, recommended=sf["recommended_id"], arm=sf["recommended_arm"])
 
 
 def section_selection():
@@ -344,13 +418,15 @@ def section_test():
     emit("## 7. Blind test (scored after selection.json), by flow, circuit and difficulty")
     emit()
     rows = []
-    for g in ("CA", "Stage 7 selected", "gatesmix", "act"):
+    for g in ("CA", "Stage 7 selected", "gatesmix", "act", "act (5, this box)", "gatesmix (5, this box)"):
+        if not any(i in TEST or i in FLOWS for i in G[g]):
+            continue
         line = [g]
         for k in TEST_SETS:
             v = vecs(g, k)
             line.append(msd([x.mean() for x in v]) + (f" ({len(v)})" if v and len(v) != 3 else ""))
         rows.append(line)
-    table(["model (3 seeds)"] + list(TEST_SETS), rows)
+    table(["model (seeds; n shown when not 3)"] + list(TEST_SETS), rows)
     rows, res = [], {}
     for a, b in (("act", "gatesmix"), ("act", "Stage 7 selected"), ("gatesmix", "Stage 7 selected")):
         line = [f"{a} - {b}"]
@@ -364,6 +440,20 @@ def section_test():
     table(["paired, seed-matched"] + list(TEST_SETS), rows)
     SUMMARY["test_act_minus_gatesmix"] = {k: res[("act", "gatesmix", k)][:3] if res[("act", "gatesmix", k)] else None
                                           for k in TEST_SETS}
+    rows = []
+    for a, b in (("act (5, this box)", "gatesmix (5, this box)"), ("act", "gatesmix"),
+                 ("act (5, this box)", "Stage 7 selected")):
+        line = [f"{a} - {b}"]
+        for k in TEST_SETS:
+            t = two_level_test(vecs(a, k), vecs(b, k))
+            line.append(fmt2(t))
+            if a.startswith("act (5") and b.startswith("gatesmix (5"):
+                SUMMARY.setdefault("test_addendum_two_level", {})[k] = t
+        rows.append(line)
+    emit("The same differences with a two-level interval (runs resampled within each arm, faults resampled), "
+         "which covers run-to-run training noise; unpaired across seeds:")
+    emit()
+    table(["two-level, pooled faults"] + list(TEST_SETS), rows)
     # per circuit
     for flow, mode, prefix in (("techmap", "test", ""), ("gates", "flows", "gates:")):
         src = {"test": TEST, "flows": FLOWS}[mode]
@@ -373,12 +463,16 @@ def section_test():
             A = [bits(r, n) for r in have(src, "act", [n])]
             B = [bits(r, n) for r in have(src, "gatesmix", [n])]
             S = [bits(r, n) for r in have(src, "Stage 7 selected", [n])]
+            A5 = [bits(r, n) for r in have(src, "act (5, this box)", [n])]
+            B5 = [bits(r, n) for r in have(src, "gatesmix (5, this box)", [n])]
             k = min(len(A), len(B))
             rows.append([c, len(B[0]) if B else "", msd([x.mean() for x in S]), msd([x.mean() for x in B]),
-                         msd([x.mean() for x in A]), fmt_paired(paired(A[:k], B[:k])) if k else "n/a"])
+                         msd([x.mean() for x in A]), fmt_paired(paired(A[:k], B[:k])) if k else "n/a",
+                         msd([x.mean() for x in B5]), msd([x.mean() for x in A5]), fmt2(two_level_test(A5, B5))])
         emit(f"Per circuit, {flow} flow (held-out):")
         emit()
-        table(["circuit", "faults", "Stage 7 selected", "gatesmix", "act", "act - gatesmix"], rows)
+        table(["circuit", "faults", "Stage 7 selected", "gatesmix (committed)", "act (0-2)", "act - gatesmix, paired",
+               "gatesmix (this box)", "act (this box)", "act - gatesmix, this box, two-level"], rows)
     # difficulty
     pr = load(ROOT / "results" / "stage7" / "prand.json") or {}
     rows = []
@@ -396,16 +490,19 @@ def section_test():
             A = [cat(r, names)[m] for r in have(src, "act", names)]
             B = [cat(r, names)[m] for r in have(src, "gatesmix", names)]
             S = [cat(r, names)[m] for r in have(src, "Stage 7 selected", names)]
+            A5 = [cat(r, names)[m] for r in have(src, "act (5, this box)", names)]
+            B5 = [cat(r, names)[m] for r in have(src, "gatesmix (5, this box)", names)]
             k = min(len(A), len(B))
             rows.append([flow, label, int(m.sum()), pct(float(p[m].mean())), msd([x.mean() for x in S]),
                          msd([x.mean() for x in B]), msd([x.mean() for x in A]),
-                         fmt_paired(paired(A[:k], B[:k])) if k else "n/a"])
+                         fmt_paired(paired(A[:k], B[:k])) if k else "n/a",
+                         msd([x.mean() for x in B5]), msd([x.mean() for x in A5]), fmt2(two_level_test(A5, B5))])
     if rows:
         emit("By fault difficulty (p_rand: share of 1,024 uniform random vectors that detect the fault, Stage 7's "
              "prand.json; held-out circuits pooled):")
         emit()
-        table(["flow", "difficulty", "faults", "one random vector", "Stage 7 selected", "gatesmix", "act",
-               "act - gatesmix"], rows)
+        table(["flow", "difficulty", "faults", "one random vector", "Stage 7 selected", "gatesmix (committed)", "act (0-2)",
+               "act - gatesmix, paired", "gatesmix (this box)", "act (this box)", "this box, two-level"], rows)
     # snapshots of act on test (curve)
     rows = []
     for step in (1250, 2500, 3750):
@@ -432,7 +529,7 @@ def section_failures():
         emit()
         return
     rows, pooled = [], {}
-    for gname in ("Stage 7 selected", "gatesmix", "act"):
+    for gname in ("Stage 7 selected", "gatesmix", "act", "act (5, this box)", "gatesmix (5, this box)"):
         recs = have(FAIL, gname)
         if not recs:
             continue
@@ -465,7 +562,7 @@ def section_failures():
             within2 = msd(two_ex) + " (exhaustive)" if two_ex else (msd(two_s) + f" (est., {recs[0].get('sample2')} sampled)" if two_s else "")
             flow, circ = k.split(":")
             rows.append([gname, flow, circ, msd(det), msd(na), msd([1 - x for x in na]), msd(one), within2])
-    table(["model (3 seeds)", "flow", "circuit", "detected", "misses never activated", "activated, not propagated",
+    table(["model (seeds)", "flow", "circuit", "detected", "misses never activated", "activated, not propagated",
            "misses 1 flip from detection", "within 2 flips"], rows)
     rows = []
     for (g, flow), v in pooled.items():
@@ -536,7 +633,7 @@ def main():
         store.update(records(d))
     emit("# Stage 9 tables (generated by scripts/stage9_report.py from stored results only)")
     emit()
-    for sec in (section_repro, section_weights, section_pilot, section_training, section_validation, section_selection,
+    for sec in (section_repro, section_weights, section_pilot, section_training, section_validation, section_addendum, section_selection,
                 section_test, section_failures, section_compute, section_tests):
         try:
             sec()

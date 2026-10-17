@@ -82,6 +82,9 @@ def main():
         m = re.search(r"_act0\.1_5000_s(\d)_enc-topo_data-gatesmix$", p.stem)
         if m:
             paths[f"act_s{m.group(1)}"] = p
+        m = re.search(r"_5000_s(\d)_enc-topo_data-gatesmix_box$", p.stem)
+        if m:
+            paths[f"gatesmix_box_s{m.group(1)}"] = p
         if p.stem.endswith("_rerun_at1250"):
             paths["gatesmix_rerun_s1_at1250"] = p
     a8.LOG = Path("/kaggle/working/logs9")

@@ -43,7 +43,8 @@ import stage7_eval as e7  # noqa: E402
 
 OUT = ROOT / "results" / "stage9"
 SELECTION = OUT / "selection.json"
-P = r"independent_care_sur0\.1_1c_"
+SELECTION_FINAL = OUT / "selection_final.json"
+P =r"independent_care_sur0\.1_1c_"
 POOLS = [
     ("s6", "results/stage6/ckpt", rf"^{P}5000_s[0-2]_enc-topo_data-syn\.pt$"),
     ("s65", "results/stage6_5/ckpt", rf"^{P}10000_s[0-2]_enc-topo_data-syn(_at2500)?\.pt$"),
@@ -92,6 +93,12 @@ def main():
                 raise SystemExit("results/stage9/selection.json does not exist: Stage 9 checkpoints "
                                  "are scored on test only after the selection is frozen")
             sel_md5 = e7.md5(SELECTION)
+        added = [k for k in cands if re.search(r"_gatesmix_box|_act0\.1_5000_s[3-9]_", k)]
+        if added:                                    # protocol addendum 1
+            if not SELECTION_FINAL.exists():
+                raise SystemExit("results/stage9/selection_final.json does not exist: the addendum-1 runs "
+                                 "are scored on test only after the final selection is frozen")
+            sel_md5 = e7.md5(SELECTION_FINAL)
         if a.mode == "test" and a.sets:
             raise SystemExit("--sets is not allowed in test mode: the test record is always complete")
     i, n = (int(x) for x in a.shard.split("/"))

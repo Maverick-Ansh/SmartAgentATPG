@@ -34,6 +34,8 @@ their group (a uniform draw). Slots 32-63 are the game:
   On the selected slots the game is zero-sum: the adversary is paid exactly what the generator misses.
   Update: REINFORCE on each slot's categorical choice, leave-one-out baseline, entropy bonus 0.01, Adam
   at learning rate **3e-3** (by the rule below), gradient clip 1.0, one step per iteration.
+  The adversary sees only static features (site structure, polarity, stem/branch, cone sizes, circuit
+  size, circuit identity); it never sees the census, the generator's activations or any label.
 - **Adversary learning rate, rule fixed before the learning-rate pilots finished** (commit of this line):
   at 1e-2 the 30-iteration pilot's mean group entropy fell from 1.386 (uniform over 4) to 1.05 nats by
   iteration 15 and 0.70 by iteration 20, on course to the 0.1-nat collapse threshold long before 240
@@ -42,9 +44,7 @@ their group (a uniform draw). Slots 32-63 are the game:
   1e-3 (seed 0, training data only) decide: **the largest of {3e-3, 1e-3} whose mean group entropy over
   iterations 36-40 is at least 1.0 nats**; if neither is, 1e-3. Nothing else changes.
   **Outcome:** 3e-3 gave 1.102 nats (1.386 -> 1.072 at iteration 40; selected - uniform miss +0.025, se
-  0.015), 1e-3 gave 1.378 (no visible learning: -0.009, se 0.012). **3e-3 is used.** The adversary sees only static features (site
-  structure, polarity, stem/branch, cone sizes, circuit size, circuit identity); it never sees the
-  census, the generator's activations or any label.
+  0.015), 1e-3 gave 1.378 (no visible learning: -0.009, se 0.012). **3e-3 is used.**
 - **Valid actions only.** The pool holds only PODEM-detected faults whose target vector re-simulates as
   detecting (checked at load in every run), and is asserted disjoint from the familiar validation faults,
   the familiar test faults, the five held-out ISCAS circuits and the 18 R8 circuits. Untestable and aborted

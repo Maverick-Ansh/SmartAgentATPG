@@ -3,3 +3,8 @@
 r8 techmap 5 in shard, 5 to score
 18 sets 3572 examples
 s10a/offA/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_offA_at250#cur 286.5s
+s10a/offB/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_offB_at250#cur 80.2s
+s10a/onA/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_onA_at250#cur 70.1s
+s10a/onB/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_onB_at250#cur 66.6s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 59.4s
+EVAL10_DONE r8 0/1

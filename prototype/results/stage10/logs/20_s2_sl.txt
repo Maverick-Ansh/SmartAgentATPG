@@ -1,0 +1,2 @@
++ PYTHONHASHSEED=0
++ python scripts/stage10_ppo.py --arm sl --seed 2 --iters 240 --snapshots 80,160,240 --eval-every 40 --det on

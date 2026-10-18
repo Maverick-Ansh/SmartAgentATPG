@@ -171,8 +171,11 @@ def section_pilot(aud):
     pil = (aud or {}).get("pilot") or {}
     rows = []
     for name, p in sorted(pil.items()):
-        rows.append([name, p["iters"], f"{p['wall_s_per_iter']:.1f}", f"{p['q_entropy_first']:.2f} -> {p['q_entropy_31_40']:.2f}",
-                     f"{p['q_eff_31_40']:.1f}", pct(p["top5_share_31_40"]), len(p["zero_families_21_40"]),
+        late = p["q_entropy_31_40"] is not None
+        rows.append([name, p["iters"], f"{p['wall_s_per_iter']:.1f}",
+                     f"{p['q_entropy_first']:.2f} -> {p['q_entropy_31_40']:.2f}" if late else f"{p['q_entropy_first']:.2f} -> n/a",
+                     f"{p['q_eff_31_40']:.1f}" if late else "n/a", pct(p["top5_share_31_40"]) if late else "n/a",
+                     len(p["zero_families_21_40"]) if late else "n/a",
                      p["window_bound_iters"], p["max_capped"],
                      f"{100 * p['miss_diff'][0]:+.1f} (se {100 * p['miss_diff'][1]:.1f})",
                      " -> ".join(pct(x) for x in p["val_det"])])

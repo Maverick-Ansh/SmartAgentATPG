@@ -1,2 +1,12 @@
 + PYTHONHASHSEED=0
 + python scripts/stage12_census.py --samples 8 --det on
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage8 data=x7gm: 23898 training examples (CA: 15656); 3906 in a non-techmap representation; 87 circuits
+Traceback (most recent call last):
+  File "/kaggle/working/SmartAgentATPG/prototype/scripts/stage12_census.py", line 87, in <module>
+    main()
+  File "/kaggle/working/SmartAgentATPG/prototype/scripts/stage12_census.py", line 73, in main
+    det=round(sum(s["det_bits"][j] for j in cpool.members[i]) / len(cpool.members[i]), 5),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
++ exit 1

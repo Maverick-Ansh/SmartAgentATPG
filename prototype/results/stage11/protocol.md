@@ -33,14 +33,16 @@ their group (a uniform draw). Slots 32-63 are the game:
 - **Adversary reward** (arm C): R = 1 - (sample detection rate of its pick), from the same rollouts.
   On the selected slots the game is zero-sum: the adversary is paid exactly what the generator misses.
   Update: REINFORCE on each slot's categorical choice, leave-one-out baseline, entropy bonus 0.01, Adam
-  at learning rate **PILOT_ADV_LR**, gradient clip 1.0, one step per iteration.
+  at learning rate **3e-3** (by the rule below), gradient clip 1.0, one step per iteration.
 - **Adversary learning rate, rule fixed before the learning-rate pilots finished** (commit of this line):
   at 1e-2 the 30-iteration pilot's mean group entropy fell from 1.386 (uniform over 4) to 1.05 nats by
   iteration 15 and 0.70 by iteration 20, on course to the 0.1-nat collapse threshold long before 240
   iterations (Adam moves each of the net's ~1.3k parameters by about lr per step, so the score scale
   grows with lr times the parameter count, whatever the signal). Two 40-iteration pilots at 3e-3 and
   1e-3 (seed 0, training data only) decide: **the largest of {3e-3, 1e-3} whose mean group entropy over
-  iterations 36-40 is at least 1.0 nats**; if neither is, 1e-3. Nothing else changes. The adversary sees only static features (site
+  iterations 36-40 is at least 1.0 nats**; if neither is, 1e-3. Nothing else changes.
+  **Outcome:** 3e-3 gave 1.102 nats (1.386 -> 1.072 at iteration 40; selected - uniform miss +0.025, se
+  0.015), 1e-3 gave 1.378 (no visible learning: -0.009, se 0.012). **3e-3 is used.** The adversary sees only static features (site
   structure, polarity, stem/branch, cone sizes, circuit size, circuit identity); it never sees the
   census, the generator's activations or any label.
 - **Valid actions only.** The pool holds only PODEM-detected faults whose target vector re-simulates as
@@ -68,14 +70,16 @@ PILOT facts this was fixed from (box clock 14:00-14:30 UTC, 2026-10-18; `results
   Stage 10's committed record; its policy hash equals Stage 10's run record (`f2f0bac9...`);
 - Stage 10's deterministic 20-iteration PPO audit run, re-run through the refactored `stage10_ppo.update`,
   reproduces Stage 10's recorded policy hashes at iterations 10 and 20 (`025cdeb5...`, `f6ce2fa4...`);
-- the 30-iteration adversary pilot run twice from seed 0: every snapshot hash (generator policy and
-  optimizer, adversary weights and optimizer) and every logged number identical;
+- the 30-iteration adversary and heuristic pilots, each run twice from seed 0: every snapshot hash
+  (generator policy and optimizer, adversary weights and optimizer, heuristic table) and every logged
+  number identical; the real 15,656-fault pool passed the no-validation / no-test-fault test;
 - pilot speed 18 s per iteration with about 9 jobs sharing the 4 vCPUs (Stage 10: 18-22 s with 8 trainers),
   so 12 trainers are expected at 25-30 s per iteration, about 2 h for N = 240, leaving the evaluation and
   the report inside the 5-hour budget (box clock started 13:36 UTC);
 - the adversary at lr 1e-2 did find harder faults: its picks' miss rate exceeded the uniform half's by
   +0.095 (se 0.021) over 30 iterations, preferring random-logic generated circuits and c1355, avoiding c17
-  and the priority encoders; the heuristic's picks were missed about 0.6 vs 0.2 for the uniform half;
+  and the priority encoders; the heuristic's by +0.351 (se 0.018); uniform-vs-uniform in arm B +0.020
+  (se 0.017);
 - census of arm A on the pool: deterministic detection 73.4%, 6.7% of pool faults missed by all 8 samples,
   49.5% hit by all 8.
 

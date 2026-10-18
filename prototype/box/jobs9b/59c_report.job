@@ -1,0 +1,7 @@
+set -x
+# needs: 59b_report
+# final tables: this box's own logs into results/stage9/logs (as the pusher writes them), the first box's from main
+mkdir -p results/stage9/logs && rsync -a --include "*.txt" --include "*.json" --exclude "*" /kaggle/working/logs9/ results/stage9/logs/ && cp /kaggle/working/q9/*.job /kaggle/working/q9/*.done results/stage9/logs/
+git fetch -q origin main && git checkout origin/main -- results/stage9/logs_box1 scripts/stage9_report.py || exit 1
+python scripts/stage9_report.py || exit 1
+grep -n "failed:" results/stage9/tables.md; exit 0

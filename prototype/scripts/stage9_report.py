@@ -101,6 +101,8 @@ RTM, RG, VAL, TEST, FLOWS, FAIL = ({} for _ in range(6))
 
 
 def have(recs, gname, names=None):
+    if gname == "act (5, this box)" and not any(i in recs for i in G[gname][3:]):
+        return []                                   # no added act seed finished: it would repeat "act"
     out = []
     for i in G[gname]:
         r = recs.get(i)

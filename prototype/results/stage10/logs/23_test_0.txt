@@ -1,0 +1,5 @@
+++ python -c 'import json; s=json.load(open("results/stage10/selection.json")); ids=s["test_ids"]+s["secondary_ids"]; print("^("+"|".join(i.replace(".","[.]") for i in ids)+"|s8/independent_care_sur0[.]1_1c_5000_s2_enc-topo_data-gatesmix)$")'
++ ONLY='^(s10/ppo_det_240_s0_at160|s10/ppo_det_240_s1_at240|s10/ppo_det_240_s2_at240|s10/ppo_det_240_s3_at160|s10/sl_det_240_s0_at80|s10/sl_det_240_s1_at160|s10/sl_det_240_s2_at80|s10/sl_det_240_s3_at80|s10/ppo_det_240_s0_at240|s10/ppo_det_240_s3_at240|s10/sl_det_240_s0_at240|s10/sl_det_240_s1_at240|s10/sl_det_240_s2_at240|s10/sl_det_240_s3_at240|s8/independent_care_sur0[.]1_1c_5000_s2_enc-topo_data-gatesmix)$'
++ STAGE7_VERIFY=1
++ python scripts/stage10_eval.py --mode test --only '^(s10/ppo_det_240_s0_at160|s10/ppo_det_240_s1_at240|s10/ppo_det_240_s2_at240|s10/ppo_det_240_s3_at160|s10/sl_det_240_s0_at80|s10/sl_det_240_s1_at160|s10/sl_det_240_s2_at80|s10/sl_det_240_s3_at80|s10/ppo_det_240_s0_at240|s10/ppo_det_240_s3_at240|s10/sl_det_240_s0_at240|s10/sl_det_240_s1_at240|s10/sl_det_240_s2_at240|s10/sl_det_240_s3_at240|s8/independent_care_sur0[.]1_1c_5000_s2_enc-topo_data-gatesmix)$' --shard 0/2
+test  8 in shard, 8 to score

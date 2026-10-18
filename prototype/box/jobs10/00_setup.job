@@ -1,0 +1,3 @@
+set -x
+# Stage 10 box: setup (clone, PyG, Yosys, Stage 4 / 6 data)
+bash box/setup.sh || exit 1

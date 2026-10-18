@@ -1,0 +1,4 @@
+set -x
+# needs: 00_setup
+python scripts/stage7_build.py --what x7 --jobs 2 || exit 1
+cp results/stage7/build_x7.json /kaggle/working/logs10/build_x7_box.json; git checkout -- results/stage7/build_x7.json

@@ -1,0 +1,4 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8 11a_tests_stage12
+# the start generator on every x7gm training-pool fault (initial recent-miss table of every arm)
+PYTHONHASHSEED=0 python scripts/stage12_census.py --samples 8 --det on || exit 1

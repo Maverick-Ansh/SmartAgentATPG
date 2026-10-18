@@ -1,0 +1,5 @@
+set -x
+# needs: 00_setup
+# Stage 12 tests (all but the real-pool tests, which need every build) + Stage 11 / 10 / 5 PPO tests
+python -m pytest -q tests/test_stage12.py tests/test_stage11.py tests/test_stage10.py tests/test_ppo_atpg.py -k "not real" 2>&1 | tail -25
+test ${PIPESTATUS[0]} = 0 || exit 1

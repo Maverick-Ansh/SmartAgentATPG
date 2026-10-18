@@ -13,3 +13,10 @@
 2026-10-18T18:11:41 build0 start 06_build_v7
 2026-10-18T18:13:48 gen1 end 11a_tests_stage12 rc=0
 2026-10-18T18:13:48 gen1 start 10_census
+2026-10-18T18:14:10 gen0 start 12_repro_stage11
+2026-10-18T18:20:09 build0 end 06_build_v7 rc=0
+2026-10-18T18:20:14 gen1 end 10_census rc=99
+2026-10-18T18:20:14 gen1 start 13_r8_Z_gates
+2026-10-18T18:21:04 gen0 end 12_repro_stage11 rc=0
+2026-10-18T18:21:04 gen0 start 13_r8_Z_techmap
+2026-10-18T18:21:32 gen1 end 13_r8_Z_gates rc=0

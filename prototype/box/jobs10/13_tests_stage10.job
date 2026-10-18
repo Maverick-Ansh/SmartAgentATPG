@@ -1,0 +1,5 @@
+set -x
+# needs: 00_setup
+# Stage 10 tests + the Stage 5 PPO tests they build on
+python -m pytest -q -x tests/test_stage10.py tests/test_ppo_atpg.py 2>&1 | tail -30
+test ${PIPESTATUS[0]} = 0 || exit 1

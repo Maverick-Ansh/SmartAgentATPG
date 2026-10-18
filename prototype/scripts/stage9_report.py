@@ -287,8 +287,8 @@ def section_validation():
                          pct(r8_prop(a, "techmap")) if a else "n/a",
                          pct(r8_macro(b, "gates")) if b else "n/a", pct(r8_macro(b, "gates", "act_bits")) if b else "n/a",
                          pct(r8_prop(b, "gates")) if b else "n/a"])
-    table(["model", "seed", "R8 techmap R", "activation", "propagation | activated", "R8 gates R", "activation",
-           "propagation | activated"], rows)
+    table(["model", "seed", "R8 techmap R", "activation", "detected / activated", "R8 gates R", "activation",
+           "detected / activated"], rows)
     sel = load(R9 / "selection.json")
     if sel and sel.get("have_act"):
         ci = sel["ci_per_flow"]
@@ -476,13 +476,14 @@ def section_test():
     rows = []
     for a, b in (("act (5, this box)", "gatesmix (5, this box)"), ("act", "gatesmix"),
                  ("act (5, this box)", "Stage 7 selected")):
-        line = [f"{a} - {b}"]
+        line, any_t = [f"{a} - {b}"], False
         for k in TEST_SETS:
             t = two_level_test(vecs(a, k), vecs(b, k))
             line.append(fmt2(t))
-            if a.startswith("act (5") and b.startswith("gatesmix (5"):
-                SUMMARY.setdefault("test_addendum_two_level", {})[k] = t
-        rows.append(line)
+            any_t |= t is not None
+            SUMMARY.setdefault("test_two_level", {})[f"{a} - {b} | {k}"] = t
+        if any_t:
+            rows.append(line)
     emit("The same differences with a two-level interval (runs resampled within each arm, faults resampled), "
          "which covers run-to-run training noise; unpaired across seeds:")
     emit()
@@ -504,8 +505,9 @@ def section_test():
                          msd([x.mean() for x in B5]), msd([x.mean() for x in A5]), fmt2(two_level_test(A5, B5))])
         emit(f"Per circuit, {flow} flow (held-out):")
         emit()
-        table(["circuit", "faults", "Stage 7 selected", "gatesmix (committed)", "act (0-2)", "act - gatesmix, paired",
-               "gatesmix (this box)", "act (this box)", "act - gatesmix, this box, two-level"], rows)
+        head = ["circuit", "faults", "Stage 7 selected", "gatesmix (committed)", "act (0-2)", "act - gatesmix, paired",
+                "gatesmix (this box)", "act (this box)", "act - gatesmix, this box, two-level"]
+        table(*drop_box(head, rows))
     # difficulty
     pr = load(ROOT / "results" / "stage7" / "prand.json") or {}
     rows = []
@@ -534,8 +536,9 @@ def section_test():
         emit("By fault difficulty (p_rand: share of 1,024 uniform random vectors that detect the fault, Stage 7's "
              "prand.json; held-out circuits pooled):")
         emit()
-        table(["flow", "difficulty", "faults", "one random vector", "Stage 7 selected", "gatesmix (committed)", "act (0-2)",
-               "act - gatesmix, paired", "gatesmix (this box)", "act (this box)", "this box, two-level"], rows)
+        head = ["flow", "difficulty", "faults", "one random vector", "Stage 7 selected", "gatesmix (committed)", "act (0-2)",
+                "act - gatesmix, paired", "gatesmix (this box)", "act (this box)", "this box, two-level"]
+        table(*drop_box(head, rows))
     # snapshots of act on test (curve)
     rows = []
     for step in (1250, 2500, 3750):
@@ -552,6 +555,13 @@ def section_test():
 
 def held(rec):
     return cat(rec, held_names())
+
+
+def drop_box(head, rows):
+    """Drop the same-box columns (the last three) when no same-box gatesmix run exists."""
+    if any(i in TEST or i in FLOWS for i in G["gatesmix (5, this box)"]):
+        return head, rows
+    return head[:-3], [r[:-3] for r in rows]
 
 
 def section_failures():

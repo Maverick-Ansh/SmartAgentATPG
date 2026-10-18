@@ -1,0 +1,4 @@
+set -x
+# needs: 05_map_aig 03_map_gates
+python scripts/stage7_build.py --what reflow iscas_maps --jobs 2 || exit 1
+for f in reflow iscas_native iscas_gatesdec; do cp results/stage7/build_$f.json /kaggle/working/logs11/build_${f}_box.json; git checkout -- results/stage7/build_$f.json; done

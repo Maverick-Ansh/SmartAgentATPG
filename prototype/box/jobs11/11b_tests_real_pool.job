@@ -1,0 +1,4 @@
+set -x
+# needs: 03_map_gates 05_map_aig 06_build_v7 07_build_maps 02b_build_r8
+python -m pytest -q tests/test_stage11.py -k real_pool 2>&1 | tail -15
+test ${PIPESTATUS[0]} = 0 || exit 1

@@ -125,6 +125,15 @@ def pair_rng(seed: int, it: int) -> random.Random:
 
 def iteration(model, ref, opt, pol_params, train, cdev, dev, reward, sur, a, gen, it):
     """One iteration of either arm. Returns its log (training statistics only)."""
+    rng = pair_rng(a.seed, it)
+    items = [train[rng.randrange(len(train))] for _ in range(a.faults)]
+    return update(model, ref, opt, pol_params, items, rng, cdev, dev, reward, sur, a, gen, it)[0]
+
+
+def update(model, ref, opt, pol_params, items, rng, cdev, dev, reward, sur, a, gen, it):
+    """The update of one iteration on the given faults; `rng` shuffles the minibatches.
+    Returns (log, the exact rewards per fault [B][1 + K], deterministic vector first; None
+    for arm B). Stage 11 calls this with the faults its selector chose."""
     import numpy as np
     import torch
     from src.ppo_atpg import (action_logprob, advantages, collate_ppo, per_example,
@@ -132,8 +141,7 @@ def iteration(model, ref, opt, pol_params, train, cdev, dev, reward, sur, a, gen
                               split_vectors, value_loss)
     from src.vector_policy import decode, vector_loss
     tic = time.time()
-    rng = pair_rng(a.seed, it)
-    items = [train[rng.randrange(len(train))] for _ in range(a.faults)]
+    r_all = None
     B, K = len(items), a.samples
     b = collate_ppo(items, cdev, model.relations, dev)
     model.eval()                                     # no dropout anywhere: train / eval identical
@@ -230,7 +238,7 @@ def iteration(model, ref, opt, pol_params, train, cdev, dev, reward, sur, a, gen
                ratio_max=float(np.max(stats["rmax"])) if stats["rmax"] else None,
                sup_loss=mean("sup"), sur_loss=mean("sur"), grad_norm=mean("gn"),
                s_fwd=t_fwd - tic, s_sim=t_sim - t_fwd, s_upd=time.time() - t_sim)
-    return log
+    return log, r_all
 
 
 def monitor(model, ref, sets, cdev, dev, reward, m):

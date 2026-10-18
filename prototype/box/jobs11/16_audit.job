@@ -1,0 +1,3 @@
+set -x
+# needs: 10_census 12_repro_stage10 13_r8_A_techmap 13_r8_A_gates 15_pilot_adv_A 15_pilot_adv_B 15_pilot_heur_A 15_pilot_heur_B 15_pilot_ppo_A 07_build_maps 06_build_v7
+python scripts/stage11_audit.py || exit 1

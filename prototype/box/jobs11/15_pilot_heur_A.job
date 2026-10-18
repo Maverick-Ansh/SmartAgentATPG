@@ -1,0 +1,4 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8 11a_tests_stage11 10_census
+# Task 3 pilot: 30 deterministic iterations, run A of a same-seed pair
+PYTHONHASHSEED=0 python scripts/stage11_marl.py --arm heur --seed 0 --iters 30 --snapshots 15,30 --eval-every 15 --det on --tag _pilA || exit 1

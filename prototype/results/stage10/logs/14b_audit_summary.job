@@ -1,0 +1,4 @@
+set -x
+# needs: 15_audit_ppo2_onA 15_audit_ppo2_onB 14_audit_summary
+# 14 was fed before its needs line gained the 15_* pair (the feeder never overwrites a job file); rerun
+python scripts/stage10_audit.py || exit 1

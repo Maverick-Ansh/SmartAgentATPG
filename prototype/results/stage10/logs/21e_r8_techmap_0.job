@@ -1,0 +1,4 @@
+set -x
+# needs: 20_s0_ppo 20_s0_sl 20_s1_ppo 20_s1_sl 20_s2_ppo 20_s2_sl
+# R8 (validation) for seeds 0-2 while seed 3 still trains (the 21_* jobs then only score what is missing)
+STAGE7_VERIFY=0 python scripts/stage10_eval.py --mode r8 --rep techmap --only '^s10/(ppo|sl)_det_240_s[0-2]_at' --shard 0/2 || exit 1

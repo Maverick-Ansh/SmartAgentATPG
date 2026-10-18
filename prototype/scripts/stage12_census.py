@@ -70,7 +70,7 @@ def main():
                circuit_id=pool.circuit_id.tolist(), det_bits=s["det_bits"], sample_rate=rate,
                per_circuit={c: dict(family=cpool.family[i], flow=cpool.flow[i], size=cpool.size[i],
                                     n=len(cpool.members[i]), miss=round(miss[i], 5),
-                                    det=round(sum(s["det_bits"][j] for j in cpool.members[i]) / len(cpool.members[i]), 5),
+                                    det=round(sum(int(s["det_bits"][j]) for j in cpool.members[i]) / len(cpool.members[i]), 5),
                                     **{k: v for k, v in cpool.meta[i].items() if k in
                                        ("nodes", "gates", "depth", "pis", "pos", "xor_share", "gate_types")})
                             for i, c in enumerate(cpool.names)})

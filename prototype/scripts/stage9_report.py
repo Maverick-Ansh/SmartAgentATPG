@@ -608,7 +608,16 @@ def section_failures():
 def section_compute():
     emit("## 9. Compute")
     emit()
-    w = R9 / "logs" / "worker.txt"
+    for label, d in (("First box (2026-10-17, lost after 18:51 UTC)", "logs_box1"),
+                     ("Second box (2026-10-18, evaluation only)", "logs")):
+        if (R9 / d / "worker.txt").exists():
+            emit(f"**{label}** (`results/stage9/{d}/`):")
+            emit()
+            compute_box(R9 / d)
+
+
+def compute_box(L):
+    w = L / "worker.txt"
     rows = []
     if w.exists():
         start = {}
@@ -627,7 +636,7 @@ def section_compute():
             rows.append([j, wk, t0.strftime("%H:%M"), "(running at push)", "", ""])
     if rows:
         table(["job", "worker", "start (UTC)", "end", "minutes", "rc"], rows)
-    mon = R9 / "logs" / "mon.txt"
+    mon = L / "mon.txt"
     if mon.exists():
         loads, mem, util = [], [], []
         for line in mon.read_text().splitlines():
@@ -645,8 +654,8 @@ def section_compute():
 def section_tests():
     emit("## 10. Tests")
     emit()
-    for name in ("10_test9", "2h_tests_full"):
-        p = R9 / "logs" / f"{name}.txt"
+    for d, name in (("logs_box1", "10_test9"), ("logs", "56_tests_full")):
+        p = R9 / d / f"{name}.txt"
         if p.exists():
             tail = [x for x in p.read_text(errors="replace").splitlines() if re.search(r"passed|failed|FAILED|error", x)]
             emit(f"`{name}`:")

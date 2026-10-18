@@ -1,0 +1,5 @@
+set -x
+# needs: 0f_rerun_r8
+# preview of the generated tables on the partial results (overwritten by 2z / 4z)
+python scripts/stage9_report.py || exit 1
+grep -n "failed:" results/stage9/tables.md; exit 0

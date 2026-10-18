@@ -1,0 +1,6 @@
+set -x
+# needs: 4t_test_new_0 4t_test_new_1 4f_flows_new_0 4f_flows_new_1 4g_fail_box_a 4g_fail_box_b 2z_report
+python scripts/stage9_audit.py || exit 1
+python scripts/stage9_repro.py || exit 1
+python scripts/stage9_manifest.py || exit 1
+python scripts/stage9_report.py || exit 1

@@ -1,0 +1,4 @@
++ python scripts/stage8_build.py --what diag --jobs 2
+diag {"detected": 190, "redundant": 0, "aborted": 10, "circuit": "d8_mult14", "rep": "techmap", "faults_total": 5768, "faults_used": 200, "backtrack_limit": 200, "seconds": 24.3}
+diag {"detected": 192, "redundant": 0, "aborted": 8, "circuit": "d8_mult16", "rep": "techmap", "faults_total": 7616, "faults_used": 200, "backtrack_limit": 200, "seconds": 31.9}
+BUILD8_DONE diag

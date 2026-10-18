@@ -1,0 +1,3 @@
+set -x
+# Stage 9 box setup: Stage 7/8 box/setup.sh unchanged (clone, PyG 2.8.1, Yosys, Stage 4 / 6 data)
+bash box/setup.sh || exit 1

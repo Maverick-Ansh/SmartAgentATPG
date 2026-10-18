@@ -1,0 +1,13 @@
++ python scripts/stage9_eval.py --mode r8 --rep gates --only '^s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix' --shard 0/2
+r8 gates 11 in shard, 9 to score
+18 sets 3582 examples
+s9/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix 129.9s
+s9/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at2500#cur 33.2s
+s9/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix_at3750#cur 31.6s
+s9/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix_at1250 32.1s
+s9/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix_at2500 30.4s
+s9/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix_at3750 31.5s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix 34.0s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at2500#cur 34.7s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at3750#cur 34.3s
+EVAL9_DONE r8 0/2

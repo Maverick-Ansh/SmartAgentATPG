@@ -1,0 +1,98 @@
++ python scripts/stage9_select.py
+{
+ "scores": {
+  "gatesmix": [
+   {
+    "techmap": 0.4341226970069021,
+    "gates": 0.5499260845516022,
+    "techmap_activation": 0.8286901162086592,
+    "gates_activation": 0.8592598277947825
+   },
+   {
+    "techmap": 0.4531291020189953,
+    "gates": 0.5362463574848316,
+    "techmap_activation": 0.81443049779408,
+    "gates_activation": 0.847587305199338
+   },
+   {
+    "techmap": 0.45596653538431503,
+    "gates": 0.5380603622520997,
+    "techmap_activation": 0.8136012409151144,
+    "gates_activation": 0.8451267718922132
+   }
+  ],
+  "act": [
+   {
+    "techmap": 0.4576085158361308,
+    "gates": 0.5542446279369078,
+    "techmap_activation": 0.8481430160652644,
+    "gates_activation": 0.8771473489705756
+   },
+   {
+    "techmap": 0.4339907138436031,
+    "gates": 0.5575561490819677,
+    "techmap_activation": 0.8299008266583286,
+    "gates_activation": 0.863172429714279
+   },
+   {
+    "techmap": 0.4592549755010643,
+    "gates": 0.5207381250034752,
+    "techmap_activation": 0.8409786981086567,
+    "gates_activation": 0.8439070097607497
+   }
+  ]
+ },
+ "have_act": true,
+ "per_seed_diff": [
+  {
+   "techmap": 0.023485818829228733,
+   "gates": 0.004318543385305573
+  },
+  {
+   "techmap": -0.019138388175392207,
+   "gates": 0.021309791597136085
+  },
+  {
+   "techmap": 0.0032884401167492805,
+   "gates": -0.017322237248624583
+  }
+ ],
+ "seed_D": [
+  0.013902181107267153,
+  0.0010857017108719391,
+  -0.0070168985659376515
+ ],
+ "diff_per_flow": {
+  "techmap": 0.0025452902568619353,
+  "gates": 0.0027686992446056915
+ },
+ "ci_per_flow": {
+  "techmap": [
+   -0.006457675418844451,
+   0.011849368933401543
+  ],
+  "gates": [
+   -0.006515595660907825,
+   0.01190976041382402
+  ]
+ },
+ "D": 0.0026569947507338134,
+ "ci_D": [
+  -0.0036022170231956698,
+  0.00892640188254089
+ ],
+ "H1": false,
+ "activation_diff": {
+  "techmap": 0.020766895304798694,
+  "gates": 0.010750961186423528
+ },
+ "chosen_config": "gatesmix",
+ "chosen_seed": 2,
+ "chosen_id": "s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix",
+ "chosen_ids": [
+  "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix",
+  "s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix",
+  "s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix"
+ ],
+ "chosen_val": 0.4970134488182074
+}

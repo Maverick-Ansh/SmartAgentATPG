@@ -1,0 +1,4 @@
++ python scripts/stage9_report.py
+REPORT9_DONE 184 lines
++ grep -n failed: results/stage9/tables.md
++ exit 0

@@ -1,0 +1,4 @@
+set -x
+# needs: 10_act_s0 11_act_s1 12_act_s2 06_build_v7 07_build_maps
+# secondary validation: V7 (all three flows) and the familiar validation set, final weights of both arms
+python scripts/stage9_eval.py --mode val7 --only '^((s7/independent_care_sur0[.]1_1c_5000_s0|s8/independent_care_sur0[.]1_1c_5000_s[12])_enc-topo_data-gatesmix|s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix)$' --sets '^(val$|v7:)' || exit 1

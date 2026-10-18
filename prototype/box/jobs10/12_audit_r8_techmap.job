@@ -1,0 +1,4 @@
+set -x
+# needs: 02b_build_r8 10_audit_sup_offA 10_audit_sup_offB 10_audit_sup_onA 10_audit_sup_onB
+# Task 1 + 2: the start re-scored on R8 (validation), and the audit's 250-step weights
+STAGE7_VERIFY=1 python scripts/stage10_eval.py --mode r8 --rep techmap --only '^(s10a/|s8/)' || exit 1

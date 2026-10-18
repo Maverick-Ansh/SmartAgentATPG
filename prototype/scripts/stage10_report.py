@@ -446,6 +446,8 @@ def section_compute(runs, aud):
     lat = []
     if aud:
         for mode, s in aud["supervised"].items():
+            if mode != "off":                       # deterministic kernels are a training setting
+                continue
             for L in s.get("latency") or []:
                 if isinstance(L, dict) and L and "error" not in L:
                     lat.append(L)
@@ -453,8 +455,8 @@ def section_compute(runs, aud):
         circ = sorted(set().union(*[set(L) for L in lat]))
         rows = [[c, f"{np.mean([L[c]['ms_one'] for L in lat if c in L]):.1f}",
                  f"{np.mean([L[c]['ms_batched'] for L in lat if c in L]):.2f}"] for c in circ]
-        emit("Inference latency of this architecture (unchanged by PPO or the control; measured by the audit runs on a "
-             "shared T4, familiar test circuits):")
+        emit("Inference latency of this architecture (unchanged by PPO or the control; the two default-mode audit runs' "
+             "post-training probe, PyTorch's default kernels, on a T4 shared with three other trainers):")
         emit()
         table(["circuit", "ms / fault, one at a time", "ms / fault, batched (64)"], rows)
 

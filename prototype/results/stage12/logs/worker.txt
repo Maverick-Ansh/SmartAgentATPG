@@ -46,3 +46,15 @@
 2026-10-18T18:51:20 pil1 end 15_pilot_adv1e-2_nosafe rc=0
 2026-10-18T18:51:38 aud16 start 16_audit
 2026-10-18T18:52:20 aud16 end 16_audit rc=0
+2026-10-18T18:56:37 main6 start 20_s0_adv
+2026-10-18T18:56:40 main2 start 20_s0_heur
+2026-10-18T18:56:41 main3 start 20_s0_uni
+2026-10-18T18:56:41 main7 start 20_s1_adv
+2026-10-18T18:56:42 main8 start 20_s1_heur
+2026-10-18T18:56:42 main10 start 20_s1_uni
+2026-10-18T18:56:42 main4 start 20_s2_adv
+2026-10-18T18:56:43 main9 start 20_s2_heur
+2026-10-18T18:56:43 main0 start 20_s2_uni
+2026-10-18T18:56:44 main11 start 20_s3_adv
+2026-10-18T18:56:45 main1 start 20_s3_heur
+2026-10-18T18:56:45 main5 start 20_s3_uni

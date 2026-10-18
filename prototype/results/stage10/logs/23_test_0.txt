@@ -3,3 +3,13 @@
 + STAGE7_VERIFY=1
 + python scripts/stage10_eval.py --mode test --only '^(s10/ppo_det_240_s0_at160|s10/ppo_det_240_s1_at240|s10/ppo_det_240_s2_at240|s10/ppo_det_240_s3_at160|s10/sl_det_240_s0_at80|s10/sl_det_240_s1_at160|s10/sl_det_240_s2_at80|s10/sl_det_240_s3_at80|s10/ppo_det_240_s0_at240|s10/ppo_det_240_s3_at240|s10/sl_det_240_s0_at240|s10/sl_det_240_s1_at240|s10/sl_det_240_s2_at240|s10/sl_det_240_s3_at240|s8/independent_care_sur0[.]1_1c_5000_s2_enc-topo_data-gatesmix)$' --shard 0/2
 test  8 in shard, 8 to score
+6 sets 3443 examples
+s10/ppo_det_240_s0_at160 134.3s
+s10/ppo_det_240_s1_at240 61.6s
+s10/ppo_det_240_s3_at160 48.3s
+s10/sl_det_240_s0_at240 39.4s
+s10/sl_det_240_s1_at160 38.2s
+s10/sl_det_240_s2_at240 40.5s
+s10/sl_det_240_s3_at240 34.1s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 31.8s
+EVAL10_DONE test 0/2

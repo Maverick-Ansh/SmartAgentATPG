@@ -87,3 +87,13 @@
 2026-10-18T10:50:58 m1 start 22_select
 2026-10-18T10:51:00 m1 end 22_select rc=0
 2026-10-18T10:51:00 m1 start 23_test_0
+2026-10-18T10:51:20 w0 start 23_test_1
+2026-10-18T10:51:20 w1 start 24_flows_0
+2026-10-18T10:51:20 m3 start 24_flows_1
+2026-10-18T10:51:27 m0 start 26_tests_full
+2026-10-18T10:54:31 m3 end 24_flows_1 rc=0
+2026-10-18T10:54:47 w1 end 24_flows_0 rc=0
+2026-10-18T10:58:10 w0 end 23_test_1 rc=0
+2026-10-18T10:58:20 m1 end 23_test_0 rc=0
+2026-10-18T10:58:20 m1 start 25_report
+2026-10-18T10:58:30 m1 end 25_report rc=0

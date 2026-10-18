@@ -1,0 +1,5 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8 11a_tests_stage11
+# Task 3 pilot, adversary learning rate (training dynamics only): at --adv-lr 1e-2 the adversary's group
+# entropy fell from 1.386 to 1.05 nats in 15 iterations
+PYTHONHASHSEED=0 python scripts/stage11_marl.py --arm adv --seed 0 --iters 40 --snapshots 40 --eval-every 40 --det on --adv-lr 3e-3 --tag _pil3e-3 || exit 1

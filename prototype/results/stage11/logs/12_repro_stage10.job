@@ -1,0 +1,5 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8 11a_tests_stage11
+# Stage 10's deterministic 20-iteration PPO audit run through the refactored stage10_ppo.update;
+# its policy / optimizer hashes must equal Stage 10's recorded ppo_det_20_s0_aud2A
+PYTHONHASHSEED=0 python scripts/stage10_ppo.py --arm ppo --seed 0 --iters 20 --snapshots 10,20 --eval-every 10 --det on --tag _s11rep || exit 1

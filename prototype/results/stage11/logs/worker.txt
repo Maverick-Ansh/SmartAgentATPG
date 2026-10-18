@@ -1,0 +1,58 @@
+2026-10-18T13:36:36 w0 start 00_setup
+2026-10-18T13:42:58 w0 end 00_setup rc=0
+2026-10-18T13:42:58 w0 start 01_flow_gates
+2026-10-18T13:43:07 g1 start 13_tests_prev
+2026-10-18T13:43:08 w1 start 02_build_x7
+2026-10-18T13:45:33 g1 end 13_tests_prev rc=0
+2026-10-18T13:45:46 w1 end 02_build_x7 rc=0
+2026-10-18T13:45:46 w1 start 02b_build_r8
+2026-10-18T13:47:06 w0 end 01_flow_gates rc=0
+2026-10-18T13:47:06 w0 start 03_map_gates
+2026-10-18T13:49:02 w1 end 02b_build_r8 rc=0
+2026-10-18T13:49:02 w1 start 04_flow_aig
+2026-10-18T13:49:25 w0 end 03_map_gates rc=0
+2026-10-18T13:49:25 w0 start 06_build_v7
+2026-10-18T13:54:56 w0 end 06_build_v7 rc=0
+2026-10-18T13:57:05 g1 start 11a_tests_stage11
+2026-10-18T13:57:59 g1 end 11a_tests_stage11 rc=0
+2026-10-18T13:57:59 g1 start 10_census
+2026-10-18T13:58:10 g0 start 12_repro_stage10
+2026-10-18T13:58:11 g2 start 13_r8_A_gates
+2026-10-18T13:58:11 g3 start 13_r8_A_techmap
+2026-10-18T13:58:23 g1 end 10_census rc=99
+2026-10-18T13:58:23 g1 start 15_pilot_adv_A
+2026-10-18T13:58:47 w1 end 04_flow_aig rc=0
+2026-10-18T13:58:47 w1 start 05_map_aig
+2026-10-18T13:59:01 g1 end 15_pilot_adv_A rc=99
+2026-10-18T13:59:01 g1 start 15_pilot_adv_B
+2026-10-18T13:59:50 g1 end 15_pilot_adv_B rc=99
+2026-10-18T13:59:50 g1 start 15_pilot_ppo_A
+2026-10-18T13:59:57 g2 end 13_r8_A_gates rc=0
+2026-10-18T14:00:31 g1 end 15_pilot_ppo_A rc=99
+2026-10-18T14:00:49 g3 end 13_r8_A_techmap rc=0
+2026-10-18T14:01:28 g2 start 10_census
+2026-10-18T14:01:31 g1 start 15_pilot_adv_A
+2026-10-18T14:01:49 g3 start 15_pilot_adv_B
+2026-10-18T14:02:28 p0 start 15_pilot_ppo_A
+2026-10-18T14:02:30 w1 end 05_map_aig rc=0
+2026-10-18T14:02:31 w1 start 07_build_maps
+2026-10-18T14:04:05 g0 end 12_repro_stage10 rc=0
+2026-10-18T14:05:58 g2 end 10_census rc=0
+2026-10-18T14:05:58 g2 start 15_pilot_heur_A
+2026-10-18T14:06:00 p1 start 15_pilot_heur_B
+2026-10-18T14:10:09 g0 start 15c_pilot_adv_lr1e-3
+2026-10-18T14:12:51 w1 end 07_build_maps rc=0
+2026-10-18T14:13:44 g1 end 15_pilot_adv_A rc=0
+2026-10-18T14:13:44 g1 start 11b_tests_real_pool
+2026-10-18T14:13:51 g3 end 15_pilot_adv_B rc=0
+2026-10-18T14:13:51 g3 start 15c_pilot_adv_lr3e-3
+2026-10-18T14:15:00 p0 end 15_pilot_ppo_A rc=0
+2026-10-18T14:15:24 g1 end 11b_tests_real_pool rc=0
+2026-10-18T14:17:14 g2 end 15_pilot_heur_A rc=0
+2026-10-18T14:17:19 p1 end 15_pilot_heur_B rc=0
+2026-10-18T14:17:25 g1 start 16_audit
+2026-10-18T14:18:17 g1 end 16_audit rc=0
+2026-10-18T14:19:29 g0 end 15c_pilot_adv_lr1e-3 rc=0
+2026-10-18T14:20:59 g3 end 15c_pilot_adv_lr3e-3 rc=0
+2026-10-18T14:20:59 g3 start 16b_audit
+2026-10-18T14:21:37 g3 end 16b_audit rc=0

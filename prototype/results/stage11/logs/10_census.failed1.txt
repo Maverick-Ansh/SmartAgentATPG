@@ -1,0 +1,15 @@
++ PYTHONHASHSEED=0
++ python scripts/stage11_census.py --samples 8 --det on
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage8 data=gatesmix: 15656 training examples (CA: 15656); 3906 in a non-techmap representation; 63 circuits
+Traceback (most recent call last):
+  File "/kaggle/working/SmartAgentATPG/prototype/scripts/stage11_census.py", line 76, in <module>
+    main()
+  File "/kaggle/working/SmartAgentATPG/prototype/scripts/stage11_census.py", line 46, in main
+    circuits, train, _val, _r8, forbid_keys, forbid_c, data_rec = m11.load_data("census")
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/SmartAgentATPG/prototype/scripts/stage11_marl.py", line 103, in load_data
+    forbid_keys = {e.key for e in val} | {e.key for e in test} | {e.key for e in held}
+                                                                  ^^^^^
+AttributeError: 'str' object has no attribute 'key'
++ exit 1

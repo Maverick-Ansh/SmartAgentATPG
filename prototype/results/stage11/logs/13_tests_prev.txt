@@ -1,0 +1,11 @@
++ python -m pytest -q tests/test_stage10.py tests/test_ppo_atpg.py
++ tail -8
+
+tests/test_stage10.py::test_snapshot_round_trips_into_the_stage7_evaluator
+  /kaggle/working/SmartAgentATPG/prototype/scripts/stage10_ppo.py:191: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    stats["vf"].append(float(vf))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+40 passed, 3 warnings in 140.32s (0:02:20)
++ test 0 = 0

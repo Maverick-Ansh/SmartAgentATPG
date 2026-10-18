@@ -1,0 +1,13 @@
++ python scripts/stage11_audit.py
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage8 data=gatesmix: 15656 training examples (CA: 15656); 3906 in a non-techmap representation; 63 circuits
+/usr/local/lib/python3.12/dist-packages/numpy/_core/fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/local/lib/python3.12/dist-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+generator policy matches Stage 10: True | R8 re-score: {'techmap': (0, 0.4759), 'gates': (0, 0.5423)}
+stage10 repro: {'equal': True, 'logs_equal': True}
+adv_det_30_s0_pilA {"s_per_iter": 18.35372416973114, "miss_uniform": [0.26640625, 0.2625], "miss_selected": [0.31197916666666664, 0.40651041666666665], "sel_entropy": [1.2796980301539103, 0.6832320014635722], "val_det": [0.68, 0.6833333333333333, 0.6633333333333333]} | replay True True
+heur_det_30_s0_pilA {"s_per_iter": 16.453019603093466, "miss_uniform": [0.26666666666666666, 0.26510416666666664], "miss_selected": [0.6265625, 0.6065104166666667], "sel_entropy": [0.0, 0.0], "val_det": [0.68, 0.6733333333333333, 0.7066666666666667]} | replay True True
+ppo_det_30_s0_pilA {"s_per_iter": 18.55189739863078, "miss_uniform": [0.28046875, 0.26484375], "miss_selected": [0.30494791666666665, 0.28020833333333334], "sel_entropy": [NaN, NaN], "val_det": [0.68, 0.6933333333333334, 0.7]} | replay None None
+AUDIT11_DONE

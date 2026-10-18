@@ -1,0 +1,4 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8 11a_tests_stage11
+# the start generator on every training-pool fault (arm D's initial table; analysis for B / C)
+PYTHONHASHSEED=0 python scripts/stage11_census.py --samples 8 --det on || exit 1

@@ -1,0 +1,15 @@
+2026-10-18T17:58:16 build0 start 00_setup
+2026-10-18T18:05:32 build0 end 00_setup rc=0
+2026-10-18T18:05:32 build0 start 01_flow_gates
+2026-10-18T18:05:48 build1 start 02_build_x7
+2026-10-18T18:07:51 build1 end 02_build_x7 rc=0
+2026-10-18T18:07:51 build1 start 02b_build_r8
+2026-10-18T18:09:08 build0 end 01_flow_gates rc=0
+2026-10-18T18:09:08 build0 start 03_map_gates
+2026-10-18T18:11:07 build1 end 02b_build_r8 rc=0
+2026-10-18T18:11:07 build1 start 04_flow_aig
+2026-10-18T18:11:08 gen1 start 11a_tests_stage12
+2026-10-18T18:11:41 build0 end 03_map_gates rc=0
+2026-10-18T18:11:41 build0 start 06_build_v7
+2026-10-18T18:13:48 gen1 end 11a_tests_stage12 rc=0
+2026-10-18T18:13:48 gen1 start 10_census

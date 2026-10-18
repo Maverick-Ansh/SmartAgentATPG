@@ -1,0 +1,10 @@
++ python scripts/stage7_build.py --what v7 v7der --jobs 2
+v7 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "v7_parity96_24", "rep": "techmap", "faults_total": 4682, "faults_used": 200, "backtrack_limit": 200, "seconds": 10.7}
+v7 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "v7_parity96_24", "rep": "gates", "faults_total": 4596, "faults_used": 200, "backtrack_limit": 200, "seconds": 13.1}
+v7 {"detected": 56, "redundant": 69, "aborted": 75, "circuit": "v7_rand64_40x24_s33", "rep": "techmap", "faults_total": 8766, "faults_used": 200, "backtrack_limit": 200, "seconds": 50.8}
+v7 {"detected": 182, "redundant": 17, "aborted": 1, "circuit": "v7_rand64_40x24_s33", "rep": "aig", "faults_total": 1516, "faults_used": 200, "backtrack_limit": 200, "seconds": 5.0}
+v7 {"detected": 176, "redundant": 22, "aborted": 2, "circuit": "v7_rand64_40x24_s33", "rep": "gates", "faults_total": 1124, "faults_used": 200, "backtrack_limit": 200, "seconds": 3.1}
+v7 {"detected": 200, "redundant": 0, "aborted": 0, "circuit": "v7_parity96_24", "rep": "aig", "faults_total": 34344, "faults_used": 200, "backtrack_limit": 200, "seconds": 100.9}
+v7 {"detected": 179, "redundant": 20, "aborted": 1, "circuit": "v7_rand40_40x20_s32", "rep": "aig", "faults_total": 1290, "faults_used": 200, "backtrack_limit": 200, "seconds": 4.4}
+v7 {"detected": 176, "redundant": 24, "aborted": 0, "circuit": "v7_rand40_40x20_s32", "rep": "gates", "faults_total": 1032, "faults_used": 200, "backtrack_limit": 200, "seconds": 2.8}
+v7 {"detected": 63, "redundant": 99, "aborted": 38, "circuit": "v7_rand40_40x20_s32", "rep": "techmap", "faults_total": 7134, "faults_used": 200, "backtrack_limit": 200, "seconds": 30.7}

@@ -1,0 +1,4 @@
+set -x
+# needs: 10_census 12_repro_stage11 13_r8_Z_techmap 13_r8_Z_gates 11b_tests_real_pool 15_pilot_uni 15_pilot_heur 15_pilot_heur_nosafe 15_pilot_adv1e-2 15_pilot_adv3e-3 15_pilot_adv1e-2_nosafe 15_pilot_adv1e-2_rep 07_build_maps 06_build_v7
+# Task 1 audit + pool audit + the three registered pilot rules (protocol.md), applied at this job's clock time
+python scripts/stage12_audit.py || exit 1

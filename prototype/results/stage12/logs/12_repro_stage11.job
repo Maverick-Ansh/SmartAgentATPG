@@ -1,0 +1,7 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8 11a_tests_stage12
+# Task 1: Stage 11's PPO baseline (arm B, uniform faults, seed 0) re-run for 20 deterministic iterations;
+# every logged number must equal Stage 11's record results/stage11/runs/ppo_det_240_s0.json (stage12_audit.py)
+PYTHONHASHSEED=0 python scripts/stage11_marl.py --arm ppo --seed 0 --iters 20 --eval-every 48 --det on --tag _s12rep || exit 1
+mkdir -p results/stage12/repro
+mv results/stage11/runs/ppo_det_20_s0_s12rep.json results/stage12/repro/ && rm -rf results/stage11/data/ppo_det_20_s0_s12rep build/stage11/ckpt/ppo_det_20_s0_s12rep_at20.pt

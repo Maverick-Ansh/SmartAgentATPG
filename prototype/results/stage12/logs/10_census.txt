@@ -1,0 +1,2 @@
++ PYTHONHASHSEED=0
++ python scripts/stage12_census.py --samples 8 --det on

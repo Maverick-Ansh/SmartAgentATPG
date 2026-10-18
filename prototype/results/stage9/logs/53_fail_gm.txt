@@ -21,3 +21,15 @@ s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix gates c5315 228 s
 s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix gates c7552 267 s
 s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix gates c6288 273 s
 s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 272.8 s {'techmap:c2670': 0.398, 'techmap:c3540': 0.292, 'techmap:c5315': 0.494, 'techmap:c7552': 0.319, 'techmap:c6288': 0.481, 'gates:c2670': 0.488, 'gates:c3540': 0.27, 'gates:c5315': 0.534, 'gates:c7552': 0.366, 'gates:c6288': 0.604}
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix techmap c2670 47 s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix techmap c3540 55 s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix techmap c5315 86 s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix techmap c7552 130 s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix techmap c6288 151 s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix gates c2670 195 s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix gates c3540 200 s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix gates c5315 224 s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix gates c7552 259 s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix gates c6288 265 s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 265.4 s {'techmap:c2670': 0.4, 'techmap:c3540': 0.308, 'techmap:c5315': 0.464, 'techmap:c7552': 0.244, 'techmap:c6288': 0.495, 'gates:c2670': 0.506, 'gates:c3540': 0.207, 'gates:c5315': 0.532, 'gates:c7552': 0.366, 'gates:c6288': 0.616}
+FAIL9_DONE

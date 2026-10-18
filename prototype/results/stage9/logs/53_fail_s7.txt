@@ -7,3 +7,29 @@ s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur techmap c62
 s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur gates c2670 196 s
 s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur gates c3540 202 s
 s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur gates c5315 227 s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur gates c7552 264 s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur gates c6288 271 s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur 270.7 s {'techmap:c2670': 0.469, 'techmap:c3540': 0.306, 'techmap:c5315': 0.444, 'techmap:c7552': 0.333, 'techmap:c6288': 0.545, 'gates:c2670': 0.29, 'gates:c3540': 0.11, 'gates:c5315': 0.24, 'gates:c7552': 0.224, 'gates:c6288': 0.31}
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur techmap c2670 43 s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur techmap c3540 51 s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur techmap c5315 82 s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur techmap c7552 123 s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur techmap c6288 144 s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur gates c2670 189 s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur gates c3540 195 s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur gates c5315 213 s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur gates c7552 241 s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur gates c6288 245 s
+s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 245.4 s {'techmap:c2670': 0.508, 'techmap:c3540': 0.312, 'techmap:c5315': 0.548, 'techmap:c7552': 0.329, 'techmap:c6288': 0.487, 'gates:c2670': 0.294, 'gates:c3540': 0.159, 'gates:c5315': 0.276, 'gates:c7552': 0.24, 'gates:c6288': 0.342}
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur techmap c2670 36 s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur techmap c3540 43 s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur techmap c5315 67 s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur techmap c7552 111 s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur techmap c6288 132 s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur gates c2670 168 s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur gates c3540 172 s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur gates c5315 187 s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur gates c7552 220 s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur gates c6288 226 s
+s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur 226.3 s {'techmap:c2670': 0.535, 'techmap:c3540': 0.408, 'techmap:c5315': 0.604, 'techmap:c7552': 0.264, 'techmap:c6288': 0.491, 'gates:c2670': 0.274, 'gates:c3540': 0.173, 'gates:c5315': 0.24, 'gates:c7552': 0.205, 'gates:c6288': 0.322}
+FAIL9_DONE

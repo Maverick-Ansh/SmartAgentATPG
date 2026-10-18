@@ -1,8 +1,8 @@
 {
  "total": {
-  "records": 27,
-  "with_reference": 23,
-  "faults": 81055,
+  "records": 46,
+  "with_reference": 35,
+  "faults": 436354,
   "det_mismatches": 0,
   "act_mismatches": 0,
   "md5_all_equal": true
@@ -126,6 +126,123 @@
    "mismatching_sets": {}
   },
   {
+   "mode": "flows",
+   "id": "s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur",
+   "reference": "results/stage7/flows/s65__independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur.json",
+   "md5_equal": true,
+   "sets_compared": 119,
+   "sets_only_here": [],
+   "faults": 38287,
+   "det_mismatches": 0,
+   "act_faults": 0,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
+   "mode": "flows",
+   "id": "s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur",
+   "reference": "results/stage7/flows/s65__independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur.json",
+   "md5_equal": true,
+   "sets_compared": 119,
+   "sets_only_here": [],
+   "faults": 38287,
+   "det_mismatches": 0,
+   "act_faults": 0,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
+   "mode": "flows",
+   "id": "s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur",
+   "reference": "results/stage7/flows/s65__independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur.json",
+   "md5_equal": true,
+   "sets_compared": 119,
+   "sets_only_here": [],
+   "faults": 38287,
+   "det_mismatches": 0,
+   "act_faults": 0,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
+   "mode": "flows",
+   "id": "s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn",
+   "reference": "results/stage7/flows/s6__independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn.json",
+   "md5_equal": true,
+   "sets_compared": 119,
+   "sets_only_here": [],
+   "faults": 38287,
+   "det_mismatches": 0,
+   "act_faults": 0,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
+   "mode": "flows",
+   "id": "s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn",
+   "reference": "results/stage7/flows/s6__independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn.json",
+   "md5_equal": true,
+   "sets_compared": 119,
+   "sets_only_here": [],
+   "faults": 38287,
+   "det_mismatches": 0,
+   "act_faults": 0,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
+   "mode": "flows",
+   "id": "s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn",
+   "reference": "results/stage7/flows/s6__independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn.json",
+   "md5_equal": true,
+   "sets_compared": 119,
+   "sets_only_here": [],
+   "faults": 38287,
+   "det_mismatches": 0,
+   "act_faults": 0,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
+   "mode": "flows",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix",
+   "reference": "results/stage7/flows/s7__independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix.json",
+   "md5_equal": true,
+   "sets_compared": 119,
+   "sets_only_here": [],
+   "faults": 38287,
+   "det_mismatches": 0,
+   "act_faults": 0,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
+   "mode": "flows",
+   "id": "s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix",
+   "reference": "results/stage8/flows/s8__independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix.json",
+   "md5_equal": true,
+   "sets_compared": 119,
+   "sets_only_here": [],
+   "faults": 38287,
+   "det_mismatches": 0,
+   "act_faults": 0,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
+   "mode": "flows",
+   "id": "s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix",
+   "reference": "results/stage8/flows/s8__independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix.json",
+   "md5_equal": true,
+   "sets_compared": 119,
+   "sets_only_here": [],
+   "faults": 38287,
+   "det_mismatches": 0,
+   "act_faults": 0,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
    "mode": "r8_techmap",
    "id": "s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur",
    "reference": "results/stage8/r8_techmap/s65__independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur.json",
@@ -181,6 +298,55 @@
    "mode": "r8_techmap",
    "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250#cur",
    "reference": null
+  },
+  {
+   "mode": "r8_techmap",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250",
+   "reference": "results/stage8/r8_techmap/s7__independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250.json",
+   "md5_equal": true,
+   "sets_compared": 18,
+   "sets_only_here": [],
+   "faults": 3572,
+   "det_mismatches": 0,
+   "act_faults": 3572,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
+   "mode": "r8_techmap",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500#cur",
+   "reference": null
+  },
+  {
+   "mode": "r8_techmap",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500",
+   "reference": "results/stage8/r8_techmap/s7__independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500.json",
+   "md5_equal": true,
+   "sets_compared": 18,
+   "sets_only_here": [],
+   "faults": 3572,
+   "det_mismatches": 0,
+   "act_faults": 3572,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
+  },
+  {
+   "mode": "r8_techmap",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750#cur",
+   "reference": null
+  },
+  {
+   "mode": "r8_techmap",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750",
+   "reference": "results/stage8/r8_techmap/s7__independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750.json",
+   "md5_equal": true,
+   "sets_compared": 18,
+   "sets_only_here": [],
+   "faults": 3572,
+   "det_mismatches": 0,
+   "act_faults": 3572,
+   "act_mismatches": 0,
+   "mismatching_sets": {}
   },
   {
    "mode": "r8_techmap",
@@ -289,6 +455,31 @@
   {
    "mode": "r8_gates",
    "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250#cur",
+   "reference": null
+  },
+  {
+   "mode": "r8_gates",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250",
+   "reference": null
+  },
+  {
+   "mode": "r8_gates",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500#cur",
+   "reference": null
+  },
+  {
+   "mode": "r8_gates",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500",
+   "reference": null
+  },
+  {
+   "mode": "r8_gates",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750#cur",
+   "reference": null
+  },
+  {
+   "mode": "r8_gates",
+   "id": "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750",
    "reference": null
   },
   {

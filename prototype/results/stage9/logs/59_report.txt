@@ -1,0 +1,180 @@
++ python scripts/stage9_audit.py
+{
+ "rebuild": {
+  "flow_gates_build": true,
+  "flow_aig_build": true,
+  "flow_gates_map": true,
+  "flow_aig_map": true,
+  "build_x7": true,
+  "build_v7": true,
+  "build_v7der": true,
+  "build_reflow": true,
+  "build_iscas_native": true,
+  "build_iscas_gatesdec": true
+ },
+ "same_data": {
+  "available": true,
+  "equal": true,
+  "n_train": 15656
+ },
+ "at_init": {
+  "gatesmix_s0": [
+   "CONST0",
+   "CONST1",
+   "CONSTX",
+   "BUF",
+   "ANDNOT",
+   "ORNOT",
+   "MUX",
+   "NMUX",
+   "AOI3",
+   "OAI3",
+   "AOI4",
+   "OAI4",
+   "UNKNOWN"
+  ],
+  "gatesmix_s1": [
+   "CONST0",
+   "CONST1",
+   "CONSTX",
+   "BUF",
+   "ANDNOT",
+   "ORNOT",
+   "MUX",
+   "NMUX",
+   "AOI3",
+   "OAI3",
+   "AOI4",
+   "OAI4",
+   "UNKNOWN"
+  ],
+  "gatesmix_s2": [
+   "CONST0",
+   "CONST1",
+   "CONSTX",
+   "BUF",
+   "ANDNOT",
+   "ORNOT",
+   "MUX",
+   "NMUX",
+   "AOI3",
+   "OAI3",
+   "AOI4",
+   "OAI4",
+   "UNKNOWN"
+  ],
+  "gatesmix_rerun_s1_at1250": [
+   "CONST0",
+   "CONST1",
+   "CONSTX",
+   "BUF",
+   "ANDNOT",
+   "ORNOT",
+   "MUX",
+   "NMUX",
+   "AOI3",
+   "OAI3",
+   "AOI4",
+   "OAI4",
+   "UNKNOWN"
+  ],
+  "act_s0": [
+   "CONST0",
+   "CONST1",
+   "CONSTX",
+   "BUF",
+   "ANDNOT",
+   "ORNOT",
+   "MUX",
+   "NMUX",
+   "AOI3",
+   "OAI3",
+   "AOI4",
+   "OAI4",
+   "UNKNOWN"
+  ],
+  "act_s1": [
+   "CONST0",
+   "CONST1",
+   "CONSTX",
+   "BUF",
+   "ANDNOT",
+   "ORNOT",
+   "MUX",
+   "NMUX",
+   "AOI3",
+   "OAI3",
+   "AOI4",
+   "OAI4",
+   "UNKNOWN"
+  ],
+  "act_s2": [
+   "CONST0",
+   "CONST1",
+   "CONSTX",
+   "BUF",
+   "ANDNOT",
+   "ORNOT",
+   "MUX",
+   "NMUX",
+   "AOI3",
+   "OAI3",
+   "AOI4",
+   "OAI4",
+   "UNKNOWN"
+  ]
+ }
+}
+AUDIT9_DONE
++ python scripts/stage9_repro.py
+{"records": 46, "with_reference": 35, "faults": 436354, "det_mismatches": 0, "act_mismatches": 0, "md5_all_equal": true}
+test s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur 0 / 3443 
+test s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 0 / 3443 
+test s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur 0 / 3443 
+test s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn 0 / 3443 
+test s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn 0 / 3443 
+test s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn 0 / 3443 
+test s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 0 / 3443 
+test s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 0 / 3443 
+test s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 0 / 3443 
+flows s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur 0 / 38287 
+flows s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 0 / 38287 
+flows s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur 0 / 38287 
+flows s6/independent_care_sur0.1_1c_5000_s0_enc-topo_data-syn 0 / 38287 
+flows s6/independent_care_sur0.1_1c_5000_s1_enc-topo_data-syn 0 / 38287 
+flows s6/independent_care_sur0.1_1c_5000_s2_enc-topo_data-syn 0 / 38287 
+flows s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 0 / 38287 
+flows s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 0 / 38287 
+flows s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 0 / 38287 
+r8_techmap s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur 0 / 3572 
+r8_techmap s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 0 / 3572 
+r8_techmap s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur 0 / 3572 
+r8_techmap s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 0 / 3572 
+r8_techmap s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250#cur None / None 
+r8_techmap s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250 0 / 3572 
+r8_techmap s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500#cur None / None 
+r8_techmap s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500 0 / 3572 
+r8_techmap s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750#cur None / None 
+r8_techmap s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750 0 / 3572 
+r8_techmap s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 0 / 3572 
+r8_techmap s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at1250#cur 0 / 3572 
+r8_techmap s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 0 / 3572 
+r8_techmap s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at1250#cur 0 / 3572 
+r8_gates s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur 0 / 3582 
+r8_gates s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur 0 / 3582 
+r8_gates s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur 0 / 3582 
+r8_gates s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 0 / 3582 
+r8_gates s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250#cur None / None 
+r8_gates s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250 None / None 
+r8_gates s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500#cur None / None 
+r8_gates s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500 None / None 
+r8_gates s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750#cur None / None 
+r8_gates s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750 None / None 
+r8_gates s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 0 / 3582 
+r8_gates s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix_at1250#cur None / None 
+r8_gates s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 0 / 3582 
+r8_gates s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_at1250#cur None / None 
++ python scripts/stage9_manifest.py
+29 checkpoints
++ python scripts/stage9_report.py
+REPORT9_DONE 392 lines

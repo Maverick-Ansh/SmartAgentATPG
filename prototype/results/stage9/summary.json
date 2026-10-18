@@ -1,8 +1,8 @@
 {
  "repro": {
-  "records": 27,
-  "with_reference": 23,
-  "faults": 81055,
+  "records": 46,
+  "with_reference": 35,
+  "faults": 436354,
   "det_mismatches": 0,
   "act_mismatches": 0,
   "md5_all_equal": true
@@ -15,14 +15,104 @@
    "gates": 0.029819004627112716
   }
  },
+ "H1": {
+  "D": 0.0026569947507338134,
+  "ci": [
+   -0.0036022170231956698,
+   0.00892640188254089
+  ],
+  "seed_D": [
+   0.013902181107267153,
+   0.0010857017108719391,
+   -0.0070168985659376515
+  ],
+  "confirmed": false,
+  "per_flow": {
+   "techmap": 0.0025452902568619353,
+   "gates": 0.0027686992446056915
+  },
+  "ci_per_flow": {
+   "techmap": [
+    -0.006457675418844451,
+    0.011849368933401543
+   ],
+   "gates": [
+    -0.006515595660907825,
+    0.01190976041382402
+   ]
+  }
+ },
+ "addendum1": {
+  "H1b": {
+   "holds": null,
+   "note": "fewer than two finished runs in an arm"
+  },
+  "H1_two_level": {
+   "D": 0.002656994750733832,
+   "ci_two_level": [
+    -0.008431826964730691,
+    0.014336638837980736
+   ],
+   "ci_fault_only": [
+    -0.0037952343644841674,
+    0.009076862686660012
+   ],
+   "per_flow": {
+    "techmap": 0.0025452902568618985,
+    "gates": 0.0027686992446057657
+   }
+  },
+  "recommended": "s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix",
+  "arm": "gatesmix"
+ },
+ "same_seed_gap": {
+  "mean": 0.01873260418894593,
+  "max": 0.042319293349256326,
+  "n": 14
+ },
+ "selection": {
+  "chosen_config": "gatesmix",
+  "chosen_seed": 2,
+  "chosen_id": "s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix",
+  "chosen_val": 0.4970134488182074,
+  "H1": false
+ },
  "test_act_minus_gatesmix": {
-  "techmap held-out (the test)": null,
-  "gates held-out (own faults)": null,
-  "gates-dec (same faults)": null,
-  "native (techmap faults)": null,
-  "PI/PO-mapped, gates": null,
-  "aig held-out (own faults)": null,
-  "familiar (techmap)": null
+  "techmap held-out (the test)": [
+   0.02196014640097601,
+   0.010302290904161585,
+   0.03348244543852514
+  ],
+  "gates held-out (own faults)": [
+   -0.0010787486515641852,
+   -0.011057173678532903,
+   0.008899676375404529
+  ],
+  "gates-dec (same faults)": [
+   -0.007686084142394822,
+   -0.018473570658036675,
+   0.003371089536138081
+  ],
+  "native (techmap faults)": [
+   -0.005964484207672499,
+   -0.017486783245221633,
+   0.005557814829876642
+  ],
+  "PI/PO-mapped, gates": [
+   0.03602741909772039,
+   0.026622030926191614,
+   0.04559222062808864
+  ],
+  "aig held-out (own faults)": [
+   -0.007670569236980218,
+   -0.018974566007266856,
+   0.003498856143183959
+  ],
+  "familiar (techmap)": [
+   -0.034552845528455285,
+   -0.04979674796747968,
+   -0.01964769647696477
+  ]
  },
  "test_addendum_two_level": {
   "techmap held-out (the test)": null,
@@ -32,5 +122,39 @@
   "PI/PO-mapped, gates": null,
   "aig held-out (own faults)": null,
   "familiar (techmap)": null
+ },
+ "failures_pooled": {
+  "Stage 7 selected|techmap": {
+   "misses": 4132,
+   "never_activated": 0.4133591481122943
+  },
+  "Stage 7 selected|gates": {
+   "misses": 5585,
+   "never_activated": 0.5183527305282005
+  },
+  "gatesmix|techmap": {
+   "misses": 4473,
+   "never_activated": 0.441090990386765
+  },
+  "gatesmix|gates": {
+   "misses": 3929,
+   "never_activated": 0.3960295240519216
+  },
+  "act|techmap": {
+   "misses": 4311,
+   "never_activated": 0.41869635815356065
+  },
+  "act|gates": {
+   "misses": 3937,
+   "never_activated": 0.3500127000254
+  },
+  "act (5, this box)|techmap": {
+   "misses": 4311,
+   "never_activated": 0.41869635815356065
+  },
+  "act (5, this box)|gates": {
+   "misses": 3937,
+   "never_activated": 0.3500127000254
+  }
  }
 }

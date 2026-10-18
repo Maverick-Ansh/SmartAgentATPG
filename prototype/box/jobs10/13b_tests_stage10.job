@@ -1,0 +1,4 @@
+set -x
+# needs: 00_setup
+python -m pytest -q tests/test_stage10.py tests/test_ppo_atpg.py 2>&1 | tail -8
+test ${PIPESTATUS[0]} = 0 || exit 1

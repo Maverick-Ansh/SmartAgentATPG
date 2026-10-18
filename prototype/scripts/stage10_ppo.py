@@ -141,6 +141,10 @@ def iteration(model, ref, opt, pol_params, train, cdev, dev, reward, sur, a, gen
     with torch.no_grad():
         z, v = model(b)
         h_pi = per_pi_entropy(z)
+        # the frozen start's logits, once per iteration (they cannot change within it)
+        zr_all = ref(b["x"], b["node_type"], b["edge_index"], b["is_pi"])
+    counts = torch.bincount(b["pi_graph"], minlength=B).tolist()
+    zr_blocks = list(torch.split(zr_all, counts))
     if a.arm == "ppo":
         with torch.no_grad():
             acts = sample_actions(z, K, gen)                             # [K, P]
@@ -154,7 +158,6 @@ def iteration(model, ref, opt, pol_params, train, cdev, dev, reward, sur, a, gen
             v_old = torch.sigmoid(v)
             adv = advantages(r, v_old, normalize=True)
             rbar = r.mean(0)
-        counts = torch.bincount(b["pi_graph"], minlength=B).tolist()
         a_blocks = list(torch.split(acts, counts, dim=1))
         n_pi = int(acts.size(1))
         log.update(reward=float(r.mean()), det_reward=float(np.mean([rj[0] for rj in r_all])),
@@ -176,8 +179,7 @@ def iteration(model, ref, opt, pol_params, train, cdev, dev, reward, sur, a, gen
             bm = collate_ppo(mb_items, cdev, model.relations, dev)
             z_new, v_new = model(bm)
             n = len(mb)
-            with torch.no_grad():
-                zr = ref(bm["x"], bm["node_type"], bm["edge_index"], bm["is_pi"])
+            zr = torch.cat([zr_blocks[j] for j in mb])     # same example + PI order as bm
             klr = per_example(per_pi_kl(z_new, zr), bm["pi_graph"], n).mean()
             ent = per_example(per_pi_entropy(z_new), bm["pi_graph"], n).mean()
             if a.arm == "ppo":

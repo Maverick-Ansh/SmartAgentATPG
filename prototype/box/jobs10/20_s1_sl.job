@@ -1,0 +1,3 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8
+PYTHONHASHSEED=0 python scripts/stage10_ppo.py --arm sl --seed 1 --iters 240 --snapshots 80,160,240 --eval-every 40 --det on || exit 1

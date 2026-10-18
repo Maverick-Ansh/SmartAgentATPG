@@ -184,6 +184,7 @@ def main():
                supervised_cross_mode=r8_compare(f"s10a/offA/{RUN}_offA_at250#cur", f"s10a/onA/{RUN}_onA_at250#cur"),
                ppo={"ppo off": ppo_pair("ppo_20_s0_audA", "ppo_20_s0_audB"),
                     "ppo on": ppo_pair("ppo_det_20_s0_audA", "ppo_det_20_s0_audB"),
+                    "ppo on, cached reference (main-run code)": ppo_pair("ppo_det_20_s0_aud2A", "ppo_det_20_s0_aud2B"),
                     "sl on": ppo_pair("sl_det_20_s0_audA", "sl_det_20_s0_audB")})
     (OUT / "audit.json").write_text(json.dumps(res, indent=1))
     s = res["supervised"]

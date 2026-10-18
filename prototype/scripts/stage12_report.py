@@ -143,7 +143,7 @@ def section_task1(aud):
     c = aud.get("census")
     if c:
         emit(f"Census of Z on the pool ({c['n']:,} faults, {c['verified']:,} PODEM targets re-simulated and detecting): "
-             f"deterministic detection {pct(c['det'])}, one-sample {pct(c['sample_det'])}, best-of-8 {pct(c['best_of_m'])}; "
+             f"deterministic detection {pct(c['det'])}%, one-sample {pct(c['sample_det'])}%, best-of-8 {pct(c['best_of_m'])}%; "
              f"{pct(c['all_fail'])}% of pool faults are missed by all 8 samples and {pct(c['all_pass'])}% hit by all 8 "
              f"({c['seconds']:.0f} s).")
         emit()

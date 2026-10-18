@@ -58,11 +58,26 @@ fires; every stop is logged). Arm C adds a 1-2k-parameter net; arm D adds a one-
 
 ## Runs
 
-Seeds: **PILOT_SEEDS**. Iterations per run: **N = PILOT_N**, snapshots at **PILOT_SNAPS**, monitoring every
-PILOT_EVAL iterations. Determinism on (`src/determinism.configure("on")`, PYTHONHASHSEED=0). If only fewer
-seeds finish, the result is labelled exploratory.
+Seeds: **0, 1, 2, 3** (12 runs, all at once on the one box). Iterations per run: **N = 240** (Stage 10's
+count; 64 x 240 = 15,360 fault visits, about one pass over the pool), snapshots at **80, 160, 240**,
+monitoring every 48 iterations. Determinism on (`src/determinism.configure("on")`, PYTHONHASHSEED=0). If
+fewer seeds finish, the result is labelled exploratory.
 
-PILOT facts this was fixed from: PILOT_FACTS
+PILOT facts this was fixed from (box clock 14:00-14:30 UTC, 2026-10-18; `results/stage11/audit.json`):
+- arm A re-scored on R8 in this container: 0 of 3,572 techmap and 0 of 3,582 gates faults differ from
+  Stage 10's committed record; its policy hash equals Stage 10's run record (`f2f0bac9...`);
+- Stage 10's deterministic 20-iteration PPO audit run, re-run through the refactored `stage10_ppo.update`,
+  reproduces Stage 10's recorded policy hashes at iterations 10 and 20 (`025cdeb5...`, `f6ce2fa4...`);
+- the 30-iteration adversary pilot run twice from seed 0: every snapshot hash (generator policy and
+  optimizer, adversary weights and optimizer) and every logged number identical;
+- pilot speed 18 s per iteration with about 9 jobs sharing the 4 vCPUs (Stage 10: 18-22 s with 8 trainers),
+  so 12 trainers are expected at 25-30 s per iteration, about 2 h for N = 240, leaving the evaluation and
+  the report inside the 5-hour budget (box clock started 13:36 UTC);
+- the adversary at lr 1e-2 did find harder faults: its picks' miss rate exceeded the uniform half's by
+  +0.095 (se 0.021) over 30 iterations, preferring random-logic generated circuits and c1355, avoiding c17
+  and the priority encoders; the heuristic's picks were missed about 0.6 vs 0.2 for the uniform half;
+- census of arm A on the pool: deterministic detection 73.4%, 6.7% of pool faults missed by all 8 samples,
+  49.5% hit by all 8.
 
 ## Selection (validation only)
 

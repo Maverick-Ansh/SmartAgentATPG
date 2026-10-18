@@ -1,0 +1,3 @@
+set -x
+# needs: 16b_audit
+PYTHONHASHSEED=0 python scripts/stage11_marl.py --arm heur --seed 1 --iters 240 --snapshots 80,160,240 --eval-every 48 --det on || exit 1

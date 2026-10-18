@@ -1,0 +1,46 @@
+2026-10-18T08:21:13 w1 start 00_setup
+2026-10-18T08:27:24 w1 end 00_setup rc=0
+2026-10-18T08:27:24 w1 start 01_flow_gates
+2026-10-18T08:27:44 w0 start 02_build_x7
+2026-10-18T08:29:48 w0 end 02_build_x7 rc=0
+2026-10-18T08:29:48 w0 start 02b_build_r8
+2026-10-18T08:30:15 a3 start 13_tests_stage10
+2026-10-18T08:30:44 a3 end 13_tests_stage10 rc=1
+2026-10-18T08:30:59 w1 end 01_flow_gates rc=0
+2026-10-18T08:30:59 w1 start 03_map_gates
+2026-10-18T08:31:14 a3 start 10_audit_sup_offA
+2026-10-18T08:31:16 a0 start 10_audit_sup_offB
+2026-10-18T08:31:16 a2 start 10_audit_sup_onA
+2026-10-18T08:31:16 a1 start 10_audit_sup_onB
+2026-10-18T08:36:01 w0 end 02b_build_r8 rc=0
+2026-10-18T08:36:01 w0 start 04_flow_aig
+2026-10-18T08:36:12 w1 end 03_map_gates rc=0
+2026-10-18T08:36:12 w1 start 06_build_v7
+2026-10-18T08:45:00 a3 end 10_audit_sup_offA rc=0
+2026-10-18T08:45:00 a3 start 11_audit_ppo_offA
+2026-10-18T08:45:09 a0 end 10_audit_sup_offB rc=0
+2026-10-18T08:45:10 a0 start 11_audit_ppo_offB
+2026-10-18T08:47:32 w1 end 06_build_v7 rc=0
+2026-10-18T08:47:32 w1 start 11_audit_ppo_onA
+2026-10-18T08:51:17 a3 end 11_audit_ppo_offA rc=0
+2026-10-18T08:51:18 a3 start 11_audit_ppo_onB
+2026-10-18T08:51:30 a0 end 11_audit_ppo_offB rc=0
+2026-10-18T08:51:30 a0 start 11_audit_sl_onA
+2026-10-18T08:52:42 a1 end 10_audit_sup_onB rc=0
+2026-10-18T08:52:42 a1 start 11_audit_sl_onB
+2026-10-18T08:53:06 a2 end 10_audit_sup_onA rc=0
+2026-10-18T08:53:06 a2 start 12_audit_r8_gates
+2026-10-18T08:54:22 m1 start 20_s0_ppo
+2026-10-18T08:54:22 m3 start 20_s0_sl
+2026-10-18T08:54:22 m2 start 20_s1_ppo
+2026-10-18T08:54:22 m0 start 20_s1_sl
+2026-10-18T08:57:52 a2 end 12_audit_r8_gates rc=0
+2026-10-18T08:57:52 a2 start 12_audit_r8_techmap
+2026-10-18T08:58:12 w1 end 11_audit_ppo_onA rc=0
+2026-10-18T08:58:13 w1 start 13b_tests_stage10
+2026-10-18T09:00:28 w0 end 04_flow_aig rc=0
+2026-10-18T09:00:28 w0 start 05_map_aig
+2026-10-18T09:04:17 a3 end 11_audit_ppo_onB rc=0
+2026-10-18T09:04:17 a3 start 15_audit_ppo2_onA
+2026-10-18T09:04:22 w1 end 13b_tests_stage10 rc=0
+2026-10-18T09:04:23 w1 start 15_audit_ppo2_onB

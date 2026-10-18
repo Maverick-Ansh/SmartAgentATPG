@@ -1,0 +1,75 @@
++ bash box/setup.sh
++ mkdir -p /kaggle/working/logs7
++ cd /kaggle/working
++ '[' -d SmartAgentATPG ']'
++ pip install -q torch_geometric==2.8.1 pytest networkx
++ tail -3
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.4/64.4 kB 3.7 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 48.4 MB/s eta 0:00:00
++ '[' '!' -x /root/oss-cad-suite/bin/yosys ']'
++ cd /root
++ curl -sSL -o ocs.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-10-10/oss-cad-suite-linux-x64-20261010.tgz
++ tar xzf ocs.tgz
++ rm ocs.tgz
++ /root/oss-cad-suite/bin/yosys -V
+Yosys 0.69+274 (git sha1 7513f8df8, Release, Clang /usr/bin/clang++ 21.1.8)
++ echo YOSYS_OK
+YOSYS_OK
++ export PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ PATH=/root/oss-cad-suite/bin:/root/oss-cad-suite/bin:/opt/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ cd /kaggle/working/SmartAgentATPG/prototype
++ mkdir -p build/iscas85
++ python scripts/stage4_build.py --jobs 3 --circuits c17 c432 c499 c880 c1908 c2670 c3540 c5315 c7552 c6288
+{"detected": 46, "redundant": 0, "aborted": 0, "circuit": "c17", "nodes": 19, "pis": 5, "pos": 2, "faults_total": 46, "faults_used": 46, "seconds": 0.2, "backtrack_limit": 2000}
+{"detected": 982, "redundant": 0, "aborted": 20, "circuit": "c499", "nodes": 273, "pis": 41, "pos": 32, "faults_total": 1002, "faults_used": 1002, "seconds": 15.6, "backtrack_limit": 2000}
+{"detected": 1930, "redundant": 0, "aborted": 0, "circuit": "c880", "nodes": 567, "pis": 60, "pos": 26, "faults_total": 1930, "faults_used": 1930, "seconds": 27.1, "backtrack_limit": 2000}
+{"detected": 1063, "redundant": 0, "aborted": 37, "circuit": "c432", "nodes": 325, "pis": 36, "pos": 7, "faults_total": 1100, "faults_used": 1100, "seconds": 42.6, "backtrack_limit": 2000}
+{"detected": 490, "redundant": 6, "aborted": 4, "circuit": "c2670", "nodes": 1414, "pis": 233, "pos": 140, "faults_total": 4274, "faults_used": 500, "seconds": 19.7, "backtrack_limit": 2000}
+{"detected": 498, "redundant": 1, "aborted": 1, "circuit": "c5315", "nodes": 2714, "pis": 178, "pos": 123, "faults_total": 9664, "faults_used": 500, "seconds": 24.3, "backtrack_limit": 2000}
+{"detected": 480, "redundant": 4, "aborted": 16, "circuit": "c3540", "nodes": 1475, "pis": 50, "pos": 22, "faults_total": 5576, "faults_used": 500, "seconds": 46.0, "backtrack_limit": 2000}
+{"detected": 2760, "redundant": 2, "aborted": 38, "circuit": "c1908", "nodes": 797, "pis": 33, "pos": 25, "faults_total": 2800, "faults_used": 2800, "seconds": 86.2, "backtrack_limit": 2000}
+{"detected": 492, "redundant": 3, "aborted": 5, "circuit": "c7552", "nodes": 3609, "pis": 207, "pos": 108, "faults_total": 12748, "faults_used": 500, "seconds": 37.8, "backtrack_limit": 2000}
+{"detected": 499, "redundant": 0, "aborted": 1, "circuit": "c6288", "nodes": 4496, "pis": 32, "pos": 32, "faults_total": 16452, "faults_used": 500, "seconds": 39.5, "backtrack_limit": 2000}
+BUILD_DONE
++ python scripts/stage4_build.py --jobs 1 --circuits c1355 --limit 200
+{"detected": 3014, "redundant": 0, "aborted": 452, "circuit": "c1355", "nodes": 993, "pis": 41, "pos": 32, "faults_total": 3466, "faults_used": 3466, "seconds": 82.7, "backtrack_limit": 200}
+BUILD_DONE
++ python scripts/stage6_build.py --jobs 4 --faults 400 --limit 200
+{"detected": 242, "redundant": 0, "aborted": 0, "circuit": "syn_rca8", "nodes": 66, "pis": 17, "pos": 9, "faults_total": 242, "faults_used": 242, "seconds": 0.7, "backtrack_limit": 200}
+{"detected": 367, "redundant": 1, "aborted": 0, "circuit": "syn_mult4", "nodes": 80, "pis": 8, "pos": 8, "faults_total": 368, "faults_used": 368, "seconds": 1.3, "backtrack_limit": 200}
+{"detected": 400, "redundant": 0, "aborted": 0, "circuit": "syn_rca16", "nodes": 130, "pis": 33, "pos": 17, "faults_total": 482, "faults_used": 400, "seconds": 1.7, "backtrack_limit": 200}
+{"detected": 242, "redundant": 0, "aborted": 0, "circuit": "syn_cmp8", "nodes": 74, "pis": 16, "pos": 3, "faults_total": 242, "faults_used": 242, "seconds": 0.8, "backtrack_limit": 200}
+{"detected": 400, "redundant": 0, "aborted": 0, "circuit": "syn_rca32", "nodes": 258, "pis": 65, "pos": 33, "faults_total": 962, "faults_used": 400, "seconds": 2.9, "backtrack_limit": 200}
+{"detected": 400, "redundant": 0, "aborted": 0, "circuit": "syn_mult6", "nodes": 192, "pis": 12, "pos": 12, "faults_total": 936, "faults_used": 400, "seconds": 2.9, "backtrack_limit": 200}
+{"detected": 148, "redundant": 0, "aborted": 0, "circuit": "syn_mux3", "nodes": 45, "pis": 11, "pos": 4, "faults_total": 148, "faults_used": 148, "seconds": 0.4, "backtrack_limit": 200}
+{"detected": 400, "redundant": 0, "aborted": 0, "circuit": "syn_cmp16", "nodes": 146, "pis": 32, "pos": 3, "faults_total": 482, "faults_used": 400, "seconds": 2.4, "backtrack_limit": 200}
+{"detected": 310, "redundant": 0, "aborted": 0, "circuit": "syn_mux4", "nodes": 90, "pis": 20, "pos": 7, "faults_total": 310, "faults_used": 310, "seconds": 1.1, "backtrack_limit": 200}
+{"detected": 208, "redundant": 2, "aborted": 0, "circuit": "syn_parity16_6", "nodes": 63, "pis": 16, "pos": 6, "faults_total": 210, "faults_used": 210, "seconds": 0.6, "backtrack_limit": 200}
+{"detected": 400, "redundant": 0, "aborted": 0, "circuit": "syn_cmp24", "nodes": 218, "pis": 48, "pos": 3, "faults_total": 722, "faults_used": 400, "seconds": 3.7, "backtrack_limit": 200}
+{"detected": 396, "redundant": 1, "aborted": 3, "circuit": "syn_mult8", "nodes": 352, "pis": 16, "pos": 16, "faults_total": 1760, "faults_used": 400, "seconds": 5.6, "backtrack_limit": 200}
+{"detected": 400, "redundant": 0, "aborted": 0, "circuit": "syn_mux5", "nodes": 177, "pis": 37, "pos": 12, "faults_total": 624, "faults_used": 400, "seconds": 2.4, "backtrack_limit": 200}
+{"detected": 321, "redundant": 1, "aborted": 0, "circuit": "syn_alu4", "nodes": 80, "pis": 11, "pos": 6, "faults_total": 322, "faults_used": 322, "seconds": 1.1, "backtrack_limit": 200}
+{"detected": 400, "redundant": 0, "aborted": 0, "circuit": "syn_parity32_10", "nodes": 186, "pis": 32, "pos": 10, "faults_total": 670, "faults_used": 400, "seconds": 2.8, "backtrack_limit": 200}
+{"detected": 130, "redundant": 4, "aborted": 0, "circuit": "syn_prio8", "nodes": 39, "pis": 8, "pos": 4, "faults_total": 134, "faults_used": 134, "seconds": 0.3, "backtrack_limit": 200}
+{"detected": 399, "redundant": 0, "aborted": 1, "circuit": "syn_alu8", "nodes": 148, "pis": 19, "pos": 10, "faults_total": 602, "faults_used": 400, "seconds": 2.2, "backtrack_limit": 200}
+{"detected": 320, "redundant": 6, "aborted": 0, "circuit": "syn_prio16", "nodes": 88, "pis": 16, "pos": 5, "faults_total": 326, "faults_used": 326, "seconds": 1.2, "backtrack_limit": 200}
+{"detected": 399, "redundant": 0, "aborted": 1, "circuit": "syn_alu12", "nodes": 216, "pis": 27, "pos": 14, "faults_total": 882, "faults_used": 400, "seconds": 3.0, "backtrack_limit": 200}
+{"detected": 400, "redundant": 0, "aborted": 0, "circuit": "syn_parity48_12", "nodes": 329, "pis": 48, "pos": 12, "faults_total": 1210, "faults_used": 400, "seconds": 4.6, "backtrack_limit": 200}
+{"detected": 396, "redundant": 4, "aborted": 0, "circuit": "syn_prio32", "nodes": 193, "pis": 32, "pos": 6, "faults_total": 742, "faults_used": 400, "seconds": 2.9, "backtrack_limit": 200}
+{"detected": 222, "redundant": 178, "aborted": 0, "circuit": "syn_rand16_10x12_s11", "nodes": 279, "pis": 16, "pos": 25, "faults_total": 1060, "faults_used": 400, "seconds": 4.5, "backtrack_limit": 200}
+{"detected": 151, "redundant": 190, "aborted": 59, "circuit": "syn_rand24_20x16_s12", "nodes": 725, "pis": 24, "pos": 45, "faults_total": 2910, "faults_used": 400, "seconds": 20.3, "backtrack_limit": 200}
+{"detected": 362, "redundant": 0, "aborted": 0, "circuit": "syn_rca12", "nodes": 98, "pis": 25, "pos": 13, "faults_total": 362, "faults_used": 362, "seconds": 1.3, "backtrack_limit": 200}
+{"detected": 400, "redundant": 0, "aborted": 0, "circuit": "syn_mult5", "nodes": 130, "pis": 10, "pos": 10, "faults_total": 620, "faults_used": 400, "seconds": 2.3, "backtrack_limit": 200}
+{"detected": 362, "redundant": 0, "aborted": 0, "circuit": "syn_cmp12", "nodes": 110, "pis": 24, "pos": 3, "faults_total": 362, "faults_used": 362, "seconds": 1.9, "backtrack_limit": 200}
+{"detected": 399, "redundant": 1, "aborted": 0, "circuit": "syn_alu6", "nodes": 114, "pis": 15, "pos": 8, "faults_total": 462, "faults_used": 400, "seconds": 1.8, "backtrack_limit": 200}
+{"detected": 222, "redundant": 4, "aborted": 0, "circuit": "syn_prio12", "nodes": 63, "pis": 12, "pos": 5, "faults_total": 226, "faults_used": 226, "seconds": 0.8, "backtrack_limit": 200}
+{"detected": 113, "redundant": 194, "aborted": 93, "circuit": "syn_rand32_40x16_s13", "nodes": 1337, "pis": 32, "pos": 81, "faults_total": 5348, "faults_used": 400, "seconds": 43.2, "backtrack_limit": 200}
+{"detected": 159, "redundant": 79, "aborted": 162, "circuit": "syn_rand24_30x14_s21", "nodes": 959, "pis": 24, "pos": 56, "faults_total": 3848, "faults_used": 400, "seconds": 44.7, "backtrack_limit": 200}
+{"detected": 140, "redundant": 96, "aborted": 164, "circuit": "syn_rand48_30x30_s15", "nodes": 2048, "pis": 48, "pos": 157, "faults_total": 8080, "faults_used": 400, "seconds": 71.7, "backtrack_limit": 200}
+{"detected": 114, "redundant": 152, "aborted": 134, "circuit": "syn_rand32_60x12_s14", "nodes": 1595, "pis": 32, "pos": 93, "faults_total": 6406, "faults_used": 400, "seconds": 77.3, "backtrack_limit": 200}
+BUILD_DONE
++ cp results/stage6/synth_build.json /kaggle/working/logs7/synth_build_box.json
++ git checkout -- results/stage6/synth_build.json
+++ date -u +%FT%T
++ echo SETUP_DONE 2026-10-18T08:27:24
+SETUP_DONE 2026-10-18T08:27:24

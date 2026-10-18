@@ -1,0 +1,23 @@
++ F='--head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit'
++ PYTHONHASHSEED=0
++ python scripts/stage10_train.py --det off -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --steps 5000 --eval-every 50 --snapshots 250 --stop-at 250 --seed 2 --tag _offB
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage8 data=gatesmix: 15656 training examples (CA: 15656); 3906 in a non-techmap representation; 63 circuits
+stage10 data check: {"checked": true, "n_train": 15656, "circuits": 58}
+stage10 determinism: {"mode": "off", "deterministic": false, "warn_only": false, "cublas_workspace": null, "pythonhashseed": "0"}
+independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_offB: {"train": 15656, "val": 973, "test_fault": 984, "c2670": 490, "c3540": 480, "c5315": 498, "c7552": 492, "c6288": 499} | params 22673 (head 4225)
+/kaggle/working/SmartAgentATPG/prototype/scripts/stage45_train.py:437: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  acc["sur"].append(float(sl))
+{"step": 50, "train_loss": 0.8365911102294922, "train_sup": 0.585582400560379, "val_loss": 0.39443046748944444, "val_care_loss": 0.49871484030187435, "val_detection": 0.15666666666666668, "val_exact": 0.05333333333333334, "val_cube": 0.06333333333333334, "val_care_acc": 0.7477882048450452, "val_wrong_conf": 0.7085738968902799, "minutes": 2.32, "train_sur": 2.510087000699714, "train_soft_det": 0.3103457964770496, "grad_norm_mean": 0.7347688466310501, "grad_norm_max": 4.133200168609619, "clipped_frac": 0.18}
+{"step": 100, "train_loss": 0.7385374891757965, "train_sup": 0.5229412454366684, "val_loss": 0.4446738477478537, "val_care_loss": 0.44786613315864554, "val_detection": 0.18333333333333332, "val_exact": 0.006666666666666667, "val_cube": 0.05333333333333334, "val_care_acc": 0.7887466630658598, "val_wrong_conf": 0.6762566535876289, "minutes": 4.45, "train_sur": 2.155962343811989, "train_soft_det": 0.25720493055880067, "grad_norm_mean": 1.2027687674760819, "grad_norm_max": 6.11358642578125, "clipped_frac": 0.4}
+{"step": 150, "train_loss": 0.7220558905601502, "train_sup": 0.504294468164444, "val_loss": 0.47663328128140364, "val_care_loss": 0.4416066389167174, "val_detection": 0.22333333333333333, "val_exact": 0.03333333333333333, "val_cube": 0.10666666666666667, "val_care_acc": 0.7869234035545315, "val_wrong_conf": 0.6644346012928459, "minutes": 6.37, "train_sur": 2.1776142036914825, "train_soft_det": 0.2753521128371358, "grad_norm_mean": 1.3543833047151566, "grad_norm_max": 5.396308422088623, "clipped_frac": 0.58}
+{"step": 200, "train_loss": 0.6586557734012604, "train_sup": 0.47822507202625275, "val_loss": 0.48751021662816973, "val_care_loss": 0.441497996740449, "val_detection": 0.29, "val_exact": 0.006666666666666667, "val_cube": 0.05, "val_care_acc": 0.79111465388194, "val_wrong_conf": 0.6366122658830521, "minutes": 8.28, "train_sur": 1.8043069851398468, "train_soft_det": 0.32591492086648943, "grad_norm_mean": 1.3750739121437072, "grad_norm_max": 4.269806861877441, "clipped_frac": 0.58}
+{"step": 250, "train_loss": 0.5985914319753647, "train_sup": 0.46611508786678313, "val_loss": 0.38282974399741115, "val_care_loss": 0.4180374464052677, "val_detection": 0.32, "val_exact": 0.04666666666666667, "val_cube": 0.08333333333333333, "val_care_acc": 0.8067428841467504, "val_wrong_conf": 0.7422035090313401, "minutes": 10.06, "train_sur": 1.324763433487351, "train_soft_det": 0.4479522076249123, "grad_norm_mean": 1.1452195763587951, "grad_norm_max": 6.812963962554932, "clipped_frac": 0.42}
+stop at 250 (--stop-at)
+test-fault {"loss_full": 0.0, "loss_care": 0.0, "n": 0, "det_bits": ""}
+held-out similar scale {"n": 0}
+held-out larger {"n": 0}
+held-out (all) {"n": 0}
+val {"loss_full": 0.3828297469378253, "loss_care": 0.4180374444449916, "n": 973, "detection": 0.3103802672147996, "exact": 0.047276464542651594, "cube": 0.09660842754367935, "care_acc": 0.8032086931964879, "wrong_bits": 3545, "wrong_conf_mean": 0.7450264063137039, "wrong_conf_gt_0p8": 0.26826516220028207, "hard_n": 111, "hard_detection": 0.0990990990990991, "hard_random": 0.003519144144144144, "random": 0.18213944469424462}
+RUN_DONE independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_offB

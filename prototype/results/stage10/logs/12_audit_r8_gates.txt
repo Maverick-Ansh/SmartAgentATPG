@@ -1,0 +1,10 @@
++ STAGE7_VERIFY=1
++ python scripts/stage10_eval.py --mode r8 --rep gates --only '^(s10a/|s8/)'
+r8 gates 5 in shard, 5 to score
+18 sets 3582 examples
+s10a/offA/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_offA_at250#cur 102.0s
+s10a/offB/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_offB_at250#cur 37.1s
+s10a/onA/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_onA_at250#cur 37.3s
+s10a/onB/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix_onB_at250#cur 37.1s
+s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix 38.2s
+EVAL10_DONE r8 0/1

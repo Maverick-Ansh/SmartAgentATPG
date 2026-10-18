@@ -1,0 +1,4 @@
+set -x
+# needs: 22_select
+ONLY="$(python -c "import json; s=json.load(open(\"results/stage10/selection.json\")); ids=s[\"test_ids\"]+s[\"secondary_ids\"]; print(\"^(\"+\"|\".join(i.replace(\".\",\"[.]\") for i in ids)+\"|s8/independent_care_sur0[.]1_1c_5000_s2_enc-topo_data-gatesmix)\$\")")"
+STAGE7_VERIFY=1 python scripts/stage10_eval.py --mode test --only "$ONLY" --shard 1/2 || exit 1

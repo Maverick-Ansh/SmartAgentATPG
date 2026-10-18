@@ -1,0 +1,3 @@
+set -x
+# needs: 20_s0_ppo 20_s0_sl 20_s1_ppo 20_s1_sl 20_s2_ppo 20_s2_sl 20_s3_ppo 20_s3_sl
+STAGE7_VERIFY=0 python scripts/stage10_eval.py --mode r8 --rep techmap --only '^s10/(ppo|sl)_det_240_s[0-3]_at' --shard 1/2 || exit 1

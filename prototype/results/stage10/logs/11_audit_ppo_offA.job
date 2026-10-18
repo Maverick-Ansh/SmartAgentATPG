@@ -1,0 +1,4 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8
+# Task 2: 20 iterations of the Stage 10 ppo arm from the start, seed 0, determinism off (run A)
+PYTHONHASHSEED=0 python scripts/stage10_ppo.py --arm ppo --seed 0 --iters 20 --snapshots 10,20 --eval-every 10 --det off --tag _audA || exit 1

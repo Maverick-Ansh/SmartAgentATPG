@@ -1,0 +1,5 @@
+set -x
+# needs: 01_flow_gates
+# Task 2: the gatesmix trainer, unchanged, seed 2, 250 steps of the 5,000-step schedule, determinism on (run B)
+F="--head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit"
+PYTHONHASHSEED=0 python scripts/stage10_train.py --det on -- $F --steps 5000 --eval-every 50 --snapshots 250 --stop-at 250 --seed 2 --tag _onB || exit 1

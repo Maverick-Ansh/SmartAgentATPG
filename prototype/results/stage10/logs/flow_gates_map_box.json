@@ -1,0 +1,177 @@
+{
+ "flow": "gates",
+ "width": 2048,
+ "seconds": 301.7,
+ "circuits": [
+  {
+   "circuit": "c2670",
+   "pis": 233,
+   "pos": 140,
+   "logical": 594,
+   "unmatched_duplicates": 0,
+   "aliases": [
+    152,
+    152
+   ],
+   "pi_faults": 466,
+   "po_faults": 128,
+   "signature_mismatch": 0,
+   "zero_signature": 43,
+   "podem": {
+    "techmap": {
+     "detected": 593,
+     "redundant": 1,
+     "aborted": 0
+    },
+    "flow": {
+     "detected": 593,
+     "redundant": 1,
+     "aborted": 0
+    }
+   },
+   "detected_both": 593,
+   "po_line_as_branch": [
+    78,
+    74
+   ],
+   "techmap_faults_total": null,
+   "seconds": 75.8
+  },
+  {
+   "circuit": "c3540",
+   "pis": 50,
+   "pos": 22,
+   "logical": 144,
+   "unmatched_duplicates": 0,
+   "aliases": [
+    0,
+    0
+   ],
+   "pi_faults": 100,
+   "po_faults": 44,
+   "signature_mismatch": 0,
+   "zero_signature": 0,
+   "podem": {
+    "techmap": {
+     "detected": 144,
+     "redundant": 0,
+     "aborted": 0
+    },
+    "flow": {
+     "detected": 144,
+     "redundant": 0,
+     "aborted": 0
+    }
+   },
+   "detected_both": 144,
+   "po_line_as_branch": [
+    18,
+    18
+   ],
+   "techmap_faults_total": null,
+   "seconds": 25.5
+  },
+  {
+   "circuit": "c5315",
+   "pis": 178,
+   "pos": 123,
+   "logical": 602,
+   "unmatched_duplicates": 0,
+   "aliases": [
+    0,
+    0
+   ],
+   "pi_faults": 356,
+   "po_faults": 246,
+   "signature_mismatch": 0,
+   "zero_signature": 3,
+   "podem": {
+    "techmap": {
+     "detected": 602,
+     "redundant": 0,
+     "aborted": 0
+    },
+    "flow": {
+     "detected": 602,
+     "redundant": 0,
+     "aborted": 0
+    }
+   },
+   "detected_both": 602,
+   "po_line_as_branch": [
+    44,
+    92
+   ],
+   "techmap_faults_total": null,
+   "seconds": 178.2
+  },
+  {
+   "circuit": "c7552",
+   "pis": 207,
+   "pos": 108,
+   "logical": 628,
+   "unmatched_duplicates": 0,
+   "aliases": [
+    2,
+    2
+   ],
+   "pi_faults": 414,
+   "po_faults": 214,
+   "signature_mismatch": 0,
+   "zero_signature": 3,
+   "podem": {
+    "techmap": {
+     "detected": 626,
+     "redundant": 0,
+     "aborted": 2
+    },
+    "flow": {
+     "detected": 628,
+     "redundant": 0,
+     "aborted": 0
+    }
+   },
+   "detected_both": 626,
+   "po_line_as_branch": [
+    110,
+    134
+   ],
+   "techmap_faults_total": null,
+   "seconds": 225.8
+  },
+  {
+   "circuit": "c6288",
+   "pis": 32,
+   "pos": 32,
+   "logical": 128,
+   "unmatched_duplicates": 0,
+   "aliases": [
+    0,
+    0
+   ],
+   "pi_faults": 64,
+   "po_faults": 64,
+   "signature_mismatch": 0,
+   "zero_signature": 0,
+   "podem": {
+    "techmap": {
+     "detected": 128,
+     "redundant": 0,
+     "aborted": 0
+    },
+    "flow": {
+     "detected": 126,
+     "redundant": 0,
+     "aborted": 2
+    }
+   },
+   "detected_both": 126,
+   "po_line_as_branch": [
+    2,
+    2
+   ],
+   "techmap_faults_total": null,
+   "seconds": 74.0
+  }
+ ]
+}

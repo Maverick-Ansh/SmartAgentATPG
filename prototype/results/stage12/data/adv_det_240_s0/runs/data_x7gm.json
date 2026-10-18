@@ -1,0 +1,267 @@
+{
+ "data": "x7gm",
+ "n_train": 23898,
+ "n_ca": 15656,
+ "circuits": [
+  "c1355",
+  "c17",
+  "c1908",
+  "c432",
+  "c499",
+  "c880",
+  "syn_alu12",
+  "syn_alu12@gates",
+  "syn_alu4",
+  "syn_alu4@gates",
+  "syn_alu8",
+  "syn_alu8@gates",
+  "syn_cmp16",
+  "syn_cmp16@gates",
+  "syn_cmp24",
+  "syn_cmp24@gates",
+  "syn_cmp8",
+  "syn_cmp8@gates",
+  "syn_mult4",
+  "syn_mult4@gates",
+  "syn_mult6",
+  "syn_mult6@gates",
+  "syn_mult8",
+  "syn_mult8@gates",
+  "syn_mux3",
+  "syn_mux3@gates",
+  "syn_mux4",
+  "syn_mux4@gates",
+  "syn_mux5",
+  "syn_mux5@gates",
+  "syn_parity16_6",
+  "syn_parity16_6@gates",
+  "syn_parity32_10",
+  "syn_parity32_10@gates",
+  "syn_parity48_12",
+  "syn_parity48_12@gates",
+  "syn_prio16",
+  "syn_prio16@gates",
+  "syn_prio32",
+  "syn_prio32@gates",
+  "syn_prio8",
+  "syn_prio8@gates",
+  "syn_rand16_10x12_s11",
+  "syn_rand16_10x12_s11@gates",
+  "syn_rand24_20x16_s12",
+  "syn_rand24_20x16_s12@gates",
+  "syn_rand32_40x16_s13",
+  "syn_rand32_40x16_s13@gates",
+  "syn_rand32_60x12_s14",
+  "syn_rand32_60x12_s14@gates",
+  "syn_rand48_30x30_s15",
+  "syn_rand48_30x30_s15@gates",
+  "syn_rca16",
+  "syn_rca16@gates",
+  "syn_rca32",
+  "syn_rca32@gates",
+  "syn_rca8",
+  "syn_rca8@gates",
+  "x7_barrel16",
+  "x7_barrel64",
+  "x7_barrel8",
+  "x7_cla24",
+  "x7_cla48",
+  "x7_cla8",
+  "x7_ham16",
+  "x7_ham57",
+  "x7_ham8",
+  "x7_ksa16",
+  "x7_ksa64",
+  "x7_ksa8",
+  "x7_pop15",
+  "x7_pop48",
+  "x7_pop7",
+  "x7_randg24_250_s41",
+  "x7_randg40_500_s42",
+  "x7_randg96_1000_s43",
+  "x7_sort16",
+  "x7_sort32",
+  "x7_sort8",
+  "x7_wal11",
+  "x7_wal3",
+  "x7_wal9"
+ ],
+ "per_circuit": {
+  "syn_rca8": {
+   "techmap": 121,
+   "gates": 121
+  },
+  "syn_rca16": {
+   "techmap": 200,
+   "gates": 200
+  },
+  "syn_rca32": {
+   "techmap": 200,
+   "gates": 200
+  },
+  "syn_mult4": {
+   "techmap": 184,
+   "gates": 183
+  },
+  "syn_mult6": {
+   "techmap": 200,
+   "gates": 200
+  },
+  "syn_mult8": {
+   "techmap": 198,
+   "gates": 198
+  },
+  "syn_cmp8": {
+   "techmap": 121,
+   "gates": 121
+  },
+  "syn_cmp16": {
+   "techmap": 200,
+   "gates": 200
+  },
+  "syn_cmp24": {
+   "techmap": 200,
+   "gates": 200
+  },
+  "syn_mux3": {
+   "techmap": 74,
+   "gates": 74
+  },
+  "syn_mux4": {
+   "techmap": 155,
+   "gates": 155
+  },
+  "syn_mux5": {
+   "techmap": 200,
+   "gates": 200
+  },
+  "syn_parity16_6": {
+   "techmap": 104,
+   "gates": 104
+  },
+  "syn_parity32_10": {
+   "techmap": 200,
+   "gates": 200
+  },
+  "syn_parity48_12": {
+   "techmap": 200,
+   "gates": 200
+  },
+  "syn_alu4": {
+   "techmap": 161,
+   "gates": 160
+  },
+  "syn_alu8": {
+   "techmap": 200,
+   "gates": 199
+  },
+  "syn_alu12": {
+   "techmap": 200,
+   "gates": 199
+  },
+  "syn_prio8": {
+   "techmap": 65,
+   "gates": 65
+  },
+  "syn_prio16": {
+   "techmap": 160,
+   "gates": 160
+  },
+  "syn_prio32": {
+   "techmap": 198,
+   "gates": 198
+  },
+  "syn_rand16_10x12_s11": {
+   "techmap": 111,
+   "gates": 111
+  },
+  "syn_rand24_20x16_s12": {
+   "techmap": 76,
+   "gates": 75
+  },
+  "syn_rand32_40x16_s13": {
+   "techmap": 57,
+   "gates": 56
+  },
+  "syn_rand32_60x12_s14": {
+   "techmap": 57,
+   "gates": 57
+  },
+  "syn_rand48_30x30_s15": {
+   "techmap": 70,
+   "gates": 70
+  },
+  "x7_cla8": {
+   "techmap": 398
+  },
+  "x7_cla24": {
+   "techmap": 400
+  },
+  "x7_cla48": {
+   "techmap": 400
+  },
+  "x7_ksa8": {
+   "techmap": 388
+  },
+  "x7_ksa16": {
+   "techmap": 400
+  },
+  "x7_ksa64": {
+   "techmap": 400
+  },
+  "x7_wal3": {
+   "techmap": 176
+  },
+  "x7_wal9": {
+   "techmap": 396
+  },
+  "x7_wal11": {
+   "techmap": 395
+  },
+  "x7_barrel8": {
+   "techmap": 370
+  },
+  "x7_barrel16": {
+   "techmap": 400
+  },
+  "x7_barrel64": {
+   "techmap": 400
+  },
+  "x7_pop7": {
+   "techmap": 118
+  },
+  "x7_pop15": {
+   "techmap": 345
+  },
+  "x7_pop48": {
+   "techmap": 389
+  },
+  "x7_ham8": {
+   "techmap": 254
+  },
+  "x7_ham16": {
+   "techmap": 400
+  },
+  "x7_ham57": {
+   "techmap": 400
+  },
+  "x7_sort8": {
+   "techmap": 304
+  },
+  "x7_sort16": {
+   "techmap": 394
+  },
+  "x7_sort32": {
+   "techmap": 388
+  },
+  "x7_randg24_250_s41": {
+   "techmap": 226
+  },
+  "x7_randg40_500_s42": {
+   "techmap": 248
+  },
+  "x7_randg96_1000_s43": {
+   "techmap": 253
+  }
+ }
+}

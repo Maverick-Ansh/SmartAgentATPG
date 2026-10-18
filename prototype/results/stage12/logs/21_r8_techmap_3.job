@@ -1,0 +1,3 @@
+set -x
+# needs: 20_s0_uni 20_s0_heur 20_s0_adv 20_s1_uni 20_s1_heur 20_s1_adv 20_s2_uni 20_s2_heur 20_s2_adv 20_s3_uni 20_s3_heur 20_s3_adv
+STAGE7_VERIFY=0 python scripts/stage12_eval.py --mode r8 --rep techmap --only '^s12/(uni|heur|adv)_det_240_s[0-9]+_at' --shard 3/4 || exit 1

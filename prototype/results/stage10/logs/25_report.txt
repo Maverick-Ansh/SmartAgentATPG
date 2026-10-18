@@ -1,0 +1,56 @@
++ python scripts/stage10_report.py
+.1 |
+| familiar unseen faults (test-fault) | sl | +0.08 [-0.17, +0.32] | +0.0, +0.3, +0.0, +0.0 |
+
+By fault difficulty (p_rand from Stage 7's prand.json; held-out circuits pooled):
+
+| flow | difficulty | faults | start | PPO (A) | SL (B) | A - B over pairs [95% t] | two-level |
+|---|---|---|---|---|---|---|---|
+| techmap | hard (p_rand < 1%) | 247 | 6.5 | 6.9 +- 1.7 | 6.7 +- 1.9 | +0.20 [-3.82, +4.23] | +0.20 [-2.63, +3.24] |
+| techmap | 1% <= p_rand < 10% | 762 | 21.7 | 22.3 +- 0.6 | 21.6 +- 1.0 | +0.66 [-1.99, +3.30] | +0.66 [-1.12, +2.46] |
+| techmap | p_rand >= 10% | 1450 | 52.5 | 51.8 +- 1.0 | 52.2 +- 0.6 | -0.43 [-2.41, +1.55] | -0.43 [-2.24, +1.41] |
+| gates | hard (p_rand < 1%) | 301 | 2.0 | 2.0 +- 0.3 | 2.2 +- 0.6 | -0.25 [-0.91, +0.42] | -0.25 [-1.25, +0.58] |
+| gates | 1% <= p_rand < 10% | 737 | 24.6 | 27.4 +- 0.7 | 24.2 +- 0.6 | +3.15 [+1.32, +4.99] | +3.15 [+1.53, +4.92] |
+| gates | p_rand >= 10% | 1434 | 63.9 | 63.7 +- 0.6 | 63.5 +- 0.6 | +0.16 [-1.10, +1.41] | +0.16 [-1.38, +1.76] |
+| familiar | hard (p_rand < 1%) | 115 | 75.7 | 71.7 +- 2.6 | 76.1 +- 1.5 | -4.35 [-9.01, +0.31] | -4.35 [-9.35, +0.00] |
+
+Activation (the vector excites the fault) and detection among activated faults:
+
+| set | model | activated % | detected among activated % |
+|---|---|---|---|
+| held-out techmap (5 circuits) | ppo | 72.4 +- 0.7 | 52.6 +- 0.3 |
+| held-out techmap (5 circuits) | sl | 72.7 +- 0.1 | 52.5 +- 0.8 |
+| held-out techmap (5 circuits) | start | 72.8 | 52.6 |
+| held-out gates (5 circuits) | ppo | 77.7 +- 0.3 | 58.4 +- 0.4 |
+| held-out gates (5 circuits) | sl | 77.6 +- 0.2 | 57.1 +- 0.9 |
+| held-out gates (5 circuits) | start | 78.1 | 57.2 |
+
+## 8. Compute
+
+| run | data load s | wall min | of which monitoring min | s / iteration | policy updates | exactly simulated vectors | peak GPU MB | determinism |
+|---|---|---|---|---|---|---|---|---|
+| ppo_det_240_s0 | 48 | 90.1 | 5.7 | 21.34 | 1840 | 191,160 | 297 | on |
+| ppo_det_240_s1 | 47 | 92.0 | 5.6 | 21.84 | 1840 | 191,160 | 297 | on |
+| ppo_det_240_s2 | 33 | 82.4 | 4.7 | 19.60 | 1838 | 191,160 | 297 | on |
+| ppo_det_240_s3 | 40 | 77.0 | 4.8 | 18.25 | 1840 | 191,160 | 297 | on |
+| sl_det_240_s0 | 49 | 92.3 | 5.6 | 21.92 | 1840 | 52,920 | 297 | on |
+| sl_det_240_s1 | 49 | 92.5 | 5.4 | 22.02 | 1840 | 52,920 | 297 | on |
+| sl_det_240_s2 | 31 | 80.4 | 4.7 | 19.07 | 1840 | 52,920 | 297 | on |
+| sl_det_240_s3 | 40 | 79.3 | 4.4 | 18.92 | 1840 | 52,920 | 297 | on |
+
+Inference latency of this architecture (unchanged by PPO or the control; the two default-mode audit runs' post-training probe, PyTorch's default kernels, on a T4 shared with three other trainers):
+
+| circuit | ms / fault, one at a time | ms / fault, batched (64) |
+|---|---|---|
+| c1355 | 227.4 | 7.10 |
+| c17 | 42.2 | 8.14 |
+| c1908 | 278.5 | 7.12 |
+| c2670 | 153.5 | 4.82 |
+| c3540 | 327.9 | 12.09 |
+| c432 | 262.7 | 5.62 |
+| c499 | 89.3 | 2.05 |
+| c5315 | 359.1 | 16.23 |
+| c6288 | 1341.0 | 59.11 |
+| c7552 | 288.9 | 16.04 |
+| c880 | 226.7 | 6.14 |
+

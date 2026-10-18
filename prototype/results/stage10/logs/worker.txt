@@ -60,3 +60,7 @@
 2026-10-18T09:26:56 a3 end 14b_audit_summary rc=0
 2026-10-18T09:27:09 s3b start 20_s3_ppo
 2026-10-18T09:27:09 s3a start 20_s3_sl
+2026-10-18T10:26:48 m1 end 20_s0_ppo rc=0
+2026-10-18T10:28:43 m2 end 20_s1_ppo rc=0
+2026-10-18T10:29:04 m3 end 20_s0_sl rc=0
+2026-10-18T10:29:14 m0 end 20_s1_sl rc=0

@@ -1,0 +1,2 @@
++ PYTHONHASHSEED=0
++ python scripts/stage12_marl.py --arm adv --adv-lr 3e-3 --iters 40 --snapshots 20,40 --eval-every 40 --seed 0 --det on --tag _piladv3e-3

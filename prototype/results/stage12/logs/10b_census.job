@@ -1,0 +1,6 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8 11a_tests_stage12
+# re-run of 10_census, which crashed AFTER scoring on a summary line (det_bits is a '0'/'1' string; fixed).
+# On success it marks 10_census done so the pilots that need it start.
+PYTHONHASHSEED=0 python scripts/stage12_census.py --samples 8 --det on || exit 1
+echo 0 > /kaggle/working/q12/10_census.done

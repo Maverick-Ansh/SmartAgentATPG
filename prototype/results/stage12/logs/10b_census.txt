@@ -1,0 +1,8 @@
++ PYTHONHASHSEED=0
++ python scripts/stage12_census.py --samples 8 --det on
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage8 data=x7gm: 23898 training examples (CA: 15656); 3906 in a non-techmap representation; 87 circuits
+census: 23898 faults (23898 targets verified), det 0.6924, sample 0.6981, all-fail 0.1037, all-pass 0.4892, 145s
+hardest circuits (miss): [('x7_randg24_250_s41', 0.64159), ('c499', 0.63437), ('x7_randg96_1000_s43', 0.62599), ('x7_randg40_500_s42', 0.56754), ('c1355', 0.51014), ('x7_ham16', 0.5), ('syn_rand24_20x16_s12', 0.49342), ('syn_cmp24@gates', 0.48937)]
+CENSUS12_DONE
++ echo 0

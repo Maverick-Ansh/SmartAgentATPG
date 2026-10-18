@@ -1,0 +1,3 @@
++ python scripts/stage7_build.py --what reflow iscas_maps --jobs 2
+reflow {"circuit": "c17", "rep": "gates", "n": 34, "detected_pool": 34}
+reflow {"circuit": "c432", "rep": "aig", "n": 200, "detected_pool": 830}

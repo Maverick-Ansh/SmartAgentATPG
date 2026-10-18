@@ -79,6 +79,20 @@ C at lr 1e-2; C at lr 3e-3; C at lr 1e-2 without safeguards; and a 10-iteration 
    240 with all 4 seeds; the projection is still computed and recorded, and any overrun of the 5 h target is
    reported. Snapshots at 80, 160, 240; monitoring every 48.
 
+**PILOT outcomes** (box clock 18:27-18:52 UTC, `results/stage12/audit.json`, applied mechanically by
+`scripts/stage12_audit.py` at 18:52; written here before any main run took a step):
+- Rule 1: mean q-entropy over iterations 31-40 was 3.725 nats at lr 1e-2 and 4.369 at 3e-3 -> **lr 1e-2**.
+- Rule 2: B without safeguards put 54.4% of its picks in iterations 31-40 on 5 circuits (q-entropy 2.92, no family
+  without picks); C at 1e-2 without safeguards 37.2% (3.33 nats). B triggers the rule -> **floor and cap kept** for
+  B and C. The window bound in no pilot iteration (no circuit's recent detection fell below 5%).
+- Rule 3: N = 240 (amendment). Pilot wall 28.0-31.6 s per iteration with 6-7 trainers on 4 vCPUs, projecting
+  4.6 h for the 12 main runs with the 1.15 margin, so the stage is expected to end past the 5 h target; reported.
+- Task 1 checks in the same audit: Z md5 and policy hash equal to Stage 10's record; Z's R8 re-score differs from
+  Stage 11's committed record on 0 of 3,572 techmap and 0 of 3,582 gates faults; Stage 11's PPO baseline re-run
+  for 20 deterministic iterations equals Stage 11's record in every logged number; the 10-iteration replay of C at
+  1e-2 is bit-identical to the 40-iteration pilot at iteration 10 (policy, optimizer, selector state, adversary
+  optimizer, every logged number); the real pool passed the no-validation / no-test test.
+
 ## Runs
 
 Seeds **0, 1, 2, 3**: 12 runs (A, B, C x 4), all at once on the one box, determinism on. Compute is matched in

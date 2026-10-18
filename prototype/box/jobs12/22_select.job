@@ -1,0 +1,3 @@
+set -x
+# needs: 21_r8_techmap_0 21_r8_techmap_1 21_r8_techmap_2 21_r8_techmap_3 21_r8_gates_0 21_r8_gates_1 21_r8_gates_2 21_r8_gates_3
+python scripts/stage12_select.py --iters 240 --seeds 0 1 2 3 --det || exit 1

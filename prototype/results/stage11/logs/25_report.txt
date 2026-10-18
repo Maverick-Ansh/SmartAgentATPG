@@ -1,0 +1,47 @@
++ python scripts/stage11_report.py
+ faults arm A misses, the share each arm newly detects:
+
+| set | arm | kept (of A's detected) % | gained (of A's missed) % | A-detected faults lost, mean |
+|---|---|---|---|---|
+| held-out techmap (5 circuits) | B (PPO continuation) | 89.8 +- 1.6 | 5.6 +- 0.5 | 97.0 |
+| held-out techmap (5 circuits) | C (learned adversary) | 91.9 +- 0.5 | 4.4 +- 0.5 | 76.5 |
+| held-out techmap (5 circuits) | D (heuristic) | 91.3 +- 1.0 | 5.1 +- 1.1 | 82.5 |
+| held-out gates (5 circuits) | B (PPO continuation) | 93.7 +- 0.6 | 5.3 +- 0.9 | 70.2 |
+| held-out gates (5 circuits) | C (learned adversary) | 93.6 +- 0.6 | 5.5 +- 0.8 | 71.2 |
+| held-out gates (5 circuits) | D (heuristic) | 93.0 +- 2.2 | 5.6 +- 1.7 | 78.5 |
+| familiar unseen faults (test-fault) | B (PPO continuation) | 97.2 +- 0.6 | 12.9 +- 2.9 | 18.0 |
+| familiar unseen faults (test-fault) | C (learned adversary) | 97.0 +- 0.5 | 14.6 +- 1.6 | 19.2 |
+| familiar unseen faults (test-fault) | D (heuristic) | 97.1 +- 0.8 | 13.1 +- 2.2 | 18.5 |
+
+## 8. Compute
+
+| run | data load s | wall min | of which monitoring min | s / iteration | policy updates | exactly simulated vectors | peak GPU MB | determinism |
+|---|---|---|---|---|---|---|---|---|
+| ppo_det_240_s0 | 64 | 137.4 | 7.4 | 32.80 | 1920 | 199,256 | 297 | on |
+| adv_det_240_s0 | 24 | 146.2 | 6.1 | 35.18 | 1920 | 199,256 | 297 | on |
+| heur_det_240_s0 | 49 | 139.9 | 7.2 | 33.46 | 1920 | 199,256 | 297 | on |
+| ppo_det_240_s1 | 106 | 136.2 | 7.3 | 32.52 | 1920 | 199,256 | 297 | on |
+| adv_det_240_s1 | 88 | 145.5 | 6.4 | 35.03 | 1920 | 199,256 | 297 | on |
+| heur_det_240_s1 | 109 | 139.2 | 6.9 | 33.36 | 1920 | 199,256 | 297 | on |
+| ppo_det_240_s2 | 108 | 139.5 | 6.9 | 33.44 | 1920 | 199,256 | 297 | on |
+| adv_det_240_s2 | 107 | 145.6 | 6.4 | 35.09 | 1920 | 199,256 | 297 | on |
+| heur_det_240_s2 | 106 | 142.4 | 6.8 | 34.18 | 1918 | 199,256 | 297 | on |
+| ppo_det_240_s3 | 108 | 138.2 | 7.1 | 33.06 | 1920 | 199,256 | 297 | on |
+| adv_det_240_s3 | 108 | 145.5 | 6.4 | 35.07 | 1920 | 199,256 | 297 | on |
+| heur_det_240_s3 | 108 | 142.2 | 6.8 | 34.15 | 1920 | 199,256 | 297 | on |
+
+Arm D's census (arm A on all 15,656 pool faults, 8 samples + the deterministic vector): 211 s, once, shared by all D seeds.
+
+Box monitor (`logs/mon.txt`, every 2 min, 108 samples, 2026-10-18T13:36:36 to 2026-10-18T17:10:52 UTC; 85 samples with 1-min load > 6): 1-min load mean 11.5 on 4 vCPUs, lowest available memory 11,611 MB of 31 GB, GPU utilisation mean 65% / 70%, peak GPU memory 4,281 MB / 4,349 MB (GPU 0 / GPU 1).
+
+Generator inference latency, ms per fault one at a time / batched (64 faults of one circuit), Tesla T4; the architecture is unchanged, so every arm costs the same (A: 22,673 parameters, C: 22,673 parameters):
+
+| circuit | A | C |
+|---|---|---|
+| c1355 | 78.2 / 2.64 | 70.8 / 1.93 |
+| c2670 | 44.5 / 1.85 | 56.5 / 1.63 |
+| c3540 | 100.9 / 3.54 | 98.8 / 3.23 |
+| c5315 | 104.4 / 5.21 | 104.7 / 4.91 |
+| c7552 | 95.8 / 5.82 | 95.3 / 5.78 |
+| c6288 | 392.1 / 19.78 | 399.9 / 19.82 |
+

@@ -1,3 +1,14 @@
 + STAGE7_VERIFY=0
 + python scripts/stage11_eval.py --mode r8 --rep gates --only '^s11/(ppo|adv|heur)_det_240_s[0-9]+_at' --shard 2/4
 r8 gates 9 in shard, 9 to score
+18 sets 3582 examples
+s11/adv_det_240_s0_at80 32.2s
+s11/adv_det_240_s2_at160 33.1s
+s11/adv_det_240_s3_at240 33.4s
+s11/heur_det_240_s0_at80 33.4s
+s11/heur_det_240_s2_at160 34.0s
+s11/heur_det_240_s3_at240 32.1s
+s11/ppo_det_240_s0_at80 33.5s
+s11/ppo_det_240_s2_at160 32.8s
+s11/ppo_det_240_s3_at240 31.9s
+EVAL11_DONE r8 2/4

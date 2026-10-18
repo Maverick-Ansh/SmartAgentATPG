@@ -1,0 +1,13 @@
+++ python -c 'import json; s=json.load(open("results/stage11/selection.json")); ids=s["test_ids"]+s["secondary_ids"]; print("^("+"|".join(i.replace(".","[.]") for i in ids)+"|s10/ppo_det_240_s0_at160)$")'
++ ONLY='^(s11/adv_det_240_s0_at160|s11/adv_det_240_s1_at160|s11/adv_det_240_s2_at80|s11/adv_det_240_s3_at240|s11/heur_det_240_s0_at240|s11/heur_det_240_s1_at160|s11/heur_det_240_s2_at80|s11/heur_det_240_s3_at80|s11/ppo_det_240_s0_at80|s11/ppo_det_240_s1_at80|s11/ppo_det_240_s2_at80|s11/ppo_det_240_s3_at160|s11/adv_det_240_s0_at240|s11/adv_det_240_s1_at240|s11/adv_det_240_s2_at240|s11/heur_det_240_s1_at240|s11/heur_det_240_s2_at240|s11/heur_det_240_s3_at240|s11/ppo_det_240_s0_at240|s11/ppo_det_240_s1_at240|s11/ppo_det_240_s2_at240|s11/ppo_det_240_s3_at240|s10/ppo_det_240_s0_at160)$'
++ STAGE7_VERIFY=1
++ python scripts/stage11_eval.py --mode test --only '^(s11/adv_det_240_s0_at160|s11/adv_det_240_s1_at160|s11/adv_det_240_s2_at80|s11/adv_det_240_s3_at240|s11/heur_det_240_s0_at240|s11/heur_det_240_s1_at160|s11/heur_det_240_s2_at80|s11/heur_det_240_s3_at80|s11/ppo_det_240_s0_at80|s11/ppo_det_240_s1_at80|s11/ppo_det_240_s2_at80|s11/ppo_det_240_s3_at160|s11/adv_det_240_s0_at240|s11/adv_det_240_s1_at240|s11/adv_det_240_s2_at240|s11/heur_det_240_s1_at240|s11/heur_det_240_s2_at240|s11/heur_det_240_s3_at240|s11/ppo_det_240_s0_at240|s11/ppo_det_240_s1_at240|s11/ppo_det_240_s2_at240|s11/ppo_det_240_s3_at240|s10/ppo_det_240_s0_at160)$' --shard 2/4
+test  6 in shard, 6 to score
+6 sets 3443 examples
+s11/adv_det_240_s0_at240 253.4s
+s11/adv_det_240_s2_at80 62.2s
+s11/heur_det_240_s1_at240 56.6s
+s11/heur_det_240_s3_at80 59.4s
+s11/ppo_det_240_s1_at80 55.9s
+s11/ppo_det_240_s3_at240 43.7s
+EVAL11_DONE test 2/4

@@ -1,0 +1,14 @@
++ STAGE7_VERIFY=0
++ python scripts/stage11_eval.py --mode r8 --rep techmap --only '^s11/(ppo|adv|heur)_det_240_s[0-9]+_at' --shard 3/4
+r8 techmap 9 in shard, 9 to score
+18 sets 3572 examples
+s11/adv_det_240_s1_at160 62.8s
+s11/adv_det_240_s2_at240 62.4s
+s11/adv_det_240_s3_at80 60.4s
+s11/heur_det_240_s1_at160 60.8s
+s11/heur_det_240_s2_at240 40.2s
+s11/heur_det_240_s3_at80 29.8s
+s11/ppo_det_240_s1_at160 30.0s
+s11/ppo_det_240_s2_at240 30.5s
+s11/ppo_det_240_s3_at80 32.0s
+EVAL11_DONE r8 3/4

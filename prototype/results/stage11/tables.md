@@ -37,14 +37,293 @@ Census of arm A on the pool (15,656 faults, 15,656 PODEM targets re-simulated an
 
 Replay = a second run from the same seed (`_pilB`): every snapshot hash (generator policy and optimizer, adversary weights and optimizer, heuristic table), every logged number and every monitoring row.
 
+## 3. Training: rewards, selection and policy diagnostics
+
+| run | policy updates | KL stops | train reward (first -> last quarter) | miss, uniform slots | miss, selected slots | selected - uniform miss (first -> last quarter) | adversary entropy | KL to ref, val | entropy / PI, val | val det | val one-sample det |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ppo_det_240_s0 | 1920 | 0 | 0.721 -> 0.742 | 0.262 | 0.266 | +0.002 -> +0.006 |  | 0.56 -> 0.79 | 0.179 -> 0.170 | 68.0 -> 66.0 | 66.1 -> 67.4 |
+| adv_det_240_s0 | 1920 | 0 | 0.699 -> 0.667 | 0.266 | 0.389 | +0.051 -> +0.152 | 1.164 -> 0.474 | 0.56 -> 0.86 | 0.179 -> 0.166 | 68.0 -> 69.7 | 66.1 -> 66.7 |
+| heur_det_240_s0 | 1920 | 0 | 0.558 -> 0.582 | 0.266 | 0.595 | +0.335 -> +0.315 |  | 0.56 -> 0.66 | 0.179 -> 0.173 | 68.0 -> 68.3 | 66.1 -> 67.7 |
+| ppo_det_240_s1 | 1920 | 0 | 0.738 -> 0.740 | 0.263 | 0.260 | +0.000 -> -0.008 |  | 0.56 -> 0.73 | 0.179 -> 0.167 | 68.0 -> 66.3 | 66.1 -> 67.0 |
+| adv_det_240_s1 | 1920 | 0 | 0.710 -> 0.667 | 0.263 | 0.386 | +0.054 -> +0.140 | 1.171 -> 0.425 | 0.56 -> 0.72 | 0.179 -> 0.169 | 68.0 -> 66.7 | 66.1 -> 67.8 |
+| heur_det_240_s1 | 1920 | 0 | 0.561 -> 0.575 | 0.268 | 0.597 | +0.341 -> +0.310 |  | 0.56 -> 0.66 | 0.179 -> 0.174 | 68.0 -> 67.7 | 66.1 -> 66.6 |
+| ppo_det_240_s2 | 1920 | 0 | 0.731 -> 0.742 | 0.259 | 0.261 | +0.009 -> -0.022 |  | 0.56 -> 0.73 | 0.179 -> 0.171 | 68.0 -> 67.7 | 66.1 -> 67.5 |
+| adv_det_240_s2 | 1920 | 0 | 0.705 -> 0.660 | 0.261 | 0.391 | +0.056 -> +0.144 | 1.183 -> 0.434 | 0.56 -> 0.74 | 0.179 -> 0.168 | 68.0 -> 68.3 | 66.1 -> 68.0 |
+| heur_det_240_s2 | 1918 | 1 | 0.560 -> 0.572 | 0.266 | 0.598 | +0.342 -> +0.306 |  | 0.56 -> 0.73 | 0.179 -> 0.169 | 68.0 -> 67.7 | 66.1 -> 67.2 |
+| ppo_det_240_s3 | 1920 | 0 | 0.731 -> 0.742 | 0.254 | 0.266 | +0.029 -> +0.006 |  | 0.56 -> 0.89 | 0.179 -> 0.158 | 68.0 -> 70.0 | 66.1 -> 67.9 |
+| adv_det_240_s3 | 1920 | 0 | 0.710 -> 0.661 | 0.253 | 0.399 | +0.076 -> +0.173 | 1.215 -> 0.504 | 0.56 -> 0.80 | 0.179 -> 0.156 | 68.0 -> 66.7 | 66.1 -> 67.4 |
+| heur_det_240_s3 | 1920 | 0 | 0.562 -> 0.571 | 0.257 | 0.610 | +0.365 -> +0.346 |  | 0.56 -> 0.71 | 0.179 -> 0.165 | 68.0 -> 68.3 | 66.1 -> 67.8 |
+
+"Miss" is 1 - the sample detection rate of a slot's fault under the current generator, from the training rollouts themselves. For arm B both halves are uniform, so its difference is noise around 0. The selected-slot miss is the adversary's reward (arm C).
+
+| arm | selected - uniform miss, mean over training [95% t over seeds] | per seed |
+|---|---|---|
+| B (PPO continuation) | +0.37 [-0.63, +1.37] | +0.4, -0.3, +0.2, +1.2 |
+| C (learned adversary) | +13.06 [+11.32, +14.79] | +12.3, +12.3, +13.0, +14.6 |
+| D (heuristic) | +33.60 [+31.71, +35.49] | +32.9, +32.9, +33.2, +35.4 |
+
+| run | selected slots | distinct faults | share in repeated faults | most picks of one fault | arm A rate, uniform slots | arm A rate, selected | all-fail share, uniform | all-fail share, selected | all-pass share, selected | KL(selected circuits || pool) | top circuits among selected |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ppo_det_240_s0 | 7680 | 6116 | 38.1 | 4 | 72.5 | 72.4 | 6.8 | 6.7 | 49.0 | 0.003 | c1355 16.2% (pool 15.4%); c1908 13.6% (pool 14.1%); c880 10.0% (pool 9.9%) |
+| adv_det_240_s0 | 7680 | 5295 | 53.5 | 6 | 72.5 | 59.8 | 6.8 | 11.9 | 32.2 | 0.192 | c1355 31.2% (pool 15.4%); c1908 21.3% (pool 14.1%); c880 7.5% (pool 9.9%) |
+| heur_det_240_s0 | 7680 | 4951 | 59.4 | 7 | 72.5 | 36.6 | 6.8 | 22.1 | 7.1 | 0.153 | c1355 27.7% (pool 15.4%); c1908 16.5% (pool 14.1%); c499 10.6% (pool 5.0%) |
+| ppo_det_240_s1 | 7680 | 6099 | 38.3 | 4 | 72.7 | 73.1 | 6.6 | 6.8 | 50.0 | 0.003 | c1355 15.9% (pool 15.4%); c1908 14.4% (pool 14.1%); c880 9.7% (pool 9.9%) |
+| adv_det_240_s1 | 7680 | 5316 | 53.1 | 8 | 72.7 | 59.4 | 6.6 | 12.1 | 31.2 | 0.226 | c1355 32.5% (pool 15.4%); c1908 22.2% (pool 14.1%); c880 6.9% (pool 9.9%) |
+| heur_det_240_s1 | 7680 | 4939 | 60.0 | 8 | 72.7 | 36.3 | 6.6 | 23.2 | 7.0 | 0.170 | c1355 28.1% (pool 15.4%); c1908 16.4% (pool 14.1%); c499 11.6% (pool 5.0%) |
+| ppo_det_240_s2 | 7680 | 6074 | 38.4 | 5 | 72.4 | 72.9 | 6.6 | 6.4 | 49.7 | 0.004 | c1355 15.3% (pool 15.4%); c1908 14.2% (pool 14.1%); c880 10.1% (pool 9.9%) |
+| adv_det_240_s2 | 7680 | 5307 | 53.5 | 6 | 72.4 | 59.0 | 6.6 | 12.3 | 30.3 | 0.209 | c1355 31.3% (pool 15.4%); c1908 21.5% (pool 14.1%); c499 7.3% (pool 5.0%) |
+| heur_det_240_s2 | 7680 | 4878 | 60.9 | 7 | 72.4 | 36.2 | 6.6 | 22.5 | 6.6 | 0.161 | c1355 27.9% (pool 15.4%); c1908 16.4% (pool 14.1%); c499 11.1% (pool 5.0%) |
+| ppo_det_240_s3 | 7680 | 6082 | 38.6 | 5 | 73.6 | 72.6 | 6.3 | 6.5 | 48.0 | 0.005 | c1908 14.6% (pool 14.1%); c1355 14.3% (pool 15.4%); c880 9.8% (pool 9.9%) |
+| adv_det_240_s3 | 7680 | 5279 | 53.3 | 7 | 73.6 | 58.6 | 6.3 | 12.6 | 30.4 | 0.221 | c1355 31.0% (pool 15.4%); c1908 21.4% (pool 14.1%); c499 7.6% (pool 5.0%) |
+| heur_det_240_s3 | 7680 | 4839 | 61.5 | 7 | 73.6 | 35.2 | 6.3 | 24.1 | 6.1 | 0.171 | c1355 27.4% (pool 15.4%); c1908 16.3% (pool 14.1%); c499 11.6% (pool 5.0%) |
+
+Arm A rate = the census sample-detection rate of arm A on the picked faults (analysis only; arm C never sees it, arm D starts its table from it). With groups of 4, a fault's selection rate is capped at 4x uniform.
+
+Collapse flags (generator: Stage 5's rule on familiar validation; adversary: mean group entropy < 0.1 nats): none.
+
 ## 4. Checkpoint selection (validation only)
 
-selection.json missing.
+| run | R8 R per snapshot (iteration: R) | chosen |
+|---|---|---|
+| ppo_det_240_s0 | 80: 50.50, 160: 50.06, 240: 50.28 | 80 |
+| adv_det_240_s0 | 80: 50.12, 160: 51.09, 240: 50.36 | 160 |
+| heur_det_240_s0 | 80: 50.06, 160: 50.17, 240: 50.83 | 240 |
+| ppo_det_240_s1 | 80: 50.37, 160: 50.35, 240: 50.04 | 80 |
+| adv_det_240_s1 | 80: 50.24, 160: 50.74, 240: 50.19 | 160 |
+| heur_det_240_s1 | 80: 50.42, 160: 50.43, 240: 49.83 | 160 |
+| ppo_det_240_s2 | 80: 50.64, 160: 49.68, 240: 50.33 | 80 |
+| adv_det_240_s2 | 80: 50.79, 160: 50.61, 240: 50.16 | 80 |
+| heur_det_240_s2 | 80: 51.20, 160: 50.14, 240: 50.30 | 80 |
+| ppo_det_240_s3 | 80: 50.43, 160: 51.19, 240: 50.84 | 160 |
+| adv_det_240_s3 | 80: 50.26, 160: 50.05, 240: 50.68 | 240 |
+| heur_det_240_s3 | 80: 50.57, 160: 50.14, 240: 50.46 | 80 |
+
+Written 2026-10-18T17:00:03+00:00; arm A R8 R = 50.91 (techmap 47.59, gates 54.23).
+
+## 5. Validation at the selected checkpoints (R8)
+
+| set | A (frozen) | B (PPO continuation) | C (learned adversary) | D (heuristic) | C - B | D - B | C - D |
+|---|---|---|---|---|---|---|---|
+| R8 techmap | 47.6 | 47.4 +- 0.5 | 47.7 +- 0.7 | 47.8 +- 0.4 | +0.28 [-1.38, +1.93] (+0.9, +1.0, +0.4, -1.2) | +0.31 [-0.96, +1.58] (+0.4, +0.4, +1.2, -0.8) | -0.03 [-1.12, +1.05] (+0.5, +0.6, -0.8, -0.5) |
+| R8 gates | 54.2 | 53.9 +- 0.4 | 53.9 +- 0.4 | 53.8 +- 0.3 | +0.03 [-0.40, +0.45] (+0.3, -0.3, -0.1, +0.2) | -0.15 [-0.68, +0.38] (+0.3, -0.3, -0.1, -0.5) | +0.17 [-0.39, +0.74] (-0.0, +0.1, -0.1, +0.7) |
+| R (mean of flows) | 50.9 | 50.7 +- 0.4 | 50.8 +- 0.2 | 50.8 +- 0.3 | +0.15 [-0.60, +0.90] (+0.6, +0.4, +0.2, -0.5) | +0.08 [-0.73, +0.89] (+0.3, +0.1, +0.6, -0.6) | +0.07 [-0.45, +0.59] (+0.3, +0.3, -0.4, +0.1) |
+
+These are the numbers selection maximised, for every trained arm alike; they are not an unbiased estimate.
+
+## 6. Blind test (scored after selection.json)
+
+| set | faults | A (frozen) | B (PPO continuation) | C (learned adversary) | D (heuristic) | C - B [95% t] | D - B [95% t] | C - D [95% t] |
+|---|---|---|---|---|---|---|---|---|
+| held-out techmap (5 circuits) | 2459 | 38.6 | 37.7 +- 0.6 | 37.7 +- 0.6 | 38.7 +- 0.6 | +0.01 [-1.59, +1.61] | +1.02 [-0.34, +2.37] | -1.01 [-1.67, -0.34] |
+| held-out gates (5 circuits) | 2472 | 45.3 | 45.4 +- 0.5 | 45.9 +- 0.9 | 45.4 +- 0.7 | +0.51 [-0.82, +1.83] | +0.05 [-1.02, +1.12] | +0.46 [+0.11, +0.80] |
+| familiar unseen faults (test-fault) | 984 | 64.6 | 66.7 +- 0.5 | 67.6 +- 0.6 | 66.8 +- 0.7 | +0.91 [-0.21, +2.04] | +0.13 [-1.63, +1.89] | +0.79 [-0.30, +1.88] |
+| c2670 techmap | 490 | 38.6 | 40.3 +- 2.9 | 39.8 +- 0.5 | 41.7 +- 3.0 | -0.46 [-4.53, +3.61] | +1.38 [-3.83, +6.59] | -1.84 [-6.23, +2.56] |
+| c3540 techmap | 480 | 35.4 | 27.7 +- 2.8 | 28.3 +- 2.2 | 30.2 +- 4.4 | +0.63 [-5.06, +6.31] | +2.50 [-8.07, +13.07] | -1.87 [-11.73, +7.98] |
+| c5315 techmap | 498 | 45.4 | 45.5 +- 1.4 | 47.2 +- 1.7 | 46.1 +- 1.3 | +1.76 [-2.88, +6.39] | +0.60 [-2.41, +3.61] | +1.15 [-2.33, +4.64] |
+| c7552 techmap | 492 | 24.4 | 25.6 +- 0.9 | 25.5 +- 1.1 | 25.8 +- 1.4 | -0.15 [-1.65, +1.35] | +0.20 [-1.70, +2.11] | -0.36 [-3.15, +2.44] |
+| c6288 techmap | 499 | 48.7 | 48.8 +- 0.9 | 47.1 +- 3.3 | 49.2 +- 1.0 | -1.70 [-7.20, +3.80] | +0.45 [-1.93, +2.83] | -2.15 [-8.92, +4.61] |
+| c2670 gates | 500 | 51.8 | 52.0 +- 0.8 | 52.4 +- 0.6 | 52.2 +- 0.4 | +0.35 [-0.05, +0.75] | +0.20 [-1.48, +1.88] | +0.15 [-1.16, +1.46] |
+| c3540 gates | 492 | 19.5 | 20.3 +- 0.8 | 20.7 +- 1.4 | 20.5 +- 0.4 | +0.46 [-1.71, +2.62] | +0.25 [-1.15, +1.66] | +0.20 [-1.72, +2.13] |
+| c5315 gates | 500 | 56.4 | 56.9 +- 1.1 | 57.9 +- 2.8 | 56.8 +- 1.5 | +1.00 [-2.56, +4.56] | -0.15 [-2.36, +2.06] | +1.15 [-1.12, +3.42] |
+| c7552 gates | 483 | 38.5 | 37.7 +- 0.3 | 37.8 +- 1.0 | 37.6 +- 0.9 | +0.05 [-1.48, +1.58] | -0.10 [-1.82, +1.61] | +0.16 [-2.81, +3.12] |
+| c6288 gates | 497 | 59.6 | 59.4 +- 1.2 | 60.1 +- 0.9 | 59.5 +- 1.4 | +0.65 [-0.19, +1.50] | +0.05 [-1.59, +1.69] | +0.60 [-1.33, +2.54] |
+
+| set | contrast | mean over seeds [95% t] | two-level bootstrap | per seed (McNemar p) |
+|---|---|---|---|---|
+| held-out techmap (5 circuits) | C - B | +0.01 [-1.59, +1.61] | +0.01 [-0.98, +0.97] | +0.2 (p 0.78), +0.0 (p 1), -1.3 (p 0.01), +1.1 (p 0.011) |
+| held-out techmap (5 circuits) | D - B | +1.02 [-0.34, +2.37] | +1.02 [+0.06, +2.07] | +1.3 (p 0.018), +1.5 (p 0.0044), -0.2 (p 0.69), +1.6 (p 0.0012) |
+| held-out techmap (5 circuits) | C - D | -1.01 [-1.67, -0.34] | -1.01 [-2.08, -0.01] | -1.1 (p 0.092), -1.5 (p 0.01), -1.1 (p 0.023), -0.4 (p 0.37) |
+| held-out gates (5 circuits) | C - B | +0.51 [-0.82, +1.83] | +0.51 [-0.46, +1.69] | +0.9 (p 0.037), -0.2 (p 0.78), +1.5 (p 0.0011), -0.2 (p 0.7) |
+| held-out gates (5 circuits) | D - B | +0.05 [-1.02, +1.12] | +0.05 [-0.91, +1.03] | +0.5 (p 0.28), -0.6 (p 0.18), +0.7 (p 0.14), -0.5 (p 0.29) |
+| held-out gates (5 circuits) | C - D | +0.46 [+0.11, +0.80] | +0.46 [-0.57, +1.68] | +0.4 (p 0.46), +0.4 (p 0.4), +0.8 (p 0.11), +0.3 (p 0.6) |
+| familiar unseen faults (test-fault) | C - B | +0.91 [-0.21, +2.04] | +0.91 [-0.20, +2.11] | +1.5 (p 0.086), +0.2 (p 0.89), +1.5 (p 0.024), +0.4 (p 0.72) |
+| familiar unseen faults (test-fault) | D - B | +0.13 [-1.63, +1.89] | +0.13 [-1.35, +1.65] | +1.6 (p 0.14), -1.0 (p 0.27), +0.1 (p 1), -0.2 (p 0.9) |
+| familiar unseen faults (test-fault) | C - D | +0.79 [-0.30, +1.88] | +0.79 [-0.61, +2.18] | -0.1 (p 1), +1.2 (p 0.18), +1.4 (p 0.098), +0.6 (p 0.47) |
+
+**Primary outcome** (held-out, mean of the two flows): C - B = +0.26 [-0.22, +0.73] over 4 seeds; per seed +0.5, -0.1, +0.1, +0.5; 3 of 4 positive. Secondary: D - B = +0.53 [+0.10, +0.97] (+0.9, +0.4, +0.2, +0.6); C - D = -0.28 [-0.60, +0.05] (-0.3, -0.5, -0.1, -0.1).
+
+Each trained arm against arm A (one fixed checkpoint, so the interval covers the arm's run spread only):
+
+| set | arm | arm - A over seeds [95% t] | per seed |
+|---|---|---|---|
+| held-out techmap (5 circuits) | B (PPO continuation) | -0.88 [-1.88, +0.11] | -1.5, -0.6, -0.2, -1.3 |
+| held-out techmap (5 circuits) | C (learned adversary) | -0.87 [-1.85, +0.10] | -1.3, -0.6, -1.5, -0.2 |
+| held-out techmap (5 circuits) | D (heuristic) | +0.13 [-0.80, +1.07] | -0.2, +0.9, -0.4, +0.3 |
+| held-out gates (5 circuits) | B (PPO continuation) | +0.11 [-0.76, +0.98] | -0.7, +0.5, +0.4, +0.2 |
+| held-out gates (5 circuits) | C (learned adversary) | +0.62 [-0.80, +2.04] | +0.2, +0.3, +1.9, +0.0 |
+| held-out gates (5 circuits) | D (heuristic) | +0.16 [-0.92, +1.24] | -0.2, -0.1, +1.2, -0.3 |
+| familiar unseen faults (test-fault) | B (PPO continuation) | +2.03 [+1.27, +2.79] | +1.3, +2.2, +2.2, +2.3 |
+| familiar unseen faults (test-fault) | C (learned adversary) | +2.95 [+2.04, +3.85] | +2.8, +2.4, +3.8, +2.7 |
+| familiar unseen faults (test-fault) | D (heuristic) | +2.16 [+1.02, +3.30] | +2.9, +1.2, +2.3, +2.1 |
+
+By fault difficulty (p_rand from Stage 7's prand.json; held-out circuits pooled):
+
+| flow | difficulty | faults | A | B (PPO continuation) | C (learned adversary) | D (heuristic) | C - B | D - B | C - D |
+|---|---|---|---|---|---|---|---|---|---|
+| techmap | hard (p_rand < 1%) | 247 | 9.3 | 5.8 +- 1.8 | 5.5 +- 1.8 | 6.2 +- 2.9 | -0.30 [-5.57, +4.97] | +0.40 [-6.81, +7.62] | -0.71 [-5.18, +3.77] |
+| techmap | 1% <= p_rand < 10% | 762 | 23.2 | 22.2 +- 0.5 | 22.7 +- 0.8 | 23.6 +- 1.3 | +0.49 [-1.52, +2.50] | +1.38 [-0.63, +3.38] | -0.89 [-3.45, +1.68] |
+| techmap | p_rand >= 10% | 1450 | 51.6 | 51.2 +- 0.7 | 51.1 +- 1.1 | 52.2 +- 0.3 | -0.19 [-1.97, +1.59] | +0.93 [-0.36, +2.22] | -1.12 [-2.79, +0.55] |
+| gates | hard (p_rand < 1%) | 301 | 2.0 | 2.3 +- 0.5 | 2.5 +- 0.3 | 2.2 +- 0.3 | +0.17 [-0.85, +1.18] | -0.08 [-1.26, +1.09] | +0.25 [-0.26, +0.76] |
+| gates | 1% <= p_rand < 10% | 737 | 27.4 | 28.0 +- 1.1 | 28.3 +- 2.3 | 27.7 +- 0.8 | +0.37 [-3.24, +3.98] | -0.20 [-1.92, +1.51] | +0.58 [-2.03, +3.18] |
+| gates | p_rand >= 10% | 1434 | 63.5 | 63.4 +- 0.5 | 64.0 +- 0.4 | 63.6 +- 0.8 | +0.65 [+0.26, +1.03] | +0.21 [-0.89, +1.31] | +0.44 [-0.39, +1.26] |
+| familiar | hard (p_rand < 1%) | 115 | 67.0 | 69.3 +- 2.3 | 71.7 +- 1.8 | 74.1 +- 1.8 | +2.39 [-1.07, +5.85] | +4.78 [-1.35, +10.92] | -2.39 [-7.97, +3.19] |
+
+Activation (the vector excites the fault) and detection among activated faults:
+
+| set | model | activated % | detected among activated % |
+|---|---|---|---|
+| held-out techmap (5 circuits) | A (frozen) | 72.5 | 53.2 |
+| held-out techmap (5 circuits) | B (PPO continuation) | 72.1 +- 0.4 | 52.2 +- 0.6 |
+| held-out techmap (5 circuits) | C (learned adversary) | 71.9 +- 0.4 | 52.4 +- 0.6 |
+| held-out techmap (5 circuits) | D (heuristic) | 72.7 +- 0.2 | 53.2 +- 0.7 |
+| held-out gates (5 circuits) | A (frozen) | 78.3 | 57.8 |
+| held-out gates (5 circuits) | B (PPO continuation) | 77.8 +- 0.2 | 58.3 +- 0.6 |
+| held-out gates (5 circuits) | C (learned adversary) | 77.9 +- 0.4 | 58.9 +- 0.9 |
+| held-out gates (5 circuits) | D (heuristic) | 77.6 +- 0.6 | 58.6 +- 0.6 |
+| familiar unseen faults (test-fault) | A (frozen) | 87.1 | 74.2 |
+| familiar unseen faults (test-fault) | B (PPO continuation) | 87.1 +- 0.5 | 76.6 +- 0.4 |
+| familiar unseen faults (test-fault) | C (learned adversary) | 87.2 +- 0.4 | 77.5 +- 0.9 |
+| familiar unseen faults (test-fault) | D (heuristic) | 86.8 +- 0.2 | 76.9 +- 0.9 |
+
+Retention against arm A: of the faults arm A detects, the share each arm still detects; of the faults arm A misses, the share each arm newly detects:
+
+| set | arm | kept (of A's detected) % | gained (of A's missed) % | A-detected faults lost, mean |
+|---|---|---|---|---|
+| held-out techmap (5 circuits) | B (PPO continuation) | 90.6 +- 1.3 | 4.5 +- 0.5 | 89.5 |
+| held-out techmap (5 circuits) | C (learned adversary) | 90.2 +- 2.6 | 4.7 +- 1.3 | 92.5 |
+| held-out techmap (5 circuits) | D (heuristic) | 92.6 +- 1.4 | 4.9 +- 0.4 | 70.2 |
+| held-out gates (5 circuits) | B (PPO continuation) | 94.5 +- 1.1 | 4.7 +- 0.4 | 61.2 |
+| held-out gates (5 circuits) | C (learned adversary) | 94.2 +- 0.7 | 5.9 +- 1.5 | 65.0 |
+| held-out gates (5 circuits) | D (heuristic) | 93.5 +- 2.5 | 5.7 +- 1.8 | 72.5 |
+| familiar unseen faults (test-fault) | B (PPO continuation) | 95.9 +- 0.7 | 13.3 +- 0.6 | 26.2 |
+| familiar unseen faults (test-fault) | C (learned adversary) | 96.6 +- 0.8 | 14.6 +- 1.7 | 21.8 |
+| familiar unseen faults (test-fault) | D (heuristic) | 96.5 +- 1.5 | 12.5 +- 2.5 | 22.2 |
+
+Arm A's blind records, re-scored in Stage 11 after selection, against Stage 10's committed records for the same checkpoint:
+
+| mode | sets | faults | faults that differ |
+|---|---|---|---|
+| test | 6 | 3443 | 0 |
+| flows | 5 | 2472 | 0 |
+
+## 7. Secondary: final iterates (no selection)
+
+| set | faults | A (frozen) | B (PPO continuation) | C (learned adversary) | D (heuristic) | C - B [95% t] | D - B [95% t] | C - D [95% t] |
+|---|---|---|---|---|---|---|---|---|
+| held-out techmap (5 circuits) | 2459 | 38.6 | 38.1 +- 0.7 | 38.1 +- 0.4 | 38.3 +- 1.0 | +0.04 [-0.91, +0.99] | +0.23 [-2.32, +2.79] | -0.19 [-1.80, +1.42] |
+| held-out gates (5 circuits) | 2472 | 45.3 | 45.3 +- 0.5 | 45.4 +- 0.3 | 45.2 +- 0.3 | +0.05 [-1.05, +1.15] | -0.19 [-0.99, +0.60] | +0.24 [-0.52, +1.00] |
+| familiar unseen faults (test-fault) | 984 | 64.6 | 67.4 +- 0.8 | 67.8 +- 0.3 | 67.4 +- 0.8 | +0.46 [-1.11, +2.02] | +0.03 [-1.75, +1.80] | +0.43 [-1.26, +2.12] |
+| c2670 techmap | 490 | 38.6 | 40.8 +- 1.3 | 40.0 +- 0.5 | 40.8 +- 2.5 | -0.77 [-2.49, +0.96] | +0.05 [-4.10, +4.20] | -0.82 [-5.28, +3.64] |
+| c3540 techmap | 480 | 35.4 | 27.2 +- 1.3 | 30.7 +- 2.1 | 28.2 +- 2.7 | +3.49 [-1.02, +8.00] | +1.04 [-5.22, +7.30] | +2.45 [-1.80, +6.70] |
+| c5315 techmap | 498 | 45.4 | 48.1 +- 1.8 | 45.7 +- 0.5 | 47.3 +- 1.5 | -2.41 [-5.01, +0.19] | -0.80 [-3.00, +1.39] | -1.61 [-4.01, +0.80] |
+| c7552 techmap | 492 | 24.4 | 25.4 +- 0.4 | 24.9 +- 1.4 | 25.2 +- 1.8 | -0.46 [-2.40, +1.49] | -0.25 [-3.40, +2.90] | -0.20 [-4.92, +4.51] |
+| c6288 techmap | 499 | 48.7 | 48.4 +- 1.5 | 48.8 +- 1.0 | 49.5 +- 1.1 | +0.45 [-3.29, +4.19] | +1.15 [-2.91, +5.21] | -0.70 [-1.54, +0.14] |
+| c2670 gates | 500 | 51.8 | 52.0 +- 0.3 | 52.2 +- 0.9 | 52.1 +- 0.6 | +0.15 [-0.80, +1.10] | +0.05 [-1.03, +1.13] | +0.10 [-1.78, +1.98] |
+| c3540 gates | 492 | 19.5 | 21.9 +- 1.3 | 21.2 +- 1.0 | 21.4 +- 1.0 | -0.66 [-2.50, +1.18] | -0.51 [-3.45, +2.44] | -0.15 [-2.46, +2.16] |
+| c5315 gates | 500 | 56.4 | 55.9 +- 1.7 | 55.6 +- 0.7 | 55.4 +- 1.3 | -0.30 [-3.85, +3.25] | -0.50 [-3.17, +2.17] | +0.20 [-2.93, +3.33] |
+| c7552 gates | 483 | 38.5 | 37.1 +- 0.9 | 37.5 +- 1.4 | 37.5 +- 0.7 | +0.41 [-0.98, +1.81] | +0.41 [-2.09, +2.92] | +0.00 [-3.33, +3.33] |
+| c6288 gates | 497 | 59.6 | 59.2 +- 1.0 | 59.9 +- 0.5 | 58.8 +- 0.4 | +0.65 [-1.54, +2.85] | -0.40 [-2.57, +1.77] | +1.06 [+0.65, +1.46] |
+
+| set | contrast | mean over seeds [95% t] | two-level bootstrap | per seed (McNemar p) |
+|---|---|---|---|---|
+| held-out techmap (5 circuits) | C - B | +0.04 [-0.91, +0.99] | +0.04 [-0.89, +0.96] | +0.3 (p 0.55), +0.6 (p 0.19), -0.8 (p 0.16), +0.0 (p 1) |
+| held-out techmap (5 circuits) | D - B | +0.23 [-2.32, +2.79] | +0.23 [-1.02, +1.47] | +1.1 (p 0.065), +1.6 (p 0.003), -2.0 (p 6.9e-06), +0.3 (p 0.58) |
+| held-out techmap (5 circuits) | C - D | -0.19 [-1.80, +1.42] | -0.19 [-1.31, +1.01] | -0.8 (p 0.16), -1.0 (p 0.093), +1.3 (p 0.011), -0.3 (p 0.57) |
+| held-out gates (5 circuits) | C - B | +0.05 [-1.05, +1.15] | +0.05 [-0.75, +0.81] | -0.9 (p 0.12), +0.8 (p 0.23), +0.1 (p 0.94), +0.2 (p 0.62) |
+| held-out gates (5 circuits) | D - B | -0.19 [-0.99, +0.60] | -0.19 [-1.07, +0.59] | -0.8 (p 0.094), -0.2 (p 0.8), -0.1 (p 0.86), +0.4 (p 0.48) |
+| held-out gates (5 circuits) | C - D | +0.24 [-0.52, +1.00] | +0.24 [-0.44, +1.02] | -0.0 (p 1), +0.9 (p 0.15), +0.2 (p 0.72), -0.1 (p 0.86) |
+| familiar unseen faults (test-fault) | C - B | +0.46 [-1.11, +2.02] | +0.46 [-0.79, +1.78] | +1.0 (p 0.28), +1.5 (p 0.067), -0.1 (p 1), -0.6 (p 0.54) |
+| familiar unseen faults (test-fault) | D - B | +0.03 [-1.75, +1.80] | +0.03 [-1.52, +1.47] | +0.5 (p 0.59), +0.8 (p 0.31), -1.6 (p 0.029), +0.4 (p 0.7) |
+| familiar unseen faults (test-fault) | C - D | +0.43 [-1.26, +2.12] | +0.43 [-0.99, +1.80] | +0.5 (p 0.68), +0.7 (p 0.42), +1.5 (p 0.082), -1.0 (p 0.21) |
+
+**Primary outcome** (held-out, mean of the two flows): C - B = +0.05 [-0.71, +0.80] over 4 seeds; per seed -0.3, +0.7, -0.3, +0.1; 2 of 4 positive. Secondary: D - B = +0.02 [-1.21, +1.25] (+0.1, +0.7, -1.1, +0.3); C - D = +0.02 [-0.77, +0.81] (-0.4, -0.0, +0.7, -0.2).
+
+Each trained arm against arm A (one fixed checkpoint, so the interval covers the arm's run spread only):
+
+| set | arm | arm - A over seeds [95% t] | per seed |
+|---|---|---|---|
+| held-out techmap (5 circuits) | B (PPO continuation) | -0.48 [-1.66, +0.70] | -1.3, -0.8, +0.4, -0.2 |
+| held-out techmap (5 circuits) | C (learned adversary) | -0.44 [-1.08, +0.20] | -1.0, -0.2, -0.4, -0.2 |
+| held-out techmap (5 circuits) | D (heuristic) | -0.24 [-1.91, +1.42] | -0.2, +0.8, -1.7, +0.1 |
+| held-out gates (5 circuits) | B (PPO continuation) | +0.08 [-0.69, +0.85] | +0.7, -0.4, +0.2, -0.2 |
+| held-out gates (5 circuits) | C (learned adversary) | +0.13 [-0.32, +0.58] | -0.2, +0.4, +0.3, +0.0 |
+| held-out gates (5 circuits) | D (heuristic) | -0.11 [-0.60, +0.38] | -0.2, -0.5, +0.1, +0.1 |
+| familiar unseen faults (test-fault) | B (PPO continuation) | +2.74 [+1.44, +4.04] | +2.4, +1.7, +3.5, +3.4 |
+| familiar unseen faults (test-fault) | C (learned adversary) | +3.20 [+2.70, +3.70] | +3.5, +3.3, +3.4, +2.7 |
+| familiar unseen faults (test-fault) | D (heuristic) | +2.77 [+1.49, +4.05] | +2.9, +2.5, +1.8, +3.8 |
+
+By fault difficulty (p_rand from Stage 7's prand.json; held-out circuits pooled):
+
+| flow | difficulty | faults | A | B (PPO continuation) | C (learned adversary) | D (heuristic) | C - B | D - B | C - D |
+|---|---|---|---|---|---|---|---|---|---|
+| techmap | hard (p_rand < 1%) | 247 | 9.3 | 4.3 +- 1.1 | 7.3 +- 1.5 | 5.1 +- 1.6 | +3.04 [+1.92, +4.15] | +0.81 [-1.01, +2.63] | +2.23 [-0.48, +4.93] |
+| techmap | 1% <= p_rand < 10% | 762 | 23.2 | 22.7 +- 1.9 | 22.3 +- 0.7 | 23.3 +- 1.4 | -0.39 [-2.66, +1.87] | +0.52 [-4.15, +5.20] | -0.92 [-3.35, +1.51] |
+| techmap | p_rand >= 10% | 1450 | 51.6 | 51.9 +- 0.4 | 51.7 +- 0.2 | 51.9 +- 0.8 | -0.24 [-0.79, +0.31] | -0.02 [-1.70, +1.67] | -0.22 [-1.36, +0.91] |
+| gates | hard (p_rand < 1%) | 301 | 2.0 | 2.5 +- 0.4 | 2.4 +- 0.3 | 2.0 +- 0.3 | -0.08 [-1.08, +0.92] | -0.50 [-1.18, +0.18] | +0.42 [-0.25, +1.08] |
+| gates | 1% <= p_rand < 10% | 737 | 27.4 | 28.0 +- 1.3 | 27.9 +- 0.8 | 27.8 +- 0.9 | -0.10 [-1.54, +1.33] | -0.24 [-2.27, +1.80] | +0.14 [-1.01, +1.28] |
+| gates | p_rand >= 10% | 1434 | 63.5 | 63.2 +- 0.4 | 63.4 +- 0.5 | 63.1 +- 0.3 | +0.16 [-1.16, +1.47] | -0.10 [-0.48, +0.27] | +0.26 [-0.82, +1.34] |
+| familiar | hard (p_rand < 1%) | 115 | 67.0 | 73.9 +- 2.1 | 72.8 +- 2.5 | 74.8 +- 2.2 | -1.09 [-3.16, +0.99] | +0.87 [-3.20, +4.94] | -1.96 [-6.93, +3.02] |
+
+Activation (the vector excites the fault) and detection among activated faults:
+
+| set | model | activated % | detected among activated % |
+|---|---|---|---|
+| held-out techmap (5 circuits) | A (frozen) | 72.5 | 53.2 |
+| held-out techmap (5 circuits) | B (PPO continuation) | 72.4 +- 0.2 | 52.6 +- 1.1 |
+| held-out techmap (5 circuits) | C (learned adversary) | 72.3 +- 0.4 | 52.7 +- 0.5 |
+| held-out techmap (5 circuits) | D (heuristic) | 72.6 +- 0.3 | 52.8 +- 1.3 |
+| held-out gates (5 circuits) | A (frozen) | 78.3 | 57.8 |
+| held-out gates (5 circuits) | B (PPO continuation) | 77.7 +- 0.2 | 58.3 +- 0.6 |
+| held-out gates (5 circuits) | C (learned adversary) | 77.9 +- 0.3 | 58.3 +- 0.4 |
+| held-out gates (5 circuits) | D (heuristic) | 77.7 +- 0.5 | 58.1 +- 0.4 |
+| familiar unseen faults (test-fault) | A (frozen) | 87.1 | 74.2 |
+| familiar unseen faults (test-fault) | B (PPO continuation) | 87.2 +- 0.3 | 77.2 +- 0.8 |
+| familiar unseen faults (test-fault) | C (learned adversary) | 87.4 +- 0.5 | 77.6 +- 0.4 |
+| familiar unseen faults (test-fault) | D (heuristic) | 86.9 +- 0.3 | 77.5 +- 0.7 |
+
+Retention against arm A: of the faults arm A detects, the share each arm still detects; of the faults arm A misses, the share each arm newly detects:
+
+| set | arm | kept (of A's detected) % | gained (of A's missed) % | A-detected faults lost, mean |
+|---|---|---|---|---|
+| held-out techmap (5 circuits) | B (PPO continuation) | 89.8 +- 1.6 | 5.6 +- 0.5 | 97.0 |
+| held-out techmap (5 circuits) | C (learned adversary) | 91.9 +- 0.5 | 4.4 +- 0.5 | 76.5 |
+| held-out techmap (5 circuits) | D (heuristic) | 91.3 +- 1.0 | 5.1 +- 1.1 | 82.5 |
+| held-out gates (5 circuits) | B (PPO continuation) | 93.7 +- 0.6 | 5.3 +- 0.9 | 70.2 |
+| held-out gates (5 circuits) | C (learned adversary) | 93.6 +- 0.6 | 5.5 +- 0.8 | 71.2 |
+| held-out gates (5 circuits) | D (heuristic) | 93.0 +- 2.2 | 5.6 +- 1.7 | 78.5 |
+| familiar unseen faults (test-fault) | B (PPO continuation) | 97.2 +- 0.6 | 12.9 +- 2.9 | 18.0 |
+| familiar unseen faults (test-fault) | C (learned adversary) | 97.0 +- 0.5 | 14.6 +- 1.6 | 19.2 |
+| familiar unseen faults (test-fault) | D (heuristic) | 97.1 +- 0.8 | 13.1 +- 2.2 | 18.5 |
 
 ## 8. Compute
 
 | run | data load s | wall min | of which monitoring min | s / iteration | policy updates | exactly simulated vectors | peak GPU MB | determinism |
 |---|---|---|---|---|---|---|---|---|
+| ppo_det_240_s0 | 64 | 137.4 | 7.4 | 32.80 | 1920 | 199,256 | 297 | on |
+| adv_det_240_s0 | 24 | 146.2 | 6.1 | 35.18 | 1920 | 199,256 | 297 | on |
+| heur_det_240_s0 | 49 | 139.9 | 7.2 | 33.46 | 1920 | 199,256 | 297 | on |
+| ppo_det_240_s1 | 106 | 136.2 | 7.3 | 32.52 | 1920 | 199,256 | 297 | on |
+| adv_det_240_s1 | 88 | 145.5 | 6.4 | 35.03 | 1920 | 199,256 | 297 | on |
+| heur_det_240_s1 | 109 | 139.2 | 6.9 | 33.36 | 1920 | 199,256 | 297 | on |
+| ppo_det_240_s2 | 108 | 139.5 | 6.9 | 33.44 | 1920 | 199,256 | 297 | on |
+| adv_det_240_s2 | 107 | 145.6 | 6.4 | 35.09 | 1920 | 199,256 | 297 | on |
+| heur_det_240_s2 | 106 | 142.4 | 6.8 | 34.18 | 1918 | 199,256 | 297 | on |
+| ppo_det_240_s3 | 108 | 138.2 | 7.1 | 33.06 | 1920 | 199,256 | 297 | on |
+| adv_det_240_s3 | 108 | 145.5 | 6.4 | 35.07 | 1920 | 199,256 | 297 | on |
+| heur_det_240_s3 | 108 | 142.2 | 6.8 | 34.15 | 1920 | 199,256 | 297 | on |
 
 Arm D's census (arm A on all 15,656 pool faults, 8 samples + the deterministic vector): 211 s, once, shared by all D seeds.
+
+Box monitor (`logs/mon.txt`, every 2 min, 108 samples, 2026-10-18T13:36:36 to 2026-10-18T17:10:52 UTC; 85 samples with 1-min load > 6): 1-min load mean 11.5 on 4 vCPUs, lowest available memory 11,611 MB of 31 GB, GPU utilisation mean 65% / 70%, peak GPU memory 4,281 MB / 4,349 MB (GPU 0 / GPU 1).
+
+Generator inference latency, ms per fault one at a time / batched (64 faults of one circuit), Tesla T4; the architecture is unchanged, so every arm costs the same (A: 22,673 parameters, C: 22,673 parameters):
+
+| circuit | A | C |
+|---|---|---|
+| c1355 | 78.2 / 2.64 | 70.8 / 1.93 |
+| c2670 | 44.5 / 1.85 | 56.5 / 1.63 |
+| c3540 | 100.9 / 3.54 | 98.8 / 3.23 |
+| c5315 | 104.4 / 5.21 | 104.7 / 4.91 |
+| c7552 | 95.8 / 5.82 | 95.3 / 5.78 |
+| c6288 | 392.1 / 19.78 | 399.9 / 19.82 |
 

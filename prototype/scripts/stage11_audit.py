@@ -108,6 +108,9 @@ def summary(r: dict) -> dict:
                 miss_uniform=[mean("miss_uniform", it[:h]), mean("miss_uniform", it[h:])],
                 miss_selected=[mean("miss_selected", it[:h]), mean("miss_selected", it[h:])],
                 sel_entropy=[mean("sel_entropy", it[:h]), mean("sel_entropy", it[h:])],
+                sel_entropy_last5=mean("sel_entropy", it[-5:]),
+                miss_diff=[float(np.mean(d := [x["miss_selected"] - x["miss_uniform"] for x in it])),
+                           float(np.std(d) / np.sqrt(len(d)))],
                 selected_distinct=len(set(chosen)), selected_total=len(chosen),
                 val_det=[x["val"]["det"] for x in r["history"]],
                 val_sample_det=[x["val"]["sample_det"] for x in r["history"]],
@@ -165,11 +168,13 @@ def main():
         out["census"]["pool_matches"] = c["pool_sha256"] == pool.sha256()
     # pilot pairs
     pil = {}
-    for pa in sorted(glob.glob(str(OUT / "runs" / "*_pilA.json"))):
+    for pa in sorted(glob.glob(str(OUT / "runs" / "*_pil*.json"))):
+        if pa.endswith("_pilB.json"):
+            continue
         pb = Path(pa.replace("_pilA", "_pilB"))
         ra = json.loads(Path(pa).read_text())
-        pil[ra["run"]] = dict(summary=summary(ra))
-        if pb.exists():
+        pil[ra["run"]] = dict(summary=summary(ra), adv_lr=ra["args"].get("adv_lr"))
+        if pa.endswith("_pilA.json") and pb.exists():
             pil[ra["run"]]["replay"] = pair(ra, json.loads(pb.read_text()))
     out["pilot"] = pil
     OUT.mkdir(parents=True, exist_ok=True)

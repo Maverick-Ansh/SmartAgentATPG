@@ -1,0 +1,4 @@
+set -x
+# needs: 16_audit 15c_pilot_adv_lr3e-3 15c_pilot_adv_lr1e-3 11b_tests_real_pool
+# the audit again, now with the learning-rate pilots
+python scripts/stage11_audit.py || exit 1

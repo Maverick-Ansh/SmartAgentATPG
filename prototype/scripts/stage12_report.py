@@ -600,6 +600,19 @@ def section_z_repro():
         SUMMARY["z_repro"] = rows
 
 
+def section_crossbox():
+    cb = load(OUT / "crossbox.json")
+    if not cb:
+        return
+    emit("Box 2 against box 1 (box 1 stopped at iterations 150-190; `crossbox.json`): snapshot hashes (policy, critic, "
+         f"selector) equal for every box-1 snapshot that reached main: **{cb['all_snapshots_equal']}** "
+         f"({sum(1 for v in cb['snapshots'].values() if v.get('equal'))} of {len(cb['snapshots'])}); every IT line box 1 "
+         f"logged equal on box 2: **{cb['all_logs_equal']}** ({sum(v['compared'] for v in cb['logs'].values())} lines in "
+         f"{len(cb['logs'])} runs).")
+    emit()
+    SUMMARY["crossbox"] = {k: cb[k] for k in ("all_snapshots_equal", "all_logs_equal")}
+
+
 def section_compute(runs, census):
     emit("## 8. Compute")
     emit()
@@ -675,6 +688,7 @@ def main():
         if sel.get("secondary_ids"):
             section_test(sel, "final_id", "## 7. Secondary: final iterates (no selection)", tag="final")
     section_compute(runs, census)
+    section_crossbox()
     (OUT / "tables.md").write_text("\n".join(LINES) + "\n")
     (OUT / "summary.json").write_text(json.dumps(SUMMARY, indent=1, default=float))
     print("\n".join(LINES)[-3000:])

@@ -1,0 +1,4 @@
+set -x
+# needs: 20_s0_adv 20_s0_heur 20_s0_uni 20_s1_adv 20_s1_heur 20_s1_uni 20_s2_adv 20_s2_heur 20_s2_uni 20_s3_adv 20_s3_heur 20_s3_uni 
+# box 2 vs box 1: snapshot hashes (iterations 80 / 160 that reached main) and every logged IT line box 1 wrote
+python scripts/stage12_crossbox.py || exit 1

@@ -1,0 +1,2 @@
++ python scripts/stage9_eval.py --mode val7 --only '^((s7/independent_care_sur0[.]1_1c_5000_s0|s8/independent_care_sur0[.]1_1c_5000_s[12])_enc-topo_data-gatesmix|s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix)$' --sets '^(val$|v7:)'
+val7  6 in shard, 4 to score

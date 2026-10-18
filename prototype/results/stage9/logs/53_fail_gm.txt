@@ -1,0 +1,23 @@
++ python scripts/stage9_failures.py --ids s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix techmap c2670 46 s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix techmap c3540 55 s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix techmap c5315 86 s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix techmap c7552 129 s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix techmap c6288 151 s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix gates c2670 194 s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix gates c3540 200 s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix gates c5315 223 s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix gates c7552 257 s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix gates c6288 263 s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix 262.9 s {'techmap:c2670': 0.492, 'techmap:c3540': 0.298, 'techmap:c5315': 0.54, 'techmap:c7552': 0.24, 'techmap:c6288': 0.427, 'gates:c2670': 0.576, 'gates:c3540': 0.315, 'gates:c5315': 0.638, 'gates:c7552': 0.385, 'gates:c6288': 0.632}
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix techmap c2670 46 s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix techmap c3540 55 s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix techmap c5315 87 s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix techmap c7552 132 s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix techmap c6288 154 s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix gates c2670 199 s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix gates c3540 204 s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix gates c5315 228 s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix gates c7552 267 s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix gates c6288 273 s
+s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix 272.8 s {'techmap:c2670': 0.398, 'techmap:c3540': 0.292, 'techmap:c5315': 0.494, 'techmap:c7552': 0.319, 'techmap:c6288': 0.481, 'gates:c2670': 0.488, 'gates:c3540': 0.27, 'gates:c5315': 0.534, 'gates:c7552': 0.366, 'gates:c6288': 0.604}

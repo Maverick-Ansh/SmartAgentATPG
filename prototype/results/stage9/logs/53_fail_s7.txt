@@ -1,0 +1,9 @@
++ python scripts/stage9_failures.py --ids s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur s65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur s65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur techmap c2670 46 s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur techmap c3540 54 s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur techmap c5315 86 s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur techmap c7552 130 s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur techmap c6288 151 s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur gates c2670 196 s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur gates c3540 202 s
+s65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur gates c5315 227 s

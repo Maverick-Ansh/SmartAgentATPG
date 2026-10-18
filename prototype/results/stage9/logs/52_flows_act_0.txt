@@ -1,3 +1,7 @@
 + STAGE7_VERIFY=0
 + python scripts/stage9_eval.py --mode flows --only '^s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix$' --shard 0/2
 flows  2 in shard, 2 to score
+119 sets 38287 examples
+s9/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix 298.0s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix 297.5s
+EVAL9_DONE flows 0/2

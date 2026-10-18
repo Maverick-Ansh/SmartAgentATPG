@@ -1,0 +1,4 @@
+set -x
+# needs: 22_select
+ONLY="$(python -c "import json; s=json.load(open(\"results/stage11/selection.json\")); ids=s[\"test_ids\"]+s[\"secondary_ids\"]; print(\"^(\"+\"|\".join(i.replace(\".\",\"[.]\") for i in ids)+\"|s10/ppo_det_240_s0_at160)\$\")")"
+STAGE7_VERIFY=0 python scripts/stage11_eval.py --mode flows --sets '^gates:test-circuit:' --only "$ONLY" --shard 0/4 || exit 1

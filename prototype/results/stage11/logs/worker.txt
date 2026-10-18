@@ -56,3 +56,15 @@
 2026-10-18T14:20:59 g3 end 15c_pilot_adv_lr3e-3 rc=0
 2026-10-18T14:20:59 g3 start 16b_audit
 2026-10-18T14:21:37 g3 end 16b_audit rc=0
+2026-10-18T14:22:07 g3 start 20_s0_adv
+2026-10-18T14:22:15 g2 start 20_s0_heur
+2026-10-18T14:22:18 g1 start 20_s0_ppo
+2026-10-18T14:22:30 g0 start 20_s1_adv
+2026-10-18T14:22:51 m2 start 20_s1_heur
+2026-10-18T14:22:51 m0 start 20_s1_ppo
+2026-10-18T14:22:51 m6 start 20_s2_adv
+2026-10-18T14:22:51 m7 start 20_s2_heur
+2026-10-18T14:22:51 m1 start 20_s2_ppo
+2026-10-18T14:22:51 m4 start 20_s3_adv
+2026-10-18T14:22:51 m5 start 20_s3_heur
+2026-10-18T14:22:51 m3 start 20_s3_ppo

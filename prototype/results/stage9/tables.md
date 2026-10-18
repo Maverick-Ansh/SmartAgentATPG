@@ -141,7 +141,7 @@ Rule: continue iff D > 0, D = mean over {techmap, gates} of seed-mean (act - gat
 
 ## 5. Validation: does the activation term beat gatesmix? (R8, V7)
 
-| model | seed | R8 techmap R | activation | propagation | activated | R8 gates R | activation | propagation | activated |
+| model | seed | R8 techmap R | activation | detected / activated | R8 gates R | activation | detected / activated |
 |---|---|---|---|---|---|---|---|
 | gatesmix | 0 | 43.4 | 82.9 | 51.4 | 55.0 | 85.9 | 63.5 |
 | gatesmix | 1 | 45.3 | 81.4 | 54.5 | 53.6 | 84.8 | 62.7 |
@@ -169,8 +169,6 @@ R8 misses split by exact simulation (validation, pooled faults):
 | gatesmix | gates | 3 | 45.8 ± 0.7 | 32.5 ± 1.2 | 67.5 ± 1.2 |
 | act | techmap | 3 | 55.0 ± 1.4 | 29.1 ± 1.0 | 70.9 ± 1.0 |
 | act | gates | 3 | 45.5 ± 2.0 | 30.3 ± 2.6 | 69.7 ± 2.6 |
-| act (5, this box) | techmap | 3 | 55.0 ± 1.4 | 29.1 ± 1.0 | 70.9 ± 1.0 |
-| act (5, this box) | gates | 3 | 45.5 ± 2.0 | 30.3 ± 2.6 | 69.7 ± 2.6 |
 
 Secondary validation (circuit-macro detection on V7 per flow; the familiar validation set, micro):
 
@@ -227,7 +225,7 @@ Chosen configuration: **gatesmix**; seed 2: `s8/independent_care_sur0.1_1c_5000_
 | Stage 7 selected | 44.0 ± 2.0 | 24.7 ± 1.4 | 44.8 ± 2.9 | 37.5 ± 2.6 | 57.1 ± 2.1 | 42.3 ± 3.0 | 54.3 ± 2.3 |
 | gatesmix | 39.4 ± 0.9 | 47.0 ± 3.5 | 47.2 ± 3.0 | 39.3 ± 1.5 | 72.4 ± 3.0 | 41.8 ± 3.5 | 65.4 ± 2.6 |
 | act | 41.6 ± 2.8 | 46.9 ± 2.5 | 46.5 ± 3.6 | 38.7 ± 3.4 | 76.0 ± 2.7 | 41.0 ± 1.6 | 61.9 ± 2.6 |
-| act (5, this box) | 41.6 ± 2.8 | 46.9 ± 2.5 | 46.5 ± 3.6 | 38.7 ± 3.4 | 76.0 ± 2.7 | 41.0 ± 1.6 | 61.9 ± 2.6 |
+| act (5, this box) | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 
 | paired, seed-matched | techmap held-out (the test) | gates held-out (own faults) | gates-dec (same faults) | native (techmap faults) | PI/PO-mapped, gates | aig held-out (own faults) | familiar (techmap) |
 |---|---|---|---|---|---|---|---|
@@ -239,40 +237,38 @@ The same differences with a two-level interval (runs resampled within each arm, 
 
 | two-level, pooled faults | techmap held-out (the test) | gates held-out (own faults) | gates-dec (same faults) | native (techmap faults) | PI/PO-mapped, gates | aig held-out (own faults) | familiar (techmap) |
 |---|---|---|---|---|---|---|---|
-| act (5, this box) - gatesmix (5, this box) | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | act - gatesmix | +2.2 [-1.0, +5.2] | -0.1 [-4.5, +4.0] | -0.8 [-5.3, +3.8] | -0.6 [-4.4, +3.1] | +3.6 [-0.4, +7.6] | -0.8 [-4.7, +2.7] | -3.5 [-7.5, +0.5] |
-| act (5, this box) - Stage 7 selected | -2.4 [-6.0, +0.9] | +22.2 [+19.0, +25.4] | +1.7 [-2.6, +6.2] | +1.2 [-2.9, +5.8] | +18.9 [+15.3, +22.5] | -1.3 [-4.7, +2.0] | +7.7 [+3.8, +11.6] |
 
 Per circuit, techmap flow (held-out):
 
-| circuit | faults | Stage 7 selected | gatesmix (committed) | act (0-2) | act - gatesmix, paired | gatesmix (this box) | act (this box) | act - gatesmix, this box, two-level |
-|---|---|---|---|---|---|---|---|---|
-| c2670 | 490 | 50.4 ± 3.3 | 43.0 ± 5.4 | 48.0 ± 9.0 | +5.0 [+2.7, +7.2], 178/105, p 2e-05 | n/a | 48.0 ± 9.0 | n/a |
-| c3540 | 480 | 34.2 ± 5.7 | 29.9 ± 0.8 | 29.9 ± 1.4 | -0.1 [-2.7, +2.5], 191/192, p 1 | n/a | 29.9 ± 1.4 | n/a |
-| c5315 | 498 | 53.2 ± 8.2 | 49.9 ± 3.8 | 53.1 ± 4.6 | +3.2 [+0.5, +6.0], 223/175, p 0.02 | n/a | 53.1 ± 4.6 | n/a |
-| c7552 | 492 | 30.9 ± 3.9 | 26.8 ± 4.5 | 29.0 ± 1.6 | +2.2 [-0.1, +4.5], 177/144, p 0.07 | n/a | 29.0 ± 1.6 | n/a |
-| c6288 | 499 | 50.8 ± 3.2 | 46.8 ± 3.6 | 47.4 ± 5.0 | +0.6 [-2.1, +3.2], 333/324, p 0.8 | n/a | 47.4 ± 5.0 | n/a |
+| circuit | faults | Stage 7 selected | gatesmix (committed) | act (0-2) | act - gatesmix, paired |
+|---|---|---|---|---|---|
+| c2670 | 490 | 50.4 ± 3.3 | 43.0 ± 5.4 | 48.0 ± 9.0 | +5.0 [+2.7, +7.2], 178/105, p 2e-05 |
+| c3540 | 480 | 34.2 ± 5.7 | 29.9 ± 0.8 | 29.9 ± 1.4 | -0.1 [-2.7, +2.5], 191/192, p 1 |
+| c5315 | 498 | 53.2 ± 8.2 | 49.9 ± 3.8 | 53.1 ± 4.6 | +3.2 [+0.5, +6.0], 223/175, p 0.02 |
+| c7552 | 492 | 30.9 ± 3.9 | 26.8 ± 4.5 | 29.0 ± 1.6 | +2.2 [-0.1, +4.5], 177/144, p 0.07 |
+| c6288 | 499 | 50.8 ± 3.2 | 46.8 ± 3.6 | 47.4 ± 5.0 | +0.6 [-2.1, +3.2], 333/324, p 0.8 |
 
 Per circuit, gates flow (held-out):
 
-| circuit | faults | Stage 7 selected | gatesmix (committed) | act (0-2) | act - gatesmix, paired | gatesmix (this box) | act (this box) | act - gatesmix, this box, two-level |
-|---|---|---|---|---|---|---|---|---|
-| c2670 | 500 | 28.6 ± 1.1 | 52.3 ± 4.6 | 51.9 ± 6.8 | -0.5 [-2.3, +1.4], 109/116, p 0.7 | n/a | 51.9 ± 6.8 | n/a |
-| c3540 | 492 | 14.7 ± 3.3 | 26.4 ± 5.4 | 25.7 ± 1.6 | -0.7 [-3.3, +1.7], 160/171, p 0.6 | n/a | 25.7 ± 1.6 | n/a |
-| c5315 | 500 | 25.2 ± 2.1 | 56.8 ± 6.1 | 55.7 ± 7.8 | -1.1 [-3.6, +1.4], 222/238, p 0.5 | n/a | 55.7 ± 7.8 | n/a |
-| c7552 | 483 | 22.3 ± 1.8 | 37.3 ± 1.1 | 37.4 ± 1.2 | +0.1 [-2.4, +2.7], 157/155, p 1 | n/a | 37.4 ± 1.2 | n/a |
-| c6288 | 497 | 32.5 ± 1.6 | 61.7 ± 1.4 | 63.3 ± 1.4 | +1.6 [-0.2, +3.4], 117/93, p 0.1 | n/a | 63.3 ± 1.4 | n/a |
+| circuit | faults | Stage 7 selected | gatesmix (committed) | act (0-2) | act - gatesmix, paired |
+|---|---|---|---|---|---|
+| c2670 | 500 | 28.6 ± 1.1 | 52.3 ± 4.6 | 51.9 ± 6.8 | -0.5 [-2.3, +1.4], 109/116, p 0.7 |
+| c3540 | 492 | 14.7 ± 3.3 | 26.4 ± 5.4 | 25.7 ± 1.6 | -0.7 [-3.3, +1.7], 160/171, p 0.6 |
+| c5315 | 500 | 25.2 ± 2.1 | 56.8 ± 6.1 | 55.7 ± 7.8 | -1.1 [-3.6, +1.4], 222/238, p 0.5 |
+| c7552 | 483 | 22.3 ± 1.8 | 37.3 ± 1.1 | 37.4 ± 1.2 | +0.1 [-2.4, +2.7], 157/155, p 1 |
+| c6288 | 497 | 32.5 ± 1.6 | 61.7 ± 1.4 | 63.3 ± 1.4 | +1.6 [-0.2, +3.4], 117/93, p 0.1 |
 
 By fault difficulty (p_rand: share of 1,024 uniform random vectors that detect the fault, Stage 7's prand.json; held-out circuits pooled):
 
-| flow | difficulty | faults | one random vector | Stage 7 selected | gatesmix (committed) | act (0-2) | act - gatesmix, paired | gatesmix (this box) | act (this box) | this box, two-level |
-|---|---|---|---|---|---|---|---|---|---|---|
-| techmap | hard (p_rand < 1%) | 247 | 0.3 | 6.5 ± 3.5 | 6.2 ± 0.5 | 4.9 ± 2.7 | -1.3 [-3.5, +0.7], 27/37, p 0.3 | n/a | 4.9 ± 2.7 | n/a |
-| techmap | 1% <= p_rand < 10% | 762 | 4.6 | 29.7 ± 4.7 | 23.8 ± 1.9 | 28.1 ± 1.8 | +4.3 [+2.3, +6.3], 309/211, p 2e-05 | n/a | 28.1 ± 1.8 | n/a |
-| techmap | p_rand >= 10% | 1450 | 32.0 | 57.9 ± 0.6 | 53.2 ± 0.6 | 54.9 ± 4.4 | +1.7 [+0.1, +3.3], 766/692, p 0.06 | n/a | 54.9 ± 4.4 | n/a |
-| gates | hard (p_rand < 1%) | 301 | 0.2 | 0.3 ± 0.3 | 2.3 ± 0.3 | 3.4 ± 0.4 | +1.1 [-0.3, +2.7], 23/13, p 0.1 | n/a | 3.4 ± 0.4 | n/a |
-| gates | 1% <= p_rand < 10% | 737 | 4.8 | 9.4 ± 1.7 | 30.6 ± 7.5 | 29.2 ± 3.2 | -1.4 [-3.3, +0.6], 232/262, p 0.2 | n/a | 29.2 ± 3.2 | n/a |
-| gates | p_rand >= 10% | 1434 | 34.1 | 37.7 ± 1.7 | 64.9 ± 2.3 | 65.1 ± 2.9 | +0.3 [-1.2, +1.7], 510/498, p 0.7 | n/a | 65.1 ± 2.9 | n/a |
+| flow | difficulty | faults | one random vector | Stage 7 selected | gatesmix (committed) | act (0-2) | act - gatesmix, paired |
+|---|---|---|---|---|---|---|---|
+| techmap | hard (p_rand < 1%) | 247 | 0.3 | 6.5 ± 3.5 | 6.2 ± 0.5 | 4.9 ± 2.7 | -1.3 [-3.5, +0.7], 27/37, p 0.3 |
+| techmap | 1% <= p_rand < 10% | 762 | 4.6 | 29.7 ± 4.7 | 23.8 ± 1.9 | 28.1 ± 1.8 | +4.3 [+2.3, +6.3], 309/211, p 2e-05 |
+| techmap | p_rand >= 10% | 1450 | 32.0 | 57.9 ± 0.6 | 53.2 ± 0.6 | 54.9 ± 4.4 | +1.7 [+0.1, +3.3], 766/692, p 0.06 |
+| gates | hard (p_rand < 1%) | 301 | 0.2 | 0.3 ± 0.3 | 2.3 ± 0.3 | 3.4 ± 0.4 | +1.1 [-0.3, +2.7], 23/13, p 0.1 |
+| gates | 1% <= p_rand < 10% | 737 | 4.8 | 9.4 ± 1.7 | 30.6 ± 7.5 | 29.2 ± 3.2 | -1.4 [-3.3, +0.6], 232/262, p 0.2 |
+| gates | p_rand >= 10% | 1434 | 34.1 | 37.7 ± 1.7 | 64.9 ± 2.3 | 65.1 ± 2.9 | +0.3 [-1.2, +1.7], 510/498, p 0.7 |
 
 act snapshots on the techmap test (reported, not used for any choice):
 
@@ -319,16 +315,6 @@ act snapshots on the techmap test (reported, not used for any choice):
 | act | gates | c5315 | 55.7 ± 7.8 | 31.2 ± 7.6 | 68.8 ± 7.6 | 70.3 ± 5.9 | 91.0 ± 2.5 (est., 20 sampled) |
 | act | gates | c7552 | 37.4 ± 1.2 | 33.8 ± 4.3 | 66.2 ± 4.3 | 42.4 ± 1.4 | 74.1 ± 7.7 (est., 20 sampled) |
 | act | gates | c6288 | 63.3 ± 1.4 | 71.4 ± 3.6 | 28.6 ± 3.6 | 85.7 ± 3.0 | 98.3 ± 2.9 (exhaustive) |
-| act (5, this box) | techmap | c2670 | 48.0 ± 9.0 | 29.0 ± 2.0 | 71.0 ± 2.0 | 43.3 ± 11.8 | 65.5 ± 3.6 (est., 20 sampled) |
-| act (5, this box) | techmap | c3540 | 29.9 ± 1.4 | 31.5 ± 3.2 | 68.5 ± 3.2 | 57.1 ± 3.4 | 85.9 ± 2.4 (est., 20 sampled) |
-| act (5, this box) | techmap | c5315 | 53.1 ± 4.6 | 45.9 ± 2.6 | 54.1 ± 2.6 | 68.8 ± 5.9 | 87.2 ± 0.7 (est., 20 sampled) |
-| act (5, this box) | techmap | c7552 | 29.0 ± 1.6 | 40.8 ± 5.8 | 59.2 ± 5.8 | 37.3 ± 11.1 | 65.2 ± 18.8 (est., 20 sampled) |
-| act (5, this box) | techmap | c6288 | 47.4 ± 5.0 | 65.5 ± 6.0 | 34.5 ± 6.0 | 80.2 ± 22.3 | 96.0 ± 5.7 (exhaustive) |
-| act (5, this box) | gates | c2670 | 51.9 ± 6.8 | 23.5 ± 6.3 | 76.5 ± 6.3 | 35.4 ± 8.8 | 49.2 ± 9.8 (est., 20 sampled) |
-| act (5, this box) | gates | c3540 | 25.7 ± 1.6 | 27.7 ± 2.1 | 72.3 ± 2.1 | 57.4 ± 6.9 | 86.9 ± 5.3 (est., 20 sampled) |
-| act (5, this box) | gates | c5315 | 55.7 ± 7.8 | 31.2 ± 7.6 | 68.8 ± 7.6 | 70.3 ± 5.9 | 91.0 ± 2.5 (est., 20 sampled) |
-| act (5, this box) | gates | c7552 | 37.4 ± 1.2 | 33.8 ± 4.3 | 66.2 ± 4.3 | 42.4 ± 1.4 | 74.1 ± 7.7 (est., 20 sampled) |
-| act (5, this box) | gates | c6288 | 63.3 ± 1.4 | 71.4 ± 3.6 | 28.6 ± 3.6 | 85.7 ± 3.0 | 98.3 ± 2.9 (exhaustive) |
 
 Pooled over the five circuits and the seeds:
 
@@ -340,12 +326,10 @@ Pooled over the five circuits and the seeds:
 | gatesmix | gates | 7416 | 3929 | 39.6 | 60.4 | 56.5 |
 | act | techmap | 7377 | 4311 | 41.9 | 58.1 | 56.4 |
 | act | gates | 7416 | 3937 | 35.0 | 65.0 | 56.2 |
-| act (5, this box) | techmap | 7377 | 4311 | 41.9 | 58.1 | 56.4 |
-| act (5, this box) | gates | 7416 | 3937 | 35.0 | 65.0 | 56.2 |
 
 ## 9. Compute
 
-**Second box (2026-10-18, evaluation only)** (`results/stage9/logs/`):
+**First box (2026-10-17, lost after 18:51 UTC)** (`results/stage9/logs_box1/`):
 
 | job | worker | start (UTC) | end | minutes | rc |
 |---|---|---|---|---|---|
@@ -388,5 +372,48 @@ Pooled over the five circuits and the seeds:
 
 Monitor (every 2 min): peak 1-min load 9.7 on 4 vCPUs, minimum available memory 19,808 MB, GPU utilisation mean 50% (max 100%) over both T4s.
 
+**Second box (2026-10-18, evaluation only)** (`results/stage9/logs/`):
+
+| job | worker | start (UTC) | end | minutes | rc |
+|---|---|---|---|---|---|
+| 00_setup | b2 | 01:03 | 01:10 | 7.5 | 0 |
+| 02_build_x7 | b0 | 01:11 | 01:14 | 3.4 | 0 |
+| 51_test_act_1 | t3 | 01:11 | 01:16 | 5.1 | 0 |
+| 01_flow_gates | b2 | 01:10 | 01:16 | 5.8 | 0 |
+| 51_test_act_0 | t1 | 01:11 | 01:16 | 5.8 | 0 |
+| 02b_build_r8 | b0 | 01:14 | 01:19 | 5.5 | 0 |
+| 03_map_gates | b2 | 01:16 | 01:20 | 4.0 | 0 |
+| 06_build_v7 | b2 | 01:20 | 01:28 | 8.1 | 0 |
+| 55_noise_r8 | t2 | 01:20 | 01:30 | 10.1 | 0 |
+| 04_flow_aig | b1 | 01:17 | 01:31 | 14.3 | 0 |
+| 05_map_aig | b1 | 01:31 | 01:33 | 1.9 | 0 |
+| 07_build_maps | b1 | 01:33 | 01:37 | 3.8 | 0 |
+| 52_flows_act_1 | t2 | 01:37 | 01:42 | 5.5 | 0 |
+| 52_flows_act_0 | t1 | 01:37 | 01:47 | 10.4 | 0 |
+| 53_fail_act | t0 | 01:37 | 01:51 | 14.0 | 0 |
+| 53_fail_gm | t3 | 01:37 | 01:51 | 14.2 | 0 |
+| 53_fail_s7 | t2 | 01:42 | 01:56 | 13.2 | 0 |
+| 54_val7 | t1 | 01:47 | 01:56 | 9.3 | 0 |
+| 59_report | t1 | 01:56 | 01:57 | 0.4 | 0 |
+| 56_tests_full | t0 | 01:51 | 02:04 | 12.8 | 0 |
+| 59b_report | t0 | 02:04 | 02:04 | 0.2 | 0 |
+| 59c_report | t0 | 02:04 | (running at push) |  |  |
+
+Monitor (every 2 min): peak 1-min load 6.9 on 4 vCPUs, minimum available memory 24,145 MB, GPU utilisation mean 8% (max 72%) over both T4s.
+
 ## 10. Tests
+
+`10_test9`:
+
+```
+32 passed, 2 warnings in 28.82s
+```
+
+`56_tests_full`:
+
+```
+FAILED tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-nand-41]
+FAILED tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-gates-27]
+2 failed, 1084 passed, 1 skipped, 5 warnings in 765.10s (0:12:45)
+```
 

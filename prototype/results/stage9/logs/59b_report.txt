@@ -1,0 +1,6 @@
++ git fetch -q origin main
++ git checkout origin/main -- results/stage9/logs_box1
++ python scripts/stage9_report.py
+REPORT9_DONE 425 lines
++ grep -n failed: results/stage9/tables.md
++ exit 0

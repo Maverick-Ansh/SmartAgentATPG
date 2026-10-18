@@ -1,0 +1,9 @@
++ mkdir -p results/stage9/logs
++ rsync -a --include '*.txt' --include '*.json' --exclude '*' /kaggle/working/logs9/ results/stage9/logs/
++ cp /kaggle/working/q9/00_setup.job /kaggle/working/q9/01_flow_gates.job /kaggle/working/q9/02b_build_r8.job /kaggle/working/q9/02_build_x7.job /kaggle/working/q9/03_map_gates.job /kaggle/working/q9/04_flow_aig.job /kaggle/working/q9/05_map_aig.job /kaggle/working/q9/06_build_v7.job /kaggle/working/q9/07_build_maps.job /kaggle/working/q9/51_test_act_0.job /kaggle/working/q9/51_test_act_1.job /kaggle/working/q9/52_flows_act_0.job /kaggle/working/q9/52_flows_act_1.job /kaggle/working/q9/53_fail_act.job /kaggle/working/q9/53_fail_gm.job /kaggle/working/q9/53_fail_s7.job /kaggle/working/q9/54_val7.job /kaggle/working/q9/55_noise_r8.job /kaggle/working/q9/56_tests_full.job /kaggle/working/q9/59b_report.job /kaggle/working/q9/59c_report.job /kaggle/working/q9/59_report.job /kaggle/working/q9/00_setup.done /kaggle/working/q9/01_flow_gates.done /kaggle/working/q9/02b_build_r8.done /kaggle/working/q9/02_build_x7.done /kaggle/working/q9/03_map_gates.done /kaggle/working/q9/04_flow_aig.done /kaggle/working/q9/05_map_aig.done /kaggle/working/q9/06_build_v7.done /kaggle/working/q9/07_build_maps.done /kaggle/working/q9/51_test_act_0.done /kaggle/working/q9/51_test_act_1.done /kaggle/working/q9/52_flows_act_0.done /kaggle/working/q9/52_flows_act_1.done /kaggle/working/q9/53_fail_act.done /kaggle/working/q9/53_fail_gm.done /kaggle/working/q9/53_fail_s7.done /kaggle/working/q9/54_val7.done /kaggle/working/q9/55_noise_r8.done /kaggle/working/q9/56_tests_full.done /kaggle/working/q9/59b_report.done /kaggle/working/q9/59_report.done results/stage9/logs/
++ git fetch -q origin main
++ git checkout origin/main -- results/stage9/logs_box1 scripts/stage9_report.py
++ python scripts/stage9_report.py
+REPORT9_DONE 419 lines
++ grep -n failed: results/stage9/tables.md
++ exit 0

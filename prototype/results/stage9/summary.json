@@ -114,14 +114,56 @@
    -0.01964769647696477
   ]
  },
- "test_addendum_two_level": {
-  "techmap held-out (the test)": null,
-  "gates held-out (own faults)": null,
-  "gates-dec (same faults)": null,
-  "native (techmap faults)": null,
-  "PI/PO-mapped, gates": null,
-  "aig held-out (own faults)": null,
-  "familiar (techmap)": null
+ "test_two_level": {
+  "act (5, this box) - gatesmix (5, this box) | techmap held-out (the test)": null,
+  "act (5, this box) - gatesmix (5, this box) | gates held-out (own faults)": null,
+  "act (5, this box) - gatesmix (5, this box) | gates-dec (same faults)": null,
+  "act (5, this box) - gatesmix (5, this box) | native (techmap faults)": null,
+  "act (5, this box) - gatesmix (5, this box) | PI/PO-mapped, gates": null,
+  "act (5, this box) - gatesmix (5, this box) | aig held-out (own faults)": null,
+  "act (5, this box) - gatesmix (5, this box) | familiar (techmap)": null,
+  "act - gatesmix | techmap held-out (the test)": [
+   0.02196014640097599,
+   -0.00962789751931678,
+   0.05151145452080791
+  ],
+  "act - gatesmix | gates held-out (own faults)": [
+   -0.0010787486515642097,
+   -0.045186084142394806,
+   0.03978222761596549
+  ],
+  "act - gatesmix | gates-dec (same faults)": [
+   -0.0076860841423948,
+   -0.052868797195253524,
+   0.03763147249190931
+  ],
+  "act - gatesmix | native (techmap faults)": [
+   -0.005964484207672538,
+   -0.04364917988342143,
+   0.03132370882472543
+  ],
+  "act - gatesmix | PI/PO-mapped, gates": [
+   0.03602741909772034,
+   -0.004144747329826173,
+   0.075884744141559
+  ],
+  "act - gatesmix | aig held-out (own faults)": [
+   -0.007670569236980229,
+   -0.04710335082761402,
+   0.027452563584981826
+  ],
+  "act - gatesmix | familiar (techmap)": [
+   -0.03455284552845528,
+   -0.07486449864498645,
+   0.005089769647696472
+  ],
+  "act (5, this box) - Stage 7 selected | techmap held-out (the test)": null,
+  "act (5, this box) - Stage 7 selected | gates held-out (own faults)": null,
+  "act (5, this box) - Stage 7 selected | gates-dec (same faults)": null,
+  "act (5, this box) - Stage 7 selected | native (techmap faults)": null,
+  "act (5, this box) - Stage 7 selected | PI/PO-mapped, gates": null,
+  "act (5, this box) - Stage 7 selected | aig held-out (own faults)": null,
+  "act (5, this box) - Stage 7 selected | familiar (techmap)": null
  },
  "failures_pooled": {
   "Stage 7 selected|techmap": {
@@ -145,14 +187,6 @@
    "never_activated": 0.41869635815356065
   },
   "act|gates": {
-   "misses": 3937,
-   "never_activated": 0.3500127000254
-  },
-  "act (5, this box)|techmap": {
-   "misses": 4311,
-   "never_activated": 0.41869635815356065
-  },
-  "act (5, this box)|gates": {
    "misses": 3937,
    "never_activated": 0.3500127000254
   }

@@ -1,3 +1,0 @@
-set -x
-# needs: 06_build_v7
-python scripts/stage8_build.py --what diag --jobs 2 || exit 1

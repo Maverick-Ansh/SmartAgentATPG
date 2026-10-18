@@ -1,3 +1,0 @@
-set -x
-# needs: 2d_select 0d_repro_flows
-python scripts/stage9_failures.py --ids 's65/independent_care_sur0.1_1c_10000_s0_enc-topo_data-syn_at2500#cur' 's65/independent_care_sur0.1_1c_10000_s1_enc-topo_data-syn_at2500#cur' 's65/independent_care_sur0.1_1c_10000_s2_enc-topo_data-syn_at2500#cur' || exit 1

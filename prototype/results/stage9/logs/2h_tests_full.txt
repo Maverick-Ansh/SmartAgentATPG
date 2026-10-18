@@ -1,2 +1,0 @@
-+ python -m pytest -q -p no:cacheprovider tests/
-+ tail -40

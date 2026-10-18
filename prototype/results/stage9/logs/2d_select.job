@@ -1,3 +1,0 @@
-set -x
-# needs: 2a_r8_techmap_0 2a_r8_techmap_1 2a_r8_gates_0 2a_r8_gates_1
-python scripts/stage9_select.py || exit 1

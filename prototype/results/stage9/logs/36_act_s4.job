@@ -1,4 +1,0 @@
-set -x
-# needs: 32_gmbox_s1 33_gmbox_s2 34_act_s3
-# protocol addendum 1
-python scripts/stage9_train.py --data gatesmix -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --activation 0.1 --steps 5000 --snapshots 1250,2500,3750 --seed 4 || exit 1

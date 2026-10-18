@@ -1,4 +1,0 @@
-set -x
-# needs: 00_setup
-python -m pytest -q -p no:cacheprovider tests/test_stage9.py tests/test_soft_sim.py tests/test_stage45_harness.py 2>&1 | tail -30
-exit ${PIPESTATUS[0]}

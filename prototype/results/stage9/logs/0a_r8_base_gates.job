@@ -1,4 +1,0 @@
-set -x
-# needs: 02b_build_r8
-# R8 validation of the baselines: gatesmix final + raw 1,250 (pilot), Stage 7 selected
-python scripts/stage9_eval.py --mode r8 --rep gates --only '^((s7/independent_care_sur0[.]1_1c_5000_s0|s8/independent_care_sur0[.]1_1c_5000_s[12])_enc-topo_data-gatesmix(_at1250#cur)?|s65/independent_care_sur0[.]1_1c_10000_s[0-2]_enc-topo_data-syn_at2500#cur)$' || exit 1

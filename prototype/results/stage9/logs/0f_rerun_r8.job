@@ -1,5 +1,0 @@
-set -x
-# needs: 13_gm_rerun_s1 0a_r8_base_techmap 0a_r8_base_gates 0c_repro_test
-# Task 2: the same-box gatesmix seed-1 retrain (raw 1,250) on R8, then the per-fault reproduction table
-for rep in techmap gates; do python scripts/stage9_eval.py --mode r8 --rep $rep --only '_rerun_at1250#cur$' || exit 1; done
-python scripts/stage9_pilot.py; python scripts/stage9_repro.py || exit 1

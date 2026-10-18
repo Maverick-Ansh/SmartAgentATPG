@@ -1,4 +1,0 @@
-set -x
-# needs: 10_act_s0 11_act_s1 12_act_s2
-# protocol addendum 1
-python scripts/stage9_train.py --data gatesmix -- --head independent --loss care --surrogate 0.1 --surrogate-sim cpu --surrogate-one-circuit --tag _box --steps 5000 --snapshots 1250,2500,3750 --seed 1 || exit 1

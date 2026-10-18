@@ -1,4 +1,0 @@
-set -x
-# needs: 00_setup
-# Task 1: re-score committed checkpoints on the test sets (compared per fault by stage9_repro.py)
-python scripts/stage9_eval.py --mode test --only '^((s7/independent_care_sur0[.]1_1c_5000_s0|s8/independent_care_sur0[.]1_1c_5000_s[12])_enc-topo_data-gatesmix|s65/independent_care_sur0[.]1_1c_10000_s[0-2]_enc-topo_data-syn_at2500#cur|s6/independent_care_sur0[.]1_1c_5000_s[0-2]_enc-topo_data-syn)$' || exit 1

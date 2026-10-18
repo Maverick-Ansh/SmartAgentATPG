@@ -1,4 +1,0 @@
-set -x
-# needs: 10_act_s0 11_act_s1 12_act_s2 08_build_diag
-python -m pytest -q -p no:cacheprovider tests/ 2>&1 | tail -40
-exit 0

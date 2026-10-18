@@ -1,5 +1,0 @@
-set -x
-# needs: 2c_val7 2e_test_0 2e_test_1 2f_flows_0 2f_flows_1 2g_fail_gm 2g_fail_act 2g_fail_s7 2i_audit 0f_rerun_r8 0d_repro_flows
-python scripts/stage9_repro.py || exit 1
-python scripts/stage9_manifest.py || exit 1
-python scripts/stage9_report.py || exit 1

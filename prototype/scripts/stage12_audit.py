@@ -37,7 +37,7 @@ Z_ID = "s10/ppo_det_240_s0_at160"
 BOX_START = "17:57:47"                  # first Stage 12 job on the box (UTC, 2026-10-18)
 BUDGET_H, RESERVE_MIN, REGISTER_MIN = 5.0, 50.0, 5.0
 LR_RULE, ENT_MIN = (1e-2, 3e-3), 3.3
-N_CHOICES = (240, 200, 160, 120)
+N_CHOICES = (240,)              # protocol amendment 18:16 UTC: N fixed at 240 (projection still recorded)
 
 
 def r8_vs_stage11() -> dict:
@@ -168,10 +168,10 @@ def rules(pil: dict, now: datetime.datetime) -> dict:
     avail = (end - now).total_seconds() / 60 - RESERVE_MIN - REGISTER_MIN
     s12 = s * 12 / max(1, len(conc)) * 1.15 if s else None
     fits = [n for n in N_CHOICES if s12 and n * s12 / 60 <= avail]
-    out["iterations"] = dict(rule="largest N in {240,200,160,120} with N x s12 <= budget left - 50 min (- 5 min to register)",
+    out["iterations"] = dict(rule="N fixed at 240 (amendment before the pilots); projection vs the 5 h budget recorded",
                              pilot_wall_s_per_iter=s, concurrent_pilots=len(conc), s12=s12, minutes_available=avail,
                              now=now.isoformat(timespec="seconds"), budget_end=end.isoformat(timespec="seconds"),
-                             chosen=max(fits) if fits else min(N_CHOICES),
+                             chosen=240, fits_budget=bool(fits),
                              projected_minutes={n: (n * s12 / 60 if s12 else None) for n in N_CHOICES})
     return out
 

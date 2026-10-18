@@ -73,10 +73,11 @@ C at lr 1e-2; C at lr 3e-3; C at lr 1e-2 without safeguards; and a 10-iteration 
    2.5 nats, or gives some family zero selected picks over iterations 21-40. Otherwise both are dropped
    (eps 0, no cap) for B and C. The window is kept either way (it has no effect unless a circuit's recent
    detection falls below 5%); whether it ever bound is reported.
-3. **Iterations N:** the largest of {240, 200, 160, 120} for which N x s12 fits the budget left after the
-   pilots minus 50 minutes for evaluation and the report (box clock started 17:57:47 UTC; 5 h budget), where
-   s12 = (mean seconds per iteration over the concurrent pilots) x 12 / (number of concurrent pilot trainers)
-   x 1.15. Snapshots at N/3, 2N/3, N; monitoring every N/5.
+3. **Iterations N = 240** (Stage 10/11's count), fixed. *Amendment, 18:16 UTC, before any pilot started:* the
+   first version of this rule shrank N to {200, 160, 120} if the pilot throughput projected past the 5 h
+   budget. The user then confirmed compute is sufficient and asked for the full experiment, so N is fixed at
+   240 with all 4 seeds; the projection is still computed and recorded, and any overrun of the 5 h target is
+   reported. Snapshots at 80, 160, 240; monitoring every 48.
 
 ## Runs
 

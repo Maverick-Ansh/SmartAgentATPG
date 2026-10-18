@@ -1,0 +1,3 @@
+set -x
+# needs: 05_map_aig 07_build_maps 06_build_v7
+python scripts/stage9_failures.py --ids s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix || exit 1

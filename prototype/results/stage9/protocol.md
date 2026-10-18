@@ -122,3 +122,26 @@ and frozen before the act seeds 0-2 are scored on test.
 
 **Blind test for the added runs** only after `selection_final.json`. **Budget:** experiments end by
 01:30 UTC; the 19:45 UTC hard stop is replaced by that.
+
+## Addendum 2 (2026-10-18, about 01:10 UTC)
+
+**What happened.** The first box stopped between its last results push (2026-10-17 18:51:26 UTC) and
+the next one due ten minutes later; no cell ran after 18:15 because the laptop session was
+suspended, and the Kaggle session was gone when it resumed (a fresh container at 2026-10-18
+00:53 UTC). The last monitor line (18:50) shows 19.8 GB available and load 8.2, so it was not
+memory. Everything up to 18:51 survived on the pusher branch and is merged into main: the three
+act runs (final weights + snapshots), every R8 record, `selection.json` (frozen 18:41:06, H1 not
+confirmed), the audit, and 12 of the 21 act test records.
+
+**Lost:** gatesmix-box seeds 1-2 and act seed 3 (about step 900 of 5,000), gatesmix-box seed 0 after
+its 3,750-step snapshot, act seed 4 and gatesmix-box seeds 3-4 (never started), V7, the full test
+suite, and the remaining test / flow / failure jobs.
+
+**Decision.** The addendum-1 runs are **not** rerun. The addendum-1 rule recommends act only if H1
+AND H1b hold; H1 was already not confirmed in the frozen `selection.json`, so no outcome of H1b can
+change the Stage 10 recommendation (gatesmix). H1b is reported as not tested. The surviving
+gatesmix-box seed-0 snapshots (1,250 / 2,500 / 3,750, best-so-far and raw) are scored on R8 next to
+the committed seed-0 snapshots as more same-seed noise-floor evidence (descriptive; they select
+nothing). The remaining registered evaluation (test and flows for the act checkpoints, failure
+diagnosis, V7, tests) runs on the second box after rebuilding the data; `selection.json` is not
+recomputed.

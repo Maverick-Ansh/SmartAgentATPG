@@ -1,0 +1,4 @@
+set -x
+# needs: 00_setup
+# the act checkpoints the first box had not scored on test (selection.json frozen 18:41 UTC on 2026-10-17)
+STAGE7_VERIFY=0 python scripts/stage9_eval.py --mode test --only '^s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix' --shard 1/2 || exit 1

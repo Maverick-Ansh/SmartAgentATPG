@@ -1,0 +1,4 @@
+set -x
+# needs: 07_build_maps 06_build_v7
+python -m pytest -q -p no:cacheprovider tests/ 2>&1 | tail -40
+exit 0

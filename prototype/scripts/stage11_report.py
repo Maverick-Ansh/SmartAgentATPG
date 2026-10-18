@@ -478,12 +478,17 @@ def section_compute(runs, aud, census):
         emit(f"Arm D's census (arm A on all {census['n']:,} pool faults, 8 samples + the deterministic vector): "
              f"{census['seconds']:.0f} s, once, shared by all D seeds.")
         emit()
-    lat = load(OUT / "latency.json")
+    lat = load(OUT / "latency.json")                 # scripts/stage6_latency.py, run after training
     if lat:
-        rows = [[c, f"{v['ms_one']:.1f}", f"{v['ms_batched']:.2f}"] for c, v in lat["circuits"].items()]
-        emit(f"Generator inference latency ({lat['id']}, {lat['gpu']}, {lat['note']}):")
+        names = sorted(lat)
+        circ = list(lat[names[0]]["ms"])
+        rows = [[c] + [f"{lat[n]['ms'][c]['ms_one']:.1f} / {lat[n]['ms'][c]['ms_batched']:.2f}" for n in names]
+                for c in circ]
+        params = ", ".join(f"{n}: {lat[n]['params']:,} parameters" for n in names)
+        emit(f"Generator inference latency, ms per fault one at a time / batched (64 faults of one circuit), "
+             f"{lat[names[0]]['gpu']}; the architecture is unchanged, so every arm costs the same ({params}):")
         emit()
-        table(["circuit", "ms / fault, one at a time", "ms / fault, batched (64)"], rows)
+        table(["circuit"] + names, rows)
 
 
 def main():

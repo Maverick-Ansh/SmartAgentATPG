@@ -52,9 +52,14 @@ ONLY="$SEL"
 STAGE7_VERIFY=0 python scripts/stage11_eval.py --mode flows --sets '^gates:test-circuit:' --only "\$ONLY" --shard $sh/2 || exit 1
 EOF
 done
-cat > $J/25_report.job <<EOF
+cat > $J/25a_latency.job <<EOF
 set -x
 # needs: 23_test_0 23_test_1 24_flows_0 24_flows_1
+python scripts/stage6_latency.py --run A=results/stage10/ckpt/ppo_det_240_s0_at160.pt C=build/stage11/ckpt/adv_det_${N}_s0_at${N}.pt --out results/stage11/latency.json || exit 1
+EOF
+cat > $J/25_report.job <<EOF
+set -x
+# needs: 23_test_0 23_test_1 24_flows_0 24_flows_1 25a_latency
 python scripts/stage11_report.py || exit 1
 EOF
 cat > $J/26_tests_full.job <<EOF

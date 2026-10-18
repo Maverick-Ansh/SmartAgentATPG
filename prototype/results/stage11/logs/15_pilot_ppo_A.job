@@ -1,0 +1,4 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8 11a_tests_stage11
+# Task 3 pilot: arm B (uniform selection) for comparison of the selected-slot miss rates
+PYTHONHASHSEED=0 python scripts/stage11_marl.py --arm ppo --seed 0 --iters 30 --snapshots 15,30 --eval-every 15 --det on --tag _pilA || exit 1

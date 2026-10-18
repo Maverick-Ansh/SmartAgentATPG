@@ -1,0 +1,41 @@
++ python scripts/stage7_build.py --what reflow iscas_maps --jobs 2
+reflow {"circuit": "c17", "rep": "gates", "n": 34, "detected_pool": 34}
+reflow {"circuit": "c17", "rep": "aig", "n": 48, "detected_pool": 48}
+reflow {"circuit": "c432", "rep": "aig", "n": 200, "detected_pool": 830}
+reflow {"circuit": "c432", "rep": "gates", "n": 200, "detected_pool": 677}
+reflow {"circuit": "c499", "rep": "gates", "n": 200, "detected_pool": 779}
+reflow {"circuit": "c880", "rep": "aig", "n": 200, "detected_pool": 2378}
+reflow {"circuit": "c880", "rep": "gates", "n": 200, "detected_pool": 1284}
+reflow {"circuit": "c499", "rep": "aig", "n": 200, "detected_pool": 3500}
+reflow {"circuit": "c1355", "rep": "gates", "n": 200, "detected_pool": 742}
+reflow {"circuit": "c1355", "rep": "aig", "n": 200, "detected_pool": 3401}
+reflow {"circuit": "c1908", "rep": "gates", "n": 200, "detected_pool": 1143}
+reflow {"circuit": "c1908", "rep": "aig", "n": 200, "detected_pool": 2807}
+BUILD7_DONE reflow 18s
+iscas_native {"n": 46, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 12, "rewritten_cells": 6, "src_nodes": 19, "dst_nodes": 13, "circuit": "c17", "rep": "native", "seconds": 13.5}
+iscas_native {"n": 982, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 0, "src_nodes": 273, "dst_nodes": 273, "circuit": "c499", "rep": "native", "seconds": 14.0}
+iscas_native {"n": 1063, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 167, "rewritten_cells": 87, "src_nodes": 325, "dst_nodes": 238, "circuit": "c432", "rep": "native", "seconds": 27.6}
+iscas_native {"n": 1930, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 264, "rewritten_cells": 132, "src_nodes": 567, "dst_nodes": 435, "circuit": "c880", "rep": "native", "seconds": 42.7}
+iscas_native {"n": 3014, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 720, "rewritten_cells": 408, "src_nodes": 993, "dst_nodes": 585, "circuit": "c1355", "rep": "native", "seconds": 84.4}
+iscas_native {"n": 490, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 33, "rewritten_cells": 169, "src_nodes": 1414, "dst_nodes": 1245, "circuit": "c2670", "rep": "native", "seconds": 22.5}
+iscas_native {"n": 2760, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 401, "rewritten_cells": 201, "src_nodes": 797, "dst_nodes": 596, "circuit": "c1908", "rep": "native", "seconds": 68.9}
+iscas_native {"n": 480, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 28, "rewritten_cells": 191, "src_nodes": 1475, "dst_nodes": 1284, "circuit": "c3540", "rep": "native", "seconds": 27.9}
+iscas_native {"n": 498, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 30, "rewritten_cells": 327, "src_nodes": 2714, "dst_nodes": 2387, "circuit": "c5315", "rep": "native", "seconds": 52.9}
+iscas_native {"n": 492, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 55, "rewritten_cells": 723, "src_nodes": 3609, "dst_nodes": 2886, "circuit": "c7552", "rep": "native", "seconds": 66.4}
+iscas_native {"n": 499, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 137, "rewritten_cells": 2095, "src_nodes": 4496, "dst_nodes": 2401, "circuit": "c6288", "rep": "native", "seconds": 58.6}
+BUILD7_DONE iscas_native 254s
+iscas_gatesdec {"n": 492, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 492, "src_nodes": 958, "dst_nodes": 1450, "circuit": "c3540", "rep": "gatesdec", "seconds": 43.8, "mapped": 144}
+iscas_gatesdec {"n": 500, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 256, "src_nodes": 864, "dst_nodes": 1120, "circuit": "c2670", "rep": "gatesdec", "seconds": 37.7, "mapped": 593}
+iscas_gatesdec {"n": 500, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 784, "src_nodes": 1515, "dst_nodes": 2299, "circuit": "c5315", "rep": "gatesdec", "seconds": 49.2, "mapped": 602}
+iscas_gatesdec {"n": 483, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 636, "src_nodes": 1430, "dst_nodes": 2066, "circuit": "c7552", "rep": "gatesdec", "seconds": 43.6, "mapped": 626}
+iscas_gatesdec {"n": 497, "equivalence_po_mismatch": 0, "signature_mismatch": 0, "polarity_flipped": 0, "rewritten_cells": 955, "src_nodes": 1471, "dst_nodes": 2426, "circuit": "c6288", "rep": "gatesdec", "seconds": 62.1, "mapped": 126}
+BUILD7_DONE iscas_gatesdec 342s
++ for f in reflow iscas_native iscas_gatesdec
++ cp results/stage7/build_reflow.json /kaggle/working/logs11/build_reflow_box.json
++ git checkout -- results/stage7/build_reflow.json
++ for f in reflow iscas_native iscas_gatesdec
++ cp results/stage7/build_iscas_native.json /kaggle/working/logs11/build_iscas_native_box.json
++ git checkout -- results/stage7/build_iscas_native.json
++ for f in reflow iscas_native iscas_gatesdec
++ cp results/stage7/build_iscas_gatesdec.json /kaggle/working/logs11/build_iscas_gatesdec_box.json
++ git checkout -- results/stage7/build_iscas_gatesdec.json

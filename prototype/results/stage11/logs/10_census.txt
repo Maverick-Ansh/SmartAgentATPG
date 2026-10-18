@@ -1,0 +1,6 @@
++ PYTHONHASHSEED=0
++ python scripts/stage11_census.py --samples 8 --det on
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage8 data=gatesmix: 15656 training examples (CA: 15656); 3906 in a non-techmap representation; 63 circuits
+census: 15656 faults (15656 targets verified), det 0.7342, sample 0.7285, all-fail 0.0673, all-pass 0.4947, 211s
+CENSUS11_DONE

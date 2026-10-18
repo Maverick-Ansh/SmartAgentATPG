@@ -1,0 +1,6 @@
++ STAGE7_VERIFY=1
++ python scripts/stage11_eval.py --mode r8 --rep gates --only '^s10/'
+r8 gates 1 in shard, 1 to score
+18 sets 3582 examples
+s10/ppo_det_240_s0_at160 78.8s
+EVAL11_DONE r8 0/1

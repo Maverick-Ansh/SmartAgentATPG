@@ -1,0 +1,15 @@
++ PYTHONHASHSEED=0
++ python scripts/stage11_marl.py --arm ppo --seed 0 --iters 30 --snapshots 15,30 --eval-every 15 --det on --tag _pilA
+data=syn: 15656 training examples (7818 generated, 26 generated circuits)
+stage8 data=gatesmix: 15656 training examples (CA: 15656); 3906 in a non-techmap representation; 63 circuits
+Traceback (most recent call last):
+  File "/kaggle/working/SmartAgentATPG/prototype/scripts/stage11_marl.py", line 335, in <module>
+    main()
+  File "/kaggle/working/SmartAgentATPG/prototype/scripts/stage11_marl.py", line 255, in main
+    circuits, train, val, r8, forbid_keys, forbid_c, data_rec = load_data(run)
+                                                                ^^^^^^^^^^^^^^
+  File "/kaggle/working/SmartAgentATPG/prototype/scripts/stage11_marl.py", line 103, in load_data
+    forbid_keys = {e.key for e in val} | {e.key for e in test} | {e.key for e in held}
+                                                                  ^^^^^
+AttributeError: 'str' object has no attribute 'key'
++ exit 1

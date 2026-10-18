@@ -6,7 +6,7 @@
   "stage6&x7": 0,
   "v7&x7": 0
  },
- "wall_seconds": 274.0,
+ "wall_seconds": 95.4,
  "rows": [
   {
    "n": 3014,
@@ -48,7 +48,7 @@
     },
     "fanout_stems": 277
    },
-   "seconds": 82.5
+   "seconds": 29.9
   },
   {
    "n": 46,
@@ -87,7 +87,7 @@
     },
     "fanout_stems": 3
    },
-   "seconds": 13.4
+   "seconds": 5.3
   },
   {
    "n": 2760,
@@ -129,7 +129,7 @@
     },
     "fanout_stems": 222
    },
-   "seconds": 74.0
+   "seconds": 26.3
   },
   {
    "n": 490,
@@ -172,7 +172,7 @@
     },
     "fanout_stems": 240
    },
-   "seconds": 25.2
+   "seconds": 9.1
   },
   {
    "n": 480,
@@ -215,7 +215,7 @@
     },
     "fanout_stems": 325
    },
-   "seconds": 31.6
+   "seconds": 11.3
   },
   {
    "n": 1063,
@@ -258,7 +258,7 @@
     },
     "fanout_stems": 88
    },
-   "seconds": 24.3
+   "seconds": 10.0
   },
   {
    "n": 982,
@@ -300,7 +300,7 @@
     },
     "fanout_stems": 77
    },
-   "seconds": 12.2
+   "seconds": 4.5
   },
   {
    "n": 498,
@@ -343,7 +343,7 @@
     },
     "fanout_stems": 523
    },
-   "seconds": 62.1
+   "seconds": 22.1
   },
   {
    "n": 499,
@@ -385,7 +385,7 @@
     },
     "fanout_stems": 1425
    },
-   "seconds": 72.0
+   "seconds": 21.9
   },
   {
    "n": 492,
@@ -428,7 +428,7 @@
     },
     "fanout_stems": 897
    },
-   "seconds": 80.6
+   "seconds": 24.6
   },
   {
    "n": 1930,
@@ -471,7 +471,7 @@
     },
     "fanout_stems": 131
    },
-   "seconds": 38.1
+   "seconds": 13.7
   }
  ]
 }

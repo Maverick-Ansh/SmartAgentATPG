@@ -1,7 +1,7 @@
 {
  "flow": "aig",
  "width": 2048,
- "seconds": 310.4,
+ "seconds": 104.0,
  "circuits": [
   {
    "circuit": "c2670",
@@ -35,7 +35,7 @@
     74
    ],
    "techmap_faults_total": null,
-   "seconds": 80.6
+   "seconds": 29.1
   },
   {
    "circuit": "c3540",
@@ -69,7 +69,7 @@
     22
    ],
    "techmap_faults_total": null,
-   "seconds": 26.1
+   "seconds": 10.2
   },
   {
    "circuit": "c5315",
@@ -103,7 +103,7 @@
     106
    ],
    "techmap_faults_total": null,
-   "seconds": 177.4
+   "seconds": 59.7
   },
   {
    "circuit": "c7552",
@@ -137,7 +137,7 @@
     120
    ],
    "techmap_faults_total": null,
-   "seconds": 229.6
+   "seconds": 74.8
   },
   {
    "circuit": "c6288",
@@ -171,7 +171,7 @@
     2
    ],
    "techmap_faults_total": null,
-   "seconds": 67.7
+   "seconds": 20.8
   }
  ]
 }

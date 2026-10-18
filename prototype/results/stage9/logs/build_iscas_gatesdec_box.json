@@ -6,7 +6,7 @@
   "stage6&x7": 0,
   "v7&x7": 0
  },
- "wall_seconds": 413.5,
+ "wall_seconds": 119.6,
  "rows": [
   {
    "n": 500,
@@ -48,7 +48,7 @@
     },
     "fanout_stems": 126
    },
-   "seconds": 39.3,
+   "seconds": 12.8,
    "mapped": 593
   },
   {
@@ -91,7 +91,7 @@
     },
     "fanout_stems": 254
    },
-   "seconds": 52.5,
+   "seconds": 17.3,
    "mapped": 144
   },
   {
@@ -134,7 +134,7 @@
     },
     "fanout_stems": 331
    },
-   "seconds": 62.5,
+   "seconds": 18.0,
    "mapped": 602
   },
   {
@@ -177,7 +177,7 @@
     },
     "fanout_stems": 954
    },
-   "seconds": 74.7,
+   "seconds": 19.5,
    "mapped": 126
   },
   {
@@ -220,7 +220,7 @@
     },
     "fanout_stems": 428
    },
-   "seconds": 55.3,
+   "seconds": 16.2,
    "mapped": 626
   }
  ]

@@ -3,3 +3,102 @@
 + python scripts/stage9_eval.py --mode r8 --rep techmap --only '^(s9/independent_care_sur0[.]1_1c_5000_s0_enc-topo_data-gatesmix_box_at(1250|2500|3750)|s7/independent_care_sur0[.]1_1c_5000_s0_enc-topo_data-gatesmix_at(1250|2500|3750))(#cur)?$'
 r8 techmap 12 in shard, 11 to score
 18 sets 3572 examples
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250 36.5s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500 36.5s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500#cur 37.2s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750 37.2s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750#cur 38.3s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at1250 36.8s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at1250#cur 38.1s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at2500 36.4s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at2500#cur 35.9s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at3750 38.8s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at3750#cur 37.9s
+EVAL9_DONE r8 0/1
++ for rep in techmap gates
++ STAGE7_VERIFY=0
++ python scripts/stage9_eval.py --mode r8 --rep gates --only '^(s9/independent_care_sur0[.]1_1c_5000_s0_enc-topo_data-gatesmix_box_at(1250|2500|3750)|s7/independent_care_sur0[.]1_1c_5000_s0_enc-topo_data-gatesmix_at(1250|2500|3750))(#cur)?$'
+r8 gates 12 in shard, 11 to score
+18 sets 3582 examples
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at1250 19.4s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500 17.6s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at2500#cur 17.3s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750 10.3s
+s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_at3750#cur 9.4s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at1250 9.3s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at1250#cur 9.3s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at2500 9.1s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at2500#cur 9.3s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at3750 9.3s
+s9/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix_box_at3750#cur 9.3s
+EVAL9_DONE r8 0/1
++ python scripts/stage9_select_b.py
+{
+ "available": {
+  "act": [
+   "s9/independent_care_sur0.1_1c_act0.1_5000_s0_enc-topo_data-gatesmix",
+   "s9/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix",
+   "s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix"
+  ],
+  "gatesmix_box": [],
+  "gatesmix_committed": [
+   "s7/independent_care_sur0.1_1c_5000_s0_enc-topo_data-gatesmix",
+   "s8/independent_care_sur0.1_1c_5000_s1_enc-topo_data-gatesmix",
+   "s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix"
+  ]
+ },
+ "H1_registered": false,
+ "run_to_run_sd": {
+  "act": {
+   "techmap": 0.014135029285921577,
+   "gates": 0.020368352936875563
+  },
+  "gatesmix_box": {
+   "techmap": null,
+   "gates": null
+  },
+  "gatesmix_committed": {
+   "techmap": 0.011877483843003746,
+   "gates": 0.007429904795328989
+  }
+ },
+ "H1b": {
+  "holds": null,
+  "note": "fewer than two finished runs in an arm"
+ },
+ "H1_two_level": {
+  "D": 0.002656994750733832,
+  "ci_two_level": [
+   -0.008431826964730691,
+   0.014336638837980736
+  ],
+  "ci_fault_only": [
+   -0.0037952343644841674,
+   0.009076862686660012
+  ],
+  "per_flow": {
+   "techmap": 0.0025452902568618985,
+   "gates": 0.0027686992446057657
+  }
+ },
+ "act_vs_all_gatesmix": {
+  "D": 0.002656994750733832,
+  "ci_two_level": [
+   -0.009497819227303998,
+   0.014451685412979198
+  ],
+  "per_flow": {
+   "techmap": 0.0025452902568618985,
+   "gates": 0.0027686992446057657
+  },
+  "n_act": 3,
+  "n_gatesmix": 3
+ },
+ "recommended_arm": "gatesmix",
+ "recommended_id": "s8/independent_care_sur0.1_1c_5000_s2_enc-topo_data-gatesmix",
+ "recommended_val": {
+  "techmap": 0.45596653538431503,
+  "gates": 0.5380603622520997
+ },
+ "recommended_pool_size": 3
+}

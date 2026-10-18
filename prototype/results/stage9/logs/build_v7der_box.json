@@ -6,7 +6,7 @@
   "stage6&x7": 0,
   "v7&x7": 0
  },
- "wall_seconds": 211.8,
+ "wall_seconds": 122.7,
  "rows": [
   {
    "n": 200,
@@ -49,7 +49,7 @@
     "fanout_stems": 132
    },
    "detected": 200,
-   "seconds": 5.8
+   "seconds": 3.4
   },
   {
    "n": 200,
@@ -93,7 +93,7 @@
     "fanout_stems": 104
    },
    "detected": 200,
-   "seconds": 4.5
+   "seconds": 2.2
   },
   {
    "n": 200,
@@ -136,7 +136,7 @@
     "fanout_stems": 180
    },
    "detected": 200,
-   "seconds": 7.9
+   "seconds": 4.4
   },
   {
    "n": 200,
@@ -180,7 +180,7 @@
     "fanout_stems": 152
    },
    "detected": 200,
-   "seconds": 5.9
+   "seconds": 3.6
   },
   {
    "n": 200,
@@ -223,7 +223,7 @@
     "fanout_stems": 39
    },
    "detected": 200,
-   "seconds": 1.9
+   "seconds": 1.3
   },
   {
    "n": 200,
@@ -267,7 +267,7 @@
     "fanout_stems": 38
    },
    "detected": 199,
-   "seconds": 1.6
+   "seconds": 1.1
   },
   {
    "n": 200,
@@ -310,7 +310,7 @@
     "fanout_stems": 43
    },
    "detected": 200,
-   "seconds": 2.0
+   "seconds": 1.1
   },
   {
    "n": 200,
@@ -352,7 +352,7 @@
     "fanout_stems": 48
    },
    "detected": 200,
-   "seconds": 2.2
+   "seconds": 1.2
   },
   {
    "n": 200,
@@ -394,7 +394,7 @@
     "fanout_stems": 67
    },
    "detected": 200,
-   "seconds": 2.8
+   "seconds": 1.9
   },
   {
    "n": 200,
@@ -438,7 +438,7 @@
     "fanout_stems": 61
    },
    "detected": 200,
-   "seconds": 2.5
+   "seconds": 1.4
   },
   {
    "n": 200,
@@ -480,7 +480,7 @@
     "fanout_stems": 67
    },
    "detected": 200,
-   "seconds": 2.8
+   "seconds": 1.5
   },
   {
    "n": 200,
@@ -522,7 +522,7 @@
     "fanout_stems": 81
    },
    "detected": 200,
-   "seconds": 3.3
+   "seconds": 2.0
   },
   {
    "n": 200,
@@ -564,7 +564,7 @@
     "fanout_stems": 103
    },
    "detected": 200,
-   "seconds": 4.1
+   "seconds": 2.6
   },
   {
    "n": 200,
@@ -608,7 +608,7 @@
     "fanout_stems": 97
    },
    "detected": 200,
-   "seconds": 3.4
+   "seconds": 2.4
   },
   {
    "n": 200,
@@ -650,7 +650,7 @@
     "fanout_stems": 153
    },
    "detected": 200,
-   "seconds": 5.8
+   "seconds": 3.6
   },
   {
    "n": 200,
@@ -694,7 +694,7 @@
     "fanout_stems": 145
    },
    "detected": 200,
-   "seconds": 5.0
+   "seconds": 3.4
   },
   {
    "n": 200,
@@ -737,7 +737,7 @@
     "fanout_stems": 357
    },
    "detected": 191,
-   "seconds": 10.0
+   "seconds": 6.9
   },
   {
    "n": 200,
@@ -779,7 +779,7 @@
     "fanout_stems": 360
    },
    "detected": 200,
-   "seconds": 7.8
+   "seconds": 4.7
   },
   {
    "n": 200,
@@ -822,7 +822,7 @@
     "fanout_stems": 525
    },
    "detected": 191,
-   "seconds": 17.0
+   "seconds": 9.6
   },
   {
    "n": 200,
@@ -864,7 +864,7 @@
     "fanout_stems": 528
    },
    "detected": 197,
-   "seconds": 11.7
+   "seconds": 7.0
   },
   {
    "n": 200,
@@ -907,7 +907,7 @@
     "fanout_stems": 165
    },
    "detected": 197,
-   "seconds": 5.3
+   "seconds": 3.0
   },
   {
    "n": 200,
@@ -949,7 +949,7 @@
     "fanout_stems": 168
    },
    "detected": 200,
-   "seconds": 3.9
+   "seconds": 2.1
   },
   {
    "n": 200,
@@ -992,7 +992,7 @@
     "fanout_stems": 165
    },
    "detected": 196,
-   "seconds": 6.3
+   "seconds": 3.0
   },
   {
    "n": 200,
@@ -1034,7 +1034,7 @@
     "fanout_stems": 245
    },
    "detected": 200,
-   "seconds": 6.7
+   "seconds": 4.1
   },
   {
    "n": 58,
@@ -1076,7 +1076,7 @@
     "fanout_stems": 3
    },
    "detected": 58,
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "n": 66,
@@ -1118,7 +1118,7 @@
     "fanout_stems": 6
    },
    "detected": 66,
-   "seconds": 0.3
+   "seconds": 0.2
   },
   {
    "n": 200,
@@ -1160,7 +1160,7 @@
     "fanout_stems": 71
    },
    "detected": 200,
-   "seconds": 4.8
+   "seconds": 2.9
   },
   {
    "n": 200,
@@ -1202,7 +1202,7 @@
     "fanout_stems": 94
    },
    "detected": 200,
-   "seconds": 4.8
+   "seconds": 2.8
   },
   {
    "n": 200,
@@ -1244,7 +1244,7 @@
     "fanout_stems": 71
    },
    "detected": 200,
-   "seconds": 5.5
+   "seconds": 2.8
   },
   {
    "n": 200,
@@ -1286,7 +1286,7 @@
     "fanout_stems": 94
    },
    "detected": 200,
-   "seconds": 5.3
+   "seconds": 3.2
   },
   {
    "n": 200,
@@ -1327,7 +1327,7 @@
     "fanout_stems": 29
    },
    "detected": 200,
-   "seconds": 2.5
+   "seconds": 1.4
   },
   {
    "n": 200,
@@ -1367,7 +1367,7 @@
     "fanout_stems": 24
    },
    "detected": 200,
-   "seconds": 2.0
+   "seconds": 1.4
   },
   {
    "n": 200,
@@ -1408,7 +1408,7 @@
     "fanout_stems": 92
    },
    "detected": 200,
-   "seconds": 12.0
+   "seconds": 7.0
   },
   {
    "n": 200,
@@ -1448,7 +1448,7 @@
     "fanout_stems": 78
    },
    "detected": 200,
-   "seconds": 8.1
+   "seconds": 5.5
   },
   {
    "n": 200,
@@ -1489,7 +1489,7 @@
     "fanout_stems": 164
    },
    "detected": 200,
-   "seconds": 29.8
+   "seconds": 15.4
   },
   {
    "n": 200,
@@ -1529,7 +1529,7 @@
     "fanout_stems": 127
    },
    "detected": 200,
-   "seconds": 20.0
+   "seconds": 11.4
   },
   {
    "n": 200,
@@ -1571,7 +1571,7 @@
     "fanout_stems": 33
    },
    "detected": 200,
-   "seconds": 1.7
+   "seconds": 0.9
   },
   {
    "n": 200,
@@ -1613,7 +1613,7 @@
     "fanout_stems": 49
    },
    "detected": 198,
-   "seconds": 1.6
+   "seconds": 1.0
   },
   {
    "n": 200,
@@ -1655,7 +1655,7 @@
     "fanout_stems": 29
    },
    "detected": 200,
-   "seconds": 1.8
+   "seconds": 1.0
   },
   {
    "n": 200,
@@ -1697,7 +1697,7 @@
     "fanout_stems": 49
    },
    "detected": 198,
-   "seconds": 2.0
+   "seconds": 0.8
   },
   {
    "n": 200,
@@ -1739,7 +1739,7 @@
     "fanout_stems": 93
    },
    "detected": 200,
-   "seconds": 3.5
+   "seconds": 2.5
   },
   {
    "n": 200,
@@ -1781,7 +1781,7 @@
     "fanout_stems": 132
    },
    "detected": 195,
-   "seconds": 4.3
+   "seconds": 2.2
   },
   {
    "n": 200,
@@ -1823,7 +1823,7 @@
     "fanout_stems": 132
    },
    "detected": 200,
-   "seconds": 5.1
+   "seconds": 3.2
   },
   {
    "n": 200,
@@ -1865,7 +1865,7 @@
     "fanout_stems": 180
    },
    "detected": 198,
-   "seconds": 5.9
+   "seconds": 3.3
   },
   {
    "n": 200,
@@ -1908,7 +1908,7 @@
     "fanout_stems": 24
    },
    "detected": 166,
-   "seconds": 1.5
+   "seconds": 0.9
   },
   {
    "n": 200,
@@ -1953,7 +1953,7 @@
     "fanout_stems": 116
    },
    "detected": 80,
-   "seconds": 3.1
+   "seconds": 1.9
   },
   {
    "n": 200,
@@ -1996,7 +1996,7 @@
     "fanout_stems": 85
    },
    "detected": 176,
-   "seconds": 4.5
+   "seconds": 3.0
   },
   {
    "n": 200,
@@ -2041,7 +2041,7 @@
     "fanout_stems": 586
    },
    "detected": 63,
-   "seconds": 15.3
+   "seconds": 7.5
   },
   {
    "n": 200,
@@ -2084,7 +2084,7 @@
     "fanout_stems": 86
    },
    "detected": 176,
-   "seconds": 4.9
+   "seconds": 3.2
   },
   {
    "n": 200,
@@ -2130,7 +2130,7 @@
     "fanout_stems": 722
    },
    "detected": 56,
-   "seconds": 17.7
+   "seconds": 9.5
   },
   {
    "n": 200,
@@ -2173,7 +2173,7 @@
     "fanout_stems": 93
    },
    "detected": 183,
-   "seconds": 4.7
+   "seconds": 2.8
   },
   {
    "n": 200,
@@ -2219,7 +2219,7 @@
     "fanout_stems": 341
    },
    "detected": 86,
-   "seconds": 9.6
+   "seconds": 5.0
   },
   {
    "n": 200,
@@ -2262,7 +2262,7 @@
     "fanout_stems": 243
    },
    "detected": 188,
-   "seconds": 10.8
+   "seconds": 6.6
   },
   {
    "n": 200,
@@ -2308,7 +2308,7 @@
     "fanout_stems": 311
    },
    "detected": 172,
-   "seconds": 9.5
+   "seconds": 5.8
   },
   {
    "n": 200,
@@ -2350,7 +2350,7 @@
     "fanout_stems": 80
    },
    "detected": 200,
-   "seconds": 23.1
+   "seconds": 13.7
   },
   {
    "n": 200,
@@ -2392,7 +2392,7 @@
     "fanout_stems": 80
    },
    "detected": 200,
-   "seconds": 22.9
+   "seconds": 13.2
   },
   {
    "n": 200,
@@ -2434,7 +2434,7 @@
     "fanout_stems": 80
    },
    "detected": 200,
-   "seconds": 3.5
+   "seconds": 1.6
   },
   {
    "n": 200,
@@ -2474,7 +2474,7 @@
     "fanout_stems": 120
    },
    "detected": 200,
-   "seconds": 3.7
+   "seconds": 2.2
   },
   {
    "n": 200,
@@ -2516,7 +2516,7 @@
     "fanout_stems": 192
    },
    "detected": 200,
-   "seconds": 6.3
+   "seconds": 3.6
   },
   {
    "n": 200,
@@ -2558,7 +2558,7 @@
     "fanout_stems": 192
    },
    "detected": 200,
-   "seconds": 4.9
+   "seconds": 3.0
   },
   {
    "n": 200,
@@ -2600,7 +2600,7 @@
     "fanout_stems": 256
    },
    "detected": 200,
-   "seconds": 9.2
+   "seconds": 5.6
   },
   {
    "n": 200,
@@ -2642,7 +2642,7 @@
     "fanout_stems": 256
    },
    "detected": 200,
-   "seconds": 6.5
+   "seconds": 3.8
   }
  ]
 }

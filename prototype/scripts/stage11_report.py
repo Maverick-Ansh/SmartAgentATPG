@@ -478,6 +478,30 @@ def section_compute(runs, aud, census):
         emit(f"Arm D's census (arm A on all {census['n']:,} pool faults, 8 samples + the deterministic vector): "
              f"{census['seconds']:.0f} s, once, shared by all D seeds.")
         emit()
+    mon = next((p for p in (OUT / "logs" / "mon.txt", Path("/kaggle/working/logs11/mon.txt")) if p.exists()), None)
+    if mon and runs:
+        rows = []
+        for line in mon.read_text().splitlines():
+            parts = line.split()
+            try:
+                load1 = float(parts[1])
+                mem = int(parts[4].split("=")[1])
+                gpus = [g.strip() for g in line.split("gpu=")[1].split(";") if g.strip()]
+                util = [int(g.split(",")[1].strip().rstrip("%").strip()) for g in gpus]
+                memg = [int(g.split(",")[0].strip().split()[0]) for g in gpus]
+            except (IndexError, ValueError):
+                continue
+            rows.append((parts[0], load1, mem, util, memg))
+        if rows:
+            busy = [r for r in rows if r[1] > 6]          # the main-run phase: many trainers on 4 vCPUs
+            sel = busy or rows
+            emit(f"Box monitor (`logs/mon.txt`, every 2 min, {len(rows)} samples, {rows[0][0]} to {rows[-1][0]} UTC; "
+                 f"{len(busy)} samples with 1-min load > 6): 1-min load mean {np.mean([r[1] for r in sel]):.1f} on 4 vCPUs, "
+                 f"lowest available memory {min(r[2] for r in rows):,} MB of 31 GB, GPU utilisation mean "
+                 f"{' / '.join(f'{np.mean([r[3][i] for r in sel if len(r[3]) > i]):.0f}%' for i in range(2))}, "
+                 f"peak GPU memory {' / '.join(f'{max(r[4][i] for r in rows if len(r[4]) > i):,} MB' for i in range(2))} "
+                 f"(GPU 0 / GPU 1).")
+            emit()
     lat = load(OUT / "latency.json")                 # scripts/stage6_latency.py, run after training
     if lat:
         names = sorted(lat)

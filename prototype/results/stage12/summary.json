@@ -1,0 +1,725 @@
+{
+ "pool": {
+  "families": {
+   "iscas85": {
+    "circuits": 6,
+    "flows": {
+     "techmap": 6
+    },
+    "faults": 7838,
+    "nodes": [
+     19,
+     993
+    ],
+    "depth": [
+     7,
+     54
+    ],
+    "pis": [
+     5,
+     60
+    ],
+    "xor_share": 0.097,
+    "z_det": 0.6641,
+    "z_sample_miss": 0.2921,
+    "members": [
+     "c1355",
+     "c17",
+     "c1908",
+     "c432",
+     "c499",
+     "c880"
+    ]
+   },
+   "syn_alu": {
+    "circuits": 6,
+    "flows": {
+     "techmap": 3,
+     "gates": 3
+    },
+    "faults": 1119,
+    "nodes": [
+     76,
+     216
+    ],
+    "depth": [
+     13,
+     29
+    ],
+    "pis": [
+     11,
+     27
+    ],
+    "xor_share": 0.099,
+    "z_det": 0.7051,
+    "z_sample_miss": 0.2372,
+    "members": [
+     "syn_alu12",
+     "syn_alu12@gates",
+     "syn_alu4",
+     "syn_alu4@gates",
+     "syn_alu8",
+     "syn_alu8@gates"
+    ]
+   },
+   "syn_cmp": {
+    "circuits": 6,
+    "flows": {
+     "techmap": 3,
+     "gates": 3
+    },
+    "faults": 1042,
+    "nodes": [
+     67,
+     218
+    ],
+    "depth": [
+     11,
+     51
+    ],
+    "pis": [
+     16,
+     48
+    ],
+    "xor_share": 0.076,
+    "z_det": 0.8061,
+    "z_sample_miss": 0.2763,
+    "members": [
+     "syn_cmp16",
+     "syn_cmp16@gates",
+     "syn_cmp24",
+     "syn_cmp24@gates",
+     "syn_cmp8",
+     "syn_cmp8@gates"
+    ]
+   },
+   "syn_mult": {
+    "circuits": 6,
+    "flows": {
+     "techmap": 3,
+     "gates": 3
+    },
+    "faults": 1163,
+    "nodes": [
+     80,
+     354
+    ],
+    "depth": [
+     17,
+     42
+    ],
+    "pis": [
+     8,
+     16
+    ],
+    "xor_share": 0.309,
+    "z_det": 0.8031,
+    "z_sample_miss": 0.2155,
+    "members": [
+     "syn_mult4",
+     "syn_mult4@gates",
+     "syn_mult6",
+     "syn_mult6@gates",
+     "syn_mult8",
+     "syn_mult8@gates"
+    ]
+   },
+   "syn_mux": {
+    "circuits": 6,
+    "flows": {
+     "techmap": 3,
+     "gates": 3
+    },
+    "faults": 858,
+    "nodes": [
+     41,
+     177
+    ],
+    "depth": [
+     8,
+     12
+    ],
+    "pis": [
+     11,
+     37
+    ],
+    "xor_share": 0.0,
+    "z_det": 0.965,
+    "z_sample_miss": 0.045,
+    "members": [
+     "syn_mux3",
+     "syn_mux3@gates",
+     "syn_mux4",
+     "syn_mux4@gates",
+     "syn_mux5",
+     "syn_mux5@gates"
+    ]
+   },
+   "syn_parity": {
+    "circuits": 6,
+    "flows": {
+     "techmap": 3,
+     "gates": 3
+    },
+    "faults": 1008,
+    "nodes": [
+     60,
+     329
+    ],
+    "depth": [
+     4,
+     6
+    ],
+    "pis": [
+     16,
+     48
+    ],
+    "xor_share": 1.0,
+    "z_det": 0.8026,
+    "z_sample_miss": 0.1428,
+    "members": [
+     "syn_parity16_6",
+     "syn_parity16_6@gates",
+     "syn_parity32_10",
+     "syn_parity32_10@gates",
+     "syn_parity48_12",
+     "syn_parity48_12@gates"
+    ]
+   },
+   "syn_prio": {
+    "circuits": 6,
+    "flows": {
+     "techmap": 3,
+     "gates": 3
+    },
+    "faults": 846,
+    "nodes": [
+     30,
+     193
+    ],
+    "depth": [
+     6,
+     33
+    ],
+    "pis": [
+     8,
+     32
+    ],
+    "xor_share": 0.0,
+    "z_det": 0.9255,
+    "z_sample_miss": 0.0923,
+    "members": [
+     "syn_prio16",
+     "syn_prio16@gates",
+     "syn_prio32",
+     "syn_prio32@gates",
+     "syn_prio8",
+     "syn_prio8@gates"
+    ]
+   },
+   "syn_rand": {
+    "circuits": 10,
+    "flows": {
+     "techmap": 5,
+     "gates": 5
+    },
+    "faults": 740,
+    "nodes": [
+     94,
+     2048
+    ],
+    "depth": [
+     7,
+     152
+    ],
+    "pis": [
+     16,
+     48
+    ],
+    "xor_share": 0.06,
+    "z_det": 0.6892,
+    "z_sample_miss": 0.3626,
+    "members": [
+     "syn_rand16_10x12_s11",
+     "syn_rand16_10x12_s11@gates",
+     "syn_rand24_20x16_s12",
+     "syn_rand24_20x16_s12@gates",
+     "syn_rand32_40x16_s13",
+     "syn_rand32_40x16_s13@gates",
+     "syn_rand32_60x12_s14",
+     "syn_rand32_60x12_s14@gates",
+     "syn_rand48_30x30_s15",
+     "syn_rand48_30x30_s15@gates"
+    ]
+   },
+   "syn_rca": {
+    "circuits": 6,
+    "flows": {
+     "techmap": 3,
+     "gates": 3
+    },
+    "faults": 1042,
+    "nodes": [
+     66,
+     258
+    ],
+    "depth": [
+     18,
+     66
+    ],
+    "pis": [
+     17,
+     65
+    ],
+    "xor_share": 0.4,
+    "z_det": 0.7639,
+    "z_sample_miss": 0.1272,
+    "members": [
+     "syn_rca16",
+     "syn_rca16@gates",
+     "syn_rca32",
+     "syn_rca32@gates",
+     "syn_rca8",
+     "syn_rca8@gates"
+    ]
+   },
+   "x7_barrel": {
+    "circuits": 3,
+    "flows": {
+     "techmap": 3
+    },
+    "faults": 1170,
+    "nodes": [
+     94,
+     1292
+    ],
+    "depth": [
+     8,
+     14
+    ],
+    "pis": [
+     11,
+     70
+    ],
+    "xor_share": 0.0,
+    "z_det": 0.7735,
+    "z_sample_miss": 0.2579,
+    "members": [
+     "x7_barrel16",
+     "x7_barrel64",
+     "x7_barrel8"
+    ]
+   },
+   "x7_cla": {
+    "circuits": 3,
+    "flows": {
+     "techmap": 3
+    },
+    "faults": 1198,
+    "nodes": [
+     102,
+     602
+    ],
+    "depth": [
+     10,
+     30
+    ],
+    "pis": [
+     17,
+     97
+    ],
+    "xor_share": 0.211,
+    "z_det": 0.5918,
+    "z_sample_miss": 0.3245,
+    "members": [
+     "x7_cla24",
+     "x7_cla48",
+     "x7_cla8"
+    ]
+   },
+   "x7_ham": {
+    "circuits": 3,
+    "flows": {
+     "techmap": 3
+    },
+    "faults": 1054,
+    "nodes": [
+     71,
+     419
+    ],
+    "depth": [
+     9,
+     13
+    ],
+    "pis": [
+     12,
+     63
+    ],
+    "xor_share": 0.515,
+    "z_det": 0.5085,
+    "z_sample_miss": 0.4349,
+    "members": [
+     "x7_ham16",
+     "x7_ham57",
+     "x7_ham8"
+    ]
+   },
+   "x7_ksa": {
+    "circuits": 3,
+    "flows": {
+     "techmap": 3
+    },
+    "faults": 1188,
+    "nodes": [
+     96,
+     1288
+    ],
+    "depth": [
+     10,
+     16
+    ],
+    "pis": [
+     17,
+     129
+    ],
+    "xor_share": 0.174,
+    "z_det": 0.548,
+    "z_sample_miss": 0.3861,
+    "members": [
+     "x7_ksa16",
+     "x7_ksa64",
+     "x7_ksa8"
+    ]
+   },
+   "x7_pop": {
+    "circuits": 3,
+    "flows": {
+     "techmap": 3
+    },
+    "faults": 852,
+    "nodes": [
+     30,
+     272
+    ],
+    "depth": [
+     9,
+     20
+    ],
+    "pis": [
+     7,
+     48
+    ],
+    "xor_share": 0.407,
+    "z_det": 0.6913,
+    "z_sample_miss": 0.2459,
+    "members": [
+     "x7_pop15",
+     "x7_pop48",
+     "x7_pop7"
+    ]
+   },
+   "x7_randg": {
+    "circuits": 3,
+    "flows": {
+     "techmap": 3
+    },
+    "faults": 727,
+    "nodes": [
+     646,
+     2695
+    ],
+    "depth": [
+     73,
+     113
+    ],
+    "pis": [
+     24,
+     96
+    ],
+    "xor_share": 0.084,
+    "z_det": 0.3796,
+    "z_sample_miss": 0.6117,
+    "members": [
+     "x7_randg24_250_s41",
+     "x7_randg40_500_s42",
+     "x7_randg96_1000_s43"
+    ]
+   },
+   "x7_sort": {
+    "circuits": 3,
+    "flows": {
+     "techmap": 3
+    },
+    "faults": 1086,
+    "nodes": [
+     64,
+     544
+    ],
+    "depth": [
+     7,
+     16
+    ],
+    "pis": [
+     8,
+     32
+    ],
+    "xor_share": 0.0,
+    "z_det": 0.5672,
+    "z_sample_miss": 0.4261,
+    "members": [
+     "x7_sort16",
+     "x7_sort32",
+     "x7_sort8"
+    ]
+   },
+   "x7_wal": {
+    "circuits": 3,
+    "flows": {
+     "techmap": 3
+    },
+    "faults": 967,
+    "nodes": [
+     42,
+     706
+    ],
+    "depth": [
+     11,
+     35
+    ],
+    "pis": [
+     6,
+     22
+    ],
+    "xor_share": 0.322,
+    "z_det": 0.7963,
+    "z_sample_miss": 0.1984,
+    "members": [
+     "x7_wal11",
+     "x7_wal3",
+     "x7_wal9"
+    ]
+   }
+  },
+  "n_families": 17,
+  "n_circuits": 82,
+  "n_faults": 23898,
+  "sizes": {
+   "large": 29,
+   "small": 27,
+   "medium": 26
+  },
+  "size_edges_nodes": [
+   102,
+   258
+  ],
+  "flows": {
+   "techmap": 56,
+   "gates": 26
+  },
+  "hardest": [
+   [
+    "x7_randg24_250_s41",
+    0.64159
+   ],
+   [
+    "c499",
+    0.63437
+   ],
+   [
+    "x7_randg96_1000_s43",
+    0.62599
+   ],
+   [
+    "x7_randg40_500_s42",
+    0.56754
+   ],
+   [
+    "c1355",
+    0.51014
+   ],
+   [
+    "x7_ham16",
+    0.5
+   ],
+   [
+    "syn_rand24_20x16_s12",
+    0.49342
+   ],
+   [
+    "syn_cmp24@gates",
+    0.48937
+   ],
+   [
+    "x7_sort16",
+    0.47145
+   ],
+   [
+    "x7_ksa64",
+    0.47062
+   ]
+  ],
+  "easiest": [
+   [
+    "syn_mux3",
+    0.01014
+   ],
+   [
+    "syn_mux4",
+    0.01048
+   ],
+   [
+    "c17",
+    0.01389
+   ],
+   [
+    "syn_mux5",
+    0.01875
+   ],
+   [
+    "syn_prio8@gates",
+    0.03462
+   ]
+  ],
+  "below_window": [],
+  "forbid_circuits": [
+   "c2670",
+   "c3540",
+   "c5315",
+   "c6288",
+   "c7552",
+   "r8_b04",
+   "r8_b04@gates",
+   "r8_b07",
+   "r8_b07@gates",
+   "r8_b11",
+   "r8_b11@gates",
+   "r8_b12",
+   "r8_b12@gates",
+   "r8_b14",
+   "r8_b14@gates",
+   "r8_s1196",
+   "r8_s1196@gates",
+   "r8_s13207",
+   "r8_s13207@gates",
+   "r8_s1423",
+   "r8_s1423@gates",
+   "r8_s1488",
+   "r8_s1488@gates",
+   "r8_s15850",
+   "r8_s15850@gates",
+   "r8_s386",
+   "r8_s386@gates",
+   "r8_s510",
+   "r8_s510@gates",
+   "r8_s526",
+   "r8_s526@gates",
+   "r8_s5378",
+   "r8_s5378@gates",
+   "r8_s641",
+   "r8_s641@gates",
+   "r8_s820",
+   "r8_s820@gates",
+   "r8_s9234",
+   "r8_s9234@gates",
+   "r8_s953",
+   "r8_s953@gates",
+   "syn_alu6",
+   "syn_cmp12",
+   "syn_mult5",
+   "syn_prio12",
+   "syn_rand24_30x14_s21",
+   "syn_rca12",
+   "v7_alu16",
+   "v7_alu24",
+   "v7_alu5",
+   "v7_alu5_nand",
+   "v7_cmp20",
+   "v7_cmp20_nor",
+   "v7_cmp32",
+   "v7_cmp48",
+   "v7_mult10",
+   "v7_mult12",
+   "v7_mult7",
+   "v7_mult7_nand",
+   "v7_mux2",
+   "v7_mux6",
+   "v7_mux6_nand",
+   "v7_parity24_8",
+   "v7_parity64_16",
+   "v7_parity96_24",
+   "v7_prio20",
+   "v7_prio20_nor",
+   "v7_prio48",
+   "v7_prio64",
+   "v7_rand20_15x10_s31",
+   "v7_rand40_40x20_s32",
+   "v7_rand64_40x24_s33",
+   "v7_randw32_30x16_s36",
+   "v7_randx40_30x16_s35",
+   "v7_rca20",
+   "v7_rca20_nand",
+   "v7_rca48",
+   "v7_rca64"
+  ],
+  "forbid_keys": 4416
+ },
+ "rules": {
+  "adv_lr": {
+   "rule": "the larger of (0.01, 0.003) with mean q-entropy over iterations 31-40 >= 3.3 nats, else 1e-3",
+   "entropy": {
+    "0.01": 3.7250669240951537,
+    "0.003": 4.368897008895874
+   },
+   "chosen": 0.01
+  },
+  "safeguards": {
+   "rule": "keep floor + cap if a no-safeguard pilot (B, or C at 1e-2) puts > 1/2 of its picks in iterations 31-40 on <= 5 circuits, or has q-entropy < 2.5, or leaves a family without picks over iterations 21-40",
+   "triggers": {
+    "adv_det_40_s0_piladv1e-2_nosafe": {
+     "top5_over_half": false,
+     "entropy_below_2_5": false,
+     "family_without_picks": false,
+     "values": [
+      0.371875,
+      3.3348017930984497,
+      []
+     ]
+    },
+    "heur_det_40_s0_pilheur_nosafe": {
+     "top5_over_half": true,
+     "entropy_below_2_5": false,
+     "family_without_picks": false,
+     "values": [
+      0.54375,
+      2.920054864883423,
+      []
+     ]
+    }
+   },
+   "keep_floor_and_cap": true,
+   "window_bound_in_any_pilot": {
+    "adv_det_10_s0_piladv1e-2_rep": 0,
+    "adv_det_40_s0_piladv1e-2": 0,
+    "adv_det_40_s0_piladv1e-2_nosafe": 0,
+    "adv_det_40_s0_piladv3e-3": 0,
+    "heur_det_40_s0_pilheur": 0,
+    "heur_det_40_s0_pilheur_nosafe": 0,
+    "uni_det_40_s0_piluni": 0
+   }
+  },
+  "iterations": {
+   "rule": "N fixed at 240 (amendment before the pilots); projection vs the 5 h budget recorded",
+   "pilot_wall_s_per_iter": 30.25723271071911,
+   "concurrent_pilots": 6,
+   "s12": 69.59163523465395,
+   "minutes_available": 191.10653981666667,
+   "now": "2026-10-18T18:51:40+00:00",
+   "budget_end": "2026-10-18T22:57:47+00:00",
+   "chosen": 240,
+   "fits_budget": false,
+   "projected_minutes": {
+    "240": 278.3665409386158
+   }
+  }
+ }
+}

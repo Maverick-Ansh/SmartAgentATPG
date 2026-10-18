@@ -360,9 +360,10 @@ One Kaggle box, 2 x T4, 4 vCPU. Box clock from 08:19:09 UTC (first probe) to the
 | main runs | 08:54-10:50 | 8 runs, up to 8 at once on 4 vCPUs: 77-92 min each, 18-22 s per iteration |
 | selection scoring | 10:42-10:51 | R8 of all 24 snapshots; selection.json at 10:51:00 |
 | blind scoring | 10:51-10:58 | test (techmap + familiar) and gates-flow sets for 14 checkpoints + the start |
-| report, full suite | 10:58- | tables.md; pytest tests/ |
+| report, full suite | 10:58-11:05 | tables.md; pytest tests/ (13.5 min); queue stopped 11:08 |
 
-That is about 2 h 40 min of box time to the tables, inside the 5-hour budget. The budget forced no
+That is 2 h 39 min of box time to the tables and 2 h 49 min to the end of the full suite, inside the
+5-hour budget (about 5.6 T4-hours). The budget forced no
 omission: all four seed pairs ran as planned. What it did set is N = 240 iterations (Stage 5 used 400),
 fixed from the audit's timing before any main run. The 4 vCPUs set the pace, not the GPUs (GPU
 utilisation 30-85%): the topological encoder walks the netlist level by level, and the simulators run on

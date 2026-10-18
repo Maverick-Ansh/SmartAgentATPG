@@ -84,7 +84,8 @@ def main():
                 raise SystemExit("results/stage10/selection.json does not exist: Stage 10 checkpoints "
                                  "are scored on test only after the selection is frozen")
             sel_md5 = e7.md5(SELECTION)
-            chosen = set(json.loads(SELECTION.read_text())["test_ids"])
+            sel = json.loads(SELECTION.read_text())
+            chosen = set(sel["test_ids"]) | set(sel.get("secondary_ids", []))
             extra = [k for k in cands if k.startswith("s10/") and k not in chosen]
             if extra:
                 raise SystemExit(f"not in selection.json test_ids: {extra[:3]}")

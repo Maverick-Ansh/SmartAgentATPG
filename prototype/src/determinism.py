@@ -54,7 +54,7 @@ def _update(h, key: str, t: torch.Tensor):
     h.update(key.encode())
     h.update(str(t.dtype).encode())
     h.update(str(tuple(t.shape)).encode())
-    h.update(t.view(torch.uint8).numpy().tobytes() if t.numel() else b"")
+    h.update(t.reshape(-1).view(torch.uint8).numpy().tobytes() if t.numel() else b"")
 
 
 def state_sha256(state: Dict[str, torch.Tensor]) -> str:

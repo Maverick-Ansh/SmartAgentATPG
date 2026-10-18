@@ -1,0 +1,3 @@
+set -x
+# needs: 12_audit_r8_techmap 12_audit_r8_gates 11_audit_ppo_offA 11_audit_ppo_offB 11_audit_ppo_onA 11_audit_ppo_onB 11_audit_sl_onA 11_audit_sl_onB
+python scripts/stage10_audit.py || exit 1

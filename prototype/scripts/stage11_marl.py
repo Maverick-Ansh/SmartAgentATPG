@@ -100,8 +100,9 @@ def load_data(run):
     if not all(e.status == "detected" and e.target is not None for e in train + val):
         raise AssertionError("an untestable or aborted fault is in the training / validation data")
     c8, r8 = d8.r8_sets(reps=("techmap", "gates"))
-    forbid_keys = {e.key for e in val} | {e.key for e in test} | {e.key for e in held}
-    forbid_circuits = set(HELDOUT_CIRCUITS) | {e.circuit for s in r8.values() for e in s}
+    forbid_keys = ({e.key for e in val} | {e.key for e in test}
+                   | {e.key for exs in held.values() for e in exs})      # held: circuit -> examples
+    forbid_circuits = set(HELDOUT_CIRCUITS) | set(held) | {e.circuit for s in r8.values() for e in s}
     circuits = dict(circuits)
     circuits.update(c8)
     del test, held

@@ -464,6 +464,26 @@ def section_test(sel, key_ids="chosen_id", title="## 6. Blind test (scored after
     SUMMARY[tag] = out
 
 
+def section_a_repro():
+    """Arm A's Stage 11 blind records against the ones Stage 10 committed for the same checkpoint."""
+    rows = []
+    for mode in ("test", "flows"):
+        f = A_ID.replace("/", "__") + ".json"
+        a, b = load(OUT / mode / f), load(ROOT / "results" / "stage10" / mode / f)
+        if not a or not b:
+            continue
+        common = sorted(set(a["sets"]) & set(b["sets"]))
+        n = sum(len(b["sets"][k]["det_bits"]) for k in common)
+        d = sum(x != y for k in common for x, y in zip(a["sets"][k]["det_bits"], b["sets"][k]["det_bits"]))
+        rows.append([mode, len(common), n, d])
+    if rows:
+        emit("Arm A's blind records, re-scored in Stage 11 after selection, against Stage 10's committed records for the "
+             "same checkpoint:")
+        emit()
+        table(["mode", "sets", "faults", "faults that differ"], rows)
+        SUMMARY["a_repro"] = rows
+
+
 def section_compute(runs, aud, census):
     emit("## 8. Compute")
     emit()
@@ -530,6 +550,7 @@ def main():
     if sel:
         section_validation(sel)
         section_test(sel)
+        section_a_repro()
         if sel.get("secondary_ids"):
             section_test(sel, "final_id", "## 7. Secondary: final iterates (no selection)", tag="final")
     section_compute(runs, aud, census)

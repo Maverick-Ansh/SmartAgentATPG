@@ -1,0 +1,4 @@
+set -x
+# needs: 02b_build_r8 11a_tests_stage12
+# Task 1: Z (Stage 10's ppo_det_240_s0_at160 = Stage 11's arm A) re-scored on R8 in this container
+STAGE7_VERIFY=1 python scripts/stage12_eval.py --mode r8 --rep techmap --only '^s10/' || exit 1

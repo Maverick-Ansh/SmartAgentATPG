@@ -1,0 +1,4 @@
+set -x
+# needs: 01_flow_gates 02b_build_r8 11a_tests_stage12 10_census
+# Task 3/4 pilot (training dynamics and throughput only; no evaluation set is scored beyond the run's own monitor)
+PYTHONHASHSEED=0 python scripts/stage12_marl.py --arm adv --adv-lr 1e-2 --iters 10 --snapshots 10 --eval-every 40 --seed 0 --det on --tag _piladv1e-2_rep || exit 1

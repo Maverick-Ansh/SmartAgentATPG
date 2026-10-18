@@ -1,0 +1,17 @@
++ python -m pytest -q tests/test_stage12.py tests/test_stage11.py tests/test_stage10.py tests/test_ppo_atpg.py -k 'not real'
++ tail -25
+...................................................................      [100%]
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480
+../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_stage12.py::test_window_masks_near_zero_circuits_and_falls_back_when_too_few_remain
+  /kaggle/working/SmartAgentATPG/prototype/tests/test_stage12.py:164: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    assert el.tolist() == [True, False, True, True, True] and float(q[1]) == 0.0
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+67 passed, 2 deselected, 3 warnings in 152.95s (0:02:32)
++ test 0 = 0

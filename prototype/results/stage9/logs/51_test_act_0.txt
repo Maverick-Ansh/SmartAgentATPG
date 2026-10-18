@@ -1,0 +1,10 @@
++ STAGE7_VERIFY=0
++ python scripts/stage9_eval.py --mode test --only '^s9/independent_care_sur0[.]1_1c_act0[.]1_5000_s[0-2]_enc-topo_data-gatesmix' --shard 0/2
+test  11 in shard, 5 to score
+6 sets 3443 examples
+s9/independent_care_sur0.1_1c_act0.1_5000_s1_enc-topo_data-gatesmix_at3750 70.4s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix 70.1s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at1250#cur 66.3s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at2500#cur 65.3s
+s9/independent_care_sur0.1_1c_act0.1_5000_s2_enc-topo_data-gatesmix_at3750#cur 43.5s
+EVAL9_DONE test 0/2

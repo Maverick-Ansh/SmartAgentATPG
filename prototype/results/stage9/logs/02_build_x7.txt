@@ -1,28 +1,28 @@
 + python scripts/stage7_build.py --what x7 --jobs 2
-x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ksa64", "rep": "techmap", "faults_total": 5924, "faults_used": 400, "backtrack_limit": 200, "seconds": 23.5}
-x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_barrel64", "rep": "techmap", "faults_total": 5540, "faults_used": 400, "backtrack_limit": 200, "seconds": 25.2}
-x7 {"detected": 395, "redundant": 0, "aborted": 5, "circuit": "x7_wal11", "rep": "techmap", "faults_total": 3618, "faults_used": 400, "backtrack_limit": 200, "seconds": 11.8}
-x7 {"detected": 248, "redundant": 65, "aborted": 87, "circuit": "x7_randg40_500_s42", "rep": "techmap", "faults_total": 4846, "faults_used": 400, "backtrack_limit": 200, "seconds": 41.8}
-x7 {"detected": 388, "redundant": 0, "aborted": 12, "circuit": "x7_sort32", "rep": "techmap", "faults_total": 2944, "faults_used": 400, "backtrack_limit": 200, "seconds": 12.7}
-x7 {"detected": 396, "redundant": 0, "aborted": 4, "circuit": "x7_wal9", "rep": "techmap", "faults_total": 2338, "faults_used": 400, "backtrack_limit": 200, "seconds": 9.9}
-x7 {"detected": 253, "redundant": 24, "aborted": 123, "circuit": "x7_randg96_1000_s43", "rep": "techmap", "faults_total": 10450, "faults_used": 400, "backtrack_limit": 200, "seconds": 81.3}
-x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_cla48", "rep": "techmap", "faults_total": 2378, "faults_used": 400, "backtrack_limit": 200, "seconds": 8.9}
-x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ham57", "rep": "techmap", "faults_total": 1592, "faults_used": 400, "backtrack_limit": 200, "seconds": 11.1}
-x7 {"detected": 389, "redundant": 0, "aborted": 11, "circuit": "x7_pop48", "rep": "techmap", "faults_total": 1236, "faults_used": 400, "backtrack_limit": 200, "seconds": 6.4}
-x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_barrel16", "rep": "techmap", "faults_total": 952, "faults_used": 400, "backtrack_limit": 200, "seconds": 4.4}
-x7 {"detected": 226, "redundant": 157, "aborted": 17, "circuit": "x7_randg24_250_s41", "rep": "techmap", "faults_total": 2478, "faults_used": 400, "backtrack_limit": 200, "seconds": 18.3}
-x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ksa16", "rep": "techmap", "faults_total": 996, "faults_used": 400, "backtrack_limit": 200, "seconds": 4.0}
-x7 {"detected": 394, "redundant": 0, "aborted": 6, "circuit": "x7_sort16", "rep": "techmap", "faults_total": 992, "faults_used": 400, "backtrack_limit": 200, "seconds": 4.1}
-x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_cla24", "rep": "techmap", "faults_total": 1190, "faults_used": 400, "backtrack_limit": 200, "seconds": 4.8}
-x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ham16", "rep": "techmap", "faults_total": 504, "faults_used": 400, "backtrack_limit": 200, "seconds": 3.0}
-x7 {"detected": 370, "redundant": 0, "aborted": 0, "circuit": "x7_barrel8", "rep": "techmap", "faults_total": 370, "faults_used": 370, "backtrack_limit": 200, "seconds": 2.0}
-x7 {"detected": 388, "redundant": 0, "aborted": 0, "circuit": "x7_ksa8", "rep": "techmap", "faults_total": 388, "faults_used": 388, "backtrack_limit": 200, "seconds": 1.8}
-x7 {"detected": 345, "redundant": 0, "aborted": 5, "circuit": "x7_pop15", "rep": "techmap", "faults_total": 350, "faults_used": 350, "backtrack_limit": 200, "seconds": 1.9}
-x7 {"detected": 398, "redundant": 0, "aborted": 0, "circuit": "x7_cla8", "rep": "techmap", "faults_total": 398, "faults_used": 398, "backtrack_limit": 200, "seconds": 2.1}
-x7 {"detected": 304, "redundant": 0, "aborted": 0, "circuit": "x7_sort8", "rep": "techmap", "faults_total": 304, "faults_used": 304, "backtrack_limit": 200, "seconds": 1.2}
-x7 {"detected": 176, "redundant": 4, "aborted": 0, "circuit": "x7_wal3", "rep": "techmap", "faults_total": 180, "faults_used": 180, "backtrack_limit": 200, "seconds": 0.6}
-x7 {"detected": 254, "redundant": 0, "aborted": 0, "circuit": "x7_ham8", "rep": "techmap", "faults_total": 254, "faults_used": 254, "backtrack_limit": 200, "seconds": 1.0}
-x7 {"detected": 118, "redundant": 0, "aborted": 0, "circuit": "x7_pop7", "rep": "techmap", "faults_total": 118, "faults_used": 118, "backtrack_limit": 200, "seconds": 0.3}
-BUILD7_DONE x7 154s
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ksa64", "rep": "techmap", "faults_total": 5924, "faults_used": 400, "backtrack_limit": 200, "seconds": 27.4}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_barrel64", "rep": "techmap", "faults_total": 5540, "faults_used": 400, "backtrack_limit": 200, "seconds": 28.4}
+x7 {"detected": 395, "redundant": 0, "aborted": 5, "circuit": "x7_wal11", "rep": "techmap", "faults_total": 3618, "faults_used": 400, "backtrack_limit": 200, "seconds": 16.2}
+x7 {"detected": 248, "redundant": 65, "aborted": 87, "circuit": "x7_randg40_500_s42", "rep": "techmap", "faults_total": 4846, "faults_used": 400, "backtrack_limit": 200, "seconds": 59.8}
+x7 {"detected": 388, "redundant": 0, "aborted": 12, "circuit": "x7_sort32", "rep": "techmap", "faults_total": 2944, "faults_used": 400, "backtrack_limit": 200, "seconds": 17.4}
+x7 {"detected": 253, "redundant": 24, "aborted": 123, "circuit": "x7_randg96_1000_s43", "rep": "techmap", "faults_total": 10450, "faults_used": 400, "backtrack_limit": 200, "seconds": 105.4}
+x7 {"detected": 396, "redundant": 0, "aborted": 4, "circuit": "x7_wal9", "rep": "techmap", "faults_total": 2338, "faults_used": 400, "backtrack_limit": 200, "seconds": 12.8}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_cla48", "rep": "techmap", "faults_total": 2378, "faults_used": 400, "backtrack_limit": 200, "seconds": 10.6}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ham57", "rep": "techmap", "faults_total": 1592, "faults_used": 400, "backtrack_limit": 200, "seconds": 14.5}
+x7 {"detected": 389, "redundant": 0, "aborted": 11, "circuit": "x7_pop48", "rep": "techmap", "faults_total": 1236, "faults_used": 400, "backtrack_limit": 200, "seconds": 9.2}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_barrel16", "rep": "techmap", "faults_total": 952, "faults_used": 400, "backtrack_limit": 200, "seconds": 5.1}
+x7 {"detected": 226, "redundant": 157, "aborted": 17, "circuit": "x7_randg24_250_s41", "rep": "techmap", "faults_total": 2478, "faults_used": 400, "backtrack_limit": 200, "seconds": 23.2}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ksa16", "rep": "techmap", "faults_total": 996, "faults_used": 400, "backtrack_limit": 200, "seconds": 5.3}
+x7 {"detected": 394, "redundant": 0, "aborted": 6, "circuit": "x7_sort16", "rep": "techmap", "faults_total": 992, "faults_used": 400, "backtrack_limit": 200, "seconds": 5.9}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_cla24", "rep": "techmap", "faults_total": 1190, "faults_used": 400, "backtrack_limit": 200, "seconds": 5.8}
+x7 {"detected": 400, "redundant": 0, "aborted": 0, "circuit": "x7_ham16", "rep": "techmap", "faults_total": 504, "faults_used": 400, "backtrack_limit": 200, "seconds": 4.0}
+x7 {"detected": 370, "redundant": 0, "aborted": 0, "circuit": "x7_barrel8", "rep": "techmap", "faults_total": 370, "faults_used": 370, "backtrack_limit": 200, "seconds": 2.1}
+x7 {"detected": 388, "redundant": 0, "aborted": 0, "circuit": "x7_ksa8", "rep": "techmap", "faults_total": 388, "faults_used": 388, "backtrack_limit": 200, "seconds": 2.4}
+x7 {"detected": 345, "redundant": 0, "aborted": 5, "circuit": "x7_pop15", "rep": "techmap", "faults_total": 350, "faults_used": 350, "backtrack_limit": 200, "seconds": 2.4}
+x7 {"detected": 398, "redundant": 0, "aborted": 0, "circuit": "x7_cla8", "rep": "techmap", "faults_total": 398, "faults_used": 398, "backtrack_limit": 200, "seconds": 2.7}
+x7 {"detected": 304, "redundant": 0, "aborted": 0, "circuit": "x7_sort8", "rep": "techmap", "faults_total": 304, "faults_used": 304, "backtrack_limit": 200, "seconds": 1.6}
+x7 {"detected": 176, "redundant": 4, "aborted": 0, "circuit": "x7_wal3", "rep": "techmap", "faults_total": 180, "faults_used": 180, "backtrack_limit": 200, "seconds": 0.7}
+x7 {"detected": 254, "redundant": 0, "aborted": 0, "circuit": "x7_ham8", "rep": "techmap", "faults_total": 254, "faults_used": 254, "backtrack_limit": 200, "seconds": 1.5}
+x7 {"detected": 118, "redundant": 0, "aborted": 0, "circuit": "x7_pop7", "rep": "techmap", "faults_total": 118, "faults_used": 118, "backtrack_limit": 200, "seconds": 0.5}
+BUILD7_DONE x7 197s
 + cp results/stage7/build_x7.json /kaggle/working/logs9/build_x7_box.json
 + git checkout -- results/stage7/build_x7.json

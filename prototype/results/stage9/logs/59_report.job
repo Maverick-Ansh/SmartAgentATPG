@@ -1,0 +1,6 @@
+set -x
+# needs: 51_test_act_0 51_test_act_1 52_flows_act_0 52_flows_act_1 53_fail_gm 53_fail_act 53_fail_s7 54_val7 55_noise_r8
+python scripts/stage9_audit.py || exit 1
+python scripts/stage9_repro.py || exit 1
+python scripts/stage9_manifest.py || exit 1
+python scripts/stage9_report.py || exit 1

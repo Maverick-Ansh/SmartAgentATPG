@@ -1,0 +1,5 @@
++ for rep in techmap gates
++ STAGE7_VERIFY=0
++ python scripts/stage9_eval.py --mode r8 --rep techmap --only '^(s9/independent_care_sur0[.]1_1c_5000_s0_enc-topo_data-gatesmix_box_at(1250|2500|3750)|s7/independent_care_sur0[.]1_1c_5000_s0_enc-topo_data-gatesmix_at(1250|2500|3750))(#cur)?$'
+r8 techmap 12 in shard, 11 to score
+18 sets 3572 examples

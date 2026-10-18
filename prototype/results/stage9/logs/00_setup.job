@@ -1,3 +1,4 @@
 set -x
-# Stage 9 box setup: Stage 7/8 box/setup.sh unchanged (clone, PyG 2.8.1, Yosys, Stage 4 / 6 data)
+# Stage 9 finishing box: setup, and the committed Stage 9 checkpoints where stage9_eval reads them
 bash box/setup.sh || exit 1
+mkdir -p build/stage9/ckpt && cp results/stage9/ckpt/*.pt build/stage9/ckpt/ && ls build/stage9/ckpt | wc -l

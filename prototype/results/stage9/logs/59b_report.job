@@ -1,0 +1,6 @@
+set -x
+# needs: 59_report 56_tests_full
+# final tables with the first box logs (committed in main as results/stage9/logs_box1) and the full-suite log
+git fetch -q origin main && git checkout origin/main -- results/stage9/logs_box1 || exit 1
+python scripts/stage9_report.py || exit 1
+grep -n "failed:" results/stage9/tables.md; exit 0

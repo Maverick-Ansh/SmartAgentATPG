@@ -1,7 +1,7 @@
 {
  "flow": "gates",
  "width": 2048,
- "seconds": 355.5,
+ "seconds": 227.1,
  "circuits": [
   {
    "circuit": "c2670",
@@ -35,7 +35,7 @@
     74
    ],
    "techmap_faults_total": null,
-   "seconds": 87.4
+   "seconds": 57.3
   },
   {
    "circuit": "c3540",
@@ -69,7 +69,7 @@
     18
    ],
    "techmap_faults_total": null,
-   "seconds": 28.0
+   "seconds": 17.1
   },
   {
    "circuit": "c5315",
@@ -103,7 +103,7 @@
     92
    ],
    "techmap_faults_total": null,
-   "seconds": 217.6
+   "seconds": 141.1
   },
   {
    "circuit": "c7552",
@@ -137,7 +137,7 @@
     134
    ],
    "techmap_faults_total": null,
-   "seconds": 267.9
+   "seconds": 169.6
   },
   {
    "circuit": "c6288",
@@ -171,7 +171,7 @@
     2
    ],
    "techmap_faults_total": null,
-   "seconds": 84.0
+   "seconds": 46.1
   }
  ]
 }

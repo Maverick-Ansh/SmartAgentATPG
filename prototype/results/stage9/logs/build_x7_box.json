@@ -6,7 +6,7 @@
   "stage6&x7": 0,
   "v7&x7": 0
  },
- "wall_seconds": 153.7,
+ "wall_seconds": 197.3,
  "rows": [
   {
    "detected": 400,
@@ -46,7 +46,7 @@
     },
     "fanout_stems": 72
    },
-   "seconds": 4.4
+   "seconds": 5.1
   },
   {
    "detected": 400,
@@ -86,7 +86,7 @@
     },
     "fanout_stems": 396
    },
-   "seconds": 25.2
+   "seconds": 28.4
   },
   {
    "detected": 370,
@@ -126,7 +126,7 @@
     },
     "fanout_stems": 30
    },
-   "seconds": 2.0
+   "seconds": 2.1
   },
   {
    "detected": 400,
@@ -166,7 +166,7 @@
     },
     "fanout_stems": 114
    },
-   "seconds": 4.8
+   "seconds": 5.8
   },
   {
    "detected": 400,
@@ -206,7 +206,7 @@
     },
     "fanout_stems": 228
    },
-   "seconds": 8.9
+   "seconds": 10.6
   },
   {
    "detected": 398,
@@ -246,7 +246,7 @@
     },
     "fanout_stems": 38
    },
-   "seconds": 2.1
+   "seconds": 2.7
   },
   {
    "detected": 400,
@@ -287,7 +287,7 @@
     },
     "fanout_stems": 44
    },
-   "seconds": 3.0
+   "seconds": 4.0
   },
   {
    "detected": 400,
@@ -328,7 +328,7 @@
     },
     "fanout_stems": 148
    },
-   "seconds": 11.1
+   "seconds": 14.5
   },
   {
    "detected": 254,
@@ -369,7 +369,7 @@
     },
     "fanout_stems": 22
    },
-   "seconds": 1.0
+   "seconds": 1.5
   },
   {
    "detected": 400,
@@ -409,7 +409,7 @@
     },
     "fanout_stems": 117
    },
-   "seconds": 4.0
+   "seconds": 5.3
   },
   {
    "detected": 400,
@@ -449,7 +449,7 @@
     },
     "fanout_stems": 709
    },
-   "seconds": 23.5
+   "seconds": 27.4
   },
   {
    "detected": 388,
@@ -489,7 +489,7 @@
     },
     "fanout_stems": 45
    },
-   "seconds": 1.8
+   "seconds": 2.4
   },
   {
    "detected": 345,
@@ -529,7 +529,7 @@
     },
     "fanout_stems": 50
    },
-   "seconds": 1.9
+   "seconds": 2.4
   },
   {
    "detected": 389,
@@ -569,7 +569,7 @@
     },
     "fanout_stems": 176
    },
-   "seconds": 6.4
+   "seconds": 9.2
   },
   {
    "detected": 118,
@@ -609,7 +609,7 @@
     },
     "fanout_stems": 16
    },
-   "seconds": 0.3
+   "seconds": 0.5
   },
   {
    "detected": 226,
@@ -650,7 +650,7 @@
     },
     "fanout_stems": 176
    },
-   "seconds": 18.3
+   "seconds": 23.2
   },
   {
    "detected": 248,
@@ -691,7 +691,7 @@
     },
     "fanout_stems": 352
    },
-   "seconds": 41.8
+   "seconds": 59.8
   },
   {
    "detected": 253,
@@ -732,7 +732,7 @@
     },
     "fanout_stems": 727
    },
-   "seconds": 81.3
+   "seconds": 105.4
   },
   {
    "detected": 394,
@@ -771,7 +771,7 @@
     },
     "fanout_stems": 160
    },
-   "seconds": 4.1
+   "seconds": 5.9
   },
   {
    "detected": 388,
@@ -810,7 +810,7 @@
     },
     "fanout_stems": 480
    },
-   "seconds": 12.7
+   "seconds": 17.4
   },
   {
    "detected": 304,
@@ -849,7 +849,7 @@
     },
     "fanout_stems": 48
    },
-   "seconds": 1.2
+   "seconds": 1.6
   },
   {
    "detected": 395,
@@ -889,7 +889,7 @@
     },
     "fanout_stems": 464
    },
-   "seconds": 11.8
+   "seconds": 16.2
   },
   {
    "detected": 176,
@@ -929,7 +929,7 @@
     },
     "fanout_stems": 24
    },
-   "seconds": 0.6
+   "seconds": 0.7
   },
   {
    "detected": 396,
@@ -969,7 +969,7 @@
     },
     "fanout_stems": 300
    },
-   "seconds": 9.9
+   "seconds": 12.8
   }
  ]
 }

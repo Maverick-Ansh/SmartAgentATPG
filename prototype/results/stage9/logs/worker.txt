@@ -1,64 +1,17 @@
-2026-10-17T16:08:00 b1 start 00_setup
-2026-10-17T16:14:47 b1 end 00_setup rc=0
-2026-10-17T16:14:47 b1 start 01_flow_gates
-2026-10-17T16:15:02 t1 start 10_test9
-2026-10-17T16:15:02 b0 start 02_build_x7
-2026-10-17T16:15:37 t1 end 10_test9 rc=0
-2026-10-17T16:16:13 b2 start 0c_repro_test
-2026-10-17T16:17:41 b0 end 02_build_x7 rc=0
-2026-10-17T16:17:41 b0 start 02b_build_r8
-2026-10-17T16:19:16 b1 end 01_flow_gates rc=0
-2026-10-17T16:19:16 b1 start 03_map_gates
-2026-10-17T16:19:34 t0 start 10_act_s0
-2026-10-17T16:19:35 t3 start 11_act_s1
-2026-10-17T16:19:35 t2 start 12_act_s2
-2026-10-17T16:19:40 t1 start 13_gm_rerun_s1
-2026-10-17T16:25:11 b0 end 02b_build_r8 rc=0
-2026-10-17T16:25:11 b0 start 04_flow_aig
-2026-10-17T16:25:26 b1 end 03_map_gates rc=0
-2026-10-17T16:25:26 b1 start 06_build_v7
-2026-10-17T16:30:59 b2 end 0c_repro_test rc=0
-2026-10-17T16:30:59 b2 start 0a_r8_base_gates
-2026-10-17T16:38:55 b2 end 0a_r8_base_gates rc=0
-2026-10-17T16:38:55 b2 start 0a_r8_base_techmap
-2026-10-17T16:39:23 b1 end 06_build_v7 rc=0
-2026-10-17T16:39:24 b1 start 08_build_diag
-2026-10-17T16:40:23 b1 end 08_build_diag rc=0
-2026-10-17T16:49:41 b2 end 0a_r8_base_techmap rc=0
-2026-10-17T16:49:41 b2 start 0e_pilot
-2026-10-17T16:50:26 b0 end 04_flow_aig rc=0
-2026-10-17T16:50:26 b0 start 05_map_aig
-2026-10-17T16:55:53 b0 end 05_map_aig rc=0
-2026-10-17T16:55:53 b0 start 07_build_maps
-2026-10-17T17:01:07 t1 end 13_gm_rerun_s1 rc=0
-2026-10-17T17:01:13 b1 start 0f_rerun_r8
-2026-10-17T17:07:45 b0 end 07_build_maps rc=0
-2026-10-17T17:07:45 b0 start 0d_repro_flows
-2026-10-17T17:07:59 b1 end 0f_rerun_r8 rc=0
-2026-10-17T17:09:14 b2 end 0e_pilot rc=0
-2026-10-17T17:15:01 u1 start 31_gmbox_s0
-2026-10-17T17:18:08 b1 start 0z_report_preview
-2026-10-17T17:18:14 b1 end 0z_report_preview rc=0
-2026-10-17T18:22:26 b0 end 0d_repro_flows rc=0
-2026-10-17T18:24:59 t0 end 10_act_s0 rc=0
-2026-10-17T18:26:42 t2 end 12_act_s2 rc=0
-2026-10-17T18:26:55 t3 end 11_act_s1 rc=0
-2026-10-17T18:26:55 t3 start 2a_r8_gates_0
-2026-10-17T18:26:59 u0 start 32_gmbox_s1
-2026-10-17T18:27:02 t0 start 2a_r8_gates_1
-2026-10-17T18:27:03 u3 start 33_gmbox_s2
-2026-10-17T18:27:11 t1 start 2a_r8_techmap_0
-2026-10-17T18:27:12 t2 start 2a_r8_techmap_1
-2026-10-17T18:27:23 u2 start 34_act_s3
-2026-10-17T18:33:56 t3 end 2a_r8_gates_0 rc=0
-2026-10-17T18:33:57 t3 start 2c_val7
-2026-10-17T18:34:18 t0 end 2a_r8_gates_1 rc=0
-2026-10-17T18:34:19 t0 start 2h_tests_full
-2026-10-17T18:40:43 t1 end 2a_r8_techmap_0 rc=0
-2026-10-17T18:40:44 t2 end 2a_r8_techmap_1 rc=0
-2026-10-17T18:40:44 t1 start 2d_select
-2026-10-17T18:40:44 t2 start 2i_audit
-2026-10-17T18:41:06 t1 end 2d_select rc=0
-2026-10-17T18:41:06 t1 start 2e_test_0
-2026-10-17T18:41:14 t2 end 2i_audit rc=0
-2026-10-17T18:41:14 t2 start 2e_test_1
+2026-10-18T01:03:30 b2 start 00_setup
+2026-10-18T01:10:59 b2 end 00_setup rc=0
+2026-10-18T01:10:59 b2 start 01_flow_gates
+2026-10-18T01:11:02 b0 start 02_build_x7
+2026-10-18T01:11:04 t1 start 51_test_act_0
+2026-10-18T01:11:05 t3 start 51_test_act_1
+2026-10-18T01:14:25 b0 end 02_build_x7 rc=0
+2026-10-18T01:14:25 b0 start 02b_build_r8
+2026-10-18T01:16:09 t3 end 51_test_act_1 rc=0
+2026-10-18T01:16:47 b2 end 01_flow_gates rc=0
+2026-10-18T01:16:47 b2 start 03_map_gates
+2026-10-18T01:16:50 t1 end 51_test_act_0 rc=0
+2026-10-18T01:17:07 b1 start 04_flow_aig
+2026-10-18T01:19:56 b0 end 02b_build_r8 rc=0
+2026-10-18T01:20:12 t2 start 55_noise_r8
+2026-10-18T01:20:47 b2 end 03_map_gates rc=0
+2026-10-18T01:20:47 b2 start 06_build_v7

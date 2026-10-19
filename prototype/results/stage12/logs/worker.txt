@@ -45,3 +45,15 @@
 2026-10-19T03:35:11 build1 end 07_build_maps rc=0
 2026-10-19T03:35:17 gen1 start 11b_tests_real_pool
 2026-10-19T03:43:02 gen1 end 11b_tests_real_pool rc=0
+2026-10-19T05:19:57 main5 end 20_s3_adv rc=0
+2026-10-19T05:33:38 main3 end 20_s1_adv rc=0
+2026-10-19T05:37:30 main7 end 20_s0_uni rc=0
+2026-10-19T05:37:45 main8 end 20_s3_uni rc=0
+2026-10-19T05:37:47 main6 end 20_s2_adv rc=0
+2026-10-19T05:38:33 main11 end 20_s1_uni rc=0
+2026-10-19T05:39:42 main9 end 20_s2_uni rc=0
+2026-10-19T05:40:59 main2 end 20_s0_adv rc=0
+2026-10-19T05:45:28 main1 end 20_s3_heur rc=0
+2026-10-19T05:47:07 main0 end 20_s1_heur rc=0
+2026-10-19T05:47:16 main10 end 20_s0_heur rc=0
+2026-10-19T05:47:20 main4 end 20_s2_heur rc=0

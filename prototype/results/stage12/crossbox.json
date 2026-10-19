@@ -1,22 +1,82 @@
 {
  "snapshots": {
   "adv_det_240_s0_at80": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "2887e64ae93715bb",
+    "critic": "74242e7ee907124b",
+    "selector": "6647a61b42255580"
+   },
+   "box2": {
+    "policy": "2887e64ae93715bb",
+    "critic": "74242e7ee907124b",
+    "selector": "6647a61b42255580"
+   }
   },
   "adv_det_240_s1_at160": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "9af6fbb0fa733a40",
+    "critic": "f4147c913e74ea97",
+    "selector": "9d762b4d8e58804b"
+   },
+   "box2": {
+    "policy": "9af6fbb0fa733a40",
+    "critic": "f4147c913e74ea97",
+    "selector": "9d762b4d8e58804b"
+   }
   },
   "adv_det_240_s1_at80": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "ff9bcaa38c1dc5c9",
+    "critic": "fbd7b5144eca8169",
+    "selector": "ecc99765d5e621c0"
+   },
+   "box2": {
+    "policy": "ff9bcaa38c1dc5c9",
+    "critic": "fbd7b5144eca8169",
+    "selector": "ecc99765d5e621c0"
+   }
   },
   "adv_det_240_s2_at160": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "048aaff9a22e2d74",
+    "critic": "dbc30a79898707da",
+    "selector": "1038dfb9a39cc3a7"
+   },
+   "box2": {
+    "policy": "048aaff9a22e2d74",
+    "critic": "dbc30a79898707da",
+    "selector": "1038dfb9a39cc3a7"
+   }
   },
   "adv_det_240_s2_at80": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "5da412ace238be6d",
+    "critic": "e5492207bfd24fc4",
+    "selector": "a62e68345704de57"
+   },
+   "box2": {
+    "policy": "5da412ace238be6d",
+    "critic": "e5492207bfd24fc4",
+    "selector": "a62e68345704de57"
+   }
   },
   "adv_det_240_s3_at160": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "1fcfd633c78b3a7d",
+    "critic": "cbb96d7566be4441",
+    "selector": "eddb76416d76ffe2"
+   },
+   "box2": {
+    "policy": "1fcfd633c78b3a7d",
+    "critic": "cbb96d7566be4441",
+    "selector": "eddb76416d76ffe2"
+   }
   },
   "adv_det_240_s3_at80": {
    "equal": true,
@@ -32,19 +92,69 @@
    }
   },
   "heur_det_240_s0_at80": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "719a8921a873e7d8",
+    "critic": "af915b615883dcd3",
+    "selector": "b888d9d78facccef"
+   },
+   "box2": {
+    "policy": "719a8921a873e7d8",
+    "critic": "af915b615883dcd3",
+    "selector": "b888d9d78facccef"
+   }
   },
   "heur_det_240_s1_at80": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "fbeefff03ce48574",
+    "critic": "9543a35c52f6ffd9",
+    "selector": "4056333ca6bf8e0e"
+   },
+   "box2": {
+    "policy": "fbeefff03ce48574",
+    "critic": "9543a35c52f6ffd9",
+    "selector": "4056333ca6bf8e0e"
+   }
   },
   "heur_det_240_s2_at80": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "690e23abba376d05",
+    "critic": "4f9594e91024bd86",
+    "selector": "d1c7194b140c7c02"
+   },
+   "box2": {
+    "policy": "690e23abba376d05",
+    "critic": "4f9594e91024bd86",
+    "selector": "d1c7194b140c7c02"
+   }
   },
   "heur_det_240_s3_at80": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "c0b4766509a22adf",
+    "critic": "1f5066f5b89b2267",
+    "selector": "57a01d03d42aca32"
+   },
+   "box2": {
+    "policy": "c0b4766509a22adf",
+    "critic": "1f5066f5b89b2267",
+    "selector": "57a01d03d42aca32"
+   }
   },
   "uni_det_240_s0_at160": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "bfd9a56932b9cdce",
+    "critic": "33ad301bdc0aece2",
+    "selector": "30156e81b84a31ca"
+   },
+   "box2": {
+    "policy": "bfd9a56932b9cdce",
+    "critic": "33ad301bdc0aece2",
+    "selector": "30156e81b84a31ca"
+   }
   },
   "uni_det_240_s0_at80": {
    "equal": true,
@@ -60,7 +170,17 @@
    }
   },
   "uni_det_240_s1_at160": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "d0b3f0efb2948773",
+    "critic": "1d6a5bd0c94142b8",
+    "selector": "187dc6b745c0ee49"
+   },
+   "box2": {
+    "policy": "d0b3f0efb2948773",
+    "critic": "1d6a5bd0c94142b8",
+    "selector": "187dc6b745c0ee49"
+   }
   },
   "uni_det_240_s1_at80": {
    "equal": true,
@@ -76,7 +196,17 @@
    }
   },
   "uni_det_240_s2_at160": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "e29ab3cb12cb1718",
+    "critic": "88e51524d88d1ef4",
+    "selector": "c2c87ba4245cea9b"
+   },
+   "box2": {
+    "policy": "e29ab3cb12cb1718",
+    "critic": "88e51524d88d1ef4",
+    "selector": "c2c87ba4245cea9b"
+   }
   },
   "uni_det_240_s2_at80": {
    "equal": true,
@@ -92,7 +222,17 @@
    }
   },
   "uni_det_240_s3_at160": {
-   "box2": "missing"
+   "equal": true,
+   "box1": {
+    "policy": "c3777be9448c132e",
+    "critic": "d9fa8e5b7e6d7e17",
+    "selector": "1f46af83fc034b45"
+   },
+   "box2": {
+    "policy": "c3777be9448c132e",
+    "critic": "d9fa8e5b7e6d7e17",
+    "selector": "1f46af83fc034b45"
+   }
   },
   "uni_det_240_s3_at80": {
    "equal": true,
@@ -111,77 +251,77 @@
  "logs": {
   "20_s0_adv": {
    "box1_last": 155,
-   "compared": 15,
+   "compared": 32,
    "differ": [],
    "equal": true
   },
   "20_s0_heur": {
    "box1_last": 150,
-   "compared": 15,
+   "compared": 31,
    "differ": [],
    "equal": true
   },
   "20_s0_uni": {
    "box1_last": 175,
-   "compared": 18,
+   "compared": 36,
    "differ": [],
    "equal": true
   },
   "20_s1_adv": {
    "box1_last": 175,
-   "compared": 15,
+   "compared": 36,
    "differ": [],
    "equal": true
   },
   "20_s1_heur": {
    "box1_last": 155,
-   "compared": 16,
+   "compared": 32,
    "differ": [],
    "equal": true
   },
   "20_s1_uni": {
    "box1_last": 180,
-   "compared": 18,
+   "compared": 36,
    "differ": [],
    "equal": true
   },
   "20_s2_adv": {
    "box1_last": 170,
-   "compared": 17,
+   "compared": 36,
    "differ": [],
    "equal": true
   },
   "20_s2_heur": {
    "box1_last": 155,
-   "compared": 15,
+   "compared": 32,
    "differ": [],
    "equal": true
   },
   "20_s2_uni": {
    "box1_last": 175,
-   "compared": 18,
+   "compared": 36,
    "differ": [],
    "equal": true
   },
   "20_s3_adv": {
    "box1_last": 190,
-   "compared": 19,
+   "compared": 40,
    "differ": [],
    "equal": true
   },
   "20_s3_heur": {
    "box1_last": 155,
-   "compared": 16,
+   "compared": 33,
    "differ": [],
    "equal": true
   },
   "20_s3_uni": {
    "box1_last": 175,
-   "compared": 18,
+   "compared": 36,
    "differ": [],
    "equal": true
   }
  },
- "all_snapshots_equal": false,
+ "all_snapshots_equal": true,
  "all_logs_equal": true
 }

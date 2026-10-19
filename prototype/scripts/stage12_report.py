@@ -92,7 +92,11 @@ GROUPS = [
     ("held-out techmap (5 circuits)", "test", [f"test-circuit:{c}" for c in HELD]),
     ("held-out gates (5 circuits)", "flows", [f"gates:test-circuit:{c}" for c in HELD]),
     ("familiar unseen faults (test-fault)", "test", ["test-fault"]),
-] + [(f"{c} techmap", "test", [f"test-circuit:{c}"]) for c in HELD] + \
+] + [(f"{lab} {flow}", mode, [f"{pre}test-circuit:{c}" for c in cs])        # Stage 7's size groups
+     for flow, mode, pre in (("techmap", "test", ""), ("gates", "flows", "gates:"))
+     for lab, cs in (("similar size (c2670, c3540)", ("c2670", "c3540")),
+                     ("larger (c5315, c7552, c6288)", ("c5315", "c7552", "c6288")))] + \
+    [(f"{c} techmap", "test", [f"test-circuit:{c}"]) for c in HELD] + \
     [(f"{c} gates", "flows", [f"gates:test-circuit:{c}"]) for c in HELD]
 
 

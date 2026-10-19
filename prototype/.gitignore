@@ -12,3 +12,5 @@ results/*.log
 build/ckpt/
 build/probe_parts/
 build/stage4/
+build/stage6/
+build/synth/

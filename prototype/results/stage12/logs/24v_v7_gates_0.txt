@@ -1,0 +1,14 @@
+++ python -c 'import json; s=json.load(open("results/stage12/selection.json")); ids=s["test_ids"]; print("^("+"|".join(i.replace(".","[.]") for i in ids)+"|s10/ppo_det_240_s0_at160)$")'
++ ONLY='^(s12/adv_det_240_s0_at160|s12/adv_det_240_s1_at160|s12/adv_det_240_s2_at240|s12/adv_det_240_s3_at160|s12/heur_det_240_s0_at80|s12/heur_det_240_s1_at240|s12/heur_det_240_s2_at80|s12/heur_det_240_s3_at240|s12/uni_det_240_s0_at240|s12/uni_det_240_s1_at80|s12/uni_det_240_s2_at80|s12/uni_det_240_s3_at80|s10/ppo_det_240_s0_at160)$'
++ STAGE7_VERIFY=0
++ python scripts/stage12_eval.py --mode v7 --rep gates --only '^(s12/adv_det_240_s0_at160|s12/adv_det_240_s1_at160|s12/adv_det_240_s2_at240|s12/adv_det_240_s3_at160|s12/heur_det_240_s0_at80|s12/heur_det_240_s1_at240|s12/heur_det_240_s2_at80|s12/heur_det_240_s3_at240|s12/uni_det_240_s0_at240|s12/uni_det_240_s1_at80|s12/uni_det_240_s2_at80|s12/uni_det_240_s3_at80|s10/ppo_det_240_s0_at160)$' --shard 0/2
+v7 gates 7 in shard, 7 to score
+31 sets 5922 examples
+s10/ppo_det_240_s0_at160 39.6s
+s12/adv_det_240_s1_at160 39.1s
+s12/adv_det_240_s3_at160 36.9s
+s12/heur_det_240_s1_at240 34.8s
+s12/heur_det_240_s3_at240 34.8s
+s12/uni_det_240_s1_at80 37.6s
+s12/uni_det_240_s3_at80 32.3s
+EVAL12_DONE v7 0/2

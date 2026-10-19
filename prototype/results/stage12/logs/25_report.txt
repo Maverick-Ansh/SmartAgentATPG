@@ -1,0 +1,45 @@
++ python scripts/stage12_report.py
+its) | C (learned adversary) | 89.4 +- 1.2 | 5.1 +- 0.6 | 100.5 |
+| held-out gates (5 circuits) | A (uniform circuits) | 93.9 +- 0.5 | 5.6 +- 0.6 | 67.8 |
+| held-out gates (5 circuits) | B (heuristic) | 93.6 +- 0.6 | 4.1 +- 0.5 | 72.0 |
+| held-out gates (5 circuits) | C (learned adversary) | 93.3 +- 0.6 | 5.8 +- 0.6 | 74.8 |
+| familiar unseen faults (test-fault) | A (uniform circuits) | 96.4 +- 0.8 | 10.7 +- 1.3 | 23.0 |
+| familiar unseen faults (test-fault) | B (heuristic) | 96.9 +- 0.6 | 10.9 +- 1.5 | 19.8 |
+| familiar unseen faults (test-fault) | C (learned adversary) | 96.8 +- 0.9 | 11.4 +- 2.4 | 20.5 |
+
+## 8. Compute
+
+| run | data load s | wall min | of which monitoring min | s / iteration (fwd + sim + update) | policy updates | exactly simulated vectors | peak GPU MB | determinism |
+|---|---|---|---|---|---|---|---|---|
+| uni_det_240_s0 | 211 | 194.3 | 8.2 | 46.93 | 1918 | 207,498 | 299 | on |
+| heur_det_240_s0 | 211 | 204.4 | 7.3 | 49.67 | 1920 | 207,498 | 299 | on |
+| adv_det_240_s0 | 214 | 198.1 | 7.7 | 47.99 | 1920 | 207,498 | 299 | on |
+| uni_det_240_s1 | 213 | 195.2 | 7.9 | 47.24 | 1920 | 207,498 | 299 | on |
+| heur_det_240_s1 | 211 | 203.9 | 7.3 | 49.54 | 1920 | 207,498 | 299 | on |
+| adv_det_240_s1 | 211 | 190.4 | 8.4 | 45.91 | 1920 | 207,498 | 299 | on |
+| uni_det_240_s2 | 212 | 196.3 | 7.9 | 47.53 | 1920 | 207,498 | 299 | on |
+| heur_det_240_s2 | 213 | 204.0 | 7.4 | 49.57 | 1920 | 207,498 | 299 | on |
+| adv_det_240_s2 | 211 | 194.5 | 8.0 | 47.02 | 1920 | 207,498 | 299 | on |
+| uni_det_240_s3 | 214 | 194.3 | 8.2 | 46.93 | 1920 | 207,498 | 299 | on |
+| heur_det_240_s3 | 213 | 202.1 | 7.5 | 49.06 | 1920 | 207,498 | 299 | on |
+| adv_det_240_s3 | 211 | 176.5 | 8.5 | 42.42 | 1920 | 207,498 | 299 | on |
+
+Wall minutes per arm (mean over seeds): A 195.0, B 203.6, C 189.9.
+
+Census (Z on all 23,898 pool faults, 8 samples + the deterministic vector): 145 s, once, shared by every arm (the initial recent-miss table).
+
+Box monitor (`logs/mon.txt`, every 2 min, 125 samples, 2026-10-19T02:00:55 to 2026-10-19T06:09:15 UTC; 107 samples with 1-min load > 6): 1-min load mean 13.4 on 4 vCPUs, lowest available memory 9,262 MB of 31 GB, GPU utilisation mean 62% / 61%, peak GPU memory 4,545 MB / 4,441 MB (GPU 0 / GPU 1).
+
+Generator inference latency, ms per fault one at a time / batched (64 faults of one circuit), Tesla T4; the architecture is unchanged, so every arm costs the same (C: 22,673 parameters, Z: 22,673 parameters):
+
+| circuit | C | Z |
+|---|---|---|
+| c1355 | 74.3 / 2.56 | 76.4 / 2.68 |
+| c2670 | 58.0 / 2.38 | 52.1 / 1.93 |
+| c3540 | 107.3 / 3.82 | 107.3 / 3.69 |
+| c5315 | 108.1 / 4.80 | 106.4 / 5.23 |
+| c7552 | 91.1 / 5.89 | 88.1 / 5.84 |
+| c6288 | 409.8 / 19.81 | 393.6 / 20.47 |
+
+Box 2 against box 1 (box 1 stopped at iterations 150-190; `crossbox.json`): snapshot hashes (policy, critic, selector) equal for every box-1 snapshot that reached main: **True** (19 of 19); every IT line box 1 logged equal on box 2: **True** (426 lines in 12 runs).
+

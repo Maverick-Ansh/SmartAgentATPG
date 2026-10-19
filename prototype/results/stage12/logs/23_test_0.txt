@@ -5,3 +5,9 @@
 test  6 in shard, 6 to score
 6 sets 3443 examples
 s10/ppo_det_240_s0_at160 157.1s
+s12/adv_det_240_s1_at240 64.3s
+s12/heur_det_240_s0_at240 69.2s
+s12/heur_det_240_s2_at80 68.5s
+s12/uni_det_240_s1_at80 68.3s
+s12/uni_det_240_s3_at80 70.3s
+EVAL12_DONE test 0/4

@@ -5,3 +5,8 @@
 test  5 in shard, 5 to score
 6 sets 3443 examples
 s12/adv_det_240_s1_at160 166.9s
+s12/adv_det_240_s3_at240 67.9s
+s12/heur_det_240_s2_at240 67.2s
+s12/uni_det_240_s1_at240 66.8s
+s12/uni_det_240_s3_at240 67.9s
+EVAL12_DONE test 3/4

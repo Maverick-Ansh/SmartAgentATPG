@@ -87,3 +87,22 @@
 2026-10-19T05:59:22 ev1 start 24_flows_2
 2026-10-19T05:59:37 ev3 end 24_flows_0 rc=0
 2026-10-19T05:59:38 ev3 start 24_flows_3
+2026-10-19T06:02:15 ev1 end 24_flows_2 rc=0
+2026-10-19T06:02:16 ev1 start 24v_v7_gates_0
+2026-10-19T06:02:36 ev3 end 24_flows_3 rc=0
+2026-10-19T06:02:36 ev3 start 24v_v7_gates_1
+2026-10-19T06:03:51 ev5 end 23_test_2 rc=0
+2026-10-19T06:03:52 ev5 start 24v_v7_techmap_0
+2026-10-19T06:03:56 ev2 end 23_test_1 rc=0
+2026-10-19T06:03:57 ev2 start 24v_v7_techmap_1
+2026-10-19T06:04:03 ev4 end 23_test_3 rc=0
+2026-10-19T06:04:04 ev4 start 26_tests_full
+2026-10-19T06:04:35 ev0 end 23_test_0 rc=0
+2026-10-19T06:06:49 ev3 end 24v_v7_gates_1 rc=0
+2026-10-19T06:07:07 ev1 end 24v_v7_gates_0 rc=0
+2026-10-19T06:08:30 ev2 end 24v_v7_techmap_1 rc=0
+2026-10-19T06:08:54 ev5 end 24v_v7_techmap_0 rc=0
+2026-10-19T06:08:54 ev5 start 25a_latency
+2026-10-19T06:10:07 ev5 end 25a_latency rc=0
+2026-10-19T06:10:07 ev5 start 25_report
+2026-10-19T06:10:25 ev5 end 25_report rc=0

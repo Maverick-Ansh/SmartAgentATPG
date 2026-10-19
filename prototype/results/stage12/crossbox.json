@@ -251,37 +251,37 @@
  "logs": {
   "20_s0_adv": {
    "box1_last": 155,
-   "compared": 32,
+   "compared": 33,
    "differ": [],
    "equal": true
   },
   "20_s0_heur": {
    "box1_last": 150,
-   "compared": 31,
+   "compared": 32,
    "differ": [],
    "equal": true
   },
   "20_s0_uni": {
    "box1_last": 175,
-   "compared": 36,
+   "compared": 37,
    "differ": [],
    "equal": true
   },
   "20_s1_adv": {
    "box1_last": 175,
-   "compared": 36,
+   "compared": 37,
    "differ": [],
    "equal": true
   },
   "20_s1_heur": {
    "box1_last": 155,
-   "compared": 32,
+   "compared": 33,
    "differ": [],
    "equal": true
   },
   "20_s1_uni": {
    "box1_last": 180,
-   "compared": 36,
+   "compared": 38,
    "differ": [],
    "equal": true
   },
@@ -293,13 +293,13 @@
   },
   "20_s2_heur": {
    "box1_last": 155,
-   "compared": 32,
+   "compared": 33,
    "differ": [],
    "equal": true
   },
   "20_s2_uni": {
    "box1_last": 175,
-   "compared": 36,
+   "compared": 37,
    "differ": [],
    "equal": true
   },
@@ -317,7 +317,7 @@
   },
   "20_s3_uni": {
    "box1_last": 175,
-   "compared": 36,
+   "compared": 37,
    "differ": [],
    "equal": true
   }

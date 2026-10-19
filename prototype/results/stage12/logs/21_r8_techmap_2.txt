@@ -1,0 +1,14 @@
++ STAGE7_VERIFY=0
++ python scripts/stage12_eval.py --mode r8 --rep techmap --only '^s12/(uni|heur|adv)_det_240_s[0-9]+_at' --shard 2/4
+r8 techmap 9 in shard, 9 to score
+18 sets 3572 examples
+s12/adv_det_240_s0_at80 30.3s
+s12/adv_det_240_s2_at160 29.7s
+s12/adv_det_240_s3_at240 29.7s
+s12/heur_det_240_s0_at80 29.4s
+s12/heur_det_240_s2_at160 21.9s
+s12/heur_det_240_s3_at240 18.6s
+s12/uni_det_240_s0_at80 19.2s
+s12/uni_det_240_s2_at160 18.6s
+s12/uni_det_240_s3_at240 18.7s
+EVAL12_DONE r8 2/4

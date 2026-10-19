@@ -1,0 +1,12 @@
+++ python -c 'import json; s=json.load(open("results/stage12/selection.json")); ids=s["test_ids"]+s["secondary_ids"]; print("^("+"|".join(i.replace(".","[.]") for i in ids)+"|s10/ppo_det_240_s0_at160)$")'
++ ONLY='^(s12/adv_det_240_s0_at160|s12/adv_det_240_s1_at160|s12/adv_det_240_s2_at240|s12/adv_det_240_s3_at160|s12/heur_det_240_s0_at80|s12/heur_det_240_s1_at240|s12/heur_det_240_s2_at80|s12/heur_det_240_s3_at240|s12/uni_det_240_s0_at240|s12/uni_det_240_s1_at80|s12/uni_det_240_s2_at80|s12/uni_det_240_s3_at80|s12/adv_det_240_s0_at240|s12/adv_det_240_s1_at240|s12/adv_det_240_s3_at240|s12/heur_det_240_s0_at240|s12/heur_det_240_s2_at240|s12/uni_det_240_s1_at240|s12/uni_det_240_s2_at240|s12/uni_det_240_s3_at240|s10/ppo_det_240_s0_at160)$'
++ STAGE7_VERIFY=0
++ python scripts/stage12_eval.py --mode flows --sets '^gates:test-circuit:' --only '^(s12/adv_det_240_s0_at160|s12/adv_det_240_s1_at160|s12/adv_det_240_s2_at240|s12/adv_det_240_s3_at160|s12/heur_det_240_s0_at80|s12/heur_det_240_s1_at240|s12/heur_det_240_s2_at80|s12/heur_det_240_s3_at240|s12/uni_det_240_s0_at240|s12/uni_det_240_s1_at80|s12/uni_det_240_s2_at80|s12/uni_det_240_s3_at80|s12/adv_det_240_s0_at240|s12/adv_det_240_s1_at240|s12/adv_det_240_s3_at240|s12/heur_det_240_s0_at240|s12/heur_det_240_s2_at240|s12/uni_det_240_s1_at240|s12/uni_det_240_s2_at240|s12/uni_det_240_s3_at240|s10/ppo_det_240_s0_at160)$' --shard 1/4
+flows  5 in shard, 5 to score
+5 sets 2472 examples
+s12/adv_det_240_s0_at160 20.6s
+s12/adv_det_240_s2_at240 22.6s
+s12/heur_det_240_s0_at80 21.5s
+s12/heur_det_240_s3_at240 21.9s
+s12/uni_det_240_s2_at240 20.4s
+EVAL12_DONE flows 1/4

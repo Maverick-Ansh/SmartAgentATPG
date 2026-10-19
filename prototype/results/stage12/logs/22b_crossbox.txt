@@ -1,0 +1,3 @@
++ python scripts/stage12_crossbox.py
+{"all_snapshots_equal": true, "all_logs_equal": true} {'adv_det_240_s0_at80': True, 'adv_det_240_s1_at160': True, 'adv_det_240_s1_at80': True, 'adv_det_240_s2_at160': True, 'adv_det_240_s2_at80': True, 'adv_det_240_s3_at160': True, 'adv_det_240_s3_at80': True, 'heur_det_240_s0_at80': True, 'heur_det_240_s1_at80': True, 'heur_det_240_s2_at80': True, 'heur_det_240_s3_at80': True, 'uni_det_240_s0_at160': True, 'uni_det_240_s0_at80': True, 'uni_det_240_s1_at160': True, 'uni_det_240_s1_at80': True, 'uni_det_240_s2_at160': True, 'uni_det_240_s2_at80': True, 'uni_det_240_s3_at160': True, 'uni_det_240_s3_at80': True}
+CROSSBOX12_DONE

@@ -57,3 +57,33 @@
 2026-10-19T05:47:07 main0 end 20_s1_heur rc=0
 2026-10-19T05:47:16 main10 end 20_s0_heur rc=0
 2026-10-19T05:47:20 main4 end 20_s2_heur rc=0
+2026-10-19T05:47:34 ev5 start 21_r8_gates_0
+2026-10-19T05:47:36 ev1 start 21_r8_gates_1
+2026-10-19T05:47:37 ev0 start 21_r8_gates_2
+2026-10-19T05:47:38 ev3 start 21_r8_gates_3
+2026-10-19T05:47:44 ev2 start 21_r8_techmap_0
+2026-10-19T05:47:48 ev4 start 21_r8_techmap_1
+2026-10-19T05:51:43 ev5 end 21_r8_gates_0 rc=0
+2026-10-19T05:51:43 ev5 start 21_r8_techmap_2
+2026-10-19T05:51:49 ev0 end 21_r8_gates_2 rc=0
+2026-10-19T05:51:50 ev0 start 21_r8_techmap_3
+2026-10-19T05:51:51 ev1 end 21_r8_gates_1 rc=0
+2026-10-19T05:51:51 ev1 start 22b_crossbox
+2026-10-19T05:51:55 ev3 end 21_r8_gates_3 rc=0
+2026-10-19T05:51:56 ev1 end 22b_crossbox rc=0
+2026-10-19T05:54:15 ev2 end 21_r8_techmap_0 rc=0
+2026-10-19T05:54:19 ev4 end 21_r8_techmap_1 rc=0
+2026-10-19T05:55:49 ev5 end 21_r8_techmap_2 rc=0
+2026-10-19T05:56:02 ev0 end 21_r8_techmap_3 rc=0
+2026-10-19T05:56:02 ev0 start 22_select
+2026-10-19T05:56:04 ev0 end 22_select rc=0
+2026-10-19T05:56:04 ev0 start 23_test_0
+2026-10-19T05:56:16 ev2 start 23_test_1
+2026-10-19T05:56:19 ev5 start 23_test_2
+2026-10-19T05:56:21 ev4 start 23_test_3
+2026-10-19T05:56:31 ev3 start 24_flows_0
+2026-10-19T05:56:31 ev1 start 24_flows_1
+2026-10-19T05:59:21 ev1 end 24_flows_1 rc=0
+2026-10-19T05:59:22 ev1 start 24_flows_2
+2026-10-19T05:59:37 ev3 end 24_flows_0 rc=0
+2026-10-19T05:59:38 ev3 start 24_flows_3

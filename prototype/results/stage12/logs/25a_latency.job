@@ -1,0 +1,3 @@
+set -x
+# needs: 23_test_0 24_flows_0 23_test_1 24_flows_1 23_test_2 24_flows_2 23_test_3 24_flows_3 24v_v7_techmap_0 24v_v7_techmap_1 24v_v7_gates_0 24v_v7_gates_1
+python scripts/stage6_latency.py --run Z=results/stage10/ckpt/ppo_det_240_s0_at160.pt C=build/stage12/ckpt/adv_det_240_s0_at240.pt --out results/stage12/latency.json || exit 1

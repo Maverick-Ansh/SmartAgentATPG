@@ -1,0 +1,7 @@
+familiar  n=984 model 56.9  model+side 54.4  random 19.2  random+side 22.8  PIs set/fault 10.3 (model had 8.8 of them wrong)
+c2670     n=490 model 50.8  model+side 54.5  random 19.3  random+side 22.9  PIs set/fault 1.2 (model had 0.6 of them wrong)
+c3540     n=480 model 31.2  model+side 32.5  random 14.2  random+side 15.7  PIs set/fault 2.7 (model had 1.8 of them wrong)
+c5315     n=498 model 54.8  model+side 60.4  random 14.2  random+side 19.4  PIs set/fault 3.3 (model had 0.4 of them wrong)
+c7552     n=492 model 32.9  model+side 33.3  random 16.1  random+side 17.2  PIs set/fault 0.3 (model had 0.1 of them wrong)
+c6288     n=499 model 48.7  model+side 48.7  random 37.8  random+side 39.5  PIs set/fault 0.1 (model had 0.0 of them wrong)
+HELD-ALL model 43.8 model+side 46.0 random 20.4 random+side 23.0

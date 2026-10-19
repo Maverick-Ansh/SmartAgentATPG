@@ -1,0 +1,10 @@
+familiar  EXCITE  PIs  32.1%  care bits  34.2%  agree  90.4%  bit moves with the fault  13.8%
+familiar  SIDE1   PIs  28.5%  care bits  41.5%  agree  95.3%  bit moves with the fault   8.8%
+familiar  SIDE2-3 PIs   7.1%  care bits   6.5%  agree  86.9%  bit moves with the fault  20.8%
+familiar  SIDE4+  PIs  19.8%  care bits  17.8%  agree  80.2%  bit moves with the fault   6.5%
+familiar  NONE    PIs  12.4%  care bits   0.0%  agree   0.0%  bit moves with the fault   2.6%
+held-out  EXCITE  PIs   7.5%  care bits  34.4%  agree  73.4%  bit moves with the fault  23.0%
+held-out  SIDE1   PIs   1.1%  care bits   2.5%  agree  66.2%  bit moves with the fault  56.8%
+held-out  SIDE2-3 PIs   4.9%  care bits  14.2%  agree  53.8%  bit moves with the fault  29.6%
+held-out  SIDE4+  PIs  37.7%  care bits  49.0%  agree  59.7%  bit moves with the fault   5.2%
+held-out  NONE    PIs  48.8%  care bits   0.0%  agree   0.0%  bit moves with the fault   0.5%

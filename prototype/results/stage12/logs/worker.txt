@@ -106,3 +106,4 @@
 2026-10-19T06:10:07 ev5 end 25a_latency rc=0
 2026-10-19T06:10:07 ev5 start 25_report
 2026-10-19T06:10:25 ev5 end 25_report rc=0
+2026-10-19T06:18:03 ev4 end 26_tests_full rc=0

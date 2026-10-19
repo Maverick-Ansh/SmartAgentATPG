@@ -1,2 +1,17 @@
 + python -m pytest -q tests/
 + tail -15
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    assert float(lp[0, 0]) == pytest.approx(-LOGIT_CLAMP, abs=1e-3)   # clamped, not -inf
+
+tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-nand-41]
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-nand-41]
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-nand-41]
+FAILED tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-gates-27]
+2 failed, 1127 passed, 1 skipped, 5 warnings in 834.05s (0:13:54)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

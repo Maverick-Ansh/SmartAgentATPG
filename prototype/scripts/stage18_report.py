@@ -293,7 +293,7 @@ def main():
         if not esc:
             continue
         adapted = adapted_set(flow, info)
-        parts = [read(OUT / "runs" / "n17_base", flow)]
+        parts = [read(OUT / "runs" / "n17_base", flow), read(OUT / "runs" / "n17_base2", flow)]
         for k in SEEDS:
             parts.append(read(OUT / "runs" / f"n17_s{k}", flow, rename={
                 "Sba": f"Sba_strict@{k}", "Sbsa": f"Sbsa_strict@{k}", "SbsaX": f"SbsaX_strict@{k}"}))

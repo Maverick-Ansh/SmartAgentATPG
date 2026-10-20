@@ -1,0 +1,2 @@
+# needs: 22_scr_b15_tm_0 22_scr_b15_tm_1
+python scripts/stage15_bench.py --circuit n17_b15_1 --flow techmap --methods SC SCX Sbs SbsX --tag n17_base --shard 1/2

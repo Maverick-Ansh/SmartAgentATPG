@@ -1,0 +1,2 @@
+# needs: 20_scr_b17_tm_0 20_scr_b17_tm_1 20_scr_b17_tm_2 20_scr_b17_tm_3
+python scripts/stage15_bench.py --circuit n17_b17 --flow techmap --methods SC SCX Sbs SbsX --tag n17_base --shard 3/4

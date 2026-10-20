@@ -1,0 +1,1 @@
+python scripts/stage15_bench.py --circuit c2670 --flow gates --methods SbsX --tag s16_frozen

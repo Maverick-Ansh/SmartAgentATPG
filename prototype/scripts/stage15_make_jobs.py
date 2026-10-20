@@ -87,11 +87,7 @@ def main():
             c = f"n17_{raw}"
             recs = screen_records(c, flow)
             n = sum(r["status"] not in (DETECTED, PROVEN_UNTESTABLE) for r in recs.values())
-            k = shards(n)
-            for i in range(k):
-                write(f"60_bn_n17base_{raw}_{FLOW[flow]}_{i}of{k}",
-                      f"python scripts/stage15_bench.py --circuit {c} --flow {flow} "
-                      f"--methods SC SCX Sbs SbsX Sb M0 --tag n17_base --shard {i}/{k}")
+            # (the frozen baselines are queued separately: jobs 60_ / 70_ n17base, tags n17_base / n17_base2)
             pool = sum(r["status"] == DETECTED for r in recs.values())
             print(c, flow, "escalated", n, "pool", pool, "adapt" if n >= K_MIN and pool >= 500 else "frozen twin")
             if n >= K_MIN and pool >= 500:

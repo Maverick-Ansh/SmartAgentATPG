@@ -200,7 +200,7 @@ def main():
             rec = dict(base, method=m, limit=a.limit, prep_ms=0.0, neural_ms=0.0, presearch_ms=0.0,
                        podem_ms=0.0, verify_ms=0.0, forward_passes=0, sim_calls=0, sim_lanes=0,
                        shot_detected=None, presearch_detected=None, escalated=None)
-            if m in NEURAL and m != "S":
+            if m in NEURAL and m not in ("S", "Sb"):        # selective methods pay only on escalation
                 rec.update(prep_ms=nt["prep_ms"], neural_ms=nt["neural_ms"], forward_passes=1)
 
             def run_podem(gp, limit, guided_probs=None, polarity=False, backtrace=False):

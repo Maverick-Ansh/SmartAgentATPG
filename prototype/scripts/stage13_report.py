@@ -86,9 +86,19 @@ def main():
         df = df[df.circuit.isin(a.circuits)]
         heads = [h for h in heads if h["circuit"] in a.circuits]
     df = df.drop_duplicates(["circuit", "idx", "method"], keep="first")
+    # Accounting fix (bench before commit "Stage 13: Sb accounting"): Sb records that never
+    # escalated were charged the fault's forward pass. They never ran it, and total_ms is a
+    # plain sum, so zeroing the two terms and re-summing is exact.
+    fix = df.method.isin(["S", "Sb"]) & (df.escalated == False) & (df.forward_passes > 0)  # noqa: E712
+    n_fix = int(fix.sum())
+    df.loc[fix, ["prep_ms", "neural_ms"]] = 0.0
+    df.loc[fix, "forward_passes"] = 0
+    df.loc[fix, "total_ms"] = df.loc[fix, ["presearch_ms", "podem_ms", "verify_ms"]].sum(axis=1)
     methods = [m for m in ORDER if m in set(df.method)]
     circs = [c for c in CIRCS if c in set(df.circuit)] + sorted(set(df.circuit) - set(CIRCS))
-    lines = [f"# Stage 13 tables ({name})", ""]
+    lines = [f"# Stage 13 tables ({name})", "",
+             f"Runtime is comparable only WITHIN one pass (tag): passes ran under different CPU load.",
+             f"Accounting fix applied to {n_fix} non-escalated selective records (inference cost zeroed).", ""]
     summary = dict(tags=a.tag, methods=methods, circuits=circs)
 
     # completeness: every (circuit, idx) must have every method

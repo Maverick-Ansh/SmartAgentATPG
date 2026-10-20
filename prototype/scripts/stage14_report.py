@@ -32,7 +32,8 @@ SOLVED = ("DETECTED", "PROVEN_UNTESTABLE")
 SUFFIX = {"p3s": "_strict"}          # tag -> method-name suffix (the strict-adaptation ablation)
 
 
-def load14(tags):
+def load14(tags, across_tags=True):
+    """across_tags: one record per (circuit, idx, method), the first tag's; else one per tag."""
     rows = []
     for t in tags:
         d = OUT / "runs" / t
@@ -48,7 +49,7 @@ def load14(tags):
                     rows.append(r)
     df = pd.DataFrame(rows)
     if len(df):
-        df = df.drop_duplicates(["circuit", "idx", "method"], keep="first")
+        df = df.drop_duplicates(["circuit", "idx", "method"] + ([] if across_tags else ["tag"]), keep="first")
     return df
 
 
@@ -265,27 +266,31 @@ def main():
                       md(pd.DataFrame(q).set_index("model"), "{:.3f}"), ""]
             summary["quality"] = q
 
-        # runtime: escalated part per method (same pass where possible) + screen + adaptation
+        # runtime, per pass (methods of one tag ran in the same processes, order rotated per fault):
+        # whole circuits = Stage 13's measured screen over every fault (common) + escalated part
+        # (+ adaptation for the adapted methods). Ratios are against SC of the SAME pass.
         rt = []
         screen_s = float(fast.total_ms.sum()) / 1e3
         ad_s = sum(j["adapt_data_ms"] + j["adapt_train_ms"] + j["adapt_eval_ms"] + j["adapt_gate_ms"]
                    for c, j in adapt.items() if not c.endswith("_strict")) / 1e3
-        for m, src, name in [("M0", s13u, "M0"), ("SC", s13u, "SC (Stage 13 pass)"), ("Sb", s13u, "Sb (Stage 13 pass)"),
-                             ("SC", s14u, "SC@14"), ("Sbs", s14u, "Sbs@14"), ("Sba", s14u, "Sba@14"),
-                             ("Sbsa", s14u, "Sbsa@14"), ("SbsX", s14u, "SbsX@14")]:
-            r = src[src.method == m]
-            r = r[r.set_index(["circuit", "idx"]).index.isin(esc_u)]
-            if not len(r):
-                continue
-            esc_s = float(r.total_ms.sum()) / 1e3
-            adapt_cost = ad_s if m in ("Sba", "Sbsa") else 0.0
-            rt.append(dict(method=name, n=len(r), escalated_s=esc_s, screen_s=screen_s,
-                           search_inference_s=screen_s + esc_s, adaptation_s=adapt_cost,
-                           end_to_end_s=screen_s + esc_s + adapt_cost,
-                           ms_per_fault_e2e=1e3 * (screen_s + esc_s + adapt_cost) / n_all))
+        per_tag = load14(tags, across_tags=False)
+        passes = [("stage13", s13u[s13u.method.isin(["M0", "SC", "Sb", "S"])])] +                  [(t, per_tag[(per_tag.tag == t) & (per_tag.method != "FAST")]) for t in tags]
+        for t, src in passes:
+            src = src[src.set_index(["circuit", "idx"]).index.isin(esc_u)]
+            sc = src[src.method == "SC"].total_ms.sum() / 1e3 if (src.method == "SC").any() else float("nan")
+            for m in sorted(src.method.unique()):
+                r = src[src.method == m]
+                esc_s = float(r.total_ms.sum()) / 1e3
+                adapt_cost = ad_s if m.startswith(("Sba", "Sbsa")) else 0.0
+                rt.append(dict(row=f"{t}: {m}", n=len(r), escalated_s=esc_s, search_inference_s=screen_s + esc_s,
+                               ratio_vs_SC=(screen_s + esc_s) / (screen_s + sc), adaptation_s=adapt_cost,
+                               end_to_end_s=screen_s + esc_s + adapt_cost,
+                               e2e_ratio_vs_SC=(screen_s + esc_s + adapt_cost) / (screen_s + sc),
+                               ms_per_fault_e2e=1e3 * (screen_s + esc_s + adapt_cost) / n_all))
         if rt:
-            lines += ["### Runtime (s; screen = Stage 13's measured M0@10 over every fault, common to all)", "",
-                      md(pd.DataFrame(rt).set_index("method"), "{:.1f}"), ""]
+            lines += [f"### Runtime (s). Screen = Stage 13's measured M0@10 over all {n_all} faults = {screen_s:.0f} s, "
+                      f"common to every method; adaptation total = {ad_s:.0f} s", "",
+                      md(pd.DataFrame(rt).set_index("row"), "{:.2f}"), ""]
             summary["runtime"] = rt
         if adapt:
             at = pd.DataFrame([dict(circuit=c, escalated=j["escalated"], train=j["train"], val=j["val"],

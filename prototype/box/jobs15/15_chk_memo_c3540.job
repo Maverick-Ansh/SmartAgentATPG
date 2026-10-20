@@ -1,0 +1,1 @@
+python scripts/stage15_bench.py --circuit c3540 --flow gates --methods SC SCX Sbs Sbsa SbsaX --adapted results/stage14/ckpt/c3540_gates.pt --tag chk_memo

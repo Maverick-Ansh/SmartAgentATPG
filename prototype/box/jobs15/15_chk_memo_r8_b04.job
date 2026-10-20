@@ -1,0 +1,1 @@
+python scripts/stage15_bench.py --circuit r8_b04 --flow gates --methods SC SCX Sbs Sbsa SbsaX --adapted results/stage14/ckpt/r8_b04_gates.pt --tag chk_memo

@@ -234,7 +234,7 @@ def main():
         opt.step()
         if dev.type == "cuda":
             torch.cuda.synchronize(dev)
-        losses.append(float(loss))
+        losses.append(float(loss.detach()))
         train_ms += (time.perf_counter() - ts) * 1e3
 
     # -- save the selected snapshot ---------------------------------------------------------------

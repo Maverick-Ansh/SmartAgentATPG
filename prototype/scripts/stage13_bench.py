@@ -110,6 +110,7 @@ def main():
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--max-faults", type=int, default=0)
     ap.add_argument("--only-idx", default="", help="file with fault indices to run (one per line)")
+    ap.add_argument("--only-idx-dir", default="", help="dir with hard_<circuit>.txt index files")
     ap.add_argument("--check-podem", type=int, default=30,
                     help="first N faults: plain Podem.run must equal M0 to the bit")
     ap.add_argument("--tag", default="main")
@@ -143,6 +144,8 @@ def main():
         prep_neural_ms = guide.add_circuit(g)
 
     idx = list(range(len(exs)))
+    if a.only_idx_dir:
+        a.only_idx = str(ROOT / a.only_idx_dir / f"hard_{c}.txt")
     if a.only_idx:
         keep = {int(x) for x in Path(a.only_idx).read_text().split()}
         idx = [i for i in idx if i in keep]

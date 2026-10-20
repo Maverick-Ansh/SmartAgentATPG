@@ -28,8 +28,11 @@ Methods (budget 200 backtracks; the escalation gets what M0@10 left of it):
          unseen-circuit run)
   Sba    Sb's mechanism with the per-circuit ADAPTED model (--adapted)
   Sbsa   Sbs's mechanism with the adapted model
-  SbsX / SbsaX  extended pre-search (NOT budget-matched): SC's 33 random vectors, then the
-         model's 33, then Sbs's search
+  SbsX / SbsaX  extended pre-search (NOT budget-matched to SC): SC's 33 random vectors, then
+         the model's 33, then Sbs's search
+ exploratory, added after the p1u pass (no registered hypothesis):
+  SCX    66 random vectors (SC's 33, then the next 33 of the same stream) -> SCOAP PODEM: the
+         classical control with SbsX's 66 simulations
 """
 
 from __future__ import annotations
@@ -70,6 +73,7 @@ SPECS = {
     "Sbsa": ("ada", "scoap", "scoap", FROZEN_HARD, "neural"),
     "SbsX": ("pre", "scoap", "scoap", FROZEN_HARD, "random+neural"),
     "SbsaX": ("ada", "scoap", "scoap", FROZEN_HARD, "random+neural"),
+    "SCX": (None, "scoap", None, None, "random66"),
 }
 SOLVED = (DETECTED, PROVEN_UNTESTABLE)
 
@@ -226,8 +230,9 @@ def main():
                        sim_lanes=0, shot_detected=None, presearch_detected=None, rand_detected=None,
                        escalated=True, fast_status=fast.status, fast_backtracks=fast.backtracks)
             cands, extra_ms = [], 0.0
-            if "random" in pre:
-                cands += random_candidates(P, a.flip_budget + 1, fault_seed(c, i))
+            nrand = 2 * (a.flip_budget + 1) if pre == "random66" else (a.flip_budget + 1 if "random" in pre else 0)
+            if nrand:
+                cands += random_candidates(P, nrand, fault_seed(c, i))
             if model is not None:
                 p, nt = probs(model)
                 r_pis, r_ms = rel()
@@ -235,7 +240,6 @@ def main():
                 cands += neural_candidates(p, r_pis, a.flip_budget)
                 extra_ms = r_ms
             ps = presearch(g, flt, cands, order=order)
-            nrand = a.flip_budget + 1 if "random" in pre else 0
             rec.update(presearch_ms=ps["sim_ms"] + extra_ms, sim_calls=ps["calls"], sim_lanes=ps["lanes"],
                        presearch_detected=ps["detected"])
             if nrand:

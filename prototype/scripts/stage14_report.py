@@ -159,7 +159,7 @@ def main():
     s13u = frame13(["u_iscas", "u_r8"])
     fast = s13u[s13u.method == "FAST"].set_index(["circuit", "idx"])
     esc_u = fast.index[~fast.status.isin(SOLVED)]
-    tags = [t for t in ("p1u", "p3u", "p3s", "p3x") if (OUT / "runs" / t).exists()]
+    tags = [t for t in ("p1u", "p3u", "p3s", "p4x") if (OUT / "runs" / t).exists()]
     s14u = load14(tags)
     if len(s14u):
         st13 = s13u[s13u.method.isin(["M0", "SC", "Sb", "S"])].pivot_table(
@@ -184,7 +184,7 @@ def main():
         lines += ["## Unseen circuits (addendum A fault lists: every fault, M0@10 screen)", "",
                   f"Escalated faults: {len(esc_u)}; Stage 14 tags: {tags}.",
                   f"Stage 14 reruns vs Stage 13 (status / search mismatches): {rp}", ""]
-        methods = [m for m in ["M0", "SC", "Sb", "S", "SC@14", "Sbs@14", "SbsX@14", "Sba@14", "Sbsa@14",
+        methods = [m for m in ["M0", "SC", "Sb", "S", "SC@14", "SCX@14", "Sbs@14", "SbsX@14", "Sba@14", "Sbsa@14",
                                "Sbsa_gated", "SbsaX@14", "Sbsa_strict@14", "Sba_strict@14"] if m in st]
         n_all = len(fast)
         det_scr = int((fast.status == "DETECTED").sum())
@@ -204,7 +204,8 @@ def main():
                 for b in ["SC", "Sb", "M0"]:
                     if a in st and b in st:
                         pr.append(dict(comparison=f"{a} vs {b}", **pair(st, a, b, keys)))
-            for a, b in [("Sba@14", "Sbsa@14"), ("Sbsa@14", "Sbs@14"), ("Sbs@14", "Sb")]:
+            for a, b in [("Sba@14", "Sbsa@14"), ("Sbsa@14", "Sbs@14"), ("Sbs@14", "Sb"),
+                         ("SbsX@14", "SCX@14"), ("SbsaX@14", "SCX@14"), ("SCX@14", "SC"), ("SbsaX@14", "SbsX@14")]:
                 if a in st and b in st:
                     pr.append(dict(comparison=f"{a} vs {b}", **pair(st, a, b, keys)))
             t = pd.DataFrame(pr)

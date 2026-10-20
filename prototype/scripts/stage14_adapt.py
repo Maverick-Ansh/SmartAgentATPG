@@ -62,6 +62,9 @@ def main():
     ap.add_argument("--flip-budget", type=int, default=32)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--flow", default="techmap")
+    ap.add_argument("--records", default="stage13", help="where the screen records live (see stage14_bench)")
+    ap.add_argument("--screen-tag", default="", help="screen tag (default: u_iscas / u_r8 for stage13)")
     a = ap.parse_args()
 
     from src.determinism import configure
@@ -83,12 +86,12 @@ def main():
     from src.vector_policy import vector_loss
 
     c = a.circuit
-    sfx = "_strict" if a.strict else ""
-    g = load_graph(c, a.source)
+    sfx = ("_strict" if a.strict else "") + ("" if a.flow == "techmap" else f"_{a.flow}")
+    g = load_graph(c, a.source, a.flow)
     order = g.topo_order()
     faults = enumerate_faults(g)
-    tag13 = "u_r8" if a.source == "r8" else "u_iscas"
-    fast = {r["idx"]: r for r in stage13_records(tag13, c) if r["method"] == "FAST"}
+    tag13 = a.screen_tag or ("u_r8" if a.source == "r8" else "u_iscas")
+    fast = {r["idx"]: r for r in stage13_records(tag13, c, a.records) if r["method"] == "FAST"}
     if sorted(fast) != list(range(len(faults))):
         raise AssertionError(f"{c}: Stage 13 screened {len(fast)} faults, circuit has {len(faults)}")
     for i in (0, len(faults) // 2, len(faults) - 1):
@@ -242,6 +245,7 @@ def main():
     out_ck = ROOT / "results" / "stage14" / "ckpt" / f"{c}{sfx}.pt"
     out_ck.parent.mkdir(parents=True, exist_ok=True)
     meta = dict(circuit=c, base=a.ckpt, base_md5=md5(ROOT / a.ckpt), selected_step=best["step"], strict=a.strict,
+                flow=a.flow,
                 steps=a.steps, lr=a.lr, batch=a.batch, seed=a.seed)
     torch.save(dict(args=blob["args"], state=best["state"], stage14=meta), out_ck)
     ck_md5 = md5(out_ck)
@@ -272,7 +276,7 @@ def main():
     out = ROOT / "results" / "stage14" / "adapt" / f"{c}{sfx}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(dict(
-        circuit=c, source=a.source, strict=a.strict, args=vars(a), determinism=det_cfg,
+        circuit=c, source=a.source, strict=a.strict, flow=a.flow, args=vars(a), determinism=det_cfg,
         faults=len(faults), escalated=len(esc), untestable=sum(fast[i]["status"] == PROVEN_UNTESTABLE for i in fast),
         pool=len(pool), train_pool=len(tr_all), val_pool=len(va_all), train=len(tr), val=len(va),
         nodes=N, pis=P, care_fraction=care_bits,

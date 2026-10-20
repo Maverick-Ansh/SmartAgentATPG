@@ -54,3 +54,33 @@ Overall verdict: **Positive** if H3 is confirmed and H3t-b holds; **Mixed** if H
 but H3t-b fails, or H3 fails while H1 or H2 is confirmed; **Negative** if H1, H2 and H3 all fail.
 Correctness must hold throughout: 0 DETECTED-vs-PROVEN_UNTESTABLE contradictions, 0 unverified
 vectors (every DETECTED cube passes exact 0-fill and 1-fill simulation).
+
+## Addendum B: confirmation on new netlists (registered before any gates-flow fault was screened)
+
+Written 2026-10-20 ~11:30 UTC, after the techmap results above. There: H1 and H2 confirmed,
+H3 not shown (Sbsa vs SC 117 / 100, p = 0.28), H3t-a held (1.09x), H3t-b failed (2.08x). Two
+comparisons that were NOT the primary came out significant: Sba vs SC 131 / 95 (p = 0.02, a
+registered secondary) and SbsaX vs SCX 80 / 46 (p = 0.003, exploratory; SCX was added after the
+p1u pass). Because they were picked after seeing the data, they are only claims to be tested.
+
+**Set.** The `gates` flow netlists (Yosys abc onto NAND / NOR / XNOR / ... cells; Z's training
+data, gatesmix, contains this flow) of the same 23 unseen circuits. Every fault of every circuit
+(`fault.enumerate_faults`), screened by M0@10 (`scripts/stage14_screen.py`). The faults the
+screen leaves open are the evaluation set. No SmartPODEM method has ever run on a gates-flow
+fault of these circuits. Caveat: the circuits are functionally the same as in the techmap set,
+so this is a replication on new netlists and new faults, not on new designs.
+
+**Methods.** Frozen, same code and settings as the techmap run: SC, SCX, Sb, Sbs, Sba, Sbsa,
+SbsaX. Adaptation recipe unchanged (300 steps, lr 3e-4, ..., selection on adapt_val only), run
+for every circuit with at least one escalated gates-flow fault.
+
+**Confirmatory hypotheses** (pooled over the gates-flow escalated faults, exact two-sided
+McNemar, Bonferroni over the two: each needs p < 0.025):
+
+| | claim | confirmed iff |
+|---|---|---|
+| C1 | Sba detects more than SC | Sba-only > SC-only, p < 0.025 |
+| C2 | SbsaX detects more than SCX (66 simulations each) | SbsaX-only > SCX-only, p < 0.025 |
+
+Secondary (reported, not confirmatory): Sba vs Sb and Sbs vs Sb (H2 / H1 replications), Sbsa
+vs SC, per family, runtime with and without adaptation.

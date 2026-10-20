@@ -78,8 +78,12 @@ SPECS = {
 SOLVED = (DETECTED, PROVEN_UNTESTABLE)
 
 
-def stage13_records(tag: str, circuit: str):
-    d = ROOT / "results" / "stage13" / "runs" / tag
+RECORDS = {"stage13": ROOT / "results" / "stage13" / "runs",       # Stage 13's techmap passes
+           "stage14": ROOT / "results" / "stage14" / "screen"}     # stage14_screen.py (other flows)
+
+
+def stage13_records(tag: str, circuit: str, records: str = "stage13"):
+    d = RECORDS[records] / tag
     files = sorted(glob.glob(str(d / f"{circuit}_s*of*.jsonl"))) or \
         sorted(glob.glob(str(d / f"{circuit}_s*of*.jsonl.gz")))
     out = []
@@ -113,20 +117,23 @@ def escalated_faults(g, recs):
     return out
 
 
-def load_graph(c: str, source: str):
+def load_graph(c: str, source: str, flow: str = "techmap"):
     if source == "r8":
         import stage8_data  # noqa: F401  (patches Stage 7's loaders for r8_ names)
         import stage7_data as d7
-        return d7.graph(c, "techmap")
+        return d7.graph(c, flow)
     from hgat_sweep import load
-    return load(c, "techmap", ROOT / "build" / "iscas85")
+    return load(c, flow, ROOT / "build" / "iscas85")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--circuit", required=True)
     ap.add_argument("--source", default="iscas85", choices=("iscas85", "r8"))
-    ap.add_argument("--faults-from", required=True, help="Stage 13 tag whose records give the fault list")
+    ap.add_argument("--faults-from", required=True, help="tag whose screen records give the fault list")
+    ap.add_argument("--records", default="stage13", choices=sorted(RECORDS),
+                    help="stage13: results/stage13/runs/<tag>; stage14: results/stage14/screen/<tag>")
+    ap.add_argument("--flow", default="techmap", help="netlist flow (the screen must have used the same)")
     ap.add_argument("--methods", nargs="+", required=True)
     ap.add_argument("--limit", type=int, default=200)
     ap.add_argument("--fast-limit", type=int, default=10)
@@ -150,9 +157,9 @@ def main():
     import stage6_train as s6
     c = a.circuit
     t0 = time.perf_counter()
-    g = load_graph(c, a.source)
+    g = load_graph(c, a.source, a.flow)
     order = g.topo_order()
-    todo_faults = escalated_faults(g, stage13_records(a.faults_from, c))
+    todo_faults = escalated_faults(g, stage13_records(a.faults_from, c, a.records))
     if a.max_faults:
         todo_faults = todo_faults[:a.max_faults]
     si, sn = (int(x) for x in a.shard.split("/"))
@@ -185,6 +192,7 @@ def main():
             tau=a.tau, timeout_s=a.timeout, ckpt=a.ckpt if "pre" in md5s else None, ckpt_md5=md5s.get("pre"),
             adapted=a.adapted or None, adapted_md5=md5s.get("ada"), faults_from=a.faults_from,
             device=a.device, torch_threads=torch.get_num_threads(), commit=git_commit(), source=a.source,
+            flow=a.flow, records=a.records,
             nodes=g.num_nodes, pis=len(g.pis), shard=a.shard, n_idx=len(todo_faults),
             prep_graph_ms=prep_graph_ms, prep_neural_ms=prep_neural,
             host=os.uname().nodename if hasattr(os, "uname") else "")) + "\n")

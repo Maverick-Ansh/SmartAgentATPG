@@ -390,6 +390,10 @@ class SolveResult:
     deadzone: int
     podem_ms: float
     verify_ms: float
+    # Stage 15: the cube's care mask, one char per PI in `pi_order` ("1" = PODEM assigned
+    # it), DETECTED only. The search produced it anyway; Stage 14 dropped it and had to
+    # re-run PODEM to rebuild adaptation targets.
+    care: Optional[str] = None
 
     def as_dict(self) -> Dict:
         d = dict(self.__dict__)
@@ -424,13 +428,14 @@ def solve(gp: GuidedPodem, fault: Fault, limit: int, timeout_s: Optional[float] 
     finally:
         gp._deadline = None
     t1 = time.perf_counter()
-    vector, verify_ms = None, 0.0
+    vector, verify_ms, care = None, 0.0, None
     if raw == "detected":
         v0, v1 = to_vector(gp.g, cube, 0), to_vector(gp.g, cube, 1)
         ok = verify_vector(gp.g, fault, [v0, v1], order=gp.order)
         verify_ms = (time.perf_counter() - t1) * 1e3
         if ok == [1, 1]:
             status, reason, vector = DETECTED, "found", v0
+            care = "".join("1" if gp.g.nodes[p].name in cube else "0" for p in pi_order(gp.g))
         else:
             status, reason = UNRESOLVED, "verify_failed"
     elif raw == "redundant":
@@ -443,7 +448,7 @@ def solve(gp: GuidedPodem, fault: Fault, limit: int, timeout_s: Optional[float] 
         decisions, backtracks = gp.n_decisions, gp.n_assign - gp.n_decisions
     return SolveResult(status, reason, vector, len(cube), decisions,
                        backtracks, gp.n_assign, gp.n_gate_evals,
-                       gp.n_override, gp.n_deadzone, (t1 - t0) * 1e3, verify_ms)
+                       gp.n_override, gp.n_deadzone, (t1 - t0) * 1e3, verify_ms, care)
 
 
 # --------------------------------------------------------------------------

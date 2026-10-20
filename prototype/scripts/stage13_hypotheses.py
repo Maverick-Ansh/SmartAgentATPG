@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from stage13_report import load, mcnemar_p  # noqa: E402
+from stage13_report import load, mcnemar_p, run_files  # noqa: E402
 
 UNSEEN = {"c2670", "c3540", "c5315", "c6288", "c7552"}
 
@@ -41,7 +41,7 @@ def screen_section():
     On a fault the screen resolves, M0@200 / S / Sb / SC all return the screen's result
     (same first 10 backtracks), so whole-circuit numbers = screen + escalated part."""
     import glob
-    tags = [t for t in ("u_iscas", "u_r8") if glob.glob(str(ROOT / "results" / "stage13" / "runs" / t / "*.jsonl"))]
+    tags = [t for t in ("u_iscas", "u_r8") if run_files(t)]
     if not tags:
         return []
     df = frame(tags)
@@ -105,6 +105,32 @@ def screen_section():
     return out
 
 
+def rsb_section():
+    """Exploratory (registered nothing): random patterns first, then Sb (tag `x_rsb`)."""
+    if not run_files("x_rsb"):
+        return []
+    df = frame(["x_rsb"])
+    st = df.pivot_table(index=["circuit", "idx"], columns="method", values="status", aggfunc="first").dropna()
+    fam = {"model-training circuits (c432, c1355, c1908, c499, c880)": ["c432", "c1355", "c1908", "c499", "c880"],
+           "unseen circuits (c6288, c7552, c2670, c3540, c5315; 500-fault samples)": sorted(UNSEEN)}
+    out = ["", "## Exploratory: RSb = 33 random vectors, then Sb (tag `x_rsb`, one pass)", ""]
+    for label, cs in fam.items():
+        s = df[df.circuit.isin(cs)]
+        w = st[st.index.get_level_values(0).isin(cs)]
+        out += [f"### {label}: {len(w)} faults", "",
+                "| method | coverage % | total s | median ms | P95 ms | forward passes |", "|---|---|---|---|---|---|"]
+        for m in ("M0", "R1", "Sb", "RSb"):
+            x = s[s.method == m]
+            out.append(f"| {m} | {100 * (x.status == 'DETECTED').mean():.2f} | {x.total_ms.sum() / 1e3:.1f} | "
+                       f"{x.total_ms.median():.1f} | {x.total_ms.quantile(0.95):.1f} | {int(x.forward_passes.sum())} |")
+        out += ["", "| comparison | A-only | B-only | p |", "|---|---|---|---|"]
+        for a, b in (("RSb", "R1"), ("RSb", "Sb"), ("RSb", "M0")):
+            g, l, p, _ = pair(w, a, b)
+            out.append(f"| {a} vs {b} | {g} | {l} | {p:.2g} |")
+        out.append("")
+    return out
+
+
 def main():
     out = ["# Stage 13: registered hypotheses and paired comparisons", ""]
     conf = frame(["conf"])
@@ -137,6 +163,7 @@ def main():
             g, l, p, n = pair(s, a, b, circs)
             out.append(f"| {label} | {a} vs {b} | {g} | {l} | {p:.2g} | {n} |")
     out += screen_section()
+    out += rsb_section()
     (ROOT / "results" / "stage13" / "hypotheses.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))
 

@@ -30,13 +30,24 @@ NAMES = {"M0": "PODEM (level backtrace)", "M1": "SCOAP PODEM", "M2": "neural pol
          "R1": "random 33 vectors -> M1", "SC": "M0@10 -> random 33 -> M1 (classical selective)"}
 
 
+def run_files(tag):
+    """A pass's per-fault files: <c>_s<i>of<n>.jsonl as the bench writes them, or the
+    committed .jsonl.gz copy when the raw file is absent."""
+    d = ROOT / "results" / "stage13" / "runs" / tag
+    raw = sorted(glob.glob(str(d / "*.jsonl")))
+    have = {Path(f).name for f in raw}
+    gz = [f for f in sorted(glob.glob(str(d / "*.jsonl.gz"))) if Path(f).name[:-3] not in have]
+    return raw + gz
+
+
 def load(tags):
     """Records of several passes over the same faults; on a duplicate (circuit, fault,
     method) the FIRST tag's record wins."""
+    import gzip
     rows, heads = [], []
     for t in tags:
-        for fn in sorted(glob.glob(str(ROOT / "results" / "stage13" / "runs" / t / "*.jsonl"))):
-            for line in open(fn):
+        for fn in run_files(t):
+            for line in (gzip.open(fn, "rt") if fn.endswith(".gz") else open(fn)):
                 r = json.loads(line)
                 r["tag"] = t
                 (heads if r["kind"] == "header" else rows).append(r)

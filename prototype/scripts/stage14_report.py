@@ -109,6 +109,120 @@ def contradictions(*frames):
     return int(g.sum()), unresolved
 
 
+def flow_section(flow, tags, lines, summary):
+    """Addendum B: the confirmation on another netlist flow (own screen, own adaptation)."""
+    rows = []
+    for fn in sorted(glob.glob(str(OUT / "screen" / flow / "*.jsonl*"))):
+        for line in (gzip.open(fn, "rt") if fn.endswith(".gz") else open(fn)):
+            r = json.loads(line)
+            if r["kind"] == "fault":
+                rows.append(r)
+    if not rows:
+        return
+    fast = pd.DataFrame(rows).drop_duplicates(["circuit", "idx"]).set_index(["circuit", "idx"])
+    esc = fast.index[~fast.status.isin(SOLVED)]
+    lines += [f"## Addendum B: confirmation on the {flow} flow (registered C1, C2)", "",
+              f"{fast.index.get_level_values(0).nunique()} circuits, {len(fast)} faults screened, "
+              f"{int((fast.status == 'DETECTED').sum())} detected by the screen, "
+              f"{int((fast.status == 'PROVEN_UNTESTABLE').sum())} proven untestable, {len(esc)} escalated.", ""]
+    s14 = load14([t for t in tags if (OUT / "runs" / t).exists()])
+    if not len(s14):
+        return
+    s14 = s14[s14.set_index(["circuit", "idx"]).index.isin(esc)]
+    st = s14[s14.method != "FAST"].pivot_table(index=["circuit", "idx"], columns="method",
+                                               values="status", aggfunc="first")
+    st = st.reindex(esc)
+    adapt = {}
+    for fn in sorted(glob.glob(str(OUT / "adapt" / f"*_{flow}.json"))):
+        j = json.loads(Path(fn).read_text())
+        if not j.get("strict"):
+            adapt[j["circuit"]] = j
+    if "Sbsa" in st and "SC" in st:
+        use = pd.Series([adapt[c]["gate"]["use_neural"] if c in adapt else None
+                         for c in st.index.get_level_values(0)], index=st.index)
+        st["Sbsa_gated"] = np.where(use == True, st["Sbsa"], np.where(use == False, st["SC"], None))  # noqa: E712
+    det_scr, n_all = int((fast.status == "DETECTED").sum()), len(fast)
+    cov = []
+    for m in ["SC", "SCX", "Sb", "Sbs", "Sba", "Sbsa", "Sbsa_gated", "SbsaX"]:
+        if m in st:
+            k = st[m].notna()
+            d = int((st.loc[k, m] == "DETECTED").sum())
+            cov.append(dict(method=m, escalated_with_record=int(k.sum()), detected=d,
+                            coverage_pct=100 * (det_scr + d) / n_all if k.sum() == len(st) else float("nan")))
+    lines += [md(pd.DataFrame(cov).set_index("method"), "{:.3f}"), ""]
+    summary[f"{flow}_coverage"] = cov
+    ci = st.index.get_level_values(0)
+    for label, keys in [(f"All {flow}-flow escalated faults", None),
+                        ("ISCAS-85 held-out", st.index[ci.str.startswith("c")]),
+                        ("R8", st.index[ci.str.startswith("r8_")])]:
+        pr = []
+        for tagc, a, b in [("C1", "Sba", "SC"), ("C2", "SbsaX", "SCX"), ("", "Sba", "Sb"), ("", "Sbs", "Sb"),
+                           ("", "Sbsa", "SC"), ("", "Sbs", "SC"), ("", "Sbsa_gated", "SC"), ("", "SbsaX", "SC"),
+                           ("", "SCX", "SC"), ("", "Sba", "Sbsa")]:
+            if a in st and b in st:
+                p = pair(st, a, b, keys)
+                verdict = ""
+                if tagc and keys is None:
+                    verdict = "CONFIRMED" if (p["a_only"] > p["b_only"] and p["p"] < 0.025) else "NOT CONFIRMED"
+                pr.append(dict(comparison=f"{tagc + ' ' if tagc else ''}{a} vs {b}", verdict=verdict, **p))
+        t = pd.DataFrame(pr)
+        if len(t):
+            summary[f"{flow} pairs: {label}"] = pr
+            t["p"] = t.p.map(fmt_p)
+            lines += [f"### {label}", "", md(t.set_index("comparison")), ""]
+    rows = []
+    for c in sorted(set(ci)):
+        k = st.index[ci == c]
+        row = dict(circuit=c, escalated=len(k))
+        for a, b in [("Sba", "SC"), ("SbsaX", "SCX"), ("Sba", "Sb"), ("Sbs", "Sb")]:
+            if a in st and b in st:
+                p = pair(st, a, b, k)
+                row[f"{a} vs {b}"] = f"{p['a_only']} / {p['b_only']}"
+        if c in adapt:
+            row["val det1 Z->ada"] = f"{adapt[c]['gate']['pre_det1']:.2f}->{adapt[c]['gate']['ada_det1']:.2f}"
+        rows.append(row)
+    lines += ["### Per circuit (A-only / B-only)", "", md(pd.DataFrame(rows).set_index("circuit")), ""]
+    q = []
+    for m in ("Sb", "Sba"):
+        r = s14[s14.method == m]
+        if len(r):
+            q.append(dict(model=m, n=len(r), one_shot=float(r.shot_detected.mean()),
+                          presearch_33=float(r.presearch_detected.mean()),
+                          detected=float((r.status == "DETECTED").mean())))
+    if q:
+        lines += ["### Model quality on the escalated faults (Sb = Z, Sba = adapted)", "",
+                  md(pd.DataFrame(q).set_index("model"), "{:.3f}"), ""]
+    screen_s = float(fast.total_ms.sum()) / 1e3
+    ad_s = sum(j["adapt_data_ms"] + j["adapt_train_ms"] + j["adapt_eval_ms"] + j["adapt_gate_ms"]
+               for j in adapt.values()) / 1e3
+    per_tag = load14([t for t in tags if (OUT / "runs" / t).exists()], across_tags=False)
+    per_tag = per_tag[(per_tag.method != "FAST") & per_tag.set_index(["circuit", "idx"]).index.isin(esc)]
+    rt = []
+    for t in sorted(per_tag.tag.unique()):
+        src = per_tag[per_tag.tag == t]
+        sc = src[src.method == "SC"].total_ms.sum() / 1e3 if (src.method == "SC").any() else float("nan")
+        for m in sorted(src.method.unique()):
+            esc_s = float(src[src.method == m].total_ms.sum()) / 1e3
+            ac = ad_s if m.startswith(("Sba", "Sbsa")) else 0.0
+            rt.append(dict(row=f"{t}: {m}", escalated_s=esc_s, search_inference_s=screen_s + esc_s,
+                           ratio_vs_SC=(screen_s + esc_s) / (screen_s + sc), adaptation_s=ac,
+                           e2e_ratio_vs_SC=(screen_s + esc_s + ac) / (screen_s + sc)))
+    if rt:
+        lines += [f"### Runtime (s): screen over all {n_all} faults = {screen_s:.0f} s (this pass), "
+                  f"adaptation total = {ad_s:.0f} s", "", md(pd.DataFrame(rt).set_index("row"), "{:.2f}"), ""]
+        summary[f"{flow}_runtime"] = rt
+    if adapt:
+        at = pd.DataFrame([dict(circuit=c, escalated=j["escalated"], train=j["train"], step=j["selected_step"],
+                                val_det1_Z=j["gate"]["pre_det1"], val_det1_ada=j["gate"]["ada_det1"],
+                                adapt_s=(j["adapt_data_ms"] + j["adapt_train_ms"] + j["adapt_eval_ms"]
+                                         + j["adapt_gate_ms"]) / 1e3, md5=j["ckpt_md5"][:8])
+                           for c, j in sorted(adapt.items())]).set_index("circuit")
+        lines += ["### Adaptation per circuit", "", md(at, "{:.2f}"), ""]
+    c_n, unres = contradictions(s14)
+    lines += [f"Correctness ({flow}): DETECTED-vs-PROVEN_UNTESTABLE contradictions {c_n}; UNRESOLVED {unres}.", ""]
+    summary[f"{flow}_contradictions"], summary[f"{flow}_unresolved"] = c_n, unres
+
+
 def main():
     lines = ["# Stage 14 tables (generated by scripts/stage14_report.py)", ""]
     summary = {}
@@ -172,7 +286,7 @@ def main():
         adapt = {}
         for fn in sorted(glob.glob(str(OUT / "adapt" / "*.json"))):
             j = json.loads(Path(fn).read_text())
-            if not Path(fn).stem.startswith("pilot"):
+            if not Path(fn).stem.startswith("pilot") and j.get("flow", "techmap") == "techmap":
                 adapt[Path(fn).stem] = j
         # gated: per circuit, adapted SmartPODEM iff its adapt_val 33-lane rate >= SC's random 33 lanes
         if "Sbsa@14" in st and "SC" in st:
@@ -307,6 +421,7 @@ def main():
                   f"UNRESOLVED records: {unres}.", ""]
         summary["contradictions"], summary["unresolved"] = c_n, unres
 
+    flow_section("gates", ["g1", "g3"], lines, summary)
     (OUT / "tables.md").write_text("\n".join(lines) + "\n")
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
     print("\n".join(lines))

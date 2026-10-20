@@ -94,6 +94,12 @@ def main():
     df.loc[fix, ["prep_ms", "neural_ms"]] = 0.0
     df.loc[fix, "forward_passes"] = 0
     df.loc[fix, "total_ms"] = df.loc[fix, ["presearch_ms", "podem_ms", "verify_ms"]].sum(axis=1)
+    screen = df[df.method == "FAST"]
+    df = df[df.method != "FAST"]
+    if len(screen):      # escalated-only passes: the M0@10 screen, then methods on the rest
+        esc = screen[~screen.status.isin(["DETECTED", "PROVEN_UNTESTABLE"])]
+        print(f"screen: {len(screen)} faults, {len(esc)} unresolved by M0@10 -> methods run on those only",
+              file=sys.stderr)
     methods = [m for m in ORDER if m in set(df.method)]
     circs = [c for c in CIRCS if c in set(df.circuit)] + sorted(set(df.circuit) - set(CIRCS))
     lines = [f"# Stage 13 tables ({name})", "",

@@ -114,6 +114,13 @@ def main():
     ap.add_argument("--check-podem", type=int, default=30,
                     help="first N faults: plain Podem.run must equal M0 to the bit")
     ap.add_argument("--tag", default="main")
+    ap.add_argument("--source", default="iscas85", choices=("iscas85", "r8"),
+                    help="r8: the Stage 8 real full-scan cores (src/real8.py), techmap")
+    ap.add_argument("--all-faults", action="store_true",
+                    help="every fault of the circuit (fault.enumerate_faults order), no Stage 4 build")
+    ap.add_argument("--escalated-only", action="store_true",
+                    help="screen every fault with M0 at --fast-limit (record method FAST); run --methods "
+                         "only on the faults the screen leaves unresolved")
     a = ap.parse_args()
     torch.set_num_threads(1)
     bad = set(a.methods) - set(METHODS)
@@ -124,9 +131,21 @@ def main():
     import stage6_train as s6
     c = a.circuit
     t0 = time.perf_counter()
-    g = load(c, "techmap", ROOT / "build" / "iscas85")
-    blob = torch.load(ROOT / "build" / "stage4" / f"{c}.pt", weights_only=False)
-    exs = blob["examples"]
+    if a.source == "r8":
+        import stage8_data  # noqa: F401  (patches Stage 7's loaders for r8_ names)
+        import stage7_data as d7
+        g = d7.graph(c, "techmap")
+    else:
+        g = load(c, "techmap", ROOT / "build" / "iscas85")
+    if a.all_faults:
+        from src.fault import enumerate_faults
+        from src.vector_data import fault_key
+        faults = enumerate_faults(g)
+        build_status = [None] * len(faults)
+        keys = [fault_key(c, f) for f in faults]
+    else:
+        exs = torch.load(ROOT / "build" / "stage4" / f"{c}.pt", weights_only=False)["examples"]
+        faults, build_status, keys = [e.fault for e in exs], [e.status for e in exs], [e.key for e in exs]
     splits = fault_splits() if c in TRAIN_CIRCUITS else {}
     order = g.topo_order()
     gp_level = GuidedPodem(g, "level")
@@ -143,7 +162,7 @@ def main():
         guide = NeuralGuide(pol, dev)
         prep_neural_ms = guide.add_circuit(g)
 
-    idx = list(range(len(exs)))
+    idx = list(range(len(faults)))
     if a.only_idx_dir:
         a.only_idx = str(ROOT / a.only_idx_dir / f"hard_{c}.txt")
     if a.only_idx:
@@ -158,18 +177,22 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{c}_s{si}of{sn}.jsonl"
     done = set()
+    fast_done = {}
     if out.exists():
         for line in out.read_text().splitlines():
             r = json.loads(line)
             if r.get("kind") == "fault":
                 done.add((r["idx"], r["method"]))
+                if r["method"] == "FAST":
+                    fast_done[r["idx"]] = r["status"]
     f = out.open("a")
     if not done:
         f.write(json.dumps(dict(kind="header", circuit=c, methods=a.methods, limit=a.limit, tau=a.tau,
                                 flip_budget=a.flip_budget, fast_limit=a.fast_limit, timeout_s=a.timeout,
                                 ckpt=a.ckpt if guide else None, ckpt_md5=ck_md5, device=a.device,
                                 torch_threads=torch.get_num_threads(), commit=git_commit(),
-                                nodes=g.num_nodes, pis=len(g.pis), pos=len(g.pos), faults=len(exs),
+                                nodes=g.num_nodes, pis=len(g.pis), pos=len(g.pos), faults=len(faults),
+                                source=a.source, all_faults=a.all_faults, escalated_only=a.escalated_only,
                                 shard=a.shard, n_idx=len(idx), prep_graph_ms=prep_graph_ms,
                                 prep_neural_ms=prep_neural_ms,
                                 gpu=torch.cuda.get_device_name(0) if a.device.startswith("cuda") else None,
@@ -179,11 +202,25 @@ def main():
     P = len(g.pis)
     checked = 0
     for n_done, i in enumerate(idx):
-        ex = exs[i]
-        flt = ex.fault
+        flt = faults[i]
         base = dict(kind="fault", circuit=c, idx=i, fault=flt.describe(g), node=flt.node,
-                    stuck_at=int(flt.stuck_at), branch_to=flt.branch_to, build_status=ex.status,
-                    split=splits.get(ex.key, "none") if c in TRAIN_CIRCUITS else "heldout")
+                    stuck_at=int(flt.stuck_at), branch_to=flt.branch_to, build_status=build_status[i],
+                    split=splits.get(keys[i], "none") if c in TRAIN_CIRCUITS else "heldout")
+        if a.escalated_only:
+            # the screen: exactly the fast phase S / Sb / SC begin with (and M0's first 10
+            # backtracks), so on a fault it resolves all four methods return this result
+            if i not in fast_done:
+                gp_level.set_guidance(None)
+                fr = solve(gp_level, flt, a.fast_limit, timeout_s=a.timeout)
+                rec = dict(base, method="FAST", limit=a.fast_limit, **fr.as_dict())
+                rec["total_ms"] = rec["podem_ms"] + rec["verify_ms"]
+                f.write(json.dumps(rec) + "\n")
+                fast_done[i] = fr.status
+            if fast_done[i] in (DETECTED, PROVEN_UNTESTABLE):
+                if n_done % 1000 == 0:
+                    f.flush()
+                    print(c, a.shard, n_done, "/", len(idx), f"{time.perf_counter() - t0:.0f}s", flush=True)
+                continue
         todo = [m for m in a.methods if (i, m) not in done]
         if not todo:
             continue

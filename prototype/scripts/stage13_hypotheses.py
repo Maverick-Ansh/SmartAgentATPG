@@ -33,6 +33,78 @@ def pair(st, a, b, circuits=None):
     return g, l, mcnemar_p(g, l), len(w)
 
 
+SCREENED = ("M0", "S", "Sb", "SC")
+
+
+def screen_section():
+    """Addendum A: every fault of the unseen circuits, M0@10 screen, methods on the rest.
+    On a fault the screen resolves, M0@200 / S / Sb / SC all return the screen's result
+    (same first 10 backtracks), so whole-circuit numbers = screen + escalated part."""
+    import glob
+    tags = [t for t in ("u_iscas", "u_r8") if glob.glob(str(ROOT / "results" / "stage13" / "runs" / t / "*.jsonl"))]
+    if not tags:
+        return []
+    df = frame(tags)
+    fast = df[df.method == "FAST"].set_index(["circuit", "idx"])
+    solved = fast.status.isin(["DETECTED", "PROVEN_UNTESTABLE"])
+    esc_keys = set(fast.index[~solved])
+    m = df[df.method.isin(SCREENED)]
+    st = m.pivot_table(index=["circuit", "idx"], columns="method", values="status", aggfunc="first").dropna()
+    missing = len(esc_keys - set(st.index))
+    out = ["", "## Addendum A: every fault of the unseen circuits (screen M0@10, then M0@200 / S / Sb / SC)", "",
+           f"Faults screened: {len(fast)}; resolved by the screen: {int(solved.sum())}; escalated: {len(esc_keys)}"
+           f" (escalated without every method recorded: {missing}).", ""]
+    ms = m.set_index(["circuit", "idx"])
+    fast_ms = fast.total_ms
+
+    def block(label, circs):
+        f = fast[fast.index.get_level_values(0).isin(circs)]
+        s = st[st.index.get_level_values(0).isin(circs)]
+        base_det = int((f.status == "DETECTED").sum())
+        base_unt = int((f.status == "PROVEN_UNTESTABLE").sum())
+        rows = [f"### {label}: {len(f)} faults, {len(s)} escalated", "",
+                "| method | detected (whole set) | untestable | not resolved | coverage % | end-to-end s |",
+                "|---|---|---|---|---|---|"]
+        nonesc = f[f.status.isin(["DETECTED", "PROVEN_UNTESTABLE"])]
+        for meth in SCREENED:
+            d = base_det + int((s[meth] == "DETECTED").sum())
+            u = base_unt + int((s[meth] == "PROVEN_UNTESTABLE").sum())
+            mm = ms[ms.method == meth]
+            mm = mm[mm.index.isin(s.index)]
+            t = (nonesc.total_ms.sum() + mm.total_ms.sum()) / 1e3
+            rows.append(f"| {meth} | {d} | {u} | {len(f) - d - u} | {100 * d / max(1, len(f)):.3f} | {t:.1f} |")
+        rows += ["", "| comparison | A-only | B-only | p |", "|---|---|---|---|"]
+        res = {}
+        for a, b in (("Sb", "SC"), ("Sb", "M0"), ("S", "SC"), ("SC", "M0")):
+            g, l, p, _ = pair(s, a, b)
+            res[(a, b)] = (g, l, p)
+            rows.append(f"| {a} vs {b} | {g} | {l} | {p:.2g} |")
+        return rows + [""], res
+
+    allc = sorted(set(fast.index.get_level_values(0)))
+    rows, res = block("All unseen circuits pooled", allc)
+    g, l, p = res[("Sb", "SC")]
+    out.append(f"* H5 Sb > SC pooled: Sb-only {g}, SC-only {l}, p = {p:.2g} -> "
+               f"{'CONFIRMED' if g > l and p < 0.05 else 'NOT SHOWN'}")
+    g, l, p = res[("Sb", "M0")]
+    out += [f"* H6 Sb > M0@200 pooled: Sb-only {g}, M0-only {l}, p = {p:.2g} -> "
+            f"{'CONFIRMED' if g > l and p < 0.05 else 'NOT SHOWN'}", ""]
+    out += rows
+    iscas = [c for c in allc if not c.startswith("r8_")]
+    r8 = [c for c in allc if c.startswith("r8_")]
+    for label, cs in (("ISCAS-85 held-out", iscas), ("R8", r8)):
+        if cs:
+            out += block(label, cs)[0]
+    out += ["### Per circuit (escalated faults: Sb-only / SC-only; Sb-only / M0-only)", "",
+            "| circuit | faults | escalated | Sb vs SC | Sb vs M0 |", "|---|---|---|---|---|"]
+    for c in allc:
+        s = st[st.index.get_level_values(0) == c]
+        g1, l1, _, _ = pair(s, "Sb", "SC")
+        g2, l2, _, _ = pair(s, "Sb", "M0")
+        out.append(f"| {c} | {int((fast.index.get_level_values(0) == c).sum())} | {len(s)} | {g1} / {l1} | {g2} / {l2} |")
+    return out
+
+
 def main():
     out = ["# Stage 13: registered hypotheses and paired comparisons", ""]
     conf = frame(["conf"])
@@ -64,6 +136,7 @@ def main():
         for a, b in (("Sb", "M0"), ("Sb", "SC"), ("Sb", "R1"), ("M2b", "M0"), ("M2b", "M1"), ("SC", "M0")):
             g, l, p, n = pair(s, a, b, circs)
             out.append(f"| {label} | {a} vs {b} | {g} | {l} | {p:.2g} | {n} |")
+    out += screen_section()
     (ROOT / "results" / "stage13" / "hypotheses.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))
 

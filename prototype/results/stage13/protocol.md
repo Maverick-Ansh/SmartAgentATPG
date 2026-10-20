@@ -42,3 +42,22 @@ reported as "not shown", not as "refuted".
 * `dev2`: M2t, M3b, Sb, R1, SC on the dev circuits (post-hoc, reported as such).
 * `b2000`: M0, M1, M2b, Sb, SC at 2000 backtracks on the faults M0 aborted at 200 on the dev
   circuits: does more classical budget close the gap?
+
+## Addendum A (written ~05:55 UTC 2026-10-20, after the `conf` results, BEFORE any run below)
+
+The confirmation set showed the gain concentrated on the model's training circuits; on the
+three unseen circuits Sb vs SC was 5 vs 1 (p = 0.22), too few hard faults to decide. Sampling
+more faults cannot fix that cheaply (R8 aborts 8 of 3,600 sampled faults), so this screen
+uses EVERY fault of the unseen circuits:
+
+* circuits: all faults of c2670, c3540, c5315, c6288, c7552 (held-out ISCAS-85, techmap) and
+  all faults of the 18 R8 full-scan cores (techmap). The model never trained on any of them.
+  R8 was used to SELECT checkpoints in Stages 8-10 (Z included), so R8 is unseen by training
+  but not blind to selection; it is reported separately.
+* every fault is screened by M0 with 10 backtracks (record `FAST`). That is exactly the first
+  phase of S, Sb and SC and the first 10 backtracks of M0@200, so on a fault the screen
+  resolves those four methods return the screen's result. M0@200, S, Sb, SC then run on
+  the unresolved faults only (tag `u_iscas`, `u_r8`); all else frozen as above.
+* H5: pooled over all unseen faults, Sb detects more than SC (McNemar p < 0.05).
+* H6: pooled over all unseen faults, Sb detects more than M0@200 (McNemar p < 0.05).
+* Both are also reported per family (ISCAS held-out, R8) and per circuit.

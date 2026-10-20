@@ -14,12 +14,17 @@ Methods (budget = backtracks, PODEM's own unit; one decision flipped = one backt
   M1   PODEM, SCOAP backtrace + SCOAP side-input order (non-neural heuristic)
   M2   PODEM + neural polarity preference (dead zone tau)
   M2b  M2 + neural backtrace (prefer the X input the model's vector already sets right)
-  M2t  neural backtrace only, PODEM's own polarity (ablation of M2b)
   M12  SCOAP backtrace + neural polarity
   M2r  M2b's mechanism driven by uniform random p (control: is it the model or the mechanism?)
   M3   neural vector + up to B relevant single flips (exact sim), then M2 if all miss
   R    B+1 uniform random vectors (exact sim), then M0 if all miss (control for M3's pre-search)
-  S    M0 with B_fast backtracks; if unresolved, M3 with the full budget (selective)
+  S    M0 with B_fast backtracks; if unresolved, M3 with the rest of the budget (selective)
+ added after the first (dev-set) pass, then frozen for the confirmation circuits:
+  M2t  neural backtrace only, PODEM's own polarity (ablation of M2b)
+  M3b  M3 with M2b as the fallback search
+  Sb   S with M2b as the fallback search
+  R1   B+1 random vectors, then M1 (best classical one-shot: random patterns + SCOAP)
+  SC   M0@B_fast, then random vectors, then M1 with the rest (classical selective twin of S/Sb)
 
 Timing per record (ms): circuit-level prep is in the header line (amortised); per fault
 prep_ms (fault columns) + neural_ms (forward, synchronised) + presearch_ms + podem_ms +
@@ -53,8 +58,10 @@ from src.podem import Podem, pi_order  # noqa: E402
 from src.refine import relevant_pis  # noqa: E402
 
 DEFAULT_CKPT = "results/stage10/ckpt/ppo_det_240_s0_at160.pt"
-METHODS = ("M0", "M1", "M2", "M2b", "M2t", "M12", "M2r", "M3", "R", "S")
-NEURAL = {"M2", "M2b", "M2t", "M12", "M3", "S"}
+METHODS = ("M0", "M1", "M2", "M2b", "M2t", "M12", "M2r", "M3", "R", "S",
+           "M3b", "Sb", "R1", "SC")
+MAIN_METHODS = ("M0", "M1", "M2", "M2b", "M12", "M2r", "M3", "R", "S")   # the first pass (dev set)
+NEURAL = {"M2", "M2b", "M2t", "M12", "M3", "S", "M3b", "Sb"}
 TRAIN_CIRCUITS = ["c17", "c432", "c499", "c880", "c1355", "c1908"]
 
 
@@ -92,7 +99,7 @@ def git_commit() -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--circuit", required=True)
-    ap.add_argument("--methods", nargs="*", default=list(METHODS))
+    ap.add_argument("--methods", nargs="*", default=list(MAIN_METHODS))
     ap.add_argument("--limit", type=int, default=200, help="backtrack budget")
     ap.add_argument("--tau", type=float, default=0.1)
     ap.add_argument("--flip-budget", type=int, default=32)
@@ -122,7 +129,7 @@ def main():
     splits = fault_splits() if c in TRAIN_CIRCUITS else {}
     order = g.topo_order()
     gp_level = GuidedPodem(g, "level")
-    gp_scoap = GuidedPodem(g, "scoap") if {"M1", "M12"} & set(a.methods) else None
+    gp_scoap = GuidedPodem(g, "scoap") if {"M1", "M12", "R1", "SC"} & set(a.methods) else None
     plain = Podem(g)
     prep_graph_ms = (time.perf_counter() - t0) * 1e3
 
@@ -181,7 +188,7 @@ def main():
         if NEURAL & set(todo):
             probs, nt = guide.probs(g, flt)
         rel_ms = 0.0
-        if {"M3", "S"} & set(todo):
+        if {"M3", "S", "M3b", "Sb"} & set(todo):
             tr = time.perf_counter()
             rel = relevant_pis(g, flt)
             rel_ms = (time.perf_counter() - tr) * 1e3      # charged to M3 / S pre-search
@@ -231,20 +238,33 @@ def main():
             elif m == "R":
                 r = presearch_then(random_candidates(P, a.flip_budget + 1, fault_seed(c, i)),
                                    lambda: run_podem(gp_level, a.limit))
-            elif m == "S":
+            elif m == "M3b":
+                r = presearch_then(neural_candidates(probs, rel, a.flip_budget),
+                                   lambda: run_podem(gp_level, a.limit, probs, polarity=True, backtrace=True),
+                                   rel_ms)
+            elif m == "R1":
+                r = presearch_then(random_candidates(P, a.flip_budget + 1, fault_seed(c, i)),
+                                   lambda: run_podem(gp_scoap, a.limit))
+            elif m in ("S", "Sb", "SC"):
                 fast = run_podem(gp_level, a.fast_limit)
                 if fast.status in (DETECTED, PROVEN_UNTESTABLE):
                     r = fast.as_dict()
                     rec.update(escalated=False)
                 else:
-                    rec.update(escalated=True, prep_ms=nt["prep_ms"], neural_ms=nt["neural_ms"],
-                               forward_passes=1)
                     # budget-matched: the escalation gets what the fast attempt left of the
                     # SAME backtrack budget (its aborting backtrack included)
                     rest = max(0, a.limit - fast.backtracks)
-                    r = presearch_then(neural_candidates(probs, rel, a.flip_budget),
-                                       lambda: run_podem(gp_level, rest, probs, polarity=True), rel_ms)
-                    # the fast attempt's work is part of S's cost
+                    rec.update(escalated=True)
+                    if m == "SC":       # classical: random vectors, then SCOAP PODEM
+                        r = presearch_then(random_candidates(P, a.flip_budget + 1, fault_seed(c, i)),
+                                           lambda: run_podem(gp_scoap, rest))
+                    else:
+                        rec.update(prep_ms=nt["prep_ms"], neural_ms=nt["neural_ms"], forward_passes=1)
+                        bt = m == "Sb"
+                        r = presearch_then(neural_candidates(probs, rel, a.flip_budget),
+                                           lambda: run_podem(gp_level, rest, probs, polarity=True, backtrace=bt),
+                                           rel_ms)
+                    # the fast attempt's work is part of the method's cost
                     r["backtracks"] += fast.backtracks
                     r["decisions"] += fast.decisions
                     r["implications"] += fast.implications

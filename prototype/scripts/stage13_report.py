@@ -19,21 +19,27 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["M0", "M1", "M2", "M2b", "M2t", "M12", "M2r", "M3", "R", "S"]
+ORDER = ["M0", "M1", "R1", "SC", "M2", "M2b", "M2t", "M12", "M2r", "M3", "M3b", "R", "S", "Sb"]
 CIRCS = ["c432", "c1355", "c1908", "c6288", "c7552"]
 NAMES = {"M0": "PODEM (level backtrace)", "M1": "SCOAP PODEM", "M2": "neural polarity",
          "M2b": "neural polarity + backtrace", "M2t": "neural backtrace only",
          "M12": "SCOAP + neural polarity",
          "M2r": "random-p polarity + backtrace (control)", "M3": "neural shot+flips -> M2",
-         "R": "random 33 vectors -> M0 (control)", "S": "M0@10 -> M3 (selective)"}
+         "R": "random 33 vectors -> M0 (control)", "S": "M0@10 -> M3 (selective)",
+         "M3b": "neural shot+flips -> M2b", "Sb": "M0@10 -> neural shot+flips -> M2b",
+         "R1": "random 33 vectors -> M1", "SC": "M0@10 -> random 33 -> M1 (classical selective)"}
 
 
-def load(tag):
+def load(tags):
+    """Records of several passes over the same faults; on a duplicate (circuit, fault,
+    method) the FIRST tag's record wins."""
     rows, heads = [], []
-    for fn in sorted(glob.glob(str(ROOT / "results" / "stage13" / "runs" / tag / "*.jsonl"))):
-        for line in open(fn):
-            r = json.loads(line)
-            (heads if r["kind"] == "header" else rows).append(r)
+    for t in tags:
+        for fn in sorted(glob.glob(str(ROOT / "results" / "stage13" / "runs" / t / "*.jsonl"))):
+            for line in open(fn):
+                r = json.loads(line)
+                r["tag"] = t
+                (heads if r["kind"] == "header" else rows).append(r)
     return pd.DataFrame(rows), heads
 
 
@@ -68,16 +74,22 @@ def md_table(df: pd.DataFrame, floatfmt="{:.1f}") -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="main")
+    ap.add_argument("--tag", nargs="+", default=["main"])
+    ap.add_argument("--circuits", nargs="*", default=None)
+    ap.add_argument("--name", default=None, help="output suffix (default: tags joined by +)")
     a = ap.parse_args()
+    name = a.name or "+".join(a.tag)
     df, heads = load(a.tag)
     if df.empty:
         raise SystemExit("no records")
-    df = df.drop_duplicates(["circuit", "idx", "method"], keep="last")
+    if a.circuits:
+        df = df[df.circuit.isin(a.circuits)]
+        heads = [h for h in heads if h["circuit"] in a.circuits]
+    df = df.drop_duplicates(["circuit", "idx", "method"], keep="first")
     methods = [m for m in ORDER if m in set(df.method)]
     circs = [c for c in CIRCS if c in set(df.circuit)] + sorted(set(df.circuit) - set(CIRCS))
-    lines = [f"# Stage 13 tables ({a.tag})", ""]
-    summary = dict(tag=a.tag, methods=methods, circuits=circs)
+    lines = [f"# Stage 13 tables ({name})", ""]
+    summary = dict(tags=a.tag, methods=methods, circuits=circs)
 
     # completeness: every (circuit, idx) must have every method
     piv = df.pivot_table(index=["circuit", "idx"], columns="method", values="status", aggfunc="first")
@@ -100,7 +112,7 @@ def main():
     lines += ["## Setup", "", "| circuit | nodes | PIs | faults | budget | tau | flip budget | device | ckpt md5 | graph prep ms | neural prep ms |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
     for c in circs:
-        hs = [h for h in heads if h["circuit"] == c]
+        hs = [h for h in heads if h["circuit"] == c and h["tag"] == a.tag[0]] or              [h for h in heads if h["circuit"] == c]
         h = hs[0]
         lines.append(f"| {c} | {h['nodes']} | {h['pis']} | {h['faults']} | {h['limit']} | {h['tau']} | "
                      f"{h['flip_budget']} | {h['device']} | {(h['ckpt_md5'] or '')[:8]} | "
@@ -230,7 +242,7 @@ def main():
 
     # M3 / R / S pre-search and escalation
     rows = []
-    for m in ("M3", "R", "S"):
+    for m in ("M3", "M3b", "R", "R1", "S", "Sb", "SC"):
         s = df[df.method == m]
         if s.empty:
             continue
@@ -246,7 +258,7 @@ def main():
 
     # guidance statistics
     rows = []
-    for m in ("M2", "M2b", "M2t", "M12", "M2r", "M3"):
+    for m in ("M2", "M2b", "M2t", "M12", "M2r", "M3", "M3b", "Sb"):
         s = df[(df.method == m) & (df.decisions > 0)]
         if s.empty:
             continue
@@ -259,8 +271,8 @@ def main():
                   md_table(pd.DataFrame(rows).set_index("method")), ""]
 
     out = ROOT / "results" / "stage13"
-    (out / f"tables_{a.tag}.md").write_text("\n".join(lines), encoding="utf-8")
-    (out / f"summary_{a.tag}.json").write_text(json.dumps(summary, indent=1, default=float), encoding="utf-8")
+    (out / f"tables_{name}.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / f"summary_{name}.json").write_text(json.dumps(summary, indent=1, default=float), encoding="utf-8")
     print("\n".join(lines))
 
 

@@ -1,0 +1,2 @@
+# needs: 12_proxy_r8_b04 12_proxy_c3540 12_proxy_r8_s15850 12_proxy_c6288 12_proxy_c7552 12_proxy_r8_b14
+python scripts/stage15_ablation_report.py

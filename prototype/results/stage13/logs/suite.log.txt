@@ -1,0 +1,211 @@
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 54%]
+........................................................................ [ 61%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+................F...FF.................................................. [ 79%]
+........s..............s...FF........................................... [ 85%]
+.....................F..............s............s.s.................... [ 91%]
+........................................................................ [ 97%]
+............................                                             [100%]
+=================================== FAILURES ===================================
+______________ test_model_f_reproduces_its_stage45_detection_bits ______________
+
+    @pytest.mark.skipif(not HAVE_DATA, reason="needs the rebuilt Stage 4 dataset (build/stage4)")
+    def test_model_f_reproduces_its_stage45_detection_bits():
+        """Load the saved model-F checkpoint and re-score it with the unchanged
+        Stage 4.5 evaluator: the per-fault detection bits must equal the stored
+        ones (CPU float32 vs the T4 that produced them: allow a handful of
+        borderline flips, and report them)."""
+        import json
+        from stage4_train import eval_sets, load_data
+        from stage4_build import HELDOUT_CIRCUITS
+        before = s5.md5(F_CKPT)
+>       circuits, train, val, test, held, _ = load_data(HELDOUT_CIRCUITS)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ppo_atpg.py:510: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/stage4_train.py:65: in load_data
+    blob = torch.load(DATA / f"{c}.pt", weights_only=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py:1500: in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py:768: in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.serialization._open_file object at 0x7839a1943020>
+name = PosixPath('/kaggle/working/SmartAgentATPG/prototype/build/stage4/c2670.pt')
+mode = 'rb'
+
+    def __init__(self, name: str | os.PathLike[str], mode: str) -> None:
+>       super().__init__(open(name, mode))  # noqa: SIM115
+                         ^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/SmartAgentATPG/prototype/build/stage4/c2670.pt'
+
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py:749: FileNotFoundError
+______________ test_depth_matches_the_iscas85_sweep[c432-nand-41] ______________
+
+iscas = <function iscas.<locals>._get at 0x7839a11104a0>, circuit = 'c432'
+flow = 'nand', depth = 41
+
+    @pytest.mark.parametrize("circuit,flow,depth", [
+        ("c432", "techmap", 51), ("c432", "nand", 41), ("c432", "gates", 27),
+        ("c880", "techmap", 41),
+    ])
+    def test_depth_matches_the_iscas85_sweep(iscas, circuit, flow, depth):
+        """Same number results/iscas85_sweep.md reports, by a different route."""
+        fwd, rev = levels(iscas(circuit, flow))
+>       assert fwd.max() == rev.max() == depth
+E       assert np.int64(45) == 41
+E        +  where np.int64(45) = <built-in method max of numpy.ndarray object at 0x7839a175c0f0>()
+E        +    where <built-in method max of numpy.ndarray object at 0x7839a175c0f0> = array([41, 40, 30, 41, 19, 40, 34, 45, 19, 44, 32, 45, 21, 44, 30, 45, 23,\n       44, 34, 45, 23, 44, 34, 43, 23, 42, ... 30,\n       31, 30, 29, 28, 31, 30, 29, 22, 28, 27, 26, 25, 24, 19, 18, 17, 21,\n       20,  0,  0,  0,  0,  0,  0,  0]).max
+
+tests/test_probes.py:76: AssertionError
+_____________ test_depth_matches_the_iscas85_sweep[c432-gates-27] ______________
+
+iscas = <function iscas.<locals>._get at 0x7839a11104a0>, circuit = 'c432'
+flow = 'gates', depth = 27
+
+    @pytest.mark.parametrize("circuit,flow,depth", [
+        ("c432", "techmap", 51), ("c432", "nand", 41), ("c432", "gates", 27),
+        ("c880", "techmap", 41),
+    ])
+    def test_depth_matches_the_iscas85_sweep(iscas, circuit, flow, depth):
+        """Same number results/iscas85_sweep.md reports, by a different route."""
+        fwd, rev = levels(iscas(circuit, flow))
+>       assert fwd.max() == rev.max() == depth
+E       assert np.int64(28) == 27
+E        +  where np.int64(28) = <built-in method max of numpy.ndarray object at 0x7839a175c0f0>()
+E        +    where <built-in method max of numpy.ndarray object at 0x7839a175c0f0> = array([26, 25, 19, 26, 11, 25, 21, 28, 11, 27, 20, 28, 12, 27, 19, 28, 13,\n       27, 20, 28, 13, 27, 21, 27, 14, 26, ...12, 14, 13, 12, 14, 13, 12, 12, 11, 10, 13, 14,\n       13, 12, 14, 13, 12, 14, 13, 12,  9,  0,  0,  0,  0,  0,  0,  0]).max
+
+tests/test_probes.py:76: AssertionError
+_ test_failure_script_with_ckpt_reproduces_the_stored_report[stage4_hgat_care_s0-results/stage4/ckpt/hgat_care_s0.pt] _
+
+run = 'stage4_hgat_care_s0', ckpt = 'results/stage4/ckpt/hgat_care_s0.pt'
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_failure_script_with_ckpt_0')
+
+    @pytest.mark.skipif(not HAVE_DATA, reason="needs the rebuilt Stage 4 dataset (build/stage4)")
+    @pytest.mark.parametrize("run,ckpt", [
+        ("stage4_hgat_care_s0", "results/stage4/ckpt/hgat_care_s0.pt"),
+        ("independent_care_sur0.1_1c_5000_s0", "results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt"),
+    ])
+    def test_failure_script_with_ckpt_reproduces_the_stored_report(run, ckpt, tmp_path):
+        """Re-run `stage45_failures.py --ckpt` on a preserved checkpoint (a Stage 4
+        one without a 'head' argument, and model F): the per-set failure tables
+        must equal the ones stored in results/stage45/."""
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "stage45_failures.py"), "--run", run,
+                            "--ckpt", str(ROOT / ckpt), "--out", str(tmp_path),
+                            "--device", "cuda:0" if torch.cuda.is_available() else "cpu"],
+                           cwd=ROOT, capture_output=True, text=True, timeout=1500)
+        assert r.returncode == 0, r.stderr[-2000:]
+        new = json.loads((tmp_path / f"failures_{run}.json").read_text())
+        old = json.loads((ROOT / "results" / "stage45" / f"failures_{run}.json").read_text())
+        for name, s in old["sets"].items():
+>           assert new["sets"][name]["failed"] == s["failed"], name
+                   ^^^^^^^^^^^^^^^^^
+E           KeyError: 'test-circuit:c2670'
+
+tests/test_stage45_followups.py:145: KeyError
+_ test_failure_script_with_ckpt_reproduces_the_stored_report[independent_care_sur0.1_1c_5000_s0-results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt] _
+
+run = 'independent_care_sur0.1_1c_5000_s0'
+ckpt = 'results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt'
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_failure_script_with_ckpt_1')
+
+    @pytest.mark.skipif(not HAVE_DATA, reason="needs the rebuilt Stage 4 dataset (build/stage4)")
+    @pytest.mark.parametrize("run,ckpt", [
+        ("stage4_hgat_care_s0", "results/stage4/ckpt/hgat_care_s0.pt"),
+        ("independent_care_sur0.1_1c_5000_s0", "results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt"),
+    ])
+    def test_failure_script_with_ckpt_reproduces_the_stored_report(run, ckpt, tmp_path):
+        """Re-run `stage45_failures.py --ckpt` on a preserved checkpoint (a Stage 4
+        one without a 'head' argument, and model F): the per-set failure tables
+        must equal the ones stored in results/stage45/."""
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "stage45_failures.py"), "--run", run,
+                            "--ckpt", str(ROOT / ckpt), "--out", str(tmp_path),
+                            "--device", "cuda:0" if torch.cuda.is_available() else "cpu"],
+                           cwd=ROOT, capture_output=True, text=True, timeout=1500)
+        assert r.returncode == 0, r.stderr[-2000:]
+        new = json.loads((tmp_path / f"failures_{run}.json").read_text())
+        old = json.loads((ROOT / "results" / "stage45" / f"failures_{run}.json").read_text())
+        for name, s in old["sets"].items():
+>           assert new["sets"][name]["failed"] == s["failed"], name
+                   ^^^^^^^^^^^^^^^^^
+E           KeyError: 'test-circuit:c2670'
+
+tests/test_stage45_followups.py:145: KeyError
+______________ test_heldout_sets_never_share_faults_with_training ______________
+
+    def test_heldout_sets_never_share_faults_with_training():
+        pytest.importorskip("torch_geometric")
+        if not (ROOT / "build" / "stage4" / "c6288.pt").exists():
+            pytest.skip("Stage 4 datasets not built")
+        from stage65_data import load_eval_sets
+>       circuits, train, sets = load_eval_sets("techmap")
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_stage65.py:337: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/stage65_data.py:90: in load_eval_sets
+    circuits, train, val, test, heldout_sets, _ = s4.load_data(list(HELDOUT_CIRCUITS))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/stage4_train.py:65: in load_data
+    blob = torch.load(DATA / f"{c}.pt", weights_only=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py:1500: in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py:768: in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.serialization._open_file object at 0x7839a2036ab0>
+name = PosixPath('/kaggle/working/SmartAgentATPG/prototype/build/stage4/c2670.pt')
+mode = 'rb'
+
+    def __init__(self, name: str | os.PathLike[str], mode: str) -> None:
+>       super().__init__(open(name, mode))  # noqa: SIM115
+                         ^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/SmartAgentATPG/prototype/build/stage4/c2670.pt'
+
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py:749: FileNotFoundError
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480
+../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_ppo_atpg.py::test_logprob_entropy_kl_stay_finite_when_saturated
+  /kaggle/working/SmartAgentATPG/prototype/tests/test_ppo_atpg.py:153: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    assert float(lp[0, 0]) == pytest.approx(-LOGIT_CLAMP, abs=1e-3)   # clamped, not -inf
+
+tests/test_ppo_atpg.py::test_model_f_reproduces_its_stage45_detection_bits
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_ppo_atpg.py::test_model_f_reproduces_its_stage45_detection_bits
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ppo_atpg.py::test_model_f_reproduces_its_stage45_detection_bits
+FAILED tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-nand-41]
+FAILED tests/test_probes.py::test_depth_matches_the_iscas85_sweep[c432-gates-27]
+FAILED tests/test_stage45_followups.py::test_failure_script_with_ckpt_reproduces_the_stored_report[stage4_hgat_care_s0-results/stage4/ckpt/hgat_care_s0.pt]
+FAILED tests/test_stage45_followups.py::test_failure_script_with_ckpt_reproduces_the_stored_report[independent_care_sur0.1_1c_5000_s0-results/stage45/ckpt/independent_care_sur0.1_1c_5000_s0.pt]
+FAILED tests/test_stage65.py::test_heldout_sets_never_share_faults_with_training
+6 failed, 1169 passed, 5 skipped, 5 warnings in 686.25s (0:11:26)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+SUITE_RC 1

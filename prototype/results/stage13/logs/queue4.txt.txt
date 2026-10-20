@@ -1,0 +1,3 @@
+c4f017f Stage 13: exploratory RSb (random patterns first, then Sb) + queue4
+queue4 start 2026-10-20T06:49:22
+QUEUE13D_DONE 2026-10-20T07:05:13

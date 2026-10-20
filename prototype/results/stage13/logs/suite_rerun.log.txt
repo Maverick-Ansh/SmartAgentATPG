@@ -1,0 +1,62 @@
+........................................................................ [ 83%]
+.............F                                                           [100%]
+=================================== FAILURES ===================================
+______________ test_heldout_sets_never_share_faults_with_training ______________
+
+    def test_heldout_sets_never_share_faults_with_training():
+        pytest.importorskip("torch_geometric")
+        if not (ROOT / "build" / "stage4" / "c6288.pt").exists():
+            pytest.skip("Stage 4 datasets not built")
+        from stage65_data import load_eval_sets
+>       circuits, train, sets = load_eval_sets("techmap")
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_stage65.py:337: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/stage65_data.py:94: in load_eval_sets
+    for c, (ct, exs) in load_synth(list(VALIDATION)).items():
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/stage6_train.py:108: in load_synth
+    blob = torch.load(SYN_DATA / f"{c}.pt", weights_only=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py:1500: in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py:768: in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.serialization._open_file object at 0x7ae0346888f0>
+name = PosixPath('/kaggle/working/SmartAgentATPG/prototype/build/stage6/synth/syn_rca12.pt')
+mode = 'rb'
+
+    def __init__(self, name: str | os.PathLike[str], mode: str) -> None:
+>       super().__init__(open(name, mode))  # noqa: SIM115
+                         ^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/SmartAgentATPG/prototype/build/stage6/synth/syn_rca12.pt'
+
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py:749: FileNotFoundError
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480
+../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1480: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_stage45_followups.py::test_one_circuit_surrogate_scores_only_the_first_examples_circuit
+  /kaggle/working/SmartAgentATPG/prototype/tests/test_stage45_followups.py:73: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    assert float(lo) == pytest.approx(float(-torch.log(sf[first] + 1e-6).mean()), abs=1e-5)
+
+tests/test_stage65.py::test_heldout_sets_never_share_faults_with_training
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_stage65.py::test_heldout_sets_never_share_faults_with_training
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_stage65.py::test_heldout_sets_never_share_faults_with_training
+1 failed, 85 passed, 5 warnings in 452.17s (0:07:32)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+SUITE_RERUN_RC 1

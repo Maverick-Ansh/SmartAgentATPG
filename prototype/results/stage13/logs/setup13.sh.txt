@@ -1,0 +1,14 @@
+#!/bin/bash
+set -x
+mkdir -p /kaggle/working/logs13
+pip install -q torch_geometric==2.8.1 pytest networkx 2>&1 | tail -3
+if [ ! -x /root/oss-cad-suite/bin/yosys ]; then
+  cd /root && curl -sSL -o ocs.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-10-10/oss-cad-suite-linux-x64-20261010.tgz && tar xzf ocs.tgz && rm ocs.tgz
+fi
+/root/oss-cad-suite/bin/yosys -V && echo YOSYS_OK
+export PATH=/root/oss-cad-suite/bin:$PATH
+cd /kaggle/working/SmartAgentATPG/prototype
+mkdir -p build/iscas85
+python scripts/stage4_build.py --jobs 3 --circuits c17 c432 c499 c880 c1908 c6288 c7552 || exit 1
+python scripts/stage4_build.py --jobs 1 --circuits c1355 --limit 200 || exit 1
+echo SETUP_DONE $(date -u +%FT%T)

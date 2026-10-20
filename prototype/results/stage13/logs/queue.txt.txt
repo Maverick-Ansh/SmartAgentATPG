@@ -1,0 +1,12 @@
+382bb0d Stage 13: pre-registered protocol for the confirmation circuits + follow-up queue
+queue start 2026-10-20T05:29:22
+{"detected": 490, "redundant": 6, "aborted": 4, "circuit": "c2670", "nodes": 1414, "pis": 233, "pos": 140, "faults_total": 4274, "faults_used": 500, "seconds": 22.6, "backtrack_limit": 2000}
+{"detected": 498, "redundant": 1, "aborted": 1, "circuit": "c5315", "nodes": 2714, "pis": 178, "pos": 123, "faults_total": 9664, "faults_used": 500, "seconds": 32.3, "backtrack_limit": 2000}
+{"detected": 480, "redundant": 4, "aborted": 16, "circuit": "c3540", "nodes": 1475, "pis": 50, "pos": 22, "faults_total": 5576, "faults_used": 500, "seconds": 34.9, "backtrack_limit": 2000}
+BUILD_DONE
+hard c1908 46
+hard c7552 5
+hard c1355 452
+hard c432 109
+hard c6288 3
+QUEUE13_DONE 2026-10-20T05:46:42

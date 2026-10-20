@@ -1,0 +1,3 @@
+19019f3 Stage 13: second queue (single-pass runtimes, second checkpoint, tau sensitivity)
+queue2 start 2026-10-20T05:46:47
+QUEUE13B_DONE 2026-10-20T06:00:20

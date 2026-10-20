@@ -1,0 +1,3 @@
+193e430 Stage 13: report tolerates passes without selective records
+queue3 start 2026-10-20T06:00:22
+QUEUE13C_DONE 2026-10-20T06:49:19

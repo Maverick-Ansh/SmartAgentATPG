@@ -1,0 +1,1 @@
+python scripts/stage15_screen.py --circuit n17_s38417 --flow techmap --sample 10000 --shard 0/1

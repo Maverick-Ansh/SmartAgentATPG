@@ -1,0 +1,158 @@
+{
+ "n17_b15_1": {
+  "pis": 36,
+  "dffs": 449,
+  "ppis": 449,
+  "pos": 70,
+  "ppos": 449,
+  "inputs": 485,
+  "outputs": 519,
+  "gates": 12543,
+  "suite": "iscas99",
+  "raw": "b15_1",
+  "raw_md5": "a845771fec33e279859d13eb95a0d155",
+  "url": "https://pld.ttu.ee/~maksim/benchmarks/iscas99/bench/b15_1.bench",
+  "core_md5": "69a923e61a0ee049e02bd17c7806cb16",
+  "flows": {
+   "techmap": {
+    "nodes": 16220,
+    "gates": 15216,
+    "pis": 485,
+    "pos": 519,
+    "depth": 85,
+    "faults": 53918,
+    "netlist_md5": "db1dee4c123a9d1caf9f1f62e46a3416",
+    "build_s": 5.1,
+    "equivalence": "4096 random patterns, all POs equal"
+   },
+   "gates": {
+    "nodes": 7632,
+    "gates": 6628,
+    "pis": 485,
+    "pos": 519,
+    "depth": 55,
+    "faults": 30582,
+    "netlist_md5": "9ad6050722f9ec6c5028e120b363693b",
+    "build_s": 6.4,
+    "equivalence": "4096 random patterns, all POs equal"
+   }
+  }
+ },
+ "n17_b17": {
+  "pis": 37,
+  "dffs": 1415,
+  "ppis": 1415,
+  "pos": 97,
+  "ppos": 1415,
+  "inputs": 1452,
+  "outputs": 1512,
+  "gates": 30777,
+  "suite": "iscas99",
+  "raw": "b17",
+  "raw_md5": "a94cb3de3a75dec32ad4a11d1f3b1b4c",
+  "url": "https://pld.ttu.ee/~maksim/benchmarks/iscas99/bench/b17.bench",
+  "core_md5": "326b98654f1bf854298df4ff2cd04f3e",
+  "flows": {
+   "techmap": {
+    "nodes": 50281,
+    "gates": 47317,
+    "pis": 1452,
+    "pos": 1512,
+    "depth": 167,
+    "faults": 167280,
+    "netlist_md5": "41d4f8ec970bc689966e751f101136ee",
+    "build_s": 17.3,
+    "equivalence": "4096 random patterns, all POs equal"
+   },
+   "gates": {
+    "nodes": 25246,
+    "gates": 22282,
+    "pis": 1452,
+    "pos": 1512,
+    "depth": 105,
+    "faults": 102598,
+    "netlist_md5": "5d269ca6303fc2c649a6ba3d25d968cc",
+    "build_s": 21.5,
+    "equivalence": "4096 random patterns, all POs equal"
+   }
+  }
+ },
+ "n17_s35932": {
+  "pis": 35,
+  "dffs": 1728,
+  "ppis": 1728,
+  "pos": 320,
+  "ppos": 1728,
+  "inputs": 1763,
+  "outputs": 2048,
+  "gates": 16065,
+  "suite": "iscas89",
+  "raw": "s35932",
+  "raw_md5": "e27fabc1205948730c376748efb66d04",
+  "url": "https://pld.ttu.ee/~maksim/benchmarks/iscas89/bench/s35932.bench",
+  "core_md5": "d6d22b28ea0d6675411bf913ad404571",
+  "flows": {
+   "techmap": {
+    "nodes": 23078,
+    "gates": 19267,
+    "pis": 1763,
+    "pos": 2048,
+    "depth": 32,
+    "faults": 77012,
+    "netlist_md5": "e2d28fddd5262ac5ac831b3f2167b584",
+    "build_s": 6.7,
+    "equivalence": "4096 random patterns, all POs equal"
+   },
+   "gates": {
+    "nodes": 9513,
+    "gates": 5702,
+    "pis": 1763,
+    "pos": 2048,
+    "depth": 9,
+    "faults": 31500,
+    "netlist_md5": "d490d2cbe69aaad996ec3a28ca28324a",
+    "build_s": 6.7,
+    "equivalence": "4096 random patterns, all POs equal"
+   }
+  }
+ },
+ "n17_s38417": {
+  "pis": 28,
+  "dffs": 1636,
+  "ppis": 1636,
+  "pos": 106,
+  "ppos": 1636,
+  "inputs": 1664,
+  "outputs": 1742,
+  "gates": 22179,
+  "suite": "iscas89",
+  "raw": "s38417",
+  "raw_md5": "cb62c3afb7c60a2b265cb18a5fe91224",
+  "url": "https://pld.ttu.ee/~maksim/benchmarks/iscas89/bench/s38417.bench",
+  "core_md5": "3fb9702af75ce198200a39d9ec2448bb",
+  "flows": {
+   "techmap": {
+    "nodes": 17638,
+    "gates": 14232,
+    "pis": 1664,
+    "pos": 1742,
+    "depth": 49,
+    "faults": 57278,
+    "netlist_md5": "f0dda32037069dc63136a7433518da00",
+    "build_s": 7.6,
+    "equivalence": "4096 random patterns, all POs equal"
+   },
+   "gates": {
+    "nodes": 11746,
+    "gates": 8340,
+    "pis": 1664,
+    "pos": 1742,
+    "depth": 23,
+    "faults": 40430,
+    "netlist_md5": "9812e1a968e17e8f9c7ec397cd6ef20b",
+    "build_s": 8.4,
+    "equivalence": "4096 random patterns, all POs equal"
+   }
+  }
+ }
+}

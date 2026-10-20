@@ -15,6 +15,7 @@ Methods (budget = backtracks, PODEM's own unit; one decision flipped = one backt
   M2   PODEM + neural polarity preference (dead zone tau)
   M2b  M2 + neural backtrace (prefer the X input the model's vector already sets right)
   M12  SCOAP backtrace + neural polarity
+  M2r  M2b's mechanism driven by uniform random p (control: is it the model or the mechanism?)
   M3   neural vector + up to B relevant single flips (exact sim), then M2 if all miss
   R    B+1 uniform random vectors (exact sim), then M0 if all miss (control for M3's pre-search)
   S    M0 with B_fast backtracks; if unresolved, M3 with the full budget (selective)
@@ -37,6 +38,7 @@ import sys
 import time
 from pathlib import Path
 
+import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,7 +52,7 @@ from src.podem import Podem, pi_order  # noqa: E402
 from src.refine import relevant_pis  # noqa: E402
 
 DEFAULT_CKPT = "results/stage10/ckpt/ppo_det_240_s0_at160.pt"
-METHODS = ("M0", "M1", "M2", "M2b", "M12", "M3", "R", "S")
+METHODS = ("M0", "M1", "M2", "M2b", "M12", "M2r", "M3", "R", "S")
 NEURAL = {"M2", "M2b", "M12", "M3", "S"}
 TRAIN_CIRCUITS = ["c17", "c432", "c499", "c880", "c1355", "c1908"]
 
@@ -72,6 +74,10 @@ def fault_splits() -> dict:
         for e in part:
             out[e.key] = name
     return out
+
+
+def fault_seed(circuit: str, i: int) -> int:
+    return 1_000_003 * (1 + i) + int(hashlib.md5(circuit.encode()).hexdigest()[:6], 16)
 
 
 def git_commit() -> str:
@@ -213,12 +219,14 @@ def main():
                 r = run_podem(gp_level, a.limit, probs, polarity=True, backtrace=True).as_dict()
             elif m == "M12":
                 r = run_podem(gp_scoap, a.limit, probs, polarity=True).as_dict()
+            elif m == "M2r":
+                rp = np.random.default_rng(fault_seed(c, i)).random(P)
+                r = run_podem(gp_level, a.limit, rp, polarity=True, backtrace=True).as_dict()
             elif m == "M3":
                 r = presearch_then(neural_candidates(probs, rel, a.flip_budget),
                                    lambda: run_podem(gp_level, a.limit, probs, polarity=True), rel_ms)
             elif m == "R":
-                seed = 1_000_003 * (1 + i) + int(hashlib.md5(c.encode()).hexdigest()[:6], 16)
-                r = presearch_then(random_candidates(P, a.flip_budget + 1, seed),
+                r = presearch_then(random_candidates(P, a.flip_budget + 1, fault_seed(c, i)),
                                    lambda: run_podem(gp_level, a.limit))
             elif m == "S":
                 fast = run_podem(gp_level, a.fast_limit)

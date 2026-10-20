@@ -145,3 +145,21 @@ contradictions across methods counted and reported (must be 0).
 
 The Stage 15 recipe enters this protocol by an addendum committed after the ablation and before any
 Stage 16 search or any Stage 17 adaptation.
+
+## Addendum A: the Stage 15 recipe (committed after the ablation, before any Stage 16 search and any Stage 17 adaptation)
+
+The registered rule applied to `results/stage15_18/ablation.md` (techmap, strict, seed 0, 2,333 escalated
+faults): L300on (Stage 14's recipe) 290 1-shot / 984 33-lane; qualifying within 23 on both: F300on (294 / 976)
+and F300off (316 / 976); F100on / F100off (365 / 886-887), F50off (201 / 744), F25off (181 / 715) do not
+(the 33-lane loss is concentrated on c6288 and c3540). Kept: **F300off**, the cheaper qualifier
+(2,020 s vs 3,030 s summed over the six circuits).
+
+Frozen recipe for Stages 16 and 17: strict wire-disjoint pool, 300 steps, batch 32, AdamW lr 3e-4, clip 1.0,
+care-bit loss, max_train 4,000, adapt_val 150, snapshots at steps 0 and 300 (Z kept if the adapted snapshot
+does not beat it on adapt_val 1-shot detection, then care-BCE), PyTorch default (non-deterministic) CUDA
+kernels, no gate statistics:
+
+    --steps 300 --det off --max-val 150 --eval-at 0,final
+
+Seed 0 runs with a cold feature cache, seeds 1 and 2 warm. L300on reproduced all six of Stage 14's strict
+checkpoints bit for bit (weights), so the new data path is exact.

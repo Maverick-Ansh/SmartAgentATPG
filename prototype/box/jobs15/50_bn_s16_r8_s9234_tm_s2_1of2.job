@@ -1,0 +1,2 @@
+# needs: 40_ad_s16_r8_s9234_tm_s2
+python scripts/stage15_bench.py --circuit r8_s9234 --flow techmap --methods Sba Sbsa SbsaX --adapted results/stage15_18/ckpt/s16/r8_s9234_techmap_strict_s2.pt --tag s16_s2 --shard 1/2

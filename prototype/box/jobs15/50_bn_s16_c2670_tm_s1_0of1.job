@@ -1,0 +1,2 @@
+# needs: 40_ad_s16_c2670_tm_s1
+python scripts/stage15_bench.py --circuit c2670 --flow techmap --methods Sba Sbsa SbsaX --adapted results/stage15_18/ckpt/s16/c2670_techmap_strict_s1.pt --tag s16_s1 --shard 0/1

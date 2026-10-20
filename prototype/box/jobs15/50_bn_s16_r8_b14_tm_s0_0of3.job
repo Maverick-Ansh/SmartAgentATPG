@@ -1,0 +1,2 @@
+# needs: 40_ad_s16_r8_b14_tm_s0
+python scripts/stage15_bench.py --circuit r8_b14 --flow techmap --methods SC SCX Sba Sbsa SbsaX --adapted results/stage15_18/ckpt/s16/r8_b14_techmap_strict_s0.pt --tag s16_s0 --shard 0/3

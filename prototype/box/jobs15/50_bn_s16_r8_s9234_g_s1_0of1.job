@@ -1,0 +1,2 @@
+# needs: 40_ad_s16_r8_s9234_g_s1
+python scripts/stage15_bench.py --circuit r8_s9234 --flow gates --methods Sba Sbsa SbsaX --adapted results/stage15_18/ckpt/s16/r8_s9234_gates_strict_s1.pt --tag s16_s1 --shard 0/1

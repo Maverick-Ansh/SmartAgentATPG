@@ -1,0 +1,1 @@
+python scripts/stage15_adapt.py --circuit r8_b12 --flow gates --strict --seed 0 --device cuda:1 --tag s16 --cache cold --steps 300 --det off --max-val 150 --eval-at 0,final

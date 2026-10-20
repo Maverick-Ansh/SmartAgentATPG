@@ -1,0 +1,1 @@
+python scripts/stage15_adapt.py --circuit r8_s9234 --flow techmap --strict --seed 0 --device cuda:0 --tag s16 --cache cold --steps 300 --det off --max-val 150 --eval-at 0,final

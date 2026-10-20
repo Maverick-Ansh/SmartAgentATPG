@@ -1,0 +1,2 @@
+# needs: 40_ad_s16_c6288_g_s2
+python scripts/stage15_bench.py --circuit c6288 --flow gates --methods Sba Sbsa SbsaX --adapted results/stage15_18/ckpt/s16/c6288_gates_strict_s2.pt --tag s16_s2 --shard 0/1

@@ -1,0 +1,11 @@
+r8_s15850: 13108 faults, escalated 50, pool 13026 -> train 4000/11723 val 400/1303
+data 183.0s, mean care fraction 0.012
+{"step": 0, "val_det1": 0.6525, "val_care_bce": 0.5620009875297547, "train_loss": null, "train_ms": 0.0}
+{"step": 50, "val_det1": 0.725, "val_care_bce": 0.27712171971797944, "train_loss": 0.385460179746151, "train_ms": 44205.29582299969}
+{"step": 100, "val_det1": 0.78, "val_care_bce": 0.23718066811561583, "train_loss": 0.2618287932872772, "train_ms": 81388.56142599798}
+{"step": 150, "val_det1": 0.81, "val_care_bce": 0.22130543649196624, "train_loss": 0.23090546190738678, "train_ms": 117537.2001630094}
+{"step": 200, "val_det1": 0.8275, "val_care_bce": 0.2095569634437561, "train_loss": 0.20432007759809495, "train_ms": 158729.06616700476}
+{"step": 250, "val_det1": 0.835, "val_care_bce": 0.2022372752428055, "train_loss": 0.20345834493637086, "train_ms": 193356.03684600542}
+{"step": 300, "val_det1": 0.8325, "val_care_bce": 0.18891132831573487, "train_loss": 0.17990793615579606, "train_ms": 229657.55991500337}
+gate {"pre_det1": 0.6525, "ada_det1": 0.835, "pre_det33": 0.8475, "ada_det33": 0.93, "rand_det33": 0.74, "use_neural": true}
+ADAPT14_DONE r8_s15850 _gates step 250 0d8f2c09969aa67b8482eaf774552f52

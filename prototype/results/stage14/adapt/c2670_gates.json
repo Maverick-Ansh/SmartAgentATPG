@@ -1,0 +1,126 @@
+{
+ "circuit": "c2670",
+ "source": "iscas85",
+ "strict": false,
+ "flow": "gates",
+ "args": {
+  "circuit": "c2670",
+  "source": "iscas85",
+  "ckpt": "results/stage10/ckpt/ppo_det_240_s0_at160.pt",
+  "device": "cuda:0",
+  "steps": 300,
+  "batch": 32,
+  "lr": 0.0003,
+  "eval_every": 50,
+  "max_train": 4000,
+  "max_val": 400,
+  "flip_budget": 32,
+  "seed": 0,
+  "strict": false,
+  "flow": "gates",
+  "records": "stage14",
+  "screen_tag": "gates"
+ },
+ "determinism": {
+  "mode": "on",
+  "deterministic": true,
+  "warn_only": false,
+  "cublas_workspace": ":4096:8",
+  "pythonhashseed": null
+ },
+ "faults": 2432,
+ "escalated": 3,
+ "untestable": 1,
+ "pool": 2428,
+ "train_pool": 2186,
+ "val_pool": 242,
+ "train": 2186,
+ "val": 242,
+ "nodes": 864,
+ "pis": 233,
+ "care_fraction": 0.06039800789728693,
+ "esc_idx": [
+  2193,
+  2211,
+  2225
+ ],
+ "esc_site_in_train": [
+  true,
+  true,
+  false
+ ],
+ "esc_site_in_pool": [
+  true,
+  true,
+  true
+ ],
+ "screen_ms_stage13": 13662.655865011402,
+ "adapt_data_ms": 16450.582614999803,
+ "adapt_train_ms": 91214.01231099117,
+ "adapt_eval_ms": 8098.849028998302,
+ "adapt_gate_ms": 4761.787168999945,
+ "history": [
+  {
+   "step": 0,
+   "val_det1": 0.5537190082644629,
+   "val_care_bce": 0.8525337406919022,
+   "train_loss": null,
+   "train_ms": 0.0
+  },
+  {
+   "step": 50,
+   "val_det1": 0.6115702479338843,
+   "val_care_bce": 0.32213460475452677,
+   "train_loss": 0.44847850799560546,
+   "train_ms": 18596.43793399482
+  },
+  {
+   "step": 100,
+   "val_det1": 0.6776859504132231,
+   "val_care_bce": 0.26272858666979576,
+   "train_loss": 0.2878156358003616,
+   "train_ms": 34545.47703699791
+  },
+  {
+   "step": 150,
+   "val_det1": 0.6942148760330579,
+   "val_care_bce": 0.2360173070972616,
+   "train_loss": 0.2439229357242584,
+   "train_ms": 50722.44490599951
+  },
+  {
+   "step": 200,
+   "val_det1": 0.731404958677686,
+   "val_care_bce": 0.21575605296645284,
+   "train_loss": 0.22555334717035294,
+   "train_ms": 66048.03502899631
+  },
+  {
+   "step": 250,
+   "val_det1": 0.7479338842975206,
+   "val_care_bce": 0.2043506942750994,
+   "train_loss": 0.2076680490374565,
+   "train_ms": 78995.2284989995
+  },
+  {
+   "step": 300,
+   "val_det1": 0.7768595041322314,
+   "val_care_bce": 0.18896327303214508,
+   "train_loss": 0.17726708367466926,
+   "train_ms": 91214.01231099117
+  }
+ ],
+ "selected_step": 300,
+ "selected_val_det1": 0.7768595041322314,
+ "ckpt": "results/stage14/ckpt/c2670_gates.pt",
+ "ckpt_md5": "371d640c76e9a0763db7119f6fdc7376",
+ "base_md5": "b1112bfbb4c1b37239a855167303277d",
+ "gate": {
+  "pre_det1": 0.5537190082644629,
+  "ada_det1": 0.7768595041322314,
+  "pre_det33": 0.7396694214876033,
+  "ada_det33": 0.9049586776859504,
+  "rand_det33": 0.7396694214876033,
+  "use_neural": true
+ }
+}

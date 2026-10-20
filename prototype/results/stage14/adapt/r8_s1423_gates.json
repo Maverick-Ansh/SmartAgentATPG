@@ -1,0 +1,129 @@
+{
+ "circuit": "r8_s1423",
+ "source": "r8",
+ "strict": false,
+ "flow": "gates",
+ "args": {
+  "circuit": "r8_s1423",
+  "source": "r8",
+  "ckpt": "results/stage10/ckpt/ppo_det_240_s0_at160.pt",
+  "device": "cuda:1",
+  "steps": 300,
+  "batch": 32,
+  "lr": 0.0003,
+  "eval_every": 50,
+  "max_train": 4000,
+  "max_val": 400,
+  "flip_budget": 32,
+  "seed": 0,
+  "strict": false,
+  "flow": "gates",
+  "records": "stage14",
+  "screen_tag": "gates"
+ },
+ "determinism": {
+  "mode": "on",
+  "deterministic": true,
+  "warn_only": false,
+  "cublas_workspace": ":4096:8",
+  "pythonhashseed": null
+ },
+ "faults": 2188,
+ "escalated": 4,
+ "untestable": 1,
+ "pool": 2183,
+ "train_pool": 1966,
+ "val_pool": 217,
+ "train": 1966,
+ "val": 217,
+ "nodes": 600,
+ "pis": 91,
+ "care_fraction": 0.06497825864543295,
+ "esc_idx": [
+  1620,
+  1623,
+  1835,
+  1873
+ ],
+ "esc_site_in_train": [
+  true,
+  true,
+  false,
+  true
+ ],
+ "esc_site_in_pool": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "screen_ms_stage13": 10037.90691494578,
+ "adapt_data_ms": 12598.38904299977,
+ "adapt_train_ms": 231708.70742402266,
+ "adapt_eval_ms": 16897.853456999655,
+ "adapt_gate_ms": 6140.338582999902,
+ "history": [
+  {
+   "step": 0,
+   "val_det1": 0.6129032258064516,
+   "val_care_bce": 0.6847603634205831,
+   "train_loss": null,
+   "train_ms": 0.0
+  },
+  {
+   "step": 50,
+   "val_det1": 0.7695852534562212,
+   "val_care_bce": 0.332443766742258,
+   "train_loss": 0.43790539234876635,
+   "train_ms": 35016.009395001674
+  },
+  {
+   "step": 100,
+   "val_det1": 0.7972350230414746,
+   "val_care_bce": 0.2705006390672675,
+   "train_loss": 0.29253956586122515,
+   "train_ms": 70267.07030700527
+  },
+  {
+   "step": 150,
+   "val_det1": 0.8110599078341014,
+   "val_care_bce": 0.24228317699124735,
+   "train_loss": 0.25157680034637453,
+   "train_ms": 122199.8119000109
+  },
+  {
+   "step": 200,
+   "val_det1": 0.8433179723502304,
+   "val_care_bce": 0.2187811546886022,
+   "train_loss": 0.20716781824827193,
+   "train_ms": 171501.95881101716
+  },
+  {
+   "step": 250,
+   "val_det1": 0.8617511520737328,
+   "val_care_bce": 0.1995597748163109,
+   "train_loss": 0.1804806397855282,
+   "train_ms": 201570.7879390193
+  },
+  {
+   "step": 300,
+   "val_det1": 0.8433179723502304,
+   "val_care_bce": 0.19293538230355434,
+   "train_loss": 0.16239675432443618,
+   "train_ms": 231708.70742402266
+  }
+ ],
+ "selected_step": 250,
+ "selected_val_det1": 0.8617511520737328,
+ "ckpt": "results/stage14/ckpt/r8_s1423_gates.pt",
+ "ckpt_md5": "9af9c46fabd0a62193c2e68628474a7d",
+ "base_md5": "b1112bfbb4c1b37239a855167303277d",
+ "gate": {
+  "pre_det1": 0.6129032258064516,
+  "ada_det1": 0.8617511520737328,
+  "pre_det33": 0.8433179723502304,
+  "ada_det33": 0.9493087557603687,
+  "rand_det33": 0.7741935483870968,
+  "use_neural": true
+ }
+}

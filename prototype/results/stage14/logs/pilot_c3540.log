@@ -1,0 +1,11 @@
+c3540: 5576 faults, escalated 346, pool 5227 -> train 4000/4702 val 400/525
+data 59.2s, mean care fraction 0.274
+{"step": 0, "val_det1": 0.3525, "val_care_bce": 1.0450419330596923, "train_loss": null, "train_ms": 0.0}
+/kaggle/working/SmartAgentATPG/prototype/scripts/stage14_adapt.py:237: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  losses.append(float(loss))
+{"step": 50, "val_det1": 0.47, "val_care_bce": 0.5152720737457276, "train_loss": 0.5962518030405044, "train_ms": 23854.13213299943}
+{"step": 100, "val_det1": 0.5275, "val_care_bce": 0.46631396293640137, "train_loss": 0.47518813848495484, "train_ms": 47039.30463599933}
+gate {"pre_det1": 0.3525, "ada_det1": 0.5275, "pre_det33": 0.6575, "ada_det33": 0.8325, "rand_det33": 0.735, "use_neural": true}
+ADAPT14_DONE c3540  step 100 443c06932eec530e1f30763ab2eca692
+RC=0

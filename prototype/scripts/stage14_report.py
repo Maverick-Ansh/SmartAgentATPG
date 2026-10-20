@@ -394,6 +394,8 @@ def main():
         screen_s = float(fast.total_ms.sum()) / 1e3
         ad_s = sum(j["adapt_data_ms"] + j["adapt_train_ms"] + j["adapt_eval_ms"] + j["adapt_gate_ms"]
                    for c, j in adapt.items() if not c.endswith("_strict")) / 1e3
+        ad_ss = sum(j["adapt_data_ms"] + j["adapt_train_ms"] + j["adapt_eval_ms"] + j["adapt_gate_ms"]
+                    for c, j in adapt.items() if c.endswith("_strict")) / 1e3
         per_tag = load14(tags, across_tags=False)
         passes = [("stage13", s13u[s13u.method.isin(["M0", "SC", "Sb", "S"])])] +                  [(t, per_tag[(per_tag.tag == t) & (per_tag.method != "FAST")]) for t in tags]
         for t, src in passes:
@@ -402,7 +404,7 @@ def main():
             for m in sorted(src.method.unique()):
                 r = src[src.method == m]
                 esc_s = float(r.total_ms.sum()) / 1e3
-                adapt_cost = ad_s if m.startswith(("Sba", "Sbsa")) else 0.0
+                adapt_cost = (ad_ss if m.endswith("_strict") else ad_s) if m.startswith(("Sba", "Sbsa")) else 0.0
                 rt.append(dict(row=f"{t}: {m}", n=len(r), escalated_s=esc_s, search_inference_s=screen_s + esc_s,
                                ratio_vs_SC=(screen_s + esc_s) / (screen_s + sc), adaptation_s=adapt_cost,
                                end_to_end_s=screen_s + esc_s + adapt_cost,

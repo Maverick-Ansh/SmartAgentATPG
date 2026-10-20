@@ -1,0 +1,26 @@
++ git config --global credential.helper store
++ git config --global user.email anshvivek2003@gmail.com
++ git config --global user.name Maverick-Ansh
++ cd /kaggle/working
++ '[' -d SmartAgentATPG ']'
++ git clone -q https://github.com/Maverick-Ansh/SmartAgentATPG.git
++ cd SmartAgentATPG
++ git log --oneline -1
+755e45b Stage 13 report: SmartPODEM (neural-guided PODEM), Outcome B
++ pip install -q torch_geometric==2.8.1 pytest networkx
++ tail -3
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.4/64.4 kB 2.8 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 48.9 MB/s eta 0:00:00
++ '[' '!' -x /root/oss-cad-suite/bin/yosys ']'
++ cd /root
++ curl -sSL -o ocs.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-10-10/oss-cad-suite-linux-x64-20261010.tgz
++ tar xzf ocs.tgz
++ rm ocs.tgz
++ /root/oss-cad-suite/bin/yosys -V
+Yosys 0.69+274 (git sha1 7513f8df8, Release, Clang /usr/bin/clang++ 21.1.8)
++ echo YOSYS_OK
+YOSYS_OK
++ python -c 'import torch, torch_geometric; print(torch.__version__, torch_geometric.__version__, torch.cuda.is_available())'
+2.10.0+cu128 2.8.1 True
++ echo SETUP14_DONE
+SETUP14_DONE

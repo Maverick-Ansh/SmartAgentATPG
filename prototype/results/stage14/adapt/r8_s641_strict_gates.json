@@ -1,0 +1,123 @@
+{
+ "circuit": "r8_s641",
+ "source": "r8",
+ "strict": true,
+ "flow": "gates",
+ "args": {
+  "circuit": "r8_s641",
+  "source": "r8",
+  "ckpt": "results/stage10/ckpt/ppo_det_240_s0_at160.pt",
+  "device": "cuda:0",
+  "steps": 300,
+  "batch": 32,
+  "lr": 0.0003,
+  "eval_every": 50,
+  "max_train": 4000,
+  "max_val": 400,
+  "flip_budget": 32,
+  "seed": 0,
+  "strict": true,
+  "flow": "gates",
+  "records": "stage14",
+  "screen_tag": "gates"
+ },
+ "determinism": {
+  "mode": "on",
+  "deterministic": true,
+  "warn_only": false,
+  "cublas_workspace": ":4096:8",
+  "pythonhashseed": null
+ },
+ "faults": 714,
+ "escalated": 2,
+ "untestable": 0,
+ "pool": 710,
+ "train_pool": 640,
+ "val_pool": 70,
+ "train": 640,
+ "val": 70,
+ "nodes": 236,
+ "pis": 54,
+ "care_fraction": 0.09788773130858316,
+ "esc_idx": [
+  308,
+  672
+ ],
+ "esc_site_in_train": [
+  false,
+  false
+ ],
+ "esc_site_in_pool": [
+  false,
+  false
+ ],
+ "screen_ms_stage13": 1270.017458977236,
+ "adapt_data_ms": 2208.4228790008638,
+ "adapt_train_ms": 153119.55025699534,
+ "adapt_eval_ms": 5531.8338649994985,
+ "adapt_gate_ms": 1961.7119640006422,
+ "history": [
+  {
+   "step": 0,
+   "val_det1": 0.6,
+   "val_care_bce": 0.6550069694008146,
+   "train_loss": null,
+   "train_ms": 0.0
+  },
+  {
+   "step": 50,
+   "val_det1": 0.8714285714285714,
+   "val_care_bce": 0.2270938949925559,
+   "train_loss": 0.2286310712993145,
+   "train_ms": 27225.812045995553
+  },
+  {
+   "step": 100,
+   "val_det1": 0.9142857142857143,
+   "val_care_bce": 0.1338635836328779,
+   "train_loss": 0.11141792759299278,
+   "train_ms": 52194.963742000255
+  },
+  {
+   "step": 150,
+   "val_det1": 0.9285714285714286,
+   "val_care_bce": 0.11074602944510324,
+   "train_loss": 0.06338693171739579,
+   "train_ms": 79387.41766299427
+  },
+  {
+   "step": 200,
+   "val_det1": 0.9571428571428572,
+   "val_care_bce": 0.07689280424799239,
+   "train_loss": 0.047434104159474376,
+   "train_ms": 104094.60587499598
+  },
+  {
+   "step": 250,
+   "val_det1": 0.9,
+   "val_care_bce": 0.08574758768081665,
+   "train_loss": 0.028734745066612957,
+   "train_ms": 128245.09207999472
+  },
+  {
+   "step": 300,
+   "val_det1": 0.9571428571428572,
+   "val_care_bce": 0.08232651778629847,
+   "train_loss": 0.022001347010955213,
+   "train_ms": 153119.55025699534
+  }
+ ],
+ "selected_step": 200,
+ "selected_val_det1": 0.9571428571428572,
+ "ckpt": "results/stage14/ckpt/r8_s641_strict_gates.pt",
+ "ckpt_md5": "2f95d69252fa25cb9544a7c5d09d8d31",
+ "base_md5": "b1112bfbb4c1b37239a855167303277d",
+ "gate": {
+  "pre_det1": 0.6,
+  "ada_det1": 0.9571428571428572,
+  "pre_det33": 0.9571428571428572,
+  "ada_det33": 0.9857142857142858,
+  "rand_det33": 0.8714285714285714,
+  "use_neural": true
+ }
+}

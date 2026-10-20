@@ -89,7 +89,7 @@ def main():
     # Accounting fix (bench before commit "Stage 13: Sb accounting"): Sb records that never
     # escalated were charged the fault's forward pass. They never ran it, and total_ms is a
     # plain sum, so zeroing the two terms and re-summing is exact.
-    fix = df.method.isin(["S", "Sb"]) & (df.escalated == False) & (df.forward_passes > 0)  # noqa: E712
+    fix = df.method.isin(["S", "Sb"]) & (df.get("escalated") == False) & (df.get("forward_passes", 0) > 0)  # noqa: E712
     n_fix = int(fix.sum())
     df.loc[fix, ["prep_ms", "neural_ms"]] = 0.0
     df.loc[fix, "forward_passes"] = 0

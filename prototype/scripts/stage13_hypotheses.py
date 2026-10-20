@@ -20,7 +20,7 @@ UNSEEN = {"c2670", "c3540", "c5315", "c6288", "c7552"}
 def frame(tags):
     df, _ = load(tags)
     df = df.drop_duplicates(["circuit", "idx", "method"], keep="first")
-    fix = df.method.isin(["S", "Sb"]) & (df.escalated == False) & (df.forward_passes > 0)  # noqa: E712
+    fix = df.method.isin(["S", "Sb"]) & (df.get("escalated") == False) & (df.get("forward_passes", 0) > 0)  # noqa: E712
     df.loc[fix, ["prep_ms", "neural_ms"]] = 0.0
     df.loc[fix, "total_ms"] = df.loc[fix, ["presearch_ms", "podem_ms", "verify_ms"]].sum(axis=1)
     return df

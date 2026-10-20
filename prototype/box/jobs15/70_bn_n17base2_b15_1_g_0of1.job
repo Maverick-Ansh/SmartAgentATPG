@@ -1,2 +1,0 @@
-# needs: 24_scr_b15_g
-python scripts/stage15_bench.py --circuit n17_b15_1 --flow gates --methods Sb M0 --tag n17_base2 --shard 0/1

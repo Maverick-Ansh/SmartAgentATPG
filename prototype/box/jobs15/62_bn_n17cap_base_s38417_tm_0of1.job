@@ -1,0 +1,1 @@
+python scripts/stage15_bench.py --circuit n17_s38417 --flow techmap --methods SC SCX Sbs SbsX --tag n17cap_base --shard 0/1 --esc-cap 400

@@ -37,7 +37,7 @@ from src.hybrid_podem import (DETECTED, PROVEN_UNTESTABLE, GuidedPodem, NeuralGu
 from src.refine import relevant_pis  # noqa: E402
 from stage13_bench import DEFAULT_CKPT, fault_seed, git_commit  # noqa: E402
 from stage14_bench import FROZEN_HARD, SPECS  # noqa: E402
-from stage15_common import OUT, load_graph, md5, screen_records  # noqa: E402
+from stage15_common import OUT, esc_cap, load_graph, md5, screen_records  # noqa: E402
 
 SPECS15 = dict(SPECS, M0=(None, "level", None, None, "none"))
 SOLVED = (DETECTED, PROVEN_UNTESTABLE)
@@ -58,6 +58,7 @@ def main():
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--no-memo", action="store_true")
+    ap.add_argument("--esc-cap", type=int, default=0, help="Stage 17: fixed sample of at most N escalated faults")
     ap.add_argument("--tag", required=True)
     a = ap.parse_args()
     torch.set_num_threads(1)
@@ -78,6 +79,8 @@ def main():
     for i in esc:
         if faults[i].describe(g) != fast_recs[i]["fault"]:
             raise AssertionError(f"{c} idx {i}: {faults[i].describe(g)!r} != screen {fast_recs[i]['fault']!r}")
+    n_esc_all = len(esc)
+    esc = esc_cap(c, a.flow, esc, a.esc_cap)
     si, sn = (int(x) for x in a.shard.split("/"))
     todo_idx = esc[si::sn]
     gps = {"level": GuidedPodem(g, "level"), "scoap": GuidedPodem(g, "scoap")}
@@ -108,7 +111,7 @@ def main():
             tau=a.tau, timeout_s=a.timeout, ckpt=a.ckpt if "pre" in md5s else None, ckpt_md5=md5s.get("pre"),
             adapted=a.adapted or None, adapted_md5=md5s.get("ada"), memo=not a.no_memo,
             device=a.device, torch_threads=torch.get_num_threads(), commit=git_commit(),
-            nodes=g.num_nodes, pis=len(g.pis), shard=a.shard, n_idx=len(todo_idx), n_escalated=len(esc),
+            nodes=g.num_nodes, pis=len(g.pis), shard=a.shard, n_idx=len(todo_idx), n_escalated=n_esc_all, esc_cap=a.esc_cap, n_sampled=len(esc),
             prep_graph_ms=prep_graph_ms, prep_neural_ms=prep_neural,
             host=os.uname().nodename if hasattr(os, "uname") else "")) + "\n")
         f.flush()

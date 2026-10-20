@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from stage15_common import OUT, screen_records, unseen_suite  # noqa: E402
+from stage15_common import OUT, esc_cap, screen_records, unseen_suite  # noqa: E402
 from stage15_make_jobs import ESC, K_MIN  # noqa: E402
 
 SOLVED = ("DETECTED", "PROVEN_UNTESTABLE")
@@ -64,7 +64,7 @@ def read(dirpath, flow, rename=None, methods=None):
     return df.drop_duplicates(["flow", "circuit", "idx", "method"], keep="first")
 
 
-def screens(circuits, flow):
+def screens(circuits, flow, cap=0):
     esc, info = {}, {}
     for c in circuits:
         try:
@@ -72,8 +72,8 @@ def screens(circuits, flow):
         except SystemExit:
             continue
         e = [i for i in sorted(fr) if fr[i]["status"] not in SOLVED]
-        esc[c] = e
-        info[c] = dict(screened=len(fr), detected=sum(r["status"] == "DETECTED" for r in fr.values()),
+        esc[c] = esc_cap(c, flow, e, cap)
+        info[c] = dict(screened=len(fr), sampled_escalated=len(esc[c]), detected=sum(r["status"] == "DETECTED" for r in fr.values()),
                        untestable=sum(r["status"] == "PROVEN_UNTESTABLE" for r in fr.values()), escalated=len(e),
                        screen_s=sum(r["total_ms"] for r in fr.values()) / 1e3)
     return esc, info
@@ -289,13 +289,13 @@ def main():
     # Stage 17
     n17parts, n17info, n17esc = [], {}, {}
     for flow in ("techmap", "gates"):
-        esc, info = screens(N17, flow)
+        esc, info = screens(N17, flow, cap=400)
         if not esc:
             continue
         adapted = adapted_set(flow, info)
-        parts = [read(OUT / "runs" / "n17_base", flow), read(OUT / "runs" / "n17_base2", flow)]
+        parts = [read(OUT / "runs" / "n17cap_base", flow), read(OUT / "runs" / "n17cap_base2", flow)]
         for k in SEEDS:
-            parts.append(read(OUT / "runs" / f"n17_s{k}", flow, rename={
+            parts.append(read(OUT / "runs" / f"n17cap_s{k}", flow, rename={
                 "Sba": f"Sba_strict@{k}", "Sbsa": f"Sbsa_strict@{k}", "SbsaX": f"SbsaX_strict@{k}"}))
         df = pd.concat(parts)
         if not len(df):

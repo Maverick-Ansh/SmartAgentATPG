@@ -1,2 +1,0 @@
-# needs: 23_scr_s35932_tm
-python scripts/stage15_bench.py --circuit n17_s35932 --flow techmap --methods Sb M0 --tag n17_base2 --shard 0/1

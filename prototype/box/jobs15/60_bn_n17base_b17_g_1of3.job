@@ -1,2 +1,0 @@
-# needs: 21_scr_b17_g_0 21_scr_b17_g_1
-python scripts/stage15_bench.py --circuit n17_b17 --flow gates --methods SC SCX Sbs SbsX --tag n17_base --shard 1/3

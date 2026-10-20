@@ -1,0 +1,1 @@
+python scripts/stage15_bench.py --circuit n17_s38417 --flow gates --methods Sb M0 --tag n17cap_base2 --shard 0/1 --esc-cap 400

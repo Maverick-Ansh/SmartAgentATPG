@@ -1,0 +1,2 @@
+# needs: 45_ad_n17_n17_s35932_g_s1
+python scripts/stage15_bench.py --circuit n17_s35932 --flow gates --methods Sba Sbsa SbsaX --adapted results/stage15_18/ckpt/n17/n17_s35932_gates_strict_s1.pt --tag n17cap_s1 --shard 0/1 --esc-cap 400

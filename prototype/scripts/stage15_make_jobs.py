@@ -42,7 +42,7 @@ def write(name, body, needs=()):
     (JOBS / f"{name}.job").write_text(head + body + "\n", newline="\n")
 
 
-def adapt_and_bench(tag, c, flow, n_esc, seeds, recipe, gpu_counter, prio_ad, prio_bn, ad_tag):
+def adapt_and_bench(tag, c, flow, n_esc, seeds, recipe, gpu_counter, prio_ad, prio_bn, ad_tag, cap=0, bn_tag=None):
     jobs = []
     for s in seeds:
         gpu = gpu_counter[0] % 2
@@ -52,14 +52,15 @@ def adapt_and_bench(tag, c, flow, n_esc, seeds, recipe, gpu_counter, prio_ad, pr
         write(ad, f"python scripts/stage15_adapt.py --circuit {c} --flow {flow} --strict --seed {s} "
                   f"--device cuda:{gpu} --tag {ad_tag} --cache {cache} {recipe}")
         ck = f"results/stage15_18/ckpt/{ad_tag}/{c}_{flow}_strict_s{s}.pt"
-        k = shards(n_esc)
+        k = shards(min(n_esc, cap) if cap else n_esc)
         # seed 0's pass also re-runs SC / SCX (memo: one search): same-pass runtime ratios, and a full
         # reproduction check of the reused classical records
         methods = "SC SCX Sba Sbsa SbsaX" if s == seeds[0] and tag == "s16" else "Sba Sbsa SbsaX"
         for i in range(k):
             write(f"{prio_bn}_bn_{tag}_{c}_{FLOW[flow]}_s{s}_{i}of{k}",
                   f"python scripts/stage15_bench.py --circuit {c} --flow {flow} --methods {methods} "
-                  f"--adapted {ck} --tag {tag}_s{s} --shard {i}/{k}", needs=[ad])
+                  f"--adapted {ck} --tag {bn_tag or tag}_s{s} --shard {i}/{k}"
+                  + (f" --esc-cap {cap}" if cap else ""), needs=[ad])
         jobs.append(ad)
     return jobs
 
@@ -79,19 +80,25 @@ def main():
                     write(f"55_bn_s16fz_{c}_g", f"python scripts/stage15_bench.py --circuit {c} --flow gates "
                                                 f"--methods SbsX --tag s16_frozen")
         return
-    # s17: counts from the N17 screens
-    from stage15_common import screen_records
+    # s17: counts from the N17 screens; benches on the addendum-B sample (<= 400 escalated per design-flow)
+    from stage15_common import ESC_CAP, screen_records
     from src.hybrid_podem import DETECTED, PROVEN_UNTESTABLE
     for flow in ("techmap", "gates"):
         for raw in ("b15_1", "b17", "s35932", "s38417"):
             c = f"n17_{raw}"
             recs = screen_records(c, flow)
             n = sum(r["status"] not in (DETECTED, PROVEN_UNTESTABLE) for r in recs.values())
-            # (the frozen baselines are queued separately: jobs 60_ / 70_ n17base, tags n17_base / n17_base2)
+            k = shards(min(n, ESC_CAP))
+            for i in range(k):
+                for prio, meth, tg in ((62, "SC SCX Sbs SbsX", "n17cap_base"), (72, "Sb M0", "n17cap_base2")):
+                    write(f"{prio}_bn_{tg}_{raw}_{FLOW[flow]}_{i}of{k}",
+                          f"python scripts/stage15_bench.py --circuit {c} --flow {flow} --methods {meth} "
+                          f"--tag {tg} --shard {i}/{k} --esc-cap {ESC_CAP}")
             pool = sum(r["status"] == DETECTED for r in recs.values())
             print(c, flow, "escalated", n, "pool", pool, "adapt" if n >= K_MIN and pool >= 500 else "frozen twin")
             if n >= K_MIN and pool >= 500:
-                adapt_and_bench("n17", c, flow, n, [0, 1, 2], a.recipe, gpu, 45, 61, "n17")
+                adapt_and_bench("n17", c, flow, n, [0, 1, 2], a.recipe, gpu, 45, 63, "n17", cap=ESC_CAP,
+                                bn_tag="n17cap")
 
 
 if __name__ == "__main__":

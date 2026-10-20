@@ -1,0 +1,8 @@
+# Addendum B: the uncapped N17 baseline jobs (60_ n17base / 70_ n17base2) are superseded by the capped
+# 62_ / 72_ jobs. Claim every one that has not started, so no worker runs it; started ones finish and
+# their records (tags n17_base / n17_base2) stay on disk, unused by the report.
+cd /kaggle/working/q15
+for f in 60_bn_n17base_*.job 70_bn_n17base2_*.job; do
+  id=${f%.job}
+  if mkdir $id.claim 2>/dev/null; then echo cancelled > $id.done; echo "cancelled $id"; fi
+done

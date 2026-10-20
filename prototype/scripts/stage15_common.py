@@ -116,5 +116,18 @@ def screen_md5(c: str, flow: str) -> str:
     return h.hexdigest()
 
 
+ESC_CAP = 400
+
+
+def esc_cap(c: str, flow: str, esc, cap: int = ESC_CAP):
+    """Stage 17 (protocol addendum B): at most `cap` escalated faults per design and flow, a fixed sample
+    (string seed -> sha512, independent of PYTHONHASHSEED). Sorted, so shards and records stay aligned."""
+    import random
+    esc = sorted(esc)
+    if not cap or len(esc) <= cap:
+        return esc
+    return sorted(random.Random(f"stage17:{c}:{flow}").sample(esc, cap))
+
+
 def md5(path) -> str:
     return hashlib.md5(Path(path).read_bytes()).hexdigest()

@@ -1,0 +1,1 @@
+python scripts/stage15_adapt.py --circuit n17_s38417 --flow gates --strict --seed 1 --device cuda:0 --tag n17 --cache warm --steps 300 --det off --max-val 150 --eval-at 0,final

@@ -1,0 +1,2 @@
+# needs: 45_ad_n17_n17_b15_1_tm_s1
+python scripts/stage15_bench.py --circuit n17_b15_1 --flow techmap --methods Sba Sbsa SbsaX --adapted results/stage15_18/ckpt/n17/n17_b15_1_techmap_strict_s1.pt --tag n17cap_s1 --shard 0/2 --esc-cap 400

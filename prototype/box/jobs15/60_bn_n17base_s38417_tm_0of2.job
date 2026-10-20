@@ -1,2 +1,0 @@
-# needs: 23_scr_s38417_tm
-python scripts/stage15_bench.py --circuit n17_s38417 --flow techmap --methods SC SCX Sbs SbsX --tag n17_base --shard 0/2

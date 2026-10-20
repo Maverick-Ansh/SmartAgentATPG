@@ -163,3 +163,24 @@ kernels, no gate statistics:
 
 Seed 0 runs with a cold feature cache, seeds 1 and 2 warm. L300on reproduced all six of Stage 14's strict
 checkpoints bit for bit (weights), so the new data path is exact.
+
+## Addendum B: Stage 17 bench sample (committed before any Stage 17 adapted search and before any Stage 17 search outcome was read)
+
+The N17 screens (registered universe: 10,000 faults per design and flow) left far more faults open than the
+unseen suite: escalated b15_1 1,200 / 1,031 (techmap / gates), b17 2,139 / 1,359, s35932 987 / 47,
+s38417 272 / 221; 7,256 in all. The first frozen-baseline bench shards measured 1.3 s (b15_1 gates) and
+2.8 s (b15_1 techmap) per fault for two searches; the registered methods need about ten searches per fault,
+which on b17 techmap alone (50k nodes) is more CPU time than the session has. So the Stage 17 benches run on
+a fixed sample of **at most 400 escalated faults per design and flow** (`stage15_common.esc_cap`:
+`sorted(random.Random(f"stage17:{c}:{flow}").sample(esc, 400))`, every method and seed on the same faults):
+400 + 400 + 400 + 272 (techmap) and 400 + 400 + 47 + 221 (gates) = **2,540 escalated faults**.
+
+Nothing else changes: the screen universe, adaptation (pool = all screen-detected faults of the 10,000;
+every design-flow has >= 34 escalated faults and a pool >= 500, so all eight are adapted), the recipe
+(addendum A), the methods and N1-N3 with their tests. Whole-sample coverage is reported by scaling each
+method's detection rate on the sample to the design-flow's escalated count. Priority if time runs short:
+SC / SCX / Sbs / SbsX and the three seeds of Sba / Sbsa / SbsaX first; M0 and Sb (not in N1-N3) last.
+
+At the time of this commit, two uncapped frozen-baseline shards (tag n17_base, b15_1) had run; their
+outcomes were not read, and the report does not use them. The other uncapped baseline jobs are cancelled
+(`box/jobs15/01_cancel_n17_uncapped.job`).

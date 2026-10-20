@@ -19,10 +19,11 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["M0", "M1", "M2", "M2b", "M12", "M2r", "M3", "R", "S"]
+ORDER = ["M0", "M1", "M2", "M2b", "M2t", "M12", "M2r", "M3", "R", "S"]
 CIRCS = ["c432", "c1355", "c1908", "c6288", "c7552"]
 NAMES = {"M0": "PODEM (level backtrace)", "M1": "SCOAP PODEM", "M2": "neural polarity",
-         "M2b": "neural polarity + backtrace", "M12": "SCOAP + neural polarity",
+         "M2b": "neural polarity + backtrace", "M2t": "neural backtrace only",
+         "M12": "SCOAP + neural polarity",
          "M2r": "random-p polarity + backtrace (control)", "M3": "neural shot+flips -> M2",
          "R": "random 33 vectors -> M0 (control)", "S": "M0@10 -> M3 (selective)"}
 
@@ -245,7 +246,7 @@ def main():
 
     # guidance statistics
     rows = []
-    for m in ("M2", "M2b", "M12", "M2r", "M3"):
+    for m in ("M2", "M2b", "M2t", "M12", "M2r", "M3"):
         s = df[(df.method == m) & (df.decisions > 0)]
         if s.empty:
             continue

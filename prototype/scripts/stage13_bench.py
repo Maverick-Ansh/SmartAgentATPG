@@ -14,6 +14,7 @@ Methods (budget = backtracks, PODEM's own unit; one decision flipped = one backt
   M1   PODEM, SCOAP backtrace + SCOAP side-input order (non-neural heuristic)
   M2   PODEM + neural polarity preference (dead zone tau)
   M2b  M2 + neural backtrace (prefer the X input the model's vector already sets right)
+  M2t  neural backtrace only, PODEM's own polarity (ablation of M2b)
   M12  SCOAP backtrace + neural polarity
   M2r  M2b's mechanism driven by uniform random p (control: is it the model or the mechanism?)
   M3   neural vector + up to B relevant single flips (exact sim), then M2 if all miss
@@ -52,8 +53,8 @@ from src.podem import Podem, pi_order  # noqa: E402
 from src.refine import relevant_pis  # noqa: E402
 
 DEFAULT_CKPT = "results/stage10/ckpt/ppo_det_240_s0_at160.pt"
-METHODS = ("M0", "M1", "M2", "M2b", "M12", "M2r", "M3", "R", "S")
-NEURAL = {"M2", "M2b", "M12", "M3", "S"}
+METHODS = ("M0", "M1", "M2", "M2b", "M2t", "M12", "M2r", "M3", "R", "S")
+NEURAL = {"M2", "M2b", "M2t", "M12", "M3", "S"}
 TRAIN_CIRCUITS = ["c17", "c432", "c499", "c880", "c1355", "c1908"]
 
 
@@ -217,6 +218,8 @@ def main():
                 r = run_podem(gp_level, a.limit, probs, polarity=True).as_dict()
             elif m == "M2b":
                 r = run_podem(gp_level, a.limit, probs, polarity=True, backtrace=True).as_dict()
+            elif m == "M2t":
+                r = run_podem(gp_level, a.limit, probs, polarity=False, backtrace=True).as_dict()
             elif m == "M12":
                 r = run_podem(gp_scoap, a.limit, probs, polarity=True).as_dict()
             elif m == "M2r":

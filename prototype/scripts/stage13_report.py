@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["M0", "M1", "R1", "SC", "M2", "M2b", "M2t", "M12", "M2r", "M3", "M3b", "R", "S", "Sb"]
+ORDER = ["M0", "M1", "R1", "SC", "M2", "M2b", "M2t", "M12", "M2r", "M3", "M3b", "R", "S", "Sb", "RSb"]
 CIRCS = ["c432", "c1355", "c1908", "c6288", "c7552"]
 NAMES = {"M0": "PODEM (level backtrace)", "M1": "SCOAP PODEM", "M2": "neural polarity",
          "M2b": "neural polarity + backtrace", "M2t": "neural backtrace only",
@@ -258,7 +258,7 @@ def main():
 
     # M3 / R / S pre-search and escalation
     rows = []
-    for m in ("M3", "M3b", "R", "R1", "S", "Sb", "SC"):
+    for m in ("M3", "M3b", "R", "R1", "S", "Sb", "SC", "RSb"):
         s = df[df.method == m]
         if s.empty:
             continue

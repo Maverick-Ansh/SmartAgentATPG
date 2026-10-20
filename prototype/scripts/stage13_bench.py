@@ -25,6 +25,8 @@ Methods (budget = backtracks, PODEM's own unit; one decision flipped = one backt
   Sb   S with M2b as the fallback search
   R1   B+1 random vectors, then M1 (best classical one-shot: random patterns + SCOAP)
   SC   M0@B_fast, then random vectors, then M1 with the rest (classical selective twin of S/Sb)
+ exploratory, added after addendum A (no hypothesis registered):
+  RSb  B+1 random vectors first (R1's), then Sb with the full budget
 
 Timing per record (ms): circuit-level prep is in the header line (amortised); per fault
 prep_ms (fault columns) + neural_ms (forward, synchronised) + presearch_ms + podem_ms +
@@ -59,9 +61,9 @@ from src.refine import relevant_pis  # noqa: E402
 
 DEFAULT_CKPT = "results/stage10/ckpt/ppo_det_240_s0_at160.pt"
 METHODS = ("M0", "M1", "M2", "M2b", "M2t", "M12", "M2r", "M3", "R", "S",
-           "M3b", "Sb", "R1", "SC")
+           "M3b", "Sb", "R1", "SC", "RSb")
 MAIN_METHODS = ("M0", "M1", "M2", "M2b", "M12", "M2r", "M3", "R", "S")   # the first pass (dev set)
-NEURAL = {"M2", "M2b", "M2t", "M12", "M3", "S", "M3b", "Sb"}
+NEURAL = {"M2", "M2b", "M2t", "M12", "M3", "S", "M3b", "Sb", "RSb"}
 TRAIN_CIRCUITS = ["c17", "c432", "c499", "c880", "c1355", "c1908"]
 
 
@@ -228,7 +230,7 @@ def main():
         if NEURAL & set(todo):
             probs, nt = guide.probs(g, flt)
         rel_ms = 0.0
-        if {"M3", "S", "M3b", "Sb"} & set(todo):
+        if {"M3", "S", "M3b", "Sb", "RSb"} & set(todo):
             tr = time.perf_counter()
             rel = relevant_pis(g, flt)
             rel_ms = (time.perf_counter() - tr) * 1e3      # charged to M3 / S pre-search
@@ -237,7 +239,7 @@ def main():
             rec = dict(base, method=m, limit=a.limit, prep_ms=0.0, neural_ms=0.0, presearch_ms=0.0,
                        podem_ms=0.0, verify_ms=0.0, forward_passes=0, sim_calls=0, sim_lanes=0,
                        shot_detected=None, presearch_detected=None, escalated=None)
-            if m in NEURAL and m not in ("S", "Sb"):        # selective methods pay only on escalation
+            if m in NEURAL and m not in ("S", "Sb", "RSb"):  # selective methods pay only on escalation
                 rec.update(prep_ms=nt["prep_ms"], neural_ms=nt["neural_ms"], forward_passes=1)
 
             def run_podem(gp, limit, guided_probs=None, polarity=False, backtrace=False):
@@ -285,6 +287,32 @@ def main():
             elif m == "R1":
                 r = presearch_then(random_candidates(P, a.flip_budget + 1, fault_seed(c, i)),
                                    lambda: run_podem(gp_scoap, a.limit))
+            elif m == "RSb":
+                ps0 = presearch(g, flt, random_candidates(P, a.flip_budget + 1, fault_seed(c, i)), order=order)
+                if ps0["detected"]:
+                    rec.update(presearch_ms=ps0["sim_ms"], sim_calls=ps0["calls"], sim_lanes=ps0["lanes"],
+                               shot_detected=ps0["shot_detected"], presearch_detected=True, escalated=False)
+                    r = dict(status=DETECTED, reason="presearch", vector="".join(map(str, ps0["vector"])),
+                             decisions=0, backtracks=0, implications=0, gate_evals=0, overrides=0,
+                             deadzone=0, podem_ms=0.0, verify_ms=0.0, cube_size=None)
+                else:
+                    fast = run_podem(gp_level, a.fast_limit)
+                    if fast.status in (DETECTED, PROVEN_UNTESTABLE):
+                        r = fast.as_dict()
+                        rec.update(presearch_ms=ps0["sim_ms"], sim_calls=ps0["calls"], sim_lanes=ps0["lanes"],
+                                   presearch_detected=False, escalated=False)
+                    else:
+                        rest = max(0, a.limit - fast.backtracks)
+                        rec.update(escalated=True, prep_ms=nt["prep_ms"], neural_ms=nt["neural_ms"],
+                                   forward_passes=1)
+                        r = presearch_then(neural_candidates(probs, rel, a.flip_budget),
+                                           lambda: run_podem(gp_level, rest, probs, polarity=True, backtrace=True),
+                                           rel_ms + ps0["sim_ms"])
+                        rec["sim_calls"] += ps0["calls"]
+                        rec["sim_lanes"] += ps0["lanes"]
+                        for k in ("backtracks", "decisions", "implications", "gate_evals", "podem_ms", "verify_ms"):
+                            r[k] += getattr(fast, k)
+                        rec.update(fast_status=fast.status, fast_backtracks=fast.backtracks)
             elif m in ("S", "Sb", "SC"):
                 fast = run_podem(gp_level, a.fast_limit)
                 if fast.status in (DETECTED, PROVEN_UNTESTABLE):

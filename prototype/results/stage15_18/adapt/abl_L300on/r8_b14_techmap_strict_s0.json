@@ -1,0 +1,143 @@
+{
+ "circuit": "r8_b14",
+ "source": "r8",
+ "flow": "techmap",
+ "strict": true,
+ "seed": 0,
+ "tag": "abl_L300on",
+ "args": {
+  "circuit": "r8_b14",
+  "flow": "techmap",
+  "ckpt": "results/stage10/ckpt/ppo_det_240_s0_at160.pt",
+  "device": "cuda:0",
+  "steps": 300,
+  "batch": 32,
+  "lr": 0.0003,
+  "eval_at": "0,50,100,150,200,250,300",
+  "max_train": 4000,
+  "max_val": 400,
+  "flip_budget": 32,
+  "seed": 0,
+  "strict": true,
+  "det": "on",
+  "compute_gate": true,
+  "cache": "cold",
+  "tag": "abl_L300on"
+ },
+ "determinism": {
+  "mode": "on",
+  "deterministic": true,
+  "warn_only": false,
+  "cublas_workspace": ":4096:8",
+  "pythonhashseed": "0"
+ },
+ "device_name": "Tesla T4",
+ "screened": 37868,
+ "faults": 37868,
+ "escalated": 696,
+ "untestable": 6,
+ "pool_all": 37166,
+ "pool": 36674,
+ "train_pool": 33007,
+ "val_pool": 3667,
+ "train": 4000,
+ "train_touched": 3625,
+ "val": 400,
+ "nodes": 11197,
+ "pis": 277,
+ "care_fraction": 0.1275478648693654,
+ "cache": {
+  "path": "build/stage15/adapt_cache/r8_b14_techmap_strict.pt",
+  "state": "new",
+  "mode": "cold",
+  "fx_hits": 0,
+  "fx_encoded": 4025,
+  "legacy_cubes": 4025,
+  "write_ms": 671.1733849999746,
+  "meta": {
+   "circuit": "r8_b14",
+   "flow": "techmap",
+   "source": "r8",
+   "netlist_md5": "6f2f217a242133925a86f0f5d37bb375",
+   "screen_md5": "aeb5c2e5fa4b568879853cb7069ebc3b",
+   "fast_limit": 10,
+   "strict": true,
+   "data_version": 1
+  }
+ },
+ "screen_ms": 4043156.5201749927,
+ "load_graph_ms": 1347.8167240000403,
+ "legacy_cube_ms": 412072.4993810002,
+ "check_ms": 114.34106100000463,
+ "adapt_prep_ms": 5828.9691649999895,
+ "adapt_train_ms": 846144.2190709998,
+ "adapt_eval_ms": 63021.844472999874,
+ "adapt_gate_ms": 109978.31105500017,
+ "model_ms": 318.0717590000768,
+ "total_adapt_ms": 1024973.3437639999,
+ "wall_ms": 1448587.5663639999,
+ "history": [
+  {
+   "step": 0,
+   "val_det1": 0.195,
+   "val_care_bce": 0.6968061459064484,
+   "train_loss": null,
+   "train_ms": 0.0
+  },
+  {
+   "step": 50,
+   "val_det1": 0.3475,
+   "val_care_bce": 0.3311770969629288,
+   "train_loss": 0.41101677536964415,
+   "train_ms": 140931.85681899986
+  },
+  {
+   "step": 100,
+   "val_det1": 0.405,
+   "val_care_bce": 0.2883340346813202,
+   "train_loss": 0.30375427812337874,
+   "train_ms": 281098.768123
+  },
+  {
+   "step": 150,
+   "val_det1": 0.41,
+   "val_care_bce": 0.267073912024498,
+   "train_loss": 0.2720786774158478,
+   "train_ms": 424734.01129499957
+  },
+  {
+   "step": 200,
+   "val_det1": 0.45,
+   "val_care_bce": 0.2519932609796524,
+   "train_loss": 0.2615248119831085,
+   "train_ms": 565838.1731769996
+  },
+  {
+   "step": 250,
+   "val_det1": 0.445,
+   "val_care_bce": 0.24710604071617126,
+   "train_loss": 0.24889734983444214,
+   "train_ms": 706001.3313230003
+  },
+  {
+   "step": 300,
+   "val_det1": 0.47,
+   "val_care_bce": 0.23548420429229736,
+   "train_loss": 0.23545292377471924,
+   "train_ms": 846144.2190709998
+  }
+ ],
+ "selected_step": 300,
+ "selected_val_det1": 0.47,
+ "ckpt": "results/stage15_18/ckpt/abl_L300on/r8_b14_techmap_strict_s0.pt",
+ "ckpt_md5": "9a13322197f77d16484920db821ae8e6",
+ "base_md5": "b1112bfbb4c1b37239a855167303277d",
+ "gate": {
+  "pre_det1": 0.195,
+  "ada_det1": 0.47,
+  "pre_det33": 0.245,
+  "ada_det33": 0.6225,
+  "rand_det33": 0.4425,
+  "use_neural": true
+ }
+}

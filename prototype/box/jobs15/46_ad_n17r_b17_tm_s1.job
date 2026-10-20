@@ -1,0 +1,4 @@
+# needs: 45_ad_n17_n17_b15_1_g_s0 45_ad_n17_n17_b15_1_g_s1 45_ad_n17_n17_b15_1_g_s2 45_ad_n17_n17_b15_1_tm_s0 45_ad_n17_n17_b15_1_tm_s1 45_ad_n17_n17_b15_1_tm_s2 45_ad_n17_n17_b17_g_s0 45_ad_n17_n17_b17_g_s1 45_ad_n17_n17_b17_g_s2 45_ad_n17_n17_s35932_g_s0 45_ad_n17_n17_s35932_g_s1 45_ad_n17_n17_s35932_g_s2 45_ad_n17_n17_s35932_tm_s0 45_ad_n17_n17_s35932_tm_s1 45_ad_n17_n17_s35932_tm_s2 45_ad_n17_n17_s38417_g_s0 45_ad_n17_n17_s38417_g_s1 45_ad_n17_n17_s38417_g_s2 45_ad_n17_n17_s38417_tm_s0 45_ad_n17_n17_s38417_tm_s1 45_ad_n17_n17_s38417_tm_s2 
+# retry of 45_ad_n17_n17_b17_tm_s1 (CUDA OOM while sharing a T4): same recipe, GPU to itself
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+python scripts/stage15_adapt.py --circuit n17_b17 --flow techmap --strict --seed 1 --device cuda:1 --tag n17 --cache warm --steps 300 --det off --max-val 150 --eval-at 0,final

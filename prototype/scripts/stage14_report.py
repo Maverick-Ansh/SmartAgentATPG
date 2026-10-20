@@ -29,7 +29,7 @@ OUT = ROOT / "results" / "stage14"
 DEV = ["c432", "c1355", "c1908", "c6288", "c7552"]
 MODEL_TRAIN = {"c432", "c1355", "c1908"}
 SOLVED = ("DETECTED", "PROVEN_UNTESTABLE")
-SUFFIX = {"p3s": "_strict"}          # tag -> method-name suffix (the strict-adaptation ablation)
+SUFFIX = {"p3s": "_strict", "g3s": "_strict"}          # tag -> method-name suffix (the strict-adaptation ablation)
 
 
 def load14(tags, across_tags=True):
@@ -132,18 +132,20 @@ def flow_section(flow, tags, lines, summary):
     st = s14[s14.method != "FAST"].pivot_table(index=["circuit", "idx"], columns="method",
                                                values="status", aggfunc="first")
     st = st.reindex(esc)
-    adapt = {}
+    adapt, adapt_s = {}, {}
     for fn in sorted(glob.glob(str(OUT / "adapt" / f"*_{flow}.json"))):
         j = json.loads(Path(fn).read_text())
         if not j.get("strict"):
             adapt[j["circuit"]] = j
+        else:
+            adapt_s[j["circuit"]] = j
     if "Sbsa" in st and "SC" in st:
         use = pd.Series([adapt[c]["gate"]["use_neural"] if c in adapt else None
                          for c in st.index.get_level_values(0)], index=st.index)
         st["Sbsa_gated"] = np.where(use == True, st["Sbsa"], np.where(use == False, st["SC"], None))  # noqa: E712
     det_scr, n_all = int((fast.status == "DETECTED").sum()), len(fast)
     cov = []
-    for m in ["SC", "SCX", "Sb", "Sbs", "Sba", "Sbsa", "Sbsa_gated", "SbsaX"]:
+    for m in ["SC", "SCX", "Sb", "Sbs", "Sba", "Sbsa", "Sbsa_gated", "SbsaX", "Sba_strict", "Sbsa_strict"]:
         if m in st:
             k = st[m].notna()
             d = int((st.loc[k, m] == "DETECTED").sum())
@@ -156,14 +158,16 @@ def flow_section(flow, tags, lines, summary):
                         ("ISCAS-85 held-out", st.index[ci.str.startswith("c")]),
                         ("R8", st.index[ci.str.startswith("r8_")])]:
         pr = []
-        for tagc, a, b in [("C1", "Sba", "SC"), ("C2", "SbsaX", "SCX"), ("", "Sba", "Sb"), ("", "Sbs", "Sb"),
+        for tagc, a, b in [("C1", "Sba", "SC"), ("C2", "SbsaX", "SCX"), ("C3", "Sba_strict", "SC"),
+                           ("", "Sbsa_strict", "SC"), ("", "Sba", "Sb"), ("", "Sbs", "Sb"),
                            ("", "Sbsa", "SC"), ("", "Sbs", "SC"), ("", "Sbsa_gated", "SC"), ("", "SbsaX", "SC"),
                            ("", "SCX", "SC"), ("", "Sba", "Sbsa")]:
             if a in st and b in st:
                 p = pair(st, a, b, keys)
                 verdict = ""
                 if tagc and keys is None:
-                    verdict = "CONFIRMED" if (p["a_only"] > p["b_only"] and p["p"] < 0.025) else "NOT CONFIRMED"
+                    # addendum C: Bonferroni over the three confirmatory tests
+                    verdict = "CONFIRMED" if (p["a_only"] > p["b_only"] and p["p"] < 0.05 / 3) else "NOT CONFIRMED"
                 pr.append(dict(comparison=f"{tagc + ' ' if tagc else ''}{a} vs {b}", verdict=verdict, **p))
         t = pd.DataFrame(pr)
         if len(t):
@@ -195,6 +199,8 @@ def flow_section(flow, tags, lines, summary):
     screen_s = float(fast.total_ms.sum()) / 1e3
     ad_s = sum(j["adapt_data_ms"] + j["adapt_train_ms"] + j["adapt_eval_ms"] + j["adapt_gate_ms"]
                for j in adapt.values()) / 1e3
+    ad_ss = sum(j["adapt_data_ms"] + j["adapt_train_ms"] + j["adapt_eval_ms"] + j["adapt_gate_ms"]
+                for j in adapt_s.values()) / 1e3
     per_tag = load14([t for t in tags if (OUT / "runs" / t).exists()], across_tags=False)
     per_tag = per_tag[(per_tag.method != "FAST") & per_tag.set_index(["circuit", "idx"]).index.isin(esc)]
     rt = []
@@ -203,7 +209,7 @@ def flow_section(flow, tags, lines, summary):
         sc = src[src.method == "SC"].total_ms.sum() / 1e3 if (src.method == "SC").any() else float("nan")
         for m in sorted(src.method.unique()):
             esc_s = float(src[src.method == m].total_ms.sum()) / 1e3
-            ac = ad_s if m.startswith(("Sba", "Sbsa")) else 0.0
+            ac = (ad_ss if m.endswith("_strict") else ad_s) if m.startswith(("Sba", "Sbsa")) else 0.0
             rt.append(dict(row=f"{t}: {m}", escalated_s=esc_s, search_inference_s=screen_s + esc_s,
                            ratio_vs_SC=(screen_s + esc_s) / (screen_s + sc), adaptation_s=ac,
                            e2e_ratio_vs_SC=(screen_s + esc_s + ac) / (screen_s + sc)))
@@ -421,7 +427,7 @@ def main():
                   f"UNRESOLVED records: {unres}.", ""]
         summary["contradictions"], summary["unresolved"] = c_n, unres
 
-    flow_section("gates", ["g1", "g3"], lines, summary)
+    flow_section("gates", ["g1", "g3", "g3s"], lines, summary)
     (OUT / "tables.md").write_text("\n".join(lines) + "\n")
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
     print("\n".join(lines))

@@ -84,3 +84,22 @@ McNemar, Bonferroni over the two: each needs p < 0.025):
 
 Secondary (reported, not confirmatory): Sba vs Sb and Sbs vs Sb (H2 / H1 replications), Sbsa
 vs SC, per family, runtime with and without adaptation.
+
+## Addendum C: the strict ablation joins the confirmation (registered before any gates-flow method result)
+
+Written 2026-10-20 ~11:55 UTC. Seen at this point: the techmap strict ablation (p3s), and the
+gates-flow SCREEN counts (103,164 faults, 2,190 escalated). Not seen: any gates-flow method
+result (g1 / g3 were running, unread).
+
+The strict ablation (adaptation pool without any wire that also carries an escalated fault) did
+better than the registered recipe: Sba_strict vs SC 169 / 77 (p = 4e-9), Sbsa_strict vs SC
+157 / 75 (p = 8e-8). No search timed out in any pass. The gain is NOT concentrated on escalated
+faults whose wire was in the train sample (detection 0.634 -> 0.639 there; 0.580 -> 0.601 on the
+site-disjoint faults), so "same-wire negative transfer" does not explain it. The cause is open: a
+better pool, or run-to-run variance of a single adaptation draw per circuit (one seed was run).
+
+**C3**: Sba_strict detects more than SC on the gates-flow escalated faults (strict adaptation,
+otherwise the frozen recipe, `--strict --flow gates`).
+
+With C3 the confirmatory family has three tests. All three (C1, C2, C3) are judged at
+**p < 0.0167** (Bonferroni over three), stricter than addendum B's 0.025 for C1 and C2.

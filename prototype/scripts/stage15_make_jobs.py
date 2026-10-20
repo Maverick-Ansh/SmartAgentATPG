@@ -53,9 +53,12 @@ def adapt_and_bench(tag, c, flow, n_esc, seeds, recipe, gpu_counter, prio_ad, pr
                   f"--device cuda:{gpu} --tag {ad_tag} --cache {cache} {recipe}")
         ck = f"results/stage15_18/ckpt/{ad_tag}/{c}_{flow}_strict_s{s}.pt"
         k = shards(n_esc)
+        # seed 0's pass also re-runs SC / SCX (memo: one search): same-pass runtime ratios, and a full
+        # reproduction check of the reused classical records
+        methods = "SC SCX Sba Sbsa SbsaX" if s == seeds[0] and tag == "s16" else "Sba Sbsa SbsaX"
         for i in range(k):
             write(f"{prio_bn}_bn_{tag}_{c}_{FLOW[flow]}_s{s}_{i}of{k}",
-                  f"python scripts/stage15_bench.py --circuit {c} --flow {flow} --methods Sba Sbsa SbsaX "
+                  f"python scripts/stage15_bench.py --circuit {c} --flow {flow} --methods {methods} "
                   f"--adapted {ck} --tag {tag}_s{s} --shard {i}/{k}", needs=[ad])
         jobs.append(ad)
     return jobs

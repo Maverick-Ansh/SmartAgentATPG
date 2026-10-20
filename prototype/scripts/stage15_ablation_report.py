@@ -63,7 +63,14 @@ def main():
         chosen = max(near, key=lambda c: steps[c])
     else:
         chosen = "F300off"
-    repro = {c: (per[("L300on", c)]["md5"], per[("L300on", c)]["s14_md5"]) for c in CIRCUITS}
+    import torch
+    from src.determinism import state_sha256
+
+    def sha(p):
+        return state_sha256(torch.load(ROOT / p, map_location="cpu", weights_only=False)["state"])
+    # file md5s differ by design (the metadata differs); the weights must not
+    repro = {c: (sha(f"results/stage15_18/ckpt/abl_L300on/{c}_techmap_strict_s0.pt"),
+                 sha(f"results/stage14/ckpt/{c}_strict.pt")) for c in CIRCUITS}
     lines = ["# Stage 15 ablation (techmap, strict, seed 0, 6 circuits, 2,333 escalated faults)", "",
              "| config | prep s | train s | eval s | adapt total s | legacy cube s | 1-shot det | 33-lane det | selected steps |",
              "|---|---|---|---|---|---|---|---|---|"]
@@ -75,7 +82,7 @@ def main():
     lines += [f"| Z (frozen) | | | | 0 | | {ref['Z'][0]} | {ref['Z'][1]} | |",
               f"| Stage 14 strict ckpt | | | | | | {ref['S14'][0]} | {ref['S14'][1]} | |", "",
               f"Qualifying (within {MARGIN} of L300on on both): {', '.join(ok) or 'none'}. **Kept: {chosen}**.", "",
-              "L300on vs Stage 14 checkpoint md5: " + ", ".join(
+              "L300on vs Stage 14 strict checkpoint, weights (state_sha256): " + ", ".join(
                   f"{c} {'same' if a == b else 'DIFFERENT'}" for c, (a, b) in repro.items()), "",
               "| config | circuit | escalated | 1-shot | 33-lane | train s | selected step |", "|---|---|---|---|---|---|---|"]
     for cfg in CONFIGS:

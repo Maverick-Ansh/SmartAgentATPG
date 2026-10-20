@@ -21,7 +21,7 @@ from src.graph_builder import build_graph
 from src.hybrid_podem import (ABORTED, DETECTED, PROVEN_UNTESTABLE, UNRESOLVED, GuidedPodem,
                               NeuralGuide, neural_candidates, presearch, random_candidates, scoap_cc,
                               solve, validate_probs)
-from src.podem import Podem, pi_order, to_pattern
+from src.podem import INVERTING, X, Podem, pi_order, to_pattern
 from src.refine import relevant_pis
 from src.simulate import detects, is_testable
 from src.yosys_parser import load_netlist, synthesize
@@ -71,6 +71,10 @@ CONFIGS = [  # (backtrace kind, guidance kwargs or None)
     ("level", None), ("scoap", None),
     ("level", dict(polarity=True)), ("level", dict(polarity=True, backtrace=True)),
     ("scoap", dict(polarity=True)),
+    # Stage 14: neural backtrace with SCOAP tie-break + SCOAP side inputs (Sbs), both hard rules
+    ("scoap", dict(polarity=True, backtrace=True, tie_break="scoap")),
+    ("scoap", dict(polarity=True, backtrace=True, tie_break="scoap", hard="agree")),
+    ("level", dict(polarity=True, backtrace=True, hard="agree")),
 ]
 
 
@@ -356,3 +360,152 @@ def test_scoap_textbook_values(toy):
     assert (cc0[by["G3"]], cc1[by["G3"]]) == (3, 3)          # MUX: one data pin + select, cube cost
     # NOR(G1, S): CC1 = CC0(G1) + CC0(S) + 1 = 2 + 1 + 1, CC0 = min(CC1(G1), CC1(S)) + 1 = 2
     assert (cc0[by["G4"]], cc1[by["G4"]]) == (2, 4)
+
+
+# -- Stage 14: SCOAP tie-break / SCOAP side inputs / hard-gate rule under neural guidance -----
+
+
+class _Stage13Sb(GuidedPodem):
+    """Stage 13's neural backtrace exactly as committed in 755e45b (a frozen copy):
+    ONE key, (model disagrees, level), under both min and max."""
+
+    def _backtrace(self, nid, v):
+        self.n_decisions += 1
+        if not self.guide_backtrace:
+            return super()._backtrace(nid, v)
+        good, bad = self._good, self._bad
+
+        def cost(s, val):
+            return (int(self._model_val[s] != val), self.level[s])
+        while not self.is_pi[nid]:
+            t, fan = self.types[nid], self.fanin[nid]
+            xs = [(s, k) for k, (e, s, _) in enumerate(fan) if good[s] == X]
+            if not xs:
+                xs = [(s, k) for k, (e, s, _) in enumerate(fan) if e not in self._bad_edges and bad[s] == X]
+            w = v ^ 1 if t in INVERTING else v
+            if t in ("BUF", "PO", "NOT"):
+                nid, v = xs[0][0], w
+            elif t in ("AND", "NAND"):
+                nid, v = (max(xs, key=lambda sk: cost(sk[0], 1))[0], 1) if w == 1 else \
+                         (min(xs, key=lambda sk: cost(sk[0], 0))[0], 0)
+            elif t in ("OR", "NOR"):
+                nid, v = (max(xs, key=lambda sk: cost(sk[0], 0))[0], 0) if w == 0 else \
+                         (min(xs, key=lambda sk: cost(sk[0], 1))[0], 1)
+            elif t in ("XOR", "XNOR"):
+                p = 0
+                for e, s, _ in fan:
+                    if good[s] != X:
+                        p ^= good[s]
+                nid, v = min(xs, key=lambda sk: cost(sk[0], w ^ p))[0], w ^ p
+            else:
+                nid, v = self._generic_step(nid, v, xs)
+        return nid, (self._prefer(nid, v) if self.guide_polarity else v)
+
+
+def _key(r):
+    return (r.status, r.vector, r.decisions, r.backtracks, r.overrides)
+
+
+def _stage14_faults(synth, c432):
+    out = [(synth(n, "techmap")[0], None) for n in ("c17", "mux_xor")]
+    return out + [(c432, random.Random(3).sample(enumerate_faults(c432), 120))]
+
+
+def test_stage13_sb_is_unchanged(synth, c432):
+    """Default knobs = Stage 13's Sb to the bit (status, vector, decisions, backtracks)."""
+    for g, faults in _stage14_faults(synth, c432):
+        for seed in (0, 1):
+            p = _probs(g, "random", seed)
+            new, old = GuidedPodem(g, "level"), _Stage13Sb(g, "level")
+            for gp in (new, old):
+                gp.set_guidance(p, tau=0.1, polarity=True, backtrace=True)
+            for f in faults or enumerate_faults(g):
+                assert _key(solve(new, f, 200)) == _key(solve(old, f, 200)), f.describe(g)
+
+
+def test_sbs_two_code_paths_agree_and_differ_from_sb(c432):
+    """Sbs on a scoap PODEM == Sbs on a level PODEM with SCOAP tie-break + SCOAP
+    side inputs; and the change is not a no-op (it moves some searches on c432)."""
+    faults = random.Random(4).sample(enumerate_faults(c432), 150)
+    p = _probs(c432, "random", 5)
+    a, b, sb = GuidedPodem(c432, "scoap"), GuidedPodem(c432, "level"), GuidedPodem(c432, "level")
+    a.set_guidance(p, polarity=True, backtrace=True, tie_break="scoap")
+    b.set_guidance(p, polarity=True, backtrace=True, tie_break="scoap", sensitise="scoap")
+    sb.set_guidance(p, polarity=True, backtrace=True)
+    moved = 0
+    for f in faults:
+        ra, rb = solve(a, f, 200), solve(b, f, 200)
+        assert _key(ra) == _key(rb), f.describe(c432)
+        moved += _key(ra)[2:4] != _key(solve(sb, f, 200))[2:4]
+    assert moved > 0
+
+
+def _fresh(gp):
+    n = gp.g.num_nodes
+    gp._good, gp._bad, gp._bad_edges = [X] * n, [X] * n, set()
+
+
+def _bits(g, want):
+    """{PI name: model bit} -> probabilities in pi_order."""
+    return np.array([float(want[g.nodes[p].name]) for p in pi_order(g)])
+
+
+def test_hard_rule_repair_vs_agree(toy):
+    """Y = A & B, objective Y = 1 (a hard gate: both inputs must be 1). The model
+    sets A = 1, B = 0. repair walks to the input the model gets wrong (B) first,
+    agree to the one it already gets right (A). Easy gates are not affected."""
+    g = toy(["A", "B"], {"Y": "G1"}, [("G1", "$_AND_", {"A": "A", "B": "B", "Y": "G1"})])
+    by = {n.name: n.id for n in g.nodes}
+    p = _bits(g, {"A": 1, "B": 0})
+    for hard, want in (("repair", "B"), ("agree", "A")):
+        for kind, tie in (("level", "level"), ("scoap", "scoap")):
+            gp = GuidedPodem(g, kind)
+            gp.set_guidance(p, backtrace=True, tie_break=tie, hard=hard)
+            _fresh(gp)
+            assert gp._backtrace(by["G1"], 1) == (by[want], 1)
+            # Y = 0 is an easy gate (one 0 is enough): the input the model already has at 0
+            assert gp._backtrace(by["G1"], 0) == (by["B"], 0)
+
+
+def test_scoap_tie_break_is_used(toy):
+    """Y = M & N with M = NOT^4(A) (level 4, CC1 5) and N = (B&C)&(D&E) (level 2, CC1 7).
+    The model's all-ones vector agrees with Y = 1 on both inputs, so the tie-break
+    decides the hard gate: level picks M (deeper), SCOAP picks N (harder to set)."""
+    g = toy(["A", "B", "C", "D", "E"], {"Y": "G"}, [
+        ("M1", "$_NOT_", {"A": "A", "Y": "M1"}), ("M2", "$_NOT_", {"A": "M1", "Y": "M2"}),
+        ("M3", "$_NOT_", {"A": "M2", "Y": "M3"}), ("M4", "$_NOT_", {"A": "M3", "Y": "M4"}),
+        ("N1", "$_AND_", {"A": "B", "B": "C", "Y": "N1"}), ("N2", "$_AND_", {"A": "D", "B": "E", "Y": "N2"}),
+        ("N", "$_AND_", {"A": "N1", "B": "N2", "Y": "N"}), ("G", "$_AND_", {"A": "M4", "B": "N", "Y": "G"}),
+    ])
+    by = {n.name: n.id for n in g.nodes}
+    cc0, cc1 = scoap_cc(g)
+    assert (cc1[by["M4"]], cc1[by["N"]]) == (5, 7)
+    p = np.ones(len(g.pis))
+    for hard in ("repair", "agree"):
+        lv = GuidedPodem(g, "level")
+        lv.set_guidance(p, backtrace=True, hard=hard)
+        sc = GuidedPodem(g, "scoap")
+        sc.set_guidance(p, backtrace=True, tie_break="scoap", hard=hard)
+        for gp in (lv, sc):
+            _fresh(gp)
+        assert lv._backtrace(by["G"], 1) == (by["A"], 1)
+        assert sc._backtrace(by["G"], 1)[0] in {by[k] for k in "BCDE"}
+
+
+def test_stage14_knobs_validate(c17):
+    p = np.ones(len(c17.pis))
+    gp = GuidedPodem(c17, "level")
+    for bad in (dict(tie_break="cc"), dict(sensitise="x"), dict(hard="first")):
+        with pytest.raises(ValueError):
+            gp.set_guidance(p, backtrace=True, **bad)
+    with pytest.raises(ValueError):                 # tie-break / hard without neural backtrace
+        gp.set_guidance(p, polarity=True, tie_break="scoap")
+    with pytest.raises(ValueError):
+        gp.set_guidance(p, polarity=True, hard="agree")
+    with pytest.raises(ValueError):                 # scoap PODEM + neural backtrace: must say so
+        GuidedPodem(c17, "scoap").set_guidance(p, backtrace=True)
+    assert gp.cc0 is None
+    gp.set_guidance(None, sensitise="scoap")          # SCOAP side inputs alone need no model
+    assert gp.cc0 is not None and not gp.guided
+    gp.set_guidance(None)
+    assert gp.sensitise_kind == "auto" and gp.tie_break == "level" and gp.hard_rule == "repair"

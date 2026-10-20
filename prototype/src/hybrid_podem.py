@@ -43,6 +43,17 @@ GUIDANCE KNOBS (independent, so they ablate cleanly):
                      under the model's own vector (p >= 0.5, simulated exactly
                      in the good circuit, no independence assumption) already
                      equals the value the backtrace needs; ties by level
+ Stage 14 (each defaults to the Stage 13 behaviour, so Sb is unchanged):
+  tie_break          "level" | "scoap": what breaks ties between X inputs the
+                     model scores the same (Stage 13 used the level even when
+                     SCOAP was available). Neural guidance on a scoap PODEM
+                     must name tie_break="scoap" explicitly.
+  sensitise          "auto" (the backtrace kind's rule) | "level" | "scoap":
+                     the side-input order of `_sensitise`
+  hard               the key max() sees on the hard gates (AND w=1, OR w=0,
+                     every input must be set): "repair" = inputs the model
+                     sets WRONG first (Stage 13's key under max, fail first),
+                     "agree" = inputs the model already sets right first
 """
 
 from __future__ import annotations
@@ -170,6 +181,9 @@ class GuidedPodem(Podem):
     backtracks fault by fault)."""
 
     BACKTRACES = ("level", "scoap", "level_walk")   # level_walk: test hook, == level
+    TIE_BREAKS = ("level", "scoap")
+    SENSITISE = ("auto", "level", "scoap")
+    HARD_RULES = ("repair", "agree")
 
     def __init__(self, g: CircuitGraph, backtrace: str = "level"):
         super().__init__(g)
@@ -185,16 +199,25 @@ class GuidedPodem(Podem):
 
     # -- configuration -------------------------------------------------------
     def set_guidance(self, probs=None, tau: float = 0.1, polarity: bool = False,
-                     backtrace: bool = False) -> None:
+                     backtrace: bool = False, tie_break: str = "level", sensitise: str = "auto",
+                     hard: str = "repair") -> None:
         if (polarity or backtrace) and probs is None:
             raise ValueError("polarity / backtrace guidance needs probabilities")
-        if backtrace and self.backtrace_kind != "level":
-            raise ValueError("guide_backtrace replaces the level backtrace; not combinable with "
-                             f"backtrace={self.backtrace_kind!r}")
+        if tie_break not in self.TIE_BREAKS or sensitise not in self.SENSITISE or hard not in self.HARD_RULES:
+            raise ValueError(f"bad knob: tie_break={tie_break!r} sensitise={sensitise!r} hard={hard!r}")
+        if not backtrace and (tie_break != "level" or hard != "repair"):
+            raise ValueError("tie_break / hard only shape the neural backtrace (backtrace=True)")
+        if backtrace and not (self.backtrace_kind == "level" or
+                              (self.backtrace_kind == "scoap" and tie_break == "scoap")):
+            raise ValueError("guide_backtrace replaces the level backtrace; on "
+                             f"backtrace={self.backtrace_kind!r} it needs tie_break='scoap'")
         if not (0.0 <= tau < 0.5):
             raise ValueError(f"tau must be in [0, 0.5), got {tau}")
         self.probs = None if probs is None else validate_probs(probs, len(self.pi_order))
         self.tau, self.guide_polarity, self.guide_backtrace = tau, polarity, backtrace
+        self.tie_break, self.sensitise_kind, self.hard_rule = tie_break, sensitise, hard
+        if (tie_break == "scoap" or sensitise == "scoap") and self.cc0 is None:
+            self.cc0, self.cc1 = scoap_cc(self.g)
         self._model_val: Optional[List[int]] = None
         if backtrace:
             vec = [int(p >= 0.5) for p in self.probs]
@@ -227,12 +250,12 @@ class GuidedPodem(Podem):
     # -- the decision ----------------------------------------------------------
     def _backtrace(self, nid: int, v: int) -> Tuple[int, int]:
         self.n_decisions += 1
-        if self.backtrace_kind == "scoap":
+        if self.guide_backtrace:            # first: on a scoap PODEM it carries the SCOAP tie-break
+            pi, val = self._walk(nid, v, self._cost_agree, self._cost_agree_hard)
+        elif self.backtrace_kind == "scoap":
             pi, val = self._walk(nid, v, self._cost_scoap)
         elif self.backtrace_kind == "level_walk":
             pi, val = self._walk(nid, v, self._cost_level)
-        elif self.guide_backtrace:
-            pi, val = self._walk(nid, v, self._cost_agree)
         else:
             pi, val = super()._backtrace(nid, v)
         if self.guide_polarity:
@@ -258,14 +281,28 @@ class GuidedPodem(Podem):
     def _cost_scoap(self, s: int, val: int):
         return self.cc1[s] if val else self.cc0[s]
 
-    def _cost_agree(self, s: int, val: int):
-        return (int(self._model_val[s] != val), self.level[s])
+    def _tie(self, s: int, val: int):
+        return self._cost_scoap(s, val) if self.tie_break == "scoap" else self.level[s]
 
-    def _walk(self, nid: int, v: int, cost: Callable[[int, int], object]) -> Tuple[int, int]:
+    def _cost_agree(self, s: int, val: int):
+        """min() over this = agreeing input first, then the easiest. Under max()
+        (hard gates) the same key puts DISagreeing inputs first, then the
+        hardest: Stage 13's rule, kept as hard="repair"."""
+        return (int(self._model_val[s] != val), self._tie(s, val))
+
+    def _cost_agree_hard(self, s: int, val: int):
+        if self.hard_rule == "agree":
+            return (int(self._model_val[s] == val), self._tie(s, val))
+        return self._cost_agree(s, val)
+
+    def _walk(self, nid: int, v: int, cost: Callable[[int, int], object],
+              hard_cost: Optional[Callable[[int, int], object]] = None) -> Tuple[int, int]:
         """`Podem._backtrace` with the X-input choice keyed by `cost(node, value
         needed)` instead of the logic level: easiest = min, hardest = max, first
         in pin order on ties (what min/max over the level do in the parent).
+        `hard_cost` (default `cost`) is the key of the max() on AND w=1 / OR w=0.
         With `_cost_level` it reproduces the parent exactly (tested)."""
+        hard_cost = hard_cost or cost
         good, bad = self._good, self._bad
         while not self.is_pi[nid]:
             t = self.types[nid]
@@ -281,12 +318,12 @@ class GuidedPodem(Podem):
                 nid, v = xs[0][0], w
             elif t in ("AND", "NAND"):
                 if w == 1:
-                    nid, v = max(xs, key=lambda sk: cost(sk[0], 1))[0], 1
+                    nid, v = max(xs, key=lambda sk: hard_cost(sk[0], 1))[0], 1
                 else:
                     nid, v = min(xs, key=lambda sk: cost(sk[0], 0))[0], 0
             elif t in ("OR", "NOR"):
                 if w == 0:
-                    nid, v = max(xs, key=lambda sk: cost(sk[0], 0))[0], 0
+                    nid, v = max(xs, key=lambda sk: hard_cost(sk[0], 0))[0], 0
                 else:
                     nid, v = min(xs, key=lambda sk: cost(sk[0], 1))[0], 1
             elif t in ("XOR", "XNOR"):
@@ -301,7 +338,8 @@ class GuidedPodem(Podem):
         return nid, v
 
     def _sensitise(self, gate: int) -> Tuple[int, int]:
-        if self.backtrace_kind != "scoap":
+        kind = self.backtrace_kind if self.sensitise_kind == "auto" else self.sensitise_kind
+        if kind != "scoap":
             return super()._sensitise(gate)
         # the parent's rule with SCOAP replacing the level as the input order:
         # cheapest-to-set-non-controlling side input first

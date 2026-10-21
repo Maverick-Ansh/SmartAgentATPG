@@ -1,0 +1,501 @@
+2026-10-20T19:44:03 box2 marked 47 box-1 jobs done
+2026-10-20T19:44:33 w1 start 40_ad_s16_c6288_g_s2
+2026-10-20T19:44:33 w2 start 40_ad_s16_c6288_tm_s0
+2026-10-20T19:44:33 w3 start 40_ad_s16_c6288_tm_s1
+2026-10-20T19:44:33 w4 start 40_ad_s16_c6288_tm_s2
+2026-10-20T19:49:34 w1 end 40_ad_s16_c6288_g_s2 rc=0
+2026-10-20T19:49:34 w1 start 40_ad_s16_c7552_g_s0
+2026-10-20T19:52:53 w1 end 40_ad_s16_c7552_g_s0 rc=0
+2026-10-20T19:52:53 w1 start 40_ad_s16_c7552_g_s1
+2026-10-20T19:55:55 w1 end 40_ad_s16_c7552_g_s1 rc=0
+2026-10-20T19:55:56 w1 start 40_ad_s16_c7552_g_s2
+2026-10-20T19:58:17 w1 end 40_ad_s16_c7552_g_s2 rc=0
+2026-10-20T19:58:18 w1 start 40_ad_s16_c7552_tm_s0
+2026-10-20T20:03:16 w3 end 40_ad_s16_c6288_tm_s1 rc=0
+2026-10-20T20:03:16 w3 start 40_ad_s16_c7552_tm_s1
+2026-10-20T20:04:46 w1 end 40_ad_s16_c7552_tm_s0 rc=0
+2026-10-20T20:04:47 w1 start 40_ad_s16_c7552_tm_s2
+2026-10-20T20:10:04 w1 end 40_ad_s16_c7552_tm_s2 rc=0
+2026-10-20T20:10:04 w1 start 40_ad_s16_r8_b04_g_s0
+2026-10-20T20:10:52 w2 end 40_ad_s16_c6288_tm_s0 rc=0
+2026-10-20T20:10:52 w2 start 40_ad_s16_r8_b04_g_s1
+2026-10-20T20:10:59 w4 end 40_ad_s16_c6288_tm_s2 rc=0
+2026-10-20T20:11:00 w4 start 40_ad_s16_r8_b04_g_s2
+2026-10-20T20:11:12 w3 end 40_ad_s16_c7552_tm_s1 rc=0
+2026-10-20T20:11:12 w3 start 40_ad_s16_r8_b04_tm_s0
+2026-10-20T20:11:42 w1 end 40_ad_s16_r8_b04_g_s0 rc=0
+2026-10-20T20:11:42 w1 start 40_ad_s16_r8_b04_tm_s1
+2026-10-20T20:12:13 w2 end 40_ad_s16_r8_b04_g_s1 rc=0
+2026-10-20T20:12:14 w2 start 40_ad_s16_r8_b04_tm_s2
+2026-10-20T20:12:22 w4 end 40_ad_s16_r8_b04_g_s2 rc=0
+2026-10-20T20:12:22 w4 start 40_ad_s16_r8_b07_g_s0
+2026-10-20T20:13:53 w4 end 40_ad_s16_r8_b07_g_s0 rc=0
+2026-10-20T20:13:53 w4 start 40_ad_s16_r8_b07_g_s1
+2026-10-20T20:14:30 w3 end 40_ad_s16_r8_b04_tm_s0 rc=0
+2026-10-20T20:14:30 w3 start 40_ad_s16_r8_b07_g_s2
+2026-10-20T20:15:01 w1 end 40_ad_s16_r8_b04_tm_s1 rc=0
+2026-10-20T20:15:02 w1 start 40_ad_s16_r8_b07_tm_s0
+2026-10-20T20:15:02 w2 end 40_ad_s16_r8_b04_tm_s2 rc=0
+2026-10-20T20:15:03 w2 start 40_ad_s16_r8_b07_tm_s1
+2026-10-20T20:15:20 w4 end 40_ad_s16_r8_b07_g_s1 rc=0
+2026-10-20T20:15:20 w4 start 40_ad_s16_r8_b07_tm_s2
+2026-10-20T20:15:50 w3 end 40_ad_s16_r8_b07_g_s2 rc=0
+2026-10-20T20:15:50 w3 start 40_ad_s16_r8_b11_tm_s0
+2026-10-20T20:18:06 w1 end 40_ad_s16_r8_b07_tm_s0 rc=0
+2026-10-20T20:18:07 w1 start 40_ad_s16_r8_b11_tm_s1
+2026-10-20T20:18:07 w2 end 40_ad_s16_r8_b07_tm_s1 rc=0
+2026-10-20T20:18:08 w2 start 40_ad_s16_r8_b11_tm_s2
+2026-10-20T20:18:14 w4 end 40_ad_s16_r8_b07_tm_s2 rc=0
+2026-10-20T20:18:15 w4 start 40_ad_s16_r8_b12_g_s0
+2026-10-20T20:19:25 w3 end 40_ad_s16_r8_b11_tm_s0 rc=0
+2026-10-20T20:19:26 w3 start 40_ad_s16_r8_b12_g_s1
+2026-10-20T20:20:10 w4 end 40_ad_s16_r8_b12_g_s0 rc=0
+2026-10-20T20:20:10 w4 start 40_ad_s16_r8_b12_g_s2
+2026-10-20T20:20:46 w3 end 40_ad_s16_r8_b12_g_s1 rc=0
+2026-10-20T20:20:47 w3 start 40_ad_s16_r8_b14_g_s0
+2026-10-20T20:20:53 w1 end 40_ad_s16_r8_b11_tm_s1 rc=0
+2026-10-20T20:20:53 w1 start 40_ad_s16_r8_b14_g_s1
+2026-10-20T20:21:06 w2 end 40_ad_s16_r8_b11_tm_s2 rc=0
+2026-10-20T20:21:06 w2 start 40_ad_s16_r8_b14_g_s2
+2026-10-20T20:21:23 w4 end 40_ad_s16_r8_b12_g_s2 rc=0
+2026-10-20T20:21:24 w4 start 40_ad_s16_r8_b14_tm_s0
+2026-10-20T20:29:09 w1 end 40_ad_s16_r8_b14_g_s1 rc=0
+2026-10-20T20:29:10 w1 start 40_ad_s16_r8_b14_tm_s1
+2026-10-20T20:31:27 w3 end 40_ad_s16_r8_b14_g_s0 rc=0
+2026-10-20T20:31:27 w3 start 40_ad_s16_r8_b14_tm_s2
+2026-10-20T20:32:00 w2 end 40_ad_s16_r8_b14_g_s2 rc=0
+2026-10-20T20:32:01 w2 start 40_ad_s16_r8_s13207_g_s0
+2026-10-20T20:36:05 w2 end 40_ad_s16_r8_s13207_g_s0 rc=0
+2026-10-20T20:36:06 w2 start 40_ad_s16_r8_s13207_g_s1
+2026-10-20T20:38:40 w2 end 40_ad_s16_r8_s13207_g_s1 rc=0
+2026-10-20T20:38:41 w2 start 40_ad_s16_r8_s13207_g_s2
+2026-10-20T20:42:17 w2 end 40_ad_s16_r8_s13207_g_s2 rc=0
+2026-10-20T20:42:18 w2 start 40_ad_s16_r8_s13207_tm_s0
+2026-10-20T20:42:23 reprioritised 102 Stage 16 bench jobs 50_ -> 44_ (before Stage 17 adaptation)
+2026-10-20T20:45:12 w4 end 40_ad_s16_r8_b14_tm_s0 rc=0
+2026-10-20T20:45:12 w4 start 40_ad_s16_r8_s13207_tm_s1
+2026-10-20T20:49:51 w1 end 40_ad_s16_r8_b14_tm_s1 rc=0
+2026-10-20T20:49:51 w1 start 40_ad_s16_r8_s13207_tm_s2
+2026-10-20T20:51:17 w2 end 40_ad_s16_r8_s13207_tm_s0 rc=0
+2026-10-20T20:51:17 w2 start 40_ad_s16_r8_s1423_tm_s0
+2026-10-20T20:52:10 w4 end 40_ad_s16_r8_s13207_tm_s1 rc=0
+2026-10-20T20:52:11 w4 start 40_ad_s16_r8_s1423_tm_s1
+2026-10-20T20:55:03 w2 end 40_ad_s16_r8_s1423_tm_s0 rc=0
+2026-10-20T20:55:04 w2 start 40_ad_s16_r8_s1423_tm_s2
+2026-10-20T20:55:57 w4 end 40_ad_s16_r8_s1423_tm_s1 rc=0
+2026-10-20T20:55:57 w4 start 40_ad_s16_r8_s15850_g_s0
+2026-10-20T20:58:49 w2 end 40_ad_s16_r8_s1423_tm_s2 rc=0
+2026-10-20T20:58:50 w2 start 40_ad_s16_r8_s15850_g_s1
+2026-10-20T20:58:56 w1 end 40_ad_s16_r8_s13207_tm_s2 rc=0
+2026-10-20T20:58:57 w1 start 40_ad_s16_r8_s15850_g_s2
+2026-10-20T20:59:58 w3 end 40_ad_s16_r8_b14_tm_s2 rc=0
+2026-10-20T20:59:59 w3 start 40_ad_s16_r8_s15850_tm_s0
+2026-10-20T21:00:25 w4 end 40_ad_s16_r8_s15850_g_s0 rc=0
+2026-10-20T21:00:25 w4 start 40_ad_s16_r8_s15850_tm_s1
+2026-10-20T21:02:13 w2 end 40_ad_s16_r8_s15850_g_s1 rc=0
+2026-10-20T21:02:13 w2 start 40_ad_s16_r8_s15850_tm_s2
+2026-10-20T21:02:24 w1 end 40_ad_s16_r8_s15850_g_s2 rc=0
+2026-10-20T21:02:25 w1 start 40_ad_s16_r8_s9234_g_s0
+2026-10-20T21:04:57 w1 end 40_ad_s16_r8_s9234_g_s0 rc=0
+2026-10-20T21:04:58 w1 start 40_ad_s16_r8_s9234_g_s1
+2026-10-20T21:07:24 w1 end 40_ad_s16_r8_s9234_g_s1 rc=0
+2026-10-20T21:07:25 w1 start 40_ad_s16_r8_s9234_g_s2
+2026-10-20T21:09:24 w1 end 40_ad_s16_r8_s9234_g_s2 rc=0
+2026-10-20T21:09:25 w1 start 40_ad_s16_r8_s9234_tm_s0
+2026-10-20T21:09:39 w4 end 40_ad_s16_r8_s15850_tm_s1 rc=0
+2026-10-20T21:09:40 w4 start 40_ad_s16_r8_s9234_tm_s1
+2026-10-20T21:10:51 w3 end 40_ad_s16_r8_s15850_tm_s0 rc=0
+2026-10-20T21:10:52 w3 start 40_ad_s16_r8_s9234_tm_s2
+2026-10-20T21:14:13 w2 end 40_ad_s16_r8_s15850_tm_s2 rc=0
+2026-10-20T21:14:13 w2 start 44_bn_s16_c2670_tm_s0_0of1
+2026-10-20T21:14:51 w4 end 40_ad_s16_r8_s9234_tm_s1 rc=0
+2026-10-20T21:14:52 w4 start 44_bn_s16_c2670_tm_s1_0of1
+2026-10-20T21:14:55 w2 end 44_bn_s16_c2670_tm_s0_0of1 rc=0
+2026-10-20T21:14:55 w2 start 44_bn_s16_c2670_tm_s2_0of1
+2026-10-20T21:15:26 w4 end 44_bn_s16_c2670_tm_s1_0of1 rc=0
+2026-10-20T21:15:27 w4 start 44_bn_s16_c3540_g_s0_0of1
+2026-10-20T21:15:30 w2 end 44_bn_s16_c2670_tm_s2_0of1 rc=0
+2026-10-20T21:15:31 w2 start 44_bn_s16_c3540_g_s1_0of1
+2026-10-20T21:15:47 w1 end 40_ad_s16_r8_s9234_tm_s0 rc=0
+2026-10-20T21:15:48 w1 start 44_bn_s16_c3540_g_s2_0of1
+2026-10-20T21:16:19 w2 end 44_bn_s16_c3540_g_s1_0of1 rc=0
+2026-10-20T21:16:19 w2 start 44_bn_s16_c3540_tm_s0_0of2
+2026-10-20T21:16:24 w4 end 44_bn_s16_c3540_g_s0_0of1 rc=0
+2026-10-20T21:16:25 w4 start 44_bn_s16_c3540_tm_s0_1of2
+2026-10-20T21:16:36 w1 end 44_bn_s16_c3540_g_s2_0of1 rc=0
+2026-10-20T21:16:36 w1 start 44_bn_s16_c3540_tm_s1_0of2
+2026-10-20T21:16:55 w3 end 40_ad_s16_r8_s9234_tm_s2 rc=0
+2026-10-20T21:16:56 w3 start 44_bn_s16_c3540_tm_s1_1of2
+2026-10-20T21:17:45 w2 end 44_bn_s16_c3540_tm_s0_0of2 rc=0
+2026-10-20T21:17:46 w2 start 44_bn_s16_c3540_tm_s2_0of2
+2026-10-20T21:17:48 w4 end 44_bn_s16_c3540_tm_s0_1of2 rc=0
+2026-10-20T21:17:49 w4 start 44_bn_s16_c3540_tm_s2_1of2
+2026-10-20T21:17:51 w1 end 44_bn_s16_c3540_tm_s1_0of2 rc=0
+2026-10-20T21:17:51 w1 start 44_bn_s16_c5315_tm_s0_0of1
+2026-10-20T21:18:13 w3 end 44_bn_s16_c3540_tm_s1_1of2 rc=0
+2026-10-20T21:18:14 w3 start 44_bn_s16_c5315_tm_s1_0of1
+2026-10-20T21:18:50 w1 end 44_bn_s16_c5315_tm_s0_0of1 rc=0
+2026-10-20T21:18:51 w1 start 44_bn_s16_c5315_tm_s2_0of1
+2026-10-20T21:19:01 w2 end 44_bn_s16_c3540_tm_s2_0of2 rc=0
+2026-10-20T21:19:01 w2 start 44_bn_s16_c6288_g_s0_0of1
+2026-10-20T21:19:04 w3 end 44_bn_s16_c5315_tm_s1_0of1 rc=0
+2026-10-20T21:19:04 w4 end 44_bn_s16_c3540_tm_s2_1of2 rc=0
+2026-10-20T21:19:05 w3 start 44_bn_s16_c6288_g_s1_0of1
+2026-10-20T21:19:05 w4 start 44_bn_s16_c6288_g_s2_0of1
+2026-10-20T21:19:41 w1 end 44_bn_s16_c5315_tm_s2_0of1 rc=0
+2026-10-20T21:19:42 w1 start 44_bn_s16_c6288_tm_s0_0of2
+2026-10-20T21:20:43 w3 end 44_bn_s16_c6288_g_s1_0of1 rc=0
+2026-10-20T21:20:44 w3 start 44_bn_s16_c6288_tm_s0_1of2
+2026-10-20T21:20:47 w2 end 44_bn_s16_c6288_g_s0_0of1 rc=0
+2026-10-20T21:20:48 w2 start 44_bn_s16_c6288_tm_s1_0of2
+2026-10-20T21:21:05 w4 end 44_bn_s16_c6288_g_s2_0of1 rc=0
+2026-10-20T21:21:06 w4 start 44_bn_s16_c6288_tm_s1_1of2
+2026-10-20T21:23:18 w1 end 44_bn_s16_c6288_tm_s0_0of2 rc=0
+2026-10-20T21:23:19 w1 start 44_bn_s16_c6288_tm_s2_0of2
+2026-10-20T21:24:11 w2 end 44_bn_s16_c6288_tm_s1_0of2 rc=0
+2026-10-20T21:24:12 w2 start 44_bn_s16_c6288_tm_s2_1of2
+2026-10-20T21:24:16 w3 end 44_bn_s16_c6288_tm_s0_1of2 rc=0
+2026-10-20T21:24:17 w3 start 44_bn_s16_c7552_g_s0_0of1
+2026-10-20T21:24:26 w4 end 44_bn_s16_c6288_tm_s1_1of2 rc=0
+2026-10-20T21:24:27 w4 start 44_bn_s16_c7552_g_s1_0of1
+2026-10-20T21:25:20 w4 end 44_bn_s16_c7552_g_s1_0of1 rc=0
+2026-10-20T21:25:21 w4 start 44_bn_s16_c7552_g_s2_0of1
+2026-10-20T21:25:26 w3 end 44_bn_s16_c7552_g_s0_0of1 rc=0
+2026-10-20T21:25:27 w3 start 44_bn_s16_c7552_tm_s0_0of2
+2026-10-20T21:26:16 w4 end 44_bn_s16_c7552_g_s2_0of1 rc=0
+2026-10-20T21:26:17 w4 start 44_bn_s16_c7552_tm_s0_1of2
+2026-10-20T21:26:39 w1 end 44_bn_s16_c6288_tm_s2_0of2 rc=0
+2026-10-20T21:26:40 w1 start 44_bn_s16_c7552_tm_s1_0of2
+2026-10-20T21:27:28 w3 end 44_bn_s16_c7552_tm_s0_0of2 rc=0
+2026-10-20T21:27:29 w2 end 44_bn_s16_c6288_tm_s2_1of2 rc=0
+2026-10-20T21:27:29 w3 start 44_bn_s16_c7552_tm_s1_1of2
+2026-10-20T21:27:30 w2 start 44_bn_s16_c7552_tm_s2_0of2
+2026-10-20T21:28:14 w1 end 44_bn_s16_c7552_tm_s1_0of2 rc=0
+2026-10-20T21:28:15 w1 start 44_bn_s16_c7552_tm_s2_1of2
+2026-10-20T21:28:18 w4 end 44_bn_s16_c7552_tm_s0_1of2 rc=0
+2026-10-20T21:28:19 w4 start 44_bn_s16_r8_b04_g_s0_0of1
+2026-10-20T21:28:51 w4 end 44_bn_s16_r8_b04_g_s0_0of1 rc=0
+2026-10-20T21:28:52 w4 start 44_bn_s16_r8_b04_g_s1_0of1
+2026-10-20T21:29:00 w3 end 44_bn_s16_c7552_tm_s1_1of2 rc=0
+2026-10-20T21:29:01 w3 start 44_bn_s16_r8_b04_g_s2_0of1
+2026-10-20T21:29:03 w2 end 44_bn_s16_c7552_tm_s2_0of2 rc=0
+2026-10-20T21:29:04 w2 start 44_bn_s16_r8_b04_tm_s0_0of1
+2026-10-20T21:29:20 w4 end 44_bn_s16_r8_b04_g_s1_0of1 rc=0
+2026-10-20T21:29:21 w4 start 44_bn_s16_r8_b04_tm_s1_0of1
+2026-10-20T21:29:29 w3 end 44_bn_s16_r8_b04_g_s2_0of1 rc=0
+2026-10-20T21:29:30 w3 start 44_bn_s16_r8_b04_tm_s2_0of1
+2026-10-20T21:29:47 w1 end 44_bn_s16_c7552_tm_s2_1of2 rc=0
+2026-10-20T21:29:48 w1 start 44_bn_s16_r8_b07_g_s0_0of1
+2026-10-20T21:30:08 w1 end 44_bn_s16_r8_b07_g_s0_0of1 rc=0
+2026-10-20T21:30:09 w1 start 44_bn_s16_r8_b07_g_s1_0of1
+2026-10-20T21:30:28 w4 end 44_bn_s16_r8_b04_tm_s1_0of1 rc=0
+2026-10-20T21:30:28 w1 end 44_bn_s16_r8_b07_g_s1_0of1 rc=0
+2026-10-20T21:30:30 w4 start 44_bn_s16_r8_b07_g_s2_0of1
+2026-10-20T21:30:30 w1 start 44_bn_s16_r8_b07_tm_s0_0of1
+2026-10-20T21:30:33 w2 end 44_bn_s16_r8_b04_tm_s0_0of1 rc=0
+2026-10-20T21:30:34 w2 start 44_bn_s16_r8_b07_tm_s1_0of1
+2026-10-20T21:30:37 w3 end 44_bn_s16_r8_b04_tm_s2_0of1 rc=0
+2026-10-20T21:30:37 w3 start 44_bn_s16_r8_b07_tm_s2_0of1
+2026-10-20T21:30:49 w4 end 44_bn_s16_r8_b07_g_s2_0of1 rc=0
+2026-10-20T21:30:50 w4 start 44_bn_s16_r8_b11_tm_s0_0of2
+2026-10-20T21:31:02 w1 end 44_bn_s16_r8_b07_tm_s0_0of1 rc=0
+2026-10-20T21:31:02 w2 end 44_bn_s16_r8_b07_tm_s1_0of1 rc=0
+2026-10-20T21:31:03 w1 start 44_bn_s16_r8_b11_tm_s0_1of2
+2026-10-20T21:31:03 w2 start 44_bn_s16_r8_b11_tm_s1_0of2
+2026-10-20T21:31:08 w3 end 44_bn_s16_r8_b07_tm_s2_0of1 rc=0
+2026-10-20T21:31:09 w3 start 44_bn_s16_r8_b11_tm_s1_1of2
+2026-10-20T21:31:48 w4 end 44_bn_s16_r8_b11_tm_s0_0of2 rc=0
+2026-10-20T21:31:49 w4 start 44_bn_s16_r8_b11_tm_s2_0of2
+2026-10-20T21:31:50 w2 end 44_bn_s16_r8_b11_tm_s1_0of2 rc=0
+2026-10-20T21:31:51 w2 start 44_bn_s16_r8_b11_tm_s2_1of2
+2026-10-20T21:31:56 w3 end 44_bn_s16_r8_b11_tm_s1_1of2 rc=0
+2026-10-20T21:31:57 w3 start 44_bn_s16_r8_b12_g_s0_0of1
+2026-10-20T21:31:59 w1 end 44_bn_s16_r8_b11_tm_s0_1of2 rc=0
+2026-10-20T21:32:00 w1 start 44_bn_s16_r8_b12_g_s1_0of1
+2026-10-20T21:32:23 w1 end 44_bn_s16_r8_b12_g_s1_0of1 rc=0
+2026-10-20T21:32:23 w3 end 44_bn_s16_r8_b12_g_s0_0of1 rc=0
+2026-10-20T21:32:24 w1 start 44_bn_s16_r8_b12_g_s2_0of1
+2026-10-20T21:32:24 w3 start 44_bn_s16_r8_b14_g_s0_0of4
+2026-10-20T21:32:36 w4 end 44_bn_s16_r8_b11_tm_s2_0of2 rc=0
+2026-10-20T21:32:37 w4 start 44_bn_s16_r8_b14_g_s0_1of4
+2026-10-20T21:32:39 w2 end 44_bn_s16_r8_b11_tm_s2_1of2 rc=0
+2026-10-20T21:32:40 w2 start 44_bn_s16_r8_b14_g_s0_2of4
+2026-10-20T21:32:49 w1 end 44_bn_s16_r8_b12_g_s2_0of1 rc=0
+2026-10-20T21:32:50 w1 start 44_bn_s16_r8_b14_g_s0_3of4
+2026-10-20T21:38:06 w2 end 44_bn_s16_r8_b14_g_s0_2of4 rc=0
+2026-10-20T21:38:07 w2 start 44_bn_s16_r8_b14_g_s1_0of4
+2026-10-20T21:38:14 w4 end 44_bn_s16_r8_b14_g_s0_1of4 rc=0
+2026-10-20T21:38:15 w4 start 44_bn_s16_r8_b14_g_s1_1of4
+2026-10-20T21:38:28 w3 end 44_bn_s16_r8_b14_g_s0_0of4 rc=0
+2026-10-20T21:38:29 w3 start 44_bn_s16_r8_b14_g_s1_2of4
+2026-10-20T21:38:31 w1 end 44_bn_s16_r8_b14_g_s0_3of4 rc=0
+2026-10-20T21:38:32 w1 start 44_bn_s16_r8_b14_g_s1_3of4
+2026-10-20T21:42:35 w4 end 44_bn_s16_r8_b14_g_s1_1of4 rc=0
+2026-10-20T21:42:36 w4 start 44_bn_s16_r8_b14_g_s2_0of4
+2026-10-20T21:42:45 w3 end 44_bn_s16_r8_b14_g_s1_2of4 rc=0
+2026-10-20T21:42:46 w3 start 44_bn_s16_r8_b14_g_s2_1of4
+2026-10-20T21:42:50 w2 end 44_bn_s16_r8_b14_g_s1_0of4 rc=0
+2026-10-20T21:42:51 w2 start 44_bn_s16_r8_b14_g_s2_2of4
+2026-10-20T21:42:52 w1 end 44_bn_s16_r8_b14_g_s1_3of4 rc=0
+2026-10-20T21:42:53 w1 start 44_bn_s16_r8_b14_g_s2_3of4
+2026-10-20T21:46:58 w2 end 44_bn_s16_r8_b14_g_s2_2of4 rc=0
+2026-10-20T21:46:59 w2 start 44_bn_s16_r8_b14_tm_s0_0of3
+2026-10-20T21:47:02 w3 end 44_bn_s16_r8_b14_g_s2_1of4 rc=0
+2026-10-20T21:47:03 w3 start 44_bn_s16_r8_b14_tm_s0_1of3
+2026-10-20T21:47:20 w1 end 44_bn_s16_r8_b14_g_s2_3of4 rc=0
+2026-10-20T21:47:20 w4 end 44_bn_s16_r8_b14_g_s2_0of4 rc=0
+2026-10-20T21:47:21 w1 start 44_bn_s16_r8_b14_tm_s0_2of3
+2026-10-20T21:47:21 w4 start 44_bn_s16_r8_b14_tm_s1_0of3
+2026-10-20T21:56:01 w4 end 44_bn_s16_r8_b14_tm_s1_0of3 rc=0
+2026-10-20T21:56:02 w4 start 44_bn_s16_r8_b14_tm_s1_1of3
+2026-10-20T21:58:44 w1 end 44_bn_s16_r8_b14_tm_s0_2of3 rc=0
+2026-10-20T21:58:45 w3 end 44_bn_s16_r8_b14_tm_s0_1of3 rc=0
+2026-10-20T21:58:46 w1 start 44_bn_s16_r8_b14_tm_s1_2of3
+2026-10-20T21:58:46 w3 start 44_bn_s16_r8_b14_tm_s2_0of3
+2026-10-20T21:59:06 w2 end 44_bn_s16_r8_b14_tm_s0_0of3 rc=0
+2026-10-20T21:59:07 w2 start 44_bn_s16_r8_b14_tm_s2_1of3
+2026-10-20T22:04:20 w4 end 44_bn_s16_r8_b14_tm_s1_1of3 rc=0
+2026-10-20T22:04:22 w4 start 44_bn_s16_r8_b14_tm_s2_2of3
+2026-10-20T22:07:09 w1 end 44_bn_s16_r8_b14_tm_s1_2of3 rc=0
+2026-10-20T22:07:11 w1 start 44_bn_s16_r8_s13207_g_s0_0of1
+2026-10-20T22:07:43 w2 end 44_bn_s16_r8_b14_tm_s2_1of3 rc=0
+2026-10-20T22:07:44 w2 start 44_bn_s16_r8_s13207_g_s1_0of1
+2026-10-20T22:07:50 w3 end 44_bn_s16_r8_b14_tm_s2_0of3 rc=0
+2026-10-20T22:07:51 w3 start 44_bn_s16_r8_s13207_g_s2_0of1
+2026-10-20T22:07:53 w1 end 44_bn_s16_r8_s13207_g_s0_0of1 rc=0
+2026-10-20T22:07:54 w1 start 44_bn_s16_r8_s13207_tm_s0_0of1
+2026-10-20T22:08:18 w2 end 44_bn_s16_r8_s13207_g_s1_0of1 rc=0
+2026-10-20T22:08:20 w2 start 44_bn_s16_r8_s13207_tm_s1_0of1
+2026-10-20T22:08:25 w3 end 44_bn_s16_r8_s13207_g_s2_0of1 rc=0
+2026-10-20T22:08:26 w3 start 44_bn_s16_r8_s13207_tm_s2_0of1
+2026-10-20T22:09:27 w1 end 44_bn_s16_r8_s13207_tm_s0_0of1 rc=0
+2026-10-20T22:09:28 w1 start 44_bn_s16_r8_s1423_tm_s0_0of1
+2026-10-20T22:09:30 w2 end 44_bn_s16_r8_s13207_tm_s1_0of1 rc=0
+2026-10-20T22:09:32 w2 start 44_bn_s16_r8_s1423_tm_s1_0of1
+2026-10-20T22:09:35 w3 end 44_bn_s16_r8_s13207_tm_s2_0of1 rc=0
+2026-10-20T22:09:36 w3 start 44_bn_s16_r8_s1423_tm_s2_0of1
+2026-10-20T22:09:58 w1 end 44_bn_s16_r8_s1423_tm_s0_0of1 rc=0
+2026-10-20T22:09:59 w2 end 44_bn_s16_r8_s1423_tm_s1_0of1 rc=0
+2026-10-20T22:10:00 w1 start 44_bn_s16_r8_s15850_g_s0_0of1
+2026-10-20T22:10:01 w2 start 44_bn_s16_r8_s15850_g_s1_0of1
+2026-10-20T22:10:02 w3 end 44_bn_s16_r8_s1423_tm_s2_0of1 rc=0
+2026-10-20T22:10:03 w3 start 44_bn_s16_r8_s15850_g_s2_0of1
+2026-10-20T22:10:40 w2 end 44_bn_s16_r8_s15850_g_s1_0of1 rc=0
+2026-10-20T22:10:41 w2 start 44_bn_s16_r8_s15850_tm_s0_0of2
+2026-10-20T22:10:45 w3 end 44_bn_s16_r8_s15850_g_s2_0of1 rc=0
+2026-10-20T22:10:46 w3 start 44_bn_s16_r8_s15850_tm_s0_1of2
+2026-10-20T22:10:52 w1 end 44_bn_s16_r8_s15850_g_s0_0of1 rc=0
+2026-10-20T22:10:53 w1 start 44_bn_s16_r8_s15850_tm_s1_0of2
+2026-10-20T22:13:23 w4 end 44_bn_s16_r8_b14_tm_s2_2of3 rc=0
+2026-10-20T22:13:25 w4 start 44_bn_s16_r8_s15850_tm_s1_1of2
+2026-10-20T22:13:41 w1 end 44_bn_s16_r8_s15850_tm_s1_0of2 rc=0
+2026-10-20T22:13:42 w1 start 44_bn_s16_r8_s15850_tm_s2_0of2
+2026-10-20T22:14:22 w2 end 44_bn_s16_r8_s15850_tm_s0_0of2 rc=0
+2026-10-20T22:14:23 w2 start 44_bn_s16_r8_s15850_tm_s2_1of2
+2026-10-20T22:14:36 w3 end 44_bn_s16_r8_s15850_tm_s0_1of2 rc=0
+2026-10-20T22:14:37 w3 start 44_bn_s16_r8_s9234_g_s0_0of1
+2026-10-20T22:15:20 w3 end 44_bn_s16_r8_s9234_g_s0_0of1 rc=0
+2026-10-20T22:15:21 w3 start 44_bn_s16_r8_s9234_g_s1_0of1
+2026-10-20T22:15:56 w3 end 44_bn_s16_r8_s9234_g_s1_0of1 rc=0
+2026-10-20T22:15:57 w3 start 44_bn_s16_r8_s9234_g_s2_0of1
+2026-10-20T22:16:18 w4 end 44_bn_s16_r8_s15850_tm_s1_1of2 rc=0
+2026-10-20T22:16:19 w4 start 44_bn_s16_r8_s9234_tm_s0_0of2
+2026-10-20T22:16:31 w3 end 44_bn_s16_r8_s9234_g_s2_0of1 rc=0
+2026-10-20T22:16:32 w3 start 44_bn_s16_r8_s9234_tm_s0_1of2
+2026-10-20T22:16:33 w1 end 44_bn_s16_r8_s15850_tm_s2_0of2 rc=0
+2026-10-20T22:16:34 w1 start 44_bn_s16_r8_s9234_tm_s1_0of2
+2026-10-20T22:17:18 w2 end 44_bn_s16_r8_s15850_tm_s2_1of2 rc=0
+2026-10-20T22:17:20 w2 start 44_bn_s16_r8_s9234_tm_s1_1of2
+2026-10-20T22:18:03 w1 end 44_bn_s16_r8_s9234_tm_s1_0of2 rc=0
+2026-10-20T22:18:04 w1 start 44_bn_s16_r8_s9234_tm_s2_0of2
+2026-10-20T22:18:17 w4 end 44_bn_s16_r8_s9234_tm_s0_0of2 rc=0
+2026-10-20T22:18:18 w4 start 44_bn_s16_r8_s9234_tm_s2_1of2
+2026-10-20T22:18:29 w3 end 44_bn_s16_r8_s9234_tm_s0_1of2 rc=0
+2026-10-20T22:18:31 w3 start 45_ad_n17_n17_b15_1_g_s0
+2026-10-20T22:18:52 w2 end 44_bn_s16_r8_s9234_tm_s1_1of2 rc=0
+2026-10-20T22:18:53 w2 start 45_ad_n17_n17_b15_1_g_s1
+2026-10-20T22:19:37 w1 end 44_bn_s16_r8_s9234_tm_s2_0of2 rc=0
+2026-10-20T22:19:39 w1 start 45_ad_n17_n17_b15_1_g_s2
+2026-10-20T22:19:49 w4 end 44_bn_s16_r8_s9234_tm_s2_1of2 rc=0
+2026-10-20T22:19:51 w4 start 45_ad_n17_n17_b15_1_tm_s0
+2026-10-20T22:23:31 w2 end 45_ad_n17_n17_b15_1_g_s1 rc=0
+2026-10-20T22:23:32 w2 start 45_ad_n17_n17_b15_1_tm_s1
+2026-10-20T22:28:42 w3 end 45_ad_n17_n17_b15_1_g_s0 rc=0
+2026-10-20T22:28:43 w3 start 45_ad_n17_n17_b15_1_tm_s2
+2026-10-20T22:31:41 w1 end 45_ad_n17_n17_b15_1_g_s2 rc=0
+2026-10-20T22:31:43 w1 start 45_ad_n17_n17_b17_g_s0
+2026-10-20T22:38:28 w2 end 45_ad_n17_n17_b15_1_tm_s1 rc=0
+2026-10-20T22:38:30 w2 start 45_ad_n17_n17_b17_g_s1
+2026-10-20T22:52:12 w4 end 45_ad_n17_n17_b15_1_tm_s0 rc=0
+2026-10-20T22:52:13 w4 start 45_ad_n17_n17_b17_g_s2
+2026-10-20T22:58:27 w3 end 45_ad_n17_n17_b15_1_tm_s2 rc=0
+2026-10-20T22:58:28 w3 start 45_ad_n17_n17_b17_tm_s0
+2026-10-20T22:59:53 w3 end 45_ad_n17_n17_b17_tm_s0 rc=1
+2026-10-20T22:59:55 w3 start 45_ad_n17_n17_b17_tm_s1
+2026-10-20T22:59:58 w1 end 45_ad_n17_n17_b17_g_s0 rc=0
+2026-10-20T22:59:59 w1 start 45_ad_n17_n17_b17_tm_s2
+2026-10-20T23:01:10 w3 end 45_ad_n17_n17_b17_tm_s1 rc=1
+2026-10-20T23:01:11 w3 start 45_ad_n17_n17_s35932_g_s0
+2026-10-20T23:01:14 w1 end 45_ad_n17_n17_b17_tm_s2 rc=1
+2026-10-20T23:01:16 w1 start 45_ad_n17_n17_s35932_g_s1
+2026-10-20T23:04:07 w3 end 45_ad_n17_n17_s35932_g_s0 rc=0
+2026-10-20T23:04:09 w3 start 45_ad_n17_n17_s35932_g_s2
+2026-10-20T23:04:12 w1 end 45_ad_n17_n17_s35932_g_s1 rc=0
+2026-10-20T23:04:13 w1 start 45_ad_n17_n17_s35932_tm_s0
+2026-10-20T23:08:16 w3 end 45_ad_n17_n17_s35932_g_s2 rc=0
+2026-10-20T23:08:17 w3 start 45_ad_n17_n17_s35932_tm_s1
+2026-10-20T23:20:09 w1 end 45_ad_n17_n17_s35932_tm_s0 rc=0
+2026-10-20T23:20:11 w1 start 45_ad_n17_n17_s35932_tm_s2
+2026-10-20T23:23:10 w3 end 45_ad_n17_n17_s35932_tm_s1 rc=0
+2026-10-20T23:23:12 w3 start 45_ad_n17_n17_s38417_g_s0
+2026-10-20T23:24:23 w2 end 45_ad_n17_n17_b17_g_s1 rc=0
+2026-10-20T23:24:25 w2 start 45_ad_n17_n17_s38417_g_s1
+2026-10-20T23:29:28 w3 end 45_ad_n17_n17_s38417_g_s0 rc=0
+2026-10-20T23:29:30 w3 start 45_ad_n17_n17_s38417_g_s2
+2026-10-20T23:29:31 w4 end 45_ad_n17_n17_b17_g_s2 rc=0
+2026-10-20T23:29:32 w4 start 45_ad_n17_n17_s38417_tm_s0
+2026-10-20T23:30:36 w2 end 45_ad_n17_n17_s38417_g_s1 rc=0
+2026-10-20T23:30:38 w2 start 45_ad_n17_n17_s38417_tm_s1
+2026-10-20T23:33:32 w1 end 45_ad_n17_n17_s35932_tm_s2 rc=0
+2026-10-20T23:33:34 w1 start 45_ad_n17_n17_s38417_tm_s2
+2026-10-20T23:36:15 w3 end 45_ad_n17_n17_s38417_g_s2 rc=0
+2026-10-20T23:36:18 w3 start 62_bn_n17cap_base_b15_1_g_0of2
+2026-10-20T23:39:36 w2 end 45_ad_n17_n17_s38417_tm_s1 rc=0
+2026-10-20T23:39:38 w2 start 62_bn_n17cap_base_b15_1_g_1of2
+2026-10-20T23:42:03 w3 end 62_bn_n17cap_base_b15_1_g_0of2 rc=0
+2026-10-20T23:42:05 w3 start 62_bn_n17cap_base_b15_1_tm_0of2
+2026-10-20T23:45:20 w2 end 62_bn_n17cap_base_b15_1_g_1of2 rc=0
+2026-10-20T23:45:23 w2 start 62_bn_n17cap_base_b15_1_tm_1of2
+2026-10-20T23:46:27 w4 end 45_ad_n17_n17_s38417_tm_s0 rc=0
+2026-10-20T23:46:29 w4 start 62_bn_n17cap_base_b17_g_0of2
+2026-10-20T23:48:19 w1 end 45_ad_n17_n17_s38417_tm_s2 rc=0
+2026-10-20T23:48:20 w1 start 46_ad_n17r_b17_tm_s0
+2026-10-20T23:52:34 w3 end 62_bn_n17cap_base_b15_1_tm_0of2 rc=0
+2026-10-20T23:52:36 w3 start 46_ad_n17r_b17_tm_s1
+2026-10-20T23:55:45 w2 end 62_bn_n17cap_base_b15_1_tm_1of2 rc=0
+2026-10-20T23:55:47 w2 start 62_bn_n17cap_base_b17_g_1of2
+2026-10-20T23:59:46 w4 end 62_bn_n17cap_base_b17_g_0of2 rc=0
+2026-10-20T23:59:48 w4 start 62_bn_n17cap_base_b17_tm_0of2
+2026-10-21T00:09:59 w2 end 62_bn_n17cap_base_b17_g_1of2 rc=0
+2026-10-21T00:10:01 w2 start 62_bn_n17cap_base_b17_tm_1of2
+2026-10-21T00:36:40 w4 end 62_bn_n17cap_base_b17_tm_0of2 rc=0
+2026-10-21T00:36:43 w4 start 62_bn_n17cap_base_s35932_g_0of1
+2026-10-21T00:37:52 w4 end 62_bn_n17cap_base_s35932_g_0of1 rc=0
+2026-10-21T00:37:55 w4 start 62_bn_n17cap_base_s35932_tm_0of2
+2026-10-21T00:38:31 w2 end 62_bn_n17cap_base_b17_tm_1of2 rc=0
+2026-10-21T00:38:33 w2 start 62_bn_n17cap_base_s35932_tm_1of2
+2026-10-21T00:48:50 w4 end 62_bn_n17cap_base_s35932_tm_0of2 rc=0
+2026-10-21T00:48:53 w4 start 62_bn_n17cap_base_s38417_g_0of1
+2026-10-21T00:49:35 w2 end 62_bn_n17cap_base_s35932_tm_1of2 rc=0
+2026-10-21T00:49:38 w2 start 62_bn_n17cap_base_s38417_tm_0of1
+2026-10-21T00:50:41 w1 end 46_ad_n17r_b17_tm_s0 rc=0
+2026-10-21T00:50:43 w1 start 46_ad_n17r_b17_tm_s2
+2026-10-21T00:53:43 w4 end 62_bn_n17cap_base_s38417_g_0of1 rc=0
+2026-10-21T00:53:46 w4 start 63_bn_n17_n17_b15_1_g_s0_0of2
+2026-10-21T00:54:50 w3 end 46_ad_n17r_b17_tm_s1 rc=0
+2026-10-21T00:54:53 w3 start 63_bn_n17_n17_b15_1_g_s0_1of2
+2026-10-21T00:57:13 w2 end 62_bn_n17cap_base_s38417_tm_0of1 rc=0
+2026-10-21T00:57:16 w2 start 63_bn_n17_n17_b15_1_g_s1_0of2
+2026-10-21T00:58:24 w4 end 63_bn_n17_n17_b15_1_g_s0_0of2 rc=0
+2026-10-21T00:58:27 w4 start 63_bn_n17_n17_b15_1_g_s1_1of2
+2026-10-21T00:59:40 w3 end 63_bn_n17_n17_b15_1_g_s0_1of2 rc=0
+2026-10-21T00:59:43 w3 start 63_bn_n17_n17_b15_1_g_s2_0of2
+2026-10-21T01:02:26 w2 end 63_bn_n17_n17_b15_1_g_s1_0of2 rc=0
+2026-10-21T01:02:29 w2 start 63_bn_n17_n17_b15_1_g_s2_1of2
+2026-10-21T01:03:19 w4 end 63_bn_n17_n17_b15_1_g_s1_1of2 rc=0
+2026-10-21T01:03:21 w4 start 63_bn_n17_n17_b15_1_tm_s0_0of2
+2026-10-21T01:04:36 w3 end 63_bn_n17_n17_b15_1_g_s2_0of2 rc=0
+2026-10-21T01:04:38 w3 start 63_bn_n17_n17_b15_1_tm_s0_1of2
+2026-10-21T01:07:13 w2 end 63_bn_n17_n17_b15_1_g_s2_1of2 rc=0
+2026-10-21T01:07:16 w2 start 63_bn_n17_n17_b15_1_tm_s1_0of2
+2026-10-21T01:10:55 w4 end 63_bn_n17_n17_b15_1_tm_s0_0of2 rc=0
+2026-10-21T01:10:57 w4 start 63_bn_n17_n17_b15_1_tm_s1_1of2
+2026-10-21T01:13:13 w3 end 63_bn_n17_n17_b15_1_tm_s0_1of2 rc=0
+2026-10-21T01:13:15 w3 start 63_bn_n17_n17_b15_1_tm_s2_0of2
+2026-10-21T01:15:26 w2 end 63_bn_n17_n17_b15_1_tm_s1_0of2 rc=0
+2026-10-21T01:15:29 w2 start 63_bn_n17_n17_b15_1_tm_s2_1of2
+2026-10-21T01:19:49 w4 end 63_bn_n17_n17_b15_1_tm_s1_1of2 rc=0
+2026-10-21T01:19:52 w4 start 63_bn_n17_n17_b17_g_s0_0of2
+2026-10-21T01:22:38 w3 end 63_bn_n17_n17_b15_1_tm_s2_0of2 rc=0
+2026-10-21T01:22:41 w3 start 63_bn_n17_n17_b17_g_s0_1of2
+2026-10-21T01:25:22 w2 end 63_bn_n17_n17_b15_1_tm_s2_1of2 rc=0
+2026-10-21T01:25:25 w2 start 63_bn_n17_n17_b17_g_s1_0of2
+2026-10-21T01:32:45 w4 end 63_bn_n17_n17_b17_g_s0_0of2 rc=0
+2026-10-21T01:32:47 w4 start 63_bn_n17_n17_b17_g_s1_1of2
+2026-10-21T01:34:49 w3 end 63_bn_n17_n17_b17_g_s0_1of2 rc=0
+2026-10-21T01:34:52 w3 start 63_bn_n17_n17_b17_g_s2_0of2
+2026-10-21T01:37:46 w2 end 63_bn_n17_n17_b17_g_s1_0of2 rc=0
+2026-10-21T01:37:49 w2 start 63_bn_n17_n17_b17_g_s2_1of2
+2026-10-21T01:45:09 w4 end 63_bn_n17_n17_b17_g_s1_1of2 rc=0
+2026-10-21T01:45:12 w4 start 63_bn_n17_n17_s35932_g_s0_0of1
+2026-10-21T01:46:05 w4 end 63_bn_n17_n17_s35932_g_s0_0of1 rc=0
+2026-10-21T01:46:07 w4 start 63_bn_n17_n17_s35932_g_s1_0of1
+2026-10-21T01:46:50 w4 end 63_bn_n17_n17_s35932_g_s1_0of1 rc=0
+2026-10-21T01:46:53 w4 start 63_bn_n17_n17_s35932_g_s2_0of1
+2026-10-21T01:47:37 w4 end 63_bn_n17_n17_s35932_g_s2_0of1 rc=0
+2026-10-21T01:47:39 w3 end 63_bn_n17_n17_b17_g_s2_0of2 rc=0
+2026-10-21T01:47:40 w4 start 63_bn_n17_n17_s35932_tm_s0_0of2
+2026-10-21T01:47:42 w3 start 63_bn_n17_n17_s35932_tm_s0_1of2
+2026-10-21T01:50:11 w2 end 63_bn_n17_n17_b17_g_s2_1of2 rc=0
+2026-10-21T01:50:13 w2 start 63_bn_n17_n17_s35932_tm_s1_0of2
+2026-10-21T01:52:57 w1 end 46_ad_n17r_b17_tm_s2 rc=0
+2026-10-21T01:52:59 w1 start 63_bn_n17_n17_s35932_tm_s1_1of2
+2026-10-21T01:56:14 w4 end 63_bn_n17_n17_s35932_tm_s0_0of2 rc=0
+2026-10-21T01:56:17 w4 start 63_bn_n17_n17_s35932_tm_s2_0of2
+2026-10-21T01:56:59 w3 end 63_bn_n17_n17_s35932_tm_s0_1of2 rc=0
+2026-10-21T01:57:01 w3 start 63_bn_n17_n17_s35932_tm_s2_1of2
+2026-10-21T01:59:06 w2 end 63_bn_n17_n17_s35932_tm_s1_0of2 rc=0
+2026-10-21T01:59:09 w2 start 63_bn_n17_n17_s38417_g_s0_0of1
+2026-10-21T02:01:57 w1 end 63_bn_n17_n17_s35932_tm_s1_1of2 rc=0
+2026-10-21T02:02:00 w1 start 63_bn_n17_n17_s38417_g_s1_0of1
+2026-10-21T02:02:40 w2 end 63_bn_n17_n17_s38417_g_s0_0of1 rc=0
+2026-10-21T02:02:43 w2 start 63_bn_n17_n17_s38417_g_s2_0of1
+2026-10-21T02:04:59 w4 end 63_bn_n17_n17_s35932_tm_s2_0of2 rc=0
+2026-10-21T02:05:02 w4 start 63_bn_n17_n17_s38417_tm_s0_0of1
+2026-10-21T02:05:36 w1 end 63_bn_n17_n17_s38417_g_s1_0of1 rc=0
+2026-10-21T02:05:38 w1 start 63_bn_n17_n17_s38417_tm_s1_0of1
+2026-10-21T02:05:51 w3 end 63_bn_n17_n17_s35932_tm_s2_1of2 rc=0
+2026-10-21T02:05:53 w3 start 63_bn_n17_n17_s38417_tm_s2_0of1
+2026-10-21T02:06:22 w2 end 63_bn_n17_n17_s38417_g_s2_0of1 rc=0
+2026-10-21T02:06:24 w2 start 64_bn_n17r_b17_tm_s0_0of2
+2026-10-21T02:11:03 w4 end 63_bn_n17_n17_s38417_tm_s0_0of1 rc=0
+2026-10-21T02:11:05 w4 start 64_bn_n17r_b17_tm_s0_1of2
+2026-10-21T02:11:52 w1 end 63_bn_n17_n17_s38417_tm_s1_0of1 rc=0
+2026-10-21T02:11:55 w1 start 64_bn_n17r_b17_tm_s1_0of2
+2026-10-21T02:11:59 w3 end 63_bn_n17_n17_s38417_tm_s2_0of1 rc=0
+2026-10-21T02:12:02 w3 start 64_bn_n17r_b17_tm_s1_1of2
+2026-10-21T02:30:48 w2 end 64_bn_n17r_b17_tm_s0_0of2 rc=0
+2026-10-21T02:30:50 w2 start 64_bn_n17r_b17_tm_s2_0of2
+2026-10-21T02:41:41 w4 end 64_bn_n17r_b17_tm_s0_1of2 rc=0
+2026-10-21T02:41:43 w4 start 64_bn_n17r_b17_tm_s2_1of2
+2026-10-21T02:44:33 w3 end 64_bn_n17r_b17_tm_s1_1of2 rc=0
+2026-10-21T02:44:35 w1 end 64_bn_n17r_b17_tm_s1_0of2 rc=0
+2026-10-21T02:44:36 w3 start 72_bn_n17cap_base2_b15_1_g_0of2
+2026-10-21T02:44:38 w1 start 72_bn_n17cap_base2_b15_1_g_1of2
+2026-10-21T02:48:56 w3 end 72_bn_n17cap_base2_b15_1_g_0of2 rc=0
+2026-10-21T02:48:59 w3 start 72_bn_n17cap_base2_b15_1_tm_0of2
+2026-10-21T02:48:59 w1 end 72_bn_n17cap_base2_b15_1_g_1of2 rc=0
+2026-10-21T02:49:01 w1 start 72_bn_n17cap_base2_b15_1_tm_1of2
+2026-10-21T02:57:38 w1 end 72_bn_n17cap_base2_b15_1_tm_1of2 rc=0
+2026-10-21T02:57:40 w1 start 72_bn_n17cap_base2_b17_g_0of2
+2026-10-21T02:57:42 w3 end 72_bn_n17cap_base2_b15_1_tm_0of2 rc=0
+2026-10-21T02:57:44 w3 start 72_bn_n17cap_base2_b17_g_1of2
+2026-10-21T02:59:12 w2 end 64_bn_n17r_b17_tm_s2_0of2 rc=0
+2026-10-21T02:59:14 w2 start 72_bn_n17cap_base2_b17_tm_0of2
+2026-10-21T03:06:05 w1 end 72_bn_n17cap_base2_b17_g_0of2 rc=0
+2026-10-21T03:06:07 w1 start 72_bn_n17cap_base2_b17_tm_1of2
+2026-10-21T03:06:18 w3 end 72_bn_n17cap_base2_b17_g_1of2 rc=0
+2026-10-21T03:06:21 w3 start 72_bn_n17cap_base2_s35932_g_0of1
+2026-10-21T03:06:59 w3 end 72_bn_n17cap_base2_s35932_g_0of1 rc=0
+2026-10-21T03:07:01 w3 start 72_bn_n17cap_base2_s35932_tm_0of2
+2026-10-21T03:07:40 w4 end 64_bn_n17r_b17_tm_s2_1of2 rc=0
+2026-10-21T03:07:43 w4 start 72_bn_n17cap_base2_s35932_tm_1of2
+2026-10-21T03:12:58 w3 end 72_bn_n17cap_base2_s35932_tm_0of2 rc=0
+2026-10-21T03:13:00 w3 start 72_bn_n17cap_base2_s38417_g_0of1
+2026-10-21T03:13:50 w4 end 72_bn_n17cap_base2_s35932_tm_1of2 rc=0
+2026-10-21T03:13:53 w4 start 72_bn_n17cap_base2_s38417_tm_0of1
+2026-10-21T03:15:30 w3 end 72_bn_n17cap_base2_s38417_g_0of1 rc=0
+2026-10-21T03:17:36 w4 end 72_bn_n17cap_base2_s38417_tm_0of1 rc=0
+2026-10-21T03:22:14 w2 end 72_bn_n17cap_base2_b17_tm_0of2 rc=0
+2026-10-21T03:24:53 w1 end 72_bn_n17cap_base2_b17_tm_1of2 rc=0
+2026-10-21T03:35:06 w4 start 90_commit_final

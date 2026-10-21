@@ -1,0 +1,31 @@
+# Commit the final Stage 15-18 results from the box (gzipped records, N17 checkpoints + md5, tables, box-2 logs)
+# in a worktree on origin/main, so the box's own checkout state does not matter. Records already in main
+# (committed from box 1's payload and the Stage 16 commit) are not touched.
+cd /kaggle/working/SmartAgentATPG
+git fetch -q origin main
+rm -rf /kaggle/working/final15
+git worktree prune
+git worktree add -f --detach /kaggle/working/final15 origin/main
+W=/kaggle/working/final15/prototype
+cd /kaggle/working/SmartAgentATPG/prototype
+for f in $(find results/stage15_18/runs -name '*.jsonl'); do
+  [ -f $W/$f.gz ] && continue
+  mkdir -p $(dirname $W/$f)
+  gzip -n -6 -c $f > $W/$f.gz
+done
+mkdir -p $W/results/stage15_18/adapt $W/results/stage15_18/ckpt $W/results/stage15_18/logs_box2
+cp -r results/stage15_18/adapt/n17 $W/results/stage15_18/adapt/
+cp -r results/stage15_18/ckpt/n17 $W/results/stage15_18/ckpt/
+(cd $W/results/stage15_18/ckpt/n17 && md5sum *.pt > md5.txt)
+cp results/stage15_18/tables.md results/stage15_18/summary.json $W/results/stage15_18/
+cp /kaggle/working/logs15/*.log /kaggle/working/logs15/*.txt $W/results/stage15_18/logs_box2/
+cd /kaggle/working/final15
+git add prototype/results/stage15_18
+git commit -qm "Stage 17 complete + final tables: N17 per-fault records (gzipped), 24 adapted checkpoints + md5, box-2 logs
+
+Registered: N1 Sbsa_strict > SC 291 / 192 (p 7.7e-6), N2 SbsaX_strict > SCX 283 / 174 (p 3.9e-7) CONFIRMED;
+N3 frozen Sbs > SC 245 / 284 NOT CONFIRMED. 0 contradictions, 0 UNRESOLVED over 103,721 records.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git push -q origin HEAD:main
+echo FINAL_COMMIT_OK $(git rev-parse --short HEAD)

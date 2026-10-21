@@ -1,0 +1,2 @@
+# All Stage 15-18 work is committed (c34863c, d846474): stop the queue, feeder, pusher and monitor.
+touch /tmp/stop_q15 /tmp/stop_pusher15

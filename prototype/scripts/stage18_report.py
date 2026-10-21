@@ -134,6 +134,27 @@ def circuit_level(st, a, b, n_boot=10000, seed=0):
                 boot_frac_pos=float(np.mean(np.array(boots) > 0)), per_circuit={k: int(v) for k, v in nz.items()})
 
 
+def coverage_block(lines, st, info, label, summary, key):
+    """whole-set coverage = screen DETECTED + escalated detected; on a capped sample (Stage 17) each
+    circuit's detection rate on the sample is scaled to its full escalated count."""
+    tot = sum(d["screened"] for d in info.values())
+    base = sum(d["detected"] for d in info.values())
+    cols = [m for m in ("M0", "SC", "SCX", "Sb", "Sbs", "SbsX") if m in st]
+    cols += [f"{m}@{k}" for m in ADA for k in SEEDS if f"{m}@{k}" in st]
+    circ = st.index.get_level_values(0)
+    row, out = [], {}
+    for col in cols:
+        est = 0.0
+        for c, d in info.items():
+            sub = st.loc[circ == c, col]
+            if d["escalated"] and len(sub):
+                est += (sub == "DETECTED").mean() * d["escalated"]
+        out[col] = 100.0 * (base + est) / tot
+        row.append(f"{col} {out[col]:.3f}")
+    lines += [f"{label} coverage % of {tot:,} screened faults (screen detected {base:,}): " + ", ".join(row), ""]
+    summary.setdefault(key, {})["coverage"] = out
+
+
 def fp(p):
     return f"{p:.2g}"
 
@@ -270,6 +291,7 @@ def main():
         lines += [f"Reproduction of reused baselines in the seed-0 pass: {json.dumps(rep)}", ""]
         summary[f"s16_{flow}_repro"] = rep
         seed_block(lines, st, f"Stage 16 {flow}", summary, f"s16_{flow}")
+        coverage_block(lines, st, info, f"Stage 16 {flow}", summary, f"s16_{flow}")
         if "SC@s16" in tm:     # same-pass timing: the seed-0 pass's own SC / SCX
             tm2 = tm.copy()
             # adapted circuits: the seed-0 pass's own SC / SCX; frozen-twin circuits: Stage 14's pass, the
@@ -321,6 +343,7 @@ def main():
                          f"{seeds3('SbsaX_strict')} |")
         lines.append("")
         seed_block(lines, st, f"Stage 17 {flow}", summary, f"s17_{flow}")
+        coverage_block(lines, st, info, f"Stage 17 {flow}", summary, f"s17_{flow}")
         runtime_block(lines, st, tm, info, adapted, "n17", flow, f"Stage 17 {flow}", summary, f"s17_{flow}")
         n17parts.append((flow, st))
         n17info[flow] = info

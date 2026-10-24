@@ -65,9 +65,10 @@ PY
     ;;
 
   docx)
-    pandoc "$1" -o "${1%.tex}.docx" --bibliography=refs/refs.bib 2>/dev/null \
-      || pandoc "$1" -o "${1%.tex}.docx"
-    echo "wrote ${1%.tex}.docx"
+    # figures, numbering and citations survive only through tex2doc.py
+    # (plain pandoc drops TikZ and prints \ref / \cite keys). Extra args,
+    # e.g. --img-base URL for the Google Docs HTML, are passed through.
+    python tools/tex2doc.py "$@"
     ;;
 
   *)

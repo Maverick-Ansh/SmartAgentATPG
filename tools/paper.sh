@@ -66,8 +66,10 @@ PY
 
   docx)
     # figures, numbering and citations survive only through tex2doc.py
-    # (plain pandoc drops TikZ and prints \ref / \cite keys). Extra args,
-    # e.g. --img-base URL for the Google Docs HTML, are passed through.
+    # (plain pandoc drops TikZ and prints \ref / \cite keys). Writes
+    # <stem>_pandoc.docx and the Google Docs HTML; extra args (--ieee,
+    # --img-urls, --img-base) are passed through. IEEE look in Google Docs:
+    # import the --ieee HTML, then apply tools/gdoc_ieee.py's requests.
     python tools/tex2doc.py "$@"
     ;;
 

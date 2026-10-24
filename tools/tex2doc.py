@@ -21,6 +21,7 @@ import fetches images by URL, it cannot read local files).
 """
 import argparse
 import io
+import json
 import re
 import zipfile
 import shutil
@@ -32,6 +33,7 @@ GS = Path(r"C:\Users\ANSH\gs\bin\gswin64c.exe")
 TECTONIC = Path.home() / "bin" / "tectonic.exe"
 DPI = 300
 FIG_SCALE = 1.4   # figures were drawn for a 3.5in column; the doc page is 6.5in
+CONTINUE = "CONTINUEPARA"   # marks a paragraph that continues after an equation or list
 ROMAN =["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
          "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"]
 
@@ -252,13 +254,17 @@ def replace_bibliography(body):
 
 # ---------------------------------------------------------------- front matter
 def front_matter(body):
+    """Returns the body with plain-text front matter, and the author blocks as
+    [(name, [(line, italic), ...]), ...] for the IEEE HTML."""
     author = command_arg(body, "author")
     names = re.findall(r"\\IEEEauthorblockN\{([^}]*)\}", author)
-    blocks = []
+    blocks, styled = [], []
     for m in re.finditer(r"\\IEEEauthorblockA\s*\{", author):
-        lines = [re.sub(r"\\textit\{(.*?)\}", r"\1", x).strip()
-                 for x in braced(author, m.end() - 1)[0].split("\\\\")]
-        blocks.append([x for x in lines if x])
+        raw = [x.strip() for x in braced(author, m.end() - 1)[0].split("\\\\")]
+        raw = [x for x in raw if x]
+        styled.append([(re.sub(r"\\textit\{(.*?)\}", r"\1", x), x.startswith("\\textit"))
+                       for x in raw])
+        blocks.append([t for t, _ in styled[-1]])
     affil = ", ".join(blocks[0][:-1])
     emails = ", ".join(b[-1] for b in blocks)
     body = drop_command(body, "author")
@@ -273,7 +279,15 @@ def front_matter(body):
     m = re.search(r"\\begin\{IEEEkeywords\}(.*?)\\end\{IEEEkeywords\}", body, re.S)
     body = (body[:m.start()] + "\\noindent\\textbf{\\textit{Index Terms}}---"
             + m.group(1).strip() + body[m.end():])
-    return body
+    return body, list(zip(names, styled))
+
+
+def mark_continuations(body):
+    """Text right after an equation or a list with no blank line continues the
+    paragraph in LaTeX, so it gets no indent. pandoc splits it off as a new
+    paragraph; this marker tells the IEEE HTML not to indent it."""
+    return re.sub(r"(\\end\{(?:equation|enumerate)\})[ \t]*\n(?=[ \t]*[^\s\\])",
+                  rf"\1\n{CONTINUE} ", body)
 
 
 # ---------------------------------------------------------------- html
@@ -293,16 +307,31 @@ def times_reference(work):
     return ref
 
 
-def polish_html(html, images, img_base):
+def image_tags(html, images, img_src, fig_scale, eq_scale=1.0):
+    """Absolute image URLs with explicit pixel sizes (the import needs both)."""
+    for name, w, h in images:
+        k = fig_scale if name.startswith("fig") else eq_scale
+        css_w, css_h = round(w / DPI * 96 * k), round(h / DPI * 96 * k)
+        html = re.sub(rf'<img src="{re.escape(name)}"[^>]*>',
+                      f'<img src="{img_src(name)}" width="{css_w}" height="{css_h}">', html)
+    return html
+
+
+def compact(html):
+    """The import ignores <style>, classes and ids: drop them so the upload
+    stays small, and unwrap pandoc's helper spans."""
+    html = re.sub(r"<style>.*?</style>\s*", "", html, flags=re.S)
+    html = html.replace("<span>[</span>", "[").replace("<span>]</span>", "]")
+    html = html.replace('<span class="smallcaps">', '<span style="font-variant:small-caps">')
+    html = re.sub(r'<span\s+class="math inline">(.*?)</span>', r"\1", html, flags=re.S)
+    return re.sub(r'<(h[1-6]) class="unnumbered"\s+id="[^"]*">', r"<\1>", html)
+
+
+def polish_html(html, images, img_src):
     """Google's HTML import keeps inline styles but drops <style>, <caption>
     and <figcaption>. So: absolute image URLs with explicit pixel sizes,
     captions as centred paragraphs, inline Times text and table rules."""
-    for name, w, h in images:
-        k = FIG_SCALE if name.startswith("fig") else 1.0
-        css_w, css_h = round(w / DPI * 96 * k), round(h / DPI * 96 * k)
-        src = f"{img_base.rstrip('/')}/{name}" if img_base else name
-        html = re.sub(rf'<img src="{re.escape(name)}"[^>]*>',
-                      f'<img src="{src}" width="{css_w}" height="{css_h}">', html)
+    html = image_tags(html.replace(f"{CONTINUE} ", ""), images, img_src, FIG_SCALE)
     center = 'style="text-align:center"'
     small = 'style="text-align:center;font-size:9pt"'
     html = re.sub(r'<p>(<img src="[^"]*eq\d+\.png"[^>]*>)\s*\((\d+)\)',
@@ -314,12 +343,7 @@ def polish_html(html, images, img_base):
     html = re.sub(r'<(h1 class="title"|p class="author")>', rf"<\1 {center}>", html)
     html = re.sub(r'<div class="center">(.*?)</div>',
                   lambda m: m.group(1).replace("<p>", f"<p {center}>"), html, flags=re.S)
-    html = re.sub(r"<style>.*?</style>\s*", "", html, flags=re.S)
-    html = html.replace("<span>[</span>", "[").replace("<span>]</span>", "]")
-    html = html.replace('<span class="smallcaps">', '<span style="font-variant:small-caps">')
-    # the import ignores classes and ids: drop them so the upload stays small
-    html = re.sub(r'<span\s+class="math inline">(.*?)</span>', r"\1", html, flags=re.S)
-    html = re.sub(r'<(h[1-6]) class="unnumbered"\s+id="[^"]*">', r"<\1>", html)
+    html = compact(html)
 
     def cell(m):
         attrs = m.group(2) or ""
@@ -338,15 +362,158 @@ def polish_html(html, images, img_base):
     return html
 
 
+# ---------------------------------------------------------------- IEEE html
+# IEEEtran conference, read from the class: 10pt type on a 12pt baseline,
+# \parindent 10pt, two 252pt columns 12pt apart. Docs' single spacing for Times
+# is 1.15 em, so 1.04 of it gives the 12pt baseline. The import drops margins,
+# columns, small caps, hanging indents and heading weight: gdoc_ieee.py applies
+# those afterwards through the Docs API.
+TEXT = "font-size:10pt;line-height:1.04"
+BODY_P = f"margin:0;text-indent:10pt;text-align:justify;{TEXT}"
+CONT_P = f"margin:0;text-align:justify;{TEXT}"
+SMALL = "font-size:8pt;line-height:1.04"
+HEAD = "font-family:'Times New Roman';font-size:10pt;font-weight:normal;color:#000000;margin:0"
+EQ_COLS = (15, 221, 15)   # pt: equation centred in the column, number flush right
+IEEE_EQ_SCALE = 10 / 11   # equations are rendered at 11pt for the plain HTML
+
+
+def author_table(authors):
+    """IEEE puts the author blocks side by side: a borderless one-row table."""
+    cells = []
+    for name, lines in authors:
+        ps = [f'<p style="margin:0;text-align:center;font-size:11pt;line-height:1.0">{name}</p>']
+        for text, italic in lines:
+            text = text.replace("\\&", "&amp;")
+            ps.append('<p style="margin:0;text-align:center;font-size:10pt;line-height:1.0">'
+                      + (f"<em>{text}</em>" if italic else text) + "</p>")
+        cells.append('<td style="border:none;padding:0 2pt;vertical-align:top">'
+                     + "".join(ps) + "</td>")
+    return ('<table style="border-collapse:collapse;width:100%"><tr>'
+            + "".join(cells) + "</tr></table>\n")
+
+
+def booktabs(table):
+    """Top rule, header rule and bottom rule only, 8pt type, as in the PDF.
+    A full-width row that starts a group (\\multicolumn after \\midrule) gets
+    a thin rule above it."""
+    rows = re.findall(r"<tr[^>]*>.*?</tr>", table, re.S)
+    out, first_body = [], True
+    for i, row in enumerate(rows):
+        head = "<th" in row
+        last = i == len(rows) - 1
+        rule = ""
+        if head:
+            rule = "border-top:1pt solid #000;border-bottom:0.5pt solid #000;"
+        else:
+            if "colspan" in row and not first_body:
+                rule += "border-top:0.5pt solid #000;"
+            if last:
+                rule += "border-bottom:1pt solid #000;"
+            first_body = False
+
+        def cell(m):
+            align = re.search(r"text-align:\s*(right|center)", m.group(2) or "")
+            span = re.search(r'colspan="\d+"', m.group(2) or "")
+            style = f"border:none;{rule}padding:0.5pt 3pt" + (
+                f";text-align:{align.group(1)}" if align else "")
+            return f'<td{" " + span.group(0) if span else ""} style="{style}">'
+
+        row = re.sub(r"<(td|th)(\s[^>]*)?>", cell, row).replace("</th>", "</td>")
+        out.append(row)
+    return ('<table style="border-collapse:collapse;width:100%;font-size:8pt;line-height:1.0">'
+            + "".join(out) + "</table>")
+
+
+def ieee_html(html, images, img_src, authors):
+    html = compact(html)
+    title = re.search(r'<h1 class="title">(.*?)</h1>', html, re.S).group(1)
+    html = re.sub(r'<header id="title-block-header">.*?</header>\s*', "", html, flags=re.S)
+    html = re.sub(r'<div class="center">.*?</div>\s*', "", html, count=1, flags=re.S)
+    front = (f'<p style="margin:0 0 12pt 0;text-align:center;font-size:24pt;line-height:1.0">'
+             f'{title}</p>\n' + author_table(authors))
+    html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + front, html, count=1)
+
+    # abstract and index terms: 9pt bold, the lead word italic
+    html = re.sub(r"<p><strong><em>(Abstract|Index Terms)</em></strong>—(.*?)</p>",
+                  lambda m: (f'<p style="margin:0;text-indent:10pt;text-align:justify;'
+                             f'font-size:9pt;line-height:1.04"><strong><em>{m.group(1)}</em>'
+                             f'—{m.group(2)}</strong></p>'), html, flags=re.S)
+    html = re.sub(r"<h1>(.*?)</h1>", rf'<h1 style="{HEAD};text-align:center">\1</h1>', html,
+                  flags=re.S)
+    html = re.sub(r"<h2>(.*?)</h2>", rf'<h2 style="{HEAD}"><em>\1</em></h2>', html, flags=re.S)
+
+    # display equations: [blank | formula | (n)] in a borderless row
+    w0, w1, w2 = EQ_COLS
+    html = re.sub(r'<p>(<img src="eq\d+\.png"[^>]*>)\s*\((\d+)\)\s*</p>',
+                  lambda m: ('<table style="border-collapse:collapse;width:100%"><tr>'
+                             f'<td style="border:none;padding:0;width:{w0}pt"></td>'
+                             f'<td style="border:none;padding:3pt 0;text-align:center;'
+                             f'vertical-align:middle;width:{w1}pt">{m.group(1)}</td>'
+                             f'<td style="border:none;padding:0;text-align:right;'
+                             f'vertical-align:middle;{TEXT};width:{w2}pt">({m.group(2)})</td>'
+                             '</tr></table>'), html)
+
+    # lists: IEEE labels items "1)"; plain paragraphs, hanging indent via the API
+    def one_list(m):
+        items = re.findall(r"<li>(.*?)</li>", m.group(1), re.S)
+        return "\n".join(re.sub(r"<p>", f'<p style="{CONT_P}">{i}) ', it.strip(), count=1)
+                         for i, it in enumerate(items, 1))
+
+    html = re.sub(r"<ol[^>]*>(.*?)</ol>", one_list, html, flags=re.S)
+
+    html = re.sub(r"<figure>\s*(<img[^>]*>)\s*<figcaption[^>]*>(.*?)</figcaption>\s*</figure>",
+                  lambda m: (f'<p style="margin:0;padding-top:6pt;text-align:center;'
+                             f'line-height:1.0">{m.group(1)}</p>\n'
+                             f'<p style="margin:0 0 8pt 0;padding-top:4pt;text-align:justify;'
+                             f'{SMALL}">{m.group(2)}</p>'), html, flags=re.S)
+    # "TABLE I" on its own line, the title under it (small caps via the API)
+    html = re.sub(r"<table>\s*<caption[^>]*>TABLE ([IVX]+)\. (.*?)</caption>",
+                  lambda m: (f'<p style="margin:0;padding-top:8pt;text-align:center;{SMALL}">'
+                             f'TABLE {m.group(1)}</p>\n<p style="margin:0 0 4pt 0;'
+                             f'text-align:center;{SMALL}">{m.group(2)}</p>\n<table>'),
+                  html, flags=re.S)
+    html = re.sub(r"(<table>.*?</table>)", lambda m: booktabs(m.group(1)), html, flags=re.S)
+    # a LaTeX float never breaks. Docs can only keep a table ROW whole, so each
+    # caption + table goes into a one-cell borderless table (gdoc_ieee.py sets
+    # that row's preventOverflow)
+    html = re.sub(r'(<p style="margin:0;padding-top:8pt;[^"]*">TABLE [IVX]+</p>\n<p [^>]*>.*?</p>\n'
+                  r'<table style="[^"]*font-size:8pt[^"]*">.*?</table>)',
+                  r'<table style="border-collapse:collapse;width:100%"><tr>'
+                  r'<td style="border:none;padding:0">\1</td></tr></table>', html, flags=re.S)
+
+    refs = html.index(">References</h1>")
+    html = html[:refs] + re.sub(r"<p>(\[\d+\])",
+                                rf'<p style="margin:0;text-align:justify;font-size:8pt;'
+                                rf'line-height:1.0">\1', html[refs:])
+    html = html.replace(f"<p>{CONTINUE} ", f'<p style="{CONT_P}">')
+    html = html.replace("<p>", f'<p style="{BODY_P}">')
+    # sources last: the patterns above find equations and figures by file name
+    html = image_tags(html, images, img_src, 1.0, IEEE_EQ_SCALE)
+    return re.sub(r"<body([^>]*)>",
+                  lambda m: f"<body{m.group(1)} style=\"font-family:'Times New Roman';"
+                            "font-size:10pt\">", html, count=1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tex", type=Path)
     ap.add_argument("--out", type=Path, help="output dir (default: next to the .tex)")
     ap.add_argument("--img-base", default="", help="public URL folder holding fig*.png")
+    ap.add_argument("--img-urls", type=Path,
+                    help="JSON {png name: URL}, e.g. from gdoc_ieee.py images")
+    ap.add_argument("--ieee", action="store_true",
+                    help="HTML in the IEEE conference look (finish with gdoc_ieee.py)")
     a = ap.parse_args()
+    urls = json.loads(a.img_urls.read_text()) if a.img_urls else {}
+
+    def img_src(name):
+        if name in urls:
+            return urls[name]
+        return f"{a.img_base.rstrip('/')}/{name}" if a.img_base else name
 
     src = strip_comments(a.tex.read_text(encoding="utf-8"))
     preamble, body = src.split("\\begin{document}", 1)
+    body = mark_continuations(body)
     out = (a.out or a.tex.parent).resolve()
     work = out / f"{a.tex.stem}_docbuild"
     work.mkdir(parents=True, exist_ok=True)
@@ -359,12 +526,12 @@ def main():
     body = re.sub(r"\\ref\{([^}]*)\}", lambda m: labels[m.group(1)], body)
     body = re.sub(r"\\cite\{([^}]*)\}", lambda m: cite_text(m.group(1), order), body)
     body = replace_bibliography(body)
-    body = front_matter(body)
+    body, authors = front_matter(body)
     for cmd in ("balance", "IEEEoverridecommandlockouts"):
         body = body.replace("\\" + cmd, "")
 
     # equations last: their \label must survive until the numbering above
-    docx_body, _ = replace_equations(body)
+    docx_body, _ = replace_equations(body.replace(f"{CONTINUE} ", ""))
     html_body, eqs = replace_equations(body, preamble, work)
     docx_body, html_body = (re.sub(r"\\label\{[^}]*\}", "", b) for b in (docx_body, html_body))
 
@@ -373,13 +540,17 @@ def main():
                                            encoding="utf-8", newline="\n")
     (work / f"{stem}_html.tex").write_text(preamble + "\\begin{document}" + html_body,
                                            encoding="utf-8", newline="\n")
-    docx = out / f"{stem}.docx"
+    # single column with Word equations; the IEEE-layout .docx is exported
+    # from the finished Google Doc (see gdoc_ieee.py)
+    docx = out / f"{stem}_pandoc.docx"
     subprocess.run(["pandoc", f"{stem}_docx.tex", "-o", str(docx), "--resource-path", str(work),
                     "--reference-doc", str(times_reference(work))], cwd=work, check=True)
-    html = work / f"{stem}.html"
+    html = work / f"{stem}{'_ieee' if a.ieee else ''}.html"
     subprocess.run(["pandoc", f"{stem}_html.tex", "-s", "--wrap=none", "-o", str(html)],
                    cwd=work, check=True)
-    html.write_text(polish_html(html.read_text(encoding="utf-8"), figs + eqs, a.img_base),
+    raw = html.read_text(encoding="utf-8")
+    html.write_text(ieee_html(raw, figs + eqs, img_src, authors) if a.ieee
+                    else polish_html(raw, figs + eqs, img_src),
                     encoding="utf-8", newline="\n")
     print(f"wrote {docx}\nwrote {html}\nimages in {work}: "
           + ", ".join(f[0] for f in figs + eqs))

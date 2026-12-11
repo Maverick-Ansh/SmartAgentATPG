@@ -169,7 +169,9 @@ BIOS = [
 ]
 
 
-def bio(name, photo, text):
+def bio(name, photo, text, last=False):
+    if last:  # the class wants \EOD at the end of the last paragraph
+        text += r"\EOD"
     if (outdir / photo).exists():
         return (f"\\begin{{IEEEbiography}}[{{\\includegraphics[width=1in,height=1.25in,"
                 f"clip,keepaspectratio]{{{photo}}}}}]{{{name}}}\n{text}\n"
@@ -185,9 +187,7 @@ The authors used Claude (Anthropic), an AI assistant, to help draw the figures
 and write parts of the experiment code. The authors checked every result, number
 and reference and take full responsibility for the content.
 
-""" + bib + "\n\n\\raggedbottom\n\n" + "\n".join(bio(*b) for b in BIOS) + r"""
-\EOD
-
+""" + bib + "\n\n\\raggedbottom\n\n" + "\n".join(bio(*b, last=(b is BIOS[-1])) for b in BIOS) + r"""
 \end{document}
 """
 

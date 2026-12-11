@@ -186,8 +186,7 @@ table(g, ["IEEE Access rule", "Normal IEEE paper (fixed)", "IEEE Access version"
     ["Author names, affiliation, e-mails, corresponding author line",
      "Not used in this format", "Yes"],
     ["Short biography of every author below the references", "Not used in this format",
-     "Yes. All four written. Photos for three authors (photos are optional at "
-     "submission)"],
+     "Yes. All four written, each with a photo"],
     ["Use of AI tools disclosed in the Acknowledgment", "No. Add it if this copy goes to an IEEE venue",
      "Yes. Figures and parts of the code"],
     ["Length under 20 pages (no hard limit)", "Yes. 9 pages (Word), 10 (LaTeX)",
@@ -208,14 +207,10 @@ bullets(g, [
     [("Check the biographies. ", {"bold": True}),
      ("Sakthivel R's biography was written from the LinkedIn profile (Ph.D. 2014, "
       "at VIT since 2004, Associate Dean, visiting professor at Tor Vergata). Ask "
-      "Sakthivel R to confirm the Ph.D. institution and the research interests.", {})],
-    [("Add P Manoj Kumar's photo (optional). ", {"bold": True}),
-     ("Save a head-and-shoulders photo, cropped to 4:5 portrait, as "
-      "photo_p_manoj_kumar.jpg in LaTeX_source, change that biography in "
-      "SmartPODEM_IEEE_Access.tex to the photo form used by the other three, and "
-      "rebuild. Easiest: upload the zip to Overleaf as a new project, compiler "
-      "pdfLaTeX, and download the PDF and source zip. Or run pdflatex three times "
-      "in the folder.", {})],
+      "Sakthivel R to confirm the Ph.D. institution and the research interests. "
+      "To change any text, edit LaTeX_source/SmartPODEM_IEEE_Access.tex and rebuild. "
+      "Easiest: upload the zip to Overleaf as a new project, compiler pdfLaTeX, and "
+      "download the PDF and source zip. Or run pdflatex three times in the folder.", {})],
     [("Confirm the affiliation and corresponding author. ", {"bold": True}),
      ("Sakthivel R is listed under the School of Electronics Engineering. Check this. "
       "Ansh Vivek is set as the corresponding author. In many student papers the "

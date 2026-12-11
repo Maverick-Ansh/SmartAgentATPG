@@ -1,0 +1,1135 @@
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+% method names: uppercase at a smaller size (the Access Times has no small caps)
+\newcommand{\sm}[1]{{\footnotesize\MakeUppercase{#1}}}
+\newcommand{\pv}[2]{$#1{\times}10^{#2}$}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2026.DOI}
+
+\title{SmartPODEM: Self-Supervised Circuit Adaptation for Neural-Guided
+Automatic Test Pattern Generation}
+\author{\uppercase{Ansh Vivek}\authorrefmark{1},
+\uppercase{P Manoj Kumar}\authorrefmark{1},
+\uppercase{Keshav Mohta}\authorrefmark{1}, AND
+\uppercase{Sakthivel R}\authorrefmark{1}}
+
+\address[1]{School of Electronics Engineering, Vellore Institute of Technology,
+Vellore 632014, India (e-mail: ansh.vivek2024@vitstudent.ac.in,
+pragallapati.manoj2024@vitstudent.ac.in, keshav.mohta2024@vitstudent.ac.in,
+rsakthivel@vit.ac.in)}
+
+\markboth
+{Vivek \headeretal: SmartPODEM: Self-Supervised Circuit Adaptation for Neural-Guided ATPG}
+{Vivek \headeretal: SmartPODEM: Self-Supervised Circuit Adaptation for Neural-Guided ATPG}
+
+\corresp{Corresponding author: Ansh Vivek (e-mail: ansh.vivek2024@vitstudent.ac.in).}
+
+\begin{abstract}
+Manufactured chips can contain defects, so each chip is tested.
+Automatic test pattern generation finds input patterns that expose these
+defects. The classic path-oriented decision making (PODEM) search sets inputs
+one by one and backtracks at dead ends, so it can give up on hard faults. We ask whether a graph neural network can make this search
+succeed more often without changing its answers. Our network reads a circuit
+and a target fault and proposes one complete input vector. On unseen circuits
+this vector alone detects only 38\% to 44\% of faults, so we use it as a guide.
+SmartPODEM combines three ideas. A cheap PODEM run with a 10-backtrack limit
+settles most faults. On the hard faults that remain, the network's vector
+steers the backtrace of PODEM, and every answer stays exact because PODEM still
+explores every branch. Finally, the network is fine-tuned on each new circuit
+with test cubes the cheap run already found, so the circuit supplies
+its own labels. On circuits seen in training, SmartPODEM raises fault coverage
+from 92.59\% to 99.64\%, loses no fault, and runs in 0.92 times the time of
+PODEM. On 23 unseen circuits with 281,188 faults, adapted SmartPODEM detects
+more hard faults than a matched classical flow in each of three adaptation
+seeds, and on four new designs of up to 50,281 nodes it confirms two
+pre-registered hypotheses. Without adaptation the network gives no gain on new
+circuits. The adapted flow costs 1.5 to 1.7 times the classical run time.
+\end{abstract}
+
+\begin{keywords}
+Automatic test pattern generation, graph neural networks, PODEM, SCOAP, self-supervised learning, stuck-at faults, test-time adaptation.
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+\section{Introduction}
+%=====================================================================
+\PARstart{E}{very} chip that leaves a factory may carry defects. A metal line may be broken,
+or two lines may touch. Before a chip ships, testers apply input patterns and compare the results against a known good chip. If the outputs do not match, the defect is exposed. Automatic test pattern
+generation (ATPG) is the task of finding such patterns. Each defect is modeled
+as a stuck-at fault, a single wire whose value is frozen at 0 or at 1
+\cite{roth1966}. A design with a million wires has two million such faults, and
+ATPG must find a pattern for each one or prove that none exists.
+
+Finding a test for one fault is NP-complete \cite{ibarra1975}. In practice the
+classic solvers handle most faults quickly and struggle on a small remainder.
+Path-oriented decision making (PODEM) \cite{goel1980} is the best known of them. It sets primary inputs one by one, simulates the downstream effects, and backtracks the moment it hits a contradiction. Each undo is called a backtrack. Every
+fault gets a backtrack budget, and when the budget runs out the fault is
+aborted and stays untested. Most of the lost coverage comes from these hard
+faults. FAN \cite{fujiwara1983}, SOCRATES \cite{schulz1987}, recursive learning
+\cite{kunz1992} and ATPG based on Boolean satisfiability (SAT) \cite{larrabee1989,silva1996,moskewicz2001}
+all improve how this search chooses and prunes. Parallel ATPG splits the fault
+list across many processor threads to cut the run time \cite{lin2018,lin2019}.
+
+Recent work adds machine learning. Graph neural networks estimate testability
+\cite{ma2019} or learn gate representations \cite{li2022deepgate}. Learned
+policies choose the backtrace path inside PODEM
+\cite{roy2020,li2023ats,li2024smartatpg}, and a learned dispatcher picks between
+ATPG engines \cite{ye2023}. These methods share two weak points. A model is
+trained on some circuits and then used on others, and a new design can look very
+different from the training set. A model that is consulted at every decision can
+also cost more time than it saves.
+
+We began from a more direct question. Can a network read a circuit and a fault
+and write down the test itself, with no search at all? We built such a network
+and studied it over twelve experimental stages (Section~\ref{sec:motivation}).
+On circuits it had not seen, its vector detected 38\% to 44\% of faults, against
+20\% for a random vector. Reinforcement learning and adversarial training did
+not change this. Yet many of its failed vectors were one input flip away from a
+working test. This suggested a different job for the network: to point the
+search in a good direction, even when its own vector is wrong.
+
+This paper describes SmartPODEM, a PODEM solver guided by that network. It rests
+on three ideas.
+\begin{enumerate}
+\item \emph{Selective use.} Plain PODEM first runs with a budget of 10
+backtracks. This settles about 98\% of the faults of our unseen circuits in
+milliseconds. Only the faults it leaves open pay for a network call.
+\item \emph{A steered backtrace.} The network's vector is simulated once. When
+PODEM must choose which input of a gate to pursue, it prefers the input whose
+value under that vector already matches what it needs. PODEM still explores
+every branch, so a reported answer is never wrong.
+\item \emph{Self-supervised circuit adaptation.} The cheap first run solves most
+faults of a new circuit, and each solution is a verified test cube. We fine-tune
+the network on these cubes for 300 steps before it guides the hard faults. No
+labels come from outside the circuit.
+\end{enumerate}
+
+We test SmartPODEM on three tiers: circuits the network was trained on, 23
+unseen circuits in two synthesis flows, and four new designs of up to 50,281
+nodes. We pre-registered our hypotheses before conducting the experimental runs and validated all adapted results across three random seeds. To ensure full transparency, we also report the method's limitations and computational overhead.
+
+%=====================================================================
+\section{Background}
+\label{sec:background}
+%=====================================================================
+\subsection{Faults and Tests}
+A combinational circuit is a network of logic gates with no loops. Its primary
+inputs (PIs) are set by the tester and its primary outputs (POs) are observed.
+A test vector $\mathbf{x}$ gives each PI the value 0 or 1. Under the single
+stuck-at fault model, one wire $s$ is held at a fixed value. We write $s/0$ for
+stuck-at-0 and $s/1$ for stuck-at-1. A vector detects fault $f$ when at least
+one output of the faulty circuit differs from the good circuit:
+\begin{equation}
+\mathrm{detect}(\mathbf{x}, f) = \bigvee_{o \in \mathrm{PO}}
+\big( y_o(\mathbf{x}) \oplus y^{f}_o(\mathbf{x}) \big),
+\label{eq:detect}
+\end{equation}
+where $y_o$ is output $o$ of the good circuit, $y^f_o$ the same output with the
+fault present, $\oplus$ is exclusive OR and $\bigvee$ is OR over all outputs.
+
+Two things must happen at once (Fig.~\ref{fig:detect}). The first is
+\emph{activation}. The vector must drive $s$ to the opposite of its stuck value,
+so that the two circuits differ at $s$. The second is \emph{propagation}. The
+difference must travel along a path to some output. At each gate on that path
+the other inputs, called side inputs, must hold the gate's non-controlling
+value. A controlling value is one that fixes a gate's output alone, such as 0
+for AND and 1 for OR. If a side input of an AND gate is 0, its output is 0
+whatever the faulty wire does, and the difference is lost.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1.pdf}
+\caption{A test for the fault $s/0$. Activation needs $s{=}1$, so $a{=}b{=}1$
+(blue wires). Propagation needs the side inputs (green wires) at their
+non-controlling values, 1 on the second AND gate (here $c{=}1$) and 0 on the OR
+gate ($e{=}0$). $D$ marks a wire that is 1 in the good circuit and 0 in the
+faulty one, and the red wires carry it to the output. Input $d$ is a don't-care.}
+\label{fig:detect}
+\end{figure}
+
+Often only some PIs matter for a given fault. A \emph{cube} is a partial
+assignment in which the PIs that matter, the \emph{care bits}, are 0 or 1 and the
+rest are $X$, meaning any value. The cube $a{=}b{=}c{=}1, e{=}0, d{=}X$ is a test
+for the fault in Fig.~\ref{fig:detect}. A fault with no test at all is called
+untestable. A solver may call a fault untestable only after showing that no
+assignment works.
+
+\subsection{PODEM}
+Roth's D-calculus \cite{roth1966} tracks the good and the faulty circuit together.
+Each wire carries a pair (good value, faulty value). The pair $(1,0)$ is written
+$D$ and $(0,1)$ is written $\bar{D}$. A wire whose value is not yet decided holds
+$X$. The \emph{D-frontier} is the set of gates whose output is still $X$ while
+some input carries $D$ or $\bar{D}$. These are the gates through which the
+difference can still move toward an output.
+
+PODEM \cite{goel1980} makes decisions only on primary inputs. It repeats four
+steps.
+\begin{enumerate}
+\item \emph{Objective.} If the fault is not yet active, the objective is to set
+$s$ to the opposite of its stuck value. The alternative is to set the D-frontier gate's side input to its non-controlling value.
+\item \emph{Backtrace.} PODEM walks from the objective backward through gates
+whose outputs are still $X$ until it reaches a PI. At each gate it chooses one
+$X$ input to follow and flips the needed value at inverting gates. The PI and
+value it reaches become the next decision.
+\item \emph{Implication.} PODEM sets that PI and simulates forward in
+three-valued logic ($0$, $1$, $X$) to find every value that now follows.
+\item \emph{Backtrack.} If the fault can no longer be activated, or no path of
+$X$ wires leads from the D-frontier to an output, the current assignment cannot
+grow into a test. PODEM then flips the most recent decision that has not been
+flipped yet. Each flip counts as one backtrack.
+\end{enumerate}
+The search ends as \sm{detected} when $D$ or $\bar{D}$ reaches an output and as
+\sm{untestable} when every decision has been flipped. It ends as \sm{aborted}
+when the backtrack count passes the budget.
+
+The choice in step 2 matters a great deal. Some gate outputs can be produced by a
+single input, for example an AND gate that must output 0. There PODEM follows the
+easiest input. Other outputs need every input set, for example an AND gate that
+must output 1. PODEM targets the hardest inputs first so that hopeless paths fail early. Standard PODEM measures difficulty based on an input's level, which is simply its distance from the primary inputs (PIs). However, this level tells us nothing about the actual logic. When PODEM picks a
+poor input, it builds a partial assignment that later conflicts with another
+objective, and it pays one backtrack at a time to undo it.
+
+\subsection{SCOAP}
+The Sandia controllability/observability analysis program (SCOAP)
+\cite{goldstein1979} gives a better measure of difficulty. The
+0-controllability $CC_0(s)$ of a wire $s$ estimates how many wires must be set to
+force $s$ to 0, and $CC_1(s)$ does the same for 1. A PI costs 1. An AND gate with
+inputs $a$ and $b$ outputs 1 only when both inputs are 1, so its $CC_1$ is
+$CC_1(a)+CC_1(b)+1$. It outputs 0 when either input is 0, so its $CC_0$ is
+$\min(CC_0(a),CC_0(b))+1$. Other gates follow the same reasoning. SCOAP-guided
+PODEM uses these numbers in place of level. They are computed once per circuit in
+linear time. SCOAP treats the inputs of a gate as independent, which is false when
+one signal reaches a gate along two paths (reconvergent fanout), so it can still
+mislead the backtrace.
+
+\subsection{Related Work}
+The first neural approach to test generation minimized an energy function on a
+Hopfield network built from the circuit \cite{chakradhar1988}. Later methods
+learn testability \cite{ma2019}, gate embeddings \cite{li2022deepgate},
+backtrace choices by supervised learning \cite{roy2020} or by reinforcement
+learning \cite{li2023ats,li2024smartatpg}, and engine dispatch \cite{ye2023}.
+Large language models have been tried as ATPG agents \cite{firouzi2026}.
+Learning and search also appear around the test flow, outside the search for a
+single fault. A stacking ensemble, which combines the votes of several
+classifiers, detects faults in digital logic circuits from features inspired by
+SAT solving \cite{chandradevi2026}. Ant colony optimization orders and trims
+test patterns to lower the power drawn during test \cite{ashapon2025}, and a
+feedback-driven choice of test clock keeps pattern sets compact for small delay
+defects \cite{muthukrishnan2024}. A recent survey covers machine learning across
+the design automation flow for FPGAs \cite{biscontini2024}. In satisfiability
+solving, NeuroSAT learned to predict whether a formula can be satisfied
+\cite{selsam2019}, and a later model adds Transformer and recurrent layers to the
+same prediction \cite{chang2024}. Network predictions have also guided the
+branching of a classical SAT solver \cite{selsam2019sat}, and a self-organizing
+map network clusters the structure of a SAT problem so that it can be split into
+parts and solved faster \cite{yun2025}. Our work belongs with the guided
+solvers. It differs in two ways. The network proposes one whole vector per fault
+and is called only on hard faults. And it is adapted to each circuit before use.
+This is a form of test-time training \cite{sun2020}, in which a model keeps
+learning on the data it is about to be tested on. Here the labels come from a
+classical solver run on the same circuit.
+
+%=====================================================================
+\section{Motivation: A Network That Writes Tests Alone}
+\label{sec:motivation}
+%=====================================================================
+\subsection{The Network}
+We turn a netlist into a directed graph. Each node is a PI, a gate or a PO. It
+carries 26 structural features, such as its gate type, level and fanout, and 5
+fault features: whether it is the fault site, whether the fault is stuck-at-0 or
+stuck-at-1, and whether it lies in the site's input cone or output cone. Edges
+come in two kinds. A \emph{drive} edge points from a gate to each gate it feeds.
+A \emph{justify} edge points the other way. Values flow forward along drive
+edges, and requirements (``this wire must be 1'') flow backward along justify
+edges, so the two kinds get separate weights \cite{wang2019hgat}.
+
+The encoder visits the graph in topological order, the order a logic simulator
+uses. In the forward sweep each node, level by level, combines the states of the
+nodes that drive it with a graph attention layer \cite{velickovic2018}.
+Attention gives each incoming node a learned weight, computed from the two nodes'
+states and gate types, and the weights over one node's inputs sum to 1. The
+backward sweep does the same along justify edges, starting from the outputs.
+After the two sweeps every PI has received information from every node it can
+reach, however deep the circuit is. A small network, shared by all PIs, then maps
+each PI's 64-number state to a probability $p_i$ that the PI should be 1. The
+network's vector is $v_i = [\,p_i \ge 0.5\,]$. The model has 22,673 parameters.
+
+Training targets are PODEM cubes. The loss is binary cross-entropy on care bits
+only, since an $X$ bit has no correct value:
+\begin{equation}
+\mathcal{L} = -\frac{1}{\sum_i c_i} \sum_{i} c_i
+\big[\, t_i \log p_i + (1-t_i) \log (1-p_i) \,\big],
+\label{eq:care}
+\end{equation}
+where $t_i$ is bit $i$ of the cube and $c_i$ is 1 for a care bit and 0 for an $X$.
+A second term, weighted at 0.1, uses probability-based simulation instead of binary bits to reward inputs that offer a high probability of detection. The training set holds six
+ISCAS-85 circuits \cite{brglez1985} (c17, c432, c499, c880, c1355, c1908) and 26
+generated circuits from eight families, such as adders, multipliers, comparators
+and parity trees. Half of the generated examples use a second synthesis flow, so
+that the network sees NAND, NOR and XNOR cells. A final stage of policy-gradient
+reinforcement learning, in the style of proximal policy optimization
+\cite{schulman2015,engstrom2020}, used exact detection as the reward and a
+penalty for moving far from the supervised model. We call the result model $Z$.
+It is the starting point for everything in Sections~\ref{sec:method} and
+\ref{sec:results}.
+
+\subsection{What the Network Achieved Alone}
+Table~\ref{tab:oneshot} follows the main versions on two fault sets. Familiar
+faults are faults of the six training circuits that were held out of training.
+Held-out faults are 2,459 sampled faults of five ISCAS-85 circuits the network
+never saw (c2670, c3540, c5315, c6288, c7552). PODEM detects all of them, because
+they were sampled from faults PODEM solves.
+
+\begin{table}[t]
+\centering
+\caption{Detection by the Network's Single Vector (\%, Mean of Three Seeds)}
+\label{tab:oneshot}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r@{}}
+\toprule
+Version & Familiar & Held-out \\
+\midrule
+One uniform random vector & 18.9 & 20.3 \\
+Recurrent attention encoder, 6 ISCAS circuits & 60.9 & 27.2 \\
+Topological encoder (this section) & 68.8 & 30.3 \\
+\quad + 26 generated circuits & 62.8 & 37.9 \\
+\quad + training for 10,000 steps & 67.8 & 41.4 \\
+\quad best snapshot, chosen on new validation circuits & 54.3 & 44.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two changes moved transfer to new circuits. The topological encoder lets every PI
+see its whole cone. Because the generated circuits introduce structural variety, and a control group with the same number of examples performed equally well, we can conclude that this variety drove the performance gains. The
+amount of data did not matter. The final model $Z$ detects 38.1\% of held-out faults (mean
+of four reinforcement-learning runs). Faults that a random vector detects with
+probability below 1\% stay at 2\% to 7\% for every version.
+
+Reinforcement learning did not change this picture. Against a supervised run of
+the same size, fine-tuning with exact detection as the reward added 0.57 points on
+held-out faults (95\% interval 0.25 to 0.89), all of it in one synthesis flow. A
+learned adversary that chose which training faults to rehearse added 0.26 points
+(interval $-0.22$ to 0.73). One that chose which training circuits to rehearse
+added $-0.16$ points (interval $-1.25$ to 0.92).
+
+Yet the failures were close. For the network with generated circuits, 57.8\% of
+failed held-out vectors became tests after flipping a single PI, and on the
+16-bit multiplier c6288 the share was 92.3\%. This closeness did not make simple
+search on top of the network useful. Up to 32 single flips of the network's
+vector reached 68.7\% of held-out faults. The network's vector followed by up to
+32 random vectors reached 84.1\%.
+
+\subsection{Two Lessons}
+The network's vector is a poor final answer. It is, however, one complete
+assignment that nearly satisfies all the conditions of the fault at once. A
+search that can repair a few wrong bits might use it well. That is the first
+lesson. The second is that what the network learns about one circuit carries over
+poorly to another. If a new circuit is to be handled well, the network has to
+learn something about that circuit. The next section turns these two lessons into
+the two halves of SmartPODEM.
+
+%=====================================================================
+\section{SmartPODEM}
+\label{sec:method}
+%=====================================================================
+Fig.~\ref{fig:flow} shows the flow. Every fault first meets a cheap classical
+screen. Only the faults the screen leaves open meet the network, and the network
+they meet has been adapted to their circuit.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig2.pdf}
+\caption{The SmartPODEM flow. The screen settles most faults and its detected
+faults supply the cubes for adaptation. Hard faults get one network pass, a
+33-vector pre-search and a guided PODEM search. The classical twin \sm{CL} is the
+same flow with 33 random vectors in step 4 and SCOAP-guided PODEM in step 5.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Selective Screen}
+PODEM with a budget of 10 backtracks runs on every fault. On our 23 unseen
+circuits it resolves 98.1\% of faults in one synthesis flow and 97.9\% in the
+other. A resolved fault is finished. The rest are \emph{escalated}, and we call
+them hard faults. When a hard fault occurs, it only gets whatever is left from the original 200-backtrack limit. Because of this, SmartPODEM never searches through more steps than standard PODEM operating with a strict 200-backtrack budget.
+\subsection{Pre-Search}
+One forward pass gives $p$ and the vector $v$. We form 32 more vectors, each with
+one PI of $v$ flipped. The flipped PIs are the ones that can influence the fault,
+least confident first, where confidence is $|p_i - 0.5|$. The 33 vectors are
+judged by exact simulation in one bit-parallel pass. Bit-parallel simulation puts
+a different vector in each bit of a machine word, so one sweep of bitwise AND, OR
+and XOR operations evaluates all of them at once. If any vector detects the fault,
+the fault is finished with no backtrack.
+
+\subsection{Steered Backtrace}
+If pre-search fails, we simulate $v$ once in the good circuit. This is exact
+two-valued simulation, with no probabilities, and it gives every wire $u$ a value
+$\hat{v}(u)$. When the backtrace at a gate needs value $w$ on one of its inputs,
+it scores each input $u$ that is still $X$ with the pair
+\begin{equation}
+\mathrm{key}(u) = \big(\, [\,\hat{v}(u) \ne w\,],\; CC_w(u) \,\big).
+\label{eq:key}
+\end{equation}
+We first compare pairs by their first value. If there is a tie, we look at the second value to decide. If only one input is needed, PODEM just grabs the smallest key. It prefers an input that the
+network's vector already sets to $w$, and among those the one SCOAP rates
+easiest. Where every input must be set, PODEM takes the largest key. It first
+pursues an input that the vector sets wrong, since that requirement is the most
+likely to fail, and breaks ties by the highest SCOAP cost. We call this the repair
+rule. An exclusive-OR gate has no controlling value, so PODEM picks by the key
+with the value the parity requires. When the backtrace reaches a PI $i$, the
+network chooses which value to try first if it is confident: 1 when
+$p_i \ge 0.6$, 0 when $p_i \le 0.4$, and PODEM's own value otherwise. Side inputs
+in the objective step are taken in SCOAP order.
+
+The idea behind (\ref{eq:key}) is simple. PODEM makes its choices one gate at a
+time. The network's vector is one assignment that nearly satisfies every
+requirement of the fault together. Following it keeps PODEM's separate choices
+consistent with each other, and implication and backtracking repair the few bits
+that are wrong. We also test versions that break ties by level, as plain PODEM
+does (\sm{FZ-L} and \sm{SP-L} in Table~\ref{tab:methods}). Fig.~\ref{fig:key}
+works through both kinds of gate.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig3.pdf}
+\caption{The steered backtrace at one gate. $\hat v$ is the input's value when the
+network's vector is simulated, and $CC$ is its SCOAP cost for the needed value.
+The thick blue wire is the input the steered backtrace follows, and the
+thin gray wire is the input SCOAP alone would follow. In (a) it follows the input
+that the vector has already set to 0. In (b) it first follows the input that the
+vector sets wrong.}
+\label{fig:key}
+\end{figure}
+
+\subsection{Why Every Answer Stays Exact}
+PODEM decides only primary inputs. Any rule that picks an unassigned PI and tries
+both of its values explores the same tree of PI assignments, pruned only where
+implication proves the current objective impossible. The guidance changes the
+order of exploration. It cannot remove a branch. So a fault is reported
+untestable only after the whole tree has been searched, exactly as in PODEM, and
+a reported test is a real test. The guidance can change only whether the answer
+arrives within the budget. As an independent check, every \sm{detected} cube is
+simulated exactly with its $X$ bits set to 0 and again with them set to 1. Both
+must detect the fault.
+
+\subsection{Self-Supervised Circuit Adaptation}
+When a new circuit arrives, the screen has already solved most of its faults. Each
+solution is a verified cube with a known care mask. These cubes are exactly the
+kind of target model $Z$ was trained on, and they cost nothing extra. Adaptation
+uses them in five steps.
+\begin{enumerate}
+\item \emph{Pool.} Every fault the screen detected enters the pool with its cube.
+Escalated faults are never read, except to know which wires they sit on.
+\item \emph{Strict filter.} Each wire carries two faults, stuck-at-0 and
+stuck-at-1. We remove from the pool every fault whose wire also carries an
+escalated fault. With $P$ the pool and $E$ the escalated faults,
+\begin{equation}
+P_{\text{strict}} = \{\, f \in P : \mathrm{site}(f) \notin
+\mathrm{site}(E) \,\}.
+\label{eq:strict}
+\end{equation}
+\item \emph{Split.} The pool is split by wire, 90\% for training and 10\% for
+validation, so the two parts share no wire. At most 4,000 training and 150
+validation faults are drawn.
+\item \emph{Fine-tune.} $Z$ is trained with loss (\ref{eq:care}) for 300 steps,
+with AdamW \cite{loshchilov2019} at learning rate $3{\times}10^{-4}$, batch 32 and
+gradient clipping at 1.0.
+\item \emph{Select.} The adapted weights are kept only if their single vector
+detects more validation faults than $Z$ does. Otherwise $Z$ is kept.
+\end{enumerate}
+Circuits with fewer than 34 hard faults are not adapted, and $Z$ guides them
+unchanged. The threshold comes from an earlier run in which adaptation gained 0.03
+detections per hard fault, so about one fault is expected at 34.
+
+We call this self-supervised because no label comes from outside the circuit. The
+labels are the circuit's own easy-fault cubes, produced as a side effect of the
+screen. Since the screen keeps each cube's care mask, building the training data
+takes 4 to 6 seconds per circuit. The strict filter began as an ablation. It
+removes the easy half of every hard wire, and it turned out at least as good as
+the plain pool (Section~\ref{sec:discussion}).
+
+%=====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+%=====================================================================
+\subsection{Circuits, Flows and Faults}
+Every netlist is produced by Yosys \cite{wolf2013} in two synthesis flows. The
+\emph{techmap} flow maps the design onto simple AND, OR, NOT and XOR cells with no
+optimization, so a NAND becomes an AND followed by a NOT. The \emph{gates} flow
+runs the ABC optimizer onto a library with NAND, NOR and XNOR cells, which
+restructures the logic. The two flows give different netlists and different fault
+lists for the same function. We use every single stuck-at fault on every stem and
+branch, with no fault collapsing.
+
+The ISCAS-89 \cite{brglez1989} and ITC'99 \cite{corno2000} designs are sequential.
+We test them as full-scan cores. In a full-scan chip every flip-flop can be loaded
+and read through a shift chain, so a test only has to handle the logic between
+flip-flops. We cut each flip-flop, so its output becomes an extra PI and its input
+an extra PO. Every netlist was checked against its source on 4,096 random patterns
+at every output. Table~\ref{tab:tiers} lists the three tiers.
+
+\begin{table}[t]
+\centering
+\caption{Benchmark Tiers. Hard Faults Are Those the 10-Backtrack Screen Leaves
+Open.}
+\label{tab:tiers}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{1.25cm} L{3.9cm} r r@{}}
+\toprule
+Tier & Circuits & Faults & Hard \\
+\midrule
+1 (dev.) & c432, c1355, c1908 (all faults), c6288, c7552 (500 each) & 8,366 & 688 \\
+1 (conf.) & c499, c880 (all), c2670, c3540, c5315 (500 each) & 4,432 & 108 \\
+2 techmap & 5 held-out ISCAS-85 and 18 full-scan cores (13 ISCAS-89, 5 ITC'99), every fault & 178,024 & 3,397 \\
+2 gates & the same 23 circuits & 103,164 & 2,190 \\
+3 techmap & b15\_1, b17, s35932, s38417, 10,000 sampled faults each & 40,000 & 4,598 \\
+3 gates & the same 4 designs & 40,000 & 2,658 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tier 1 holds every fault of five circuits the network was trained on (c432, c1355,
+c1908, c499, c880). It saw PODEM's tests for 80\% of their fault sites. Tier~1
+also holds samples of five unseen ISCAS-85 circuits. Tier 2 holds 23
+circuits the network never saw, from 207 to 11,197 nodes. Tier 3 holds four
+designs no earlier stage touched. The largest, b17 under techmap, has 50,281 nodes,
+1,452 PIs and 167 levels, which is 4.5 times the largest Tier~2 circuit. Its
+designs leave 9.1\% of faults to escalation, against about 2\% in Tier~2. To fit
+our compute, Tier~3 searches a fixed sample of at most 400 hard faults per design
+and flow, 2,540 in all, the same for every method and seed.
+
+\subsection{Methods}
+Table~\ref{tab:methods} lists the methods. \sm{CL} is the classical twin of
+SmartPODEM. It has the same screen, the same number of simulated vectors and the
+same budget, with random vectors and SCOAP in place of the network, so comparing
+\sm{SP} with \sm{CL} isolates what the network adds. \sm{SP66} and \sm{CL66} add 33
+random vectors before the 33 network or random vectors, and are compared with each
+other. Every budget is 200 backtracks per fault, with a 60-second safety timeout
+that counts as an abort.
+
+\begin{table}[t]
+\centering
+\caption{Methods Compared. The Last Column Gives the Name Used in Our Code.}
+\label{tab:methods}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l L{5.0cm} l@{}}
+\toprule
+Name & What it does & Code \\
+\midrule
+PODEM & level backtrace, 200 backtracks & M0 \\
+SCOAP & SCOAP-guided PODEM & M1 \\
+\sm{CL} & screen, 33 random vectors, SCOAP-PODEM & SC \\
+\sm{CL66} & screen, 66 random vectors, SCOAP-PODEM & SCX \\
+\sm{FZ-L} & screen, frozen $Z$, pre-search, steered backtrace with level ties & Sb \\
+\sm{FZ} & as \sm{FZ-L}, SCOAP ties and side inputs & Sbs \\
+\sm{SP-L} & as \sm{FZ-L} with the adapted network & Sba\_strict \\
+\sm{SP} & as \sm{FZ} with the adapted network (SmartPODEM) & Sbsa\_strict \\
+\sm{SP66} & as \sm{SP}, 33 random and 33 network vectors & SbsaX\_strict \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statistics}
+Every comparison is paired, because both methods run on the same faults. We report
+$b/c$, where $b$ counts faults only the first method detects and $c$ counts faults
+only the second detects. Faults that both detect, or both miss, say nothing about
+the difference. If the two methods were equally good, each of these discordant
+faults would fall either way with equal chance, like a fair coin. McNemar's exact
+test \cite{mcnemar1947} gives the probability $p$ of a split at least as uneven as
+$b/c$ under that assumption. With three adaptation seeds we also form a majority
+vote, in which a fault counts as detected when at least two seeds detect it.
+
+One large circuit could carry a fault-level result alone. So we also test at the
+level of circuits, with a Wilcoxon signed-rank test \cite{wilcoxon1945} on the
+per-circuit differences and a bootstrap interval that resamples whole circuits.
+Each stage's hypotheses were written down and committed to version control
+before its runs. This is called pre-registration, and it stops us from choosing a
+test after seeing the data. The strict recipe was chosen on the Tier~2 techmap
+faults, so the Tier~2 gates flow and Tier~3 are its clean tests. When three hypotheses are tested together, each must reach
+$p < 0.05/3 = 0.0167$ (a Bonferroni correction).
+
+\subsection{Platform}
+All runs used Kaggle machines with 4 CPU cores and two NVIDIA T4 GPUs. PODEM is
+our own Python implementation, with a median of about 16\,ms per fault. Every
+search and every network call runs on one CPU thread per process, and adaptation
+runs on a T4. Times are compared only within one pass, since passes ran under
+different loads.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+%=====================================================================
+\subsection{Circuits the Network Was Trained On}
+Table~\ref{tab:dev} gives the Tier~1 development set. PODEM aborts 615 of its 8,366
+faults. SCOAP lowers that to 311 and the classical twin \sm{CL} to 204. SmartPODEM
+with the frozen model (\sm{FZ-L}) aborts 25. It gains 590 faults over PODEM and
+loses none ($p = 5{\times}10^{-178}$), and it finishes in 195.9\,s against
+PODEM's 213.1\,s, network time included. Only the 688 hard faults ever called the
+network.
+
+\begin{table}[t]
+\centering
+\caption{Tier 1 Development Set (8,366 Faults, 688 Hard). Gained and Lost Are
+Counted Against PODEM. Times Come from One Pass.}
+\label{tab:dev}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Method & Coverage \% & Hard \% & Gained/lost & Time (s) \\
+\midrule
+PODEM & 92.59 & 10.6 & & 213.1 \\
+SCOAP & 96.22 & 56.0 & 312/8 & 170.8 \\
+\sm{CL} & 97.50 & 70.3 & 411/0 & 170.3 \\
+Network value choice only & 96.28 & 58.9 & 332/23 & \\
+Steered backtrace only & 98.39 & 83.0 & 498/13 & \\
+Both, on every fault & 99.25 & 95.4 & 583/26 & 869.2 \\
+Both, random $p$ (control) & 91.90 & 48.7 & 268/326 & \\
+\sm{FZ-L} (screen, pre-search, both) & \textbf{99.64} & \textbf{96.4} & \textbf{590/0} & 195.9 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The middle rows of Table~\ref{tab:dev} separate the parts. Letting the network
+choose only which value to try first solves 58.9\% of hard faults. Steering only
+the backtrace solves 83.0\%, and both together 95.4\%. So the steered backtrace is
+the active part. The same machinery driven by uniform random probabilities is
+worse than PODEM and loses 326 faults that PODEM solves. A random vector is also
+one complete assignment, so the information must come from the network. Running
+the network on every fault is 4 times slower, and on the unseen c7552 it loses 26
+faults that PODEM solves in 1 to 4 backtracks. The screen keeps such faults away
+from the network.
+
+The gain is largest where PODEM is weakest. When the training data was built, PODEM
+could not solve 529 of these faults even with 2,000 backtracks, so they were never
+training targets. At 200 backtracks PODEM solves none of them, SCOAP solves
+56.9\%, and the network-guided search 94.7\%. On c1355 the guided search solves 448
+of the 452 faults PODEM aborts, in a median of 3 backtracks. Only 72 of these are
+detected by the network's vector itself. We then gave the classical methods ten
+times the budget on the 615 faults PODEM aborts. At 2,000 backtracks \sm{CL}
+detects 542, SCOAP 534 and PODEM 82. \sm{FZ-L} detects 590 at 200.
+
+A confirmation set of 4,432 faults was run after the method was frozen. All four
+registered hypotheses held. \sm{FZ-L} beat PODEM 42/3 ($p = 9{\times}10^{-10}$)
+and \sm{CL} 33/1 ($p = 4{\times}10^{-9}$), took 1.05 times PODEM's time (the limit
+was 1.10), and beat the random-$p$ control. The split by circuit was a warning,
+however. On the training circuits c499 and c880 the score against \sm{CL} was
+28/0. On the three unseen circuits it was 5/1 ($p = 0.22$).
+
+\subsection{The Frozen Network on Unseen Circuits}
+We then ran every fault of the 23 Tier~2 circuits under techmap, 178,024 faults.
+Here the classical twin won. \sm{CL} detected 176 faults that \sm{FZ-L} missed,
+and \sm{FZ-L} detected 131 that \sm{CL} missed ($p = 0.012$). On unseen c7552 the
+network's own vector detects 24\% of faults, against 90\% on the training circuit
+c432. A vector that is wrong pulls the search the wrong way.
+
+Two changes followed. The first restored SCOAP as the tie-breaker. \sm{FZ-L} breaks
+ties by level, so SCOAP was never consulted once the network steered. \sm{FZ}
+beat \sm{FZ-L} 103/43 ($p = 7{\times}10^{-7}$) and removed the loss to \sm{CL}
+(141/126, $p = 0.39$), but it did not produce a gain. Over both flows \sm{FZ}
+against \sm{CL} is 333/302 ($p = 0.23$). The frozen network adds nothing on new
+circuits. The second change, adaptation, is the subject of the next
+subsection.
+
+\subsection{Adapted SmartPODEM on 23 Unseen Circuits}
+Table~\ref{tab:unseen} gives hard faults detected in Tier~2, with three adaptation
+seeds. Each seed changes the wire split, the training sample and the batch order.
+Every adapted method is above its classical baseline in every seed and in both
+flows. Whole-circuit coverage rises from 98.870\% (\sm{CL}) to 98.897\% (\sm{SP})
+and 98.933\% (\sm{SP66}) under techmap, and from 99.313\% to 99.412\% and
+99.456\% under gates. These differences look small because the screen settles
+about 98\% of faults for every method. All of them come from the 1\% to 2\% of
+faults that are hard.
+
+\begin{table}[t]
+\centering
+\caption{Tier 2: Hard Faults Detected on 23 Unseen Circuits. Adapted Methods Show
+Mean $\pm$ Standard Deviation over Three Seeds.}
+\label{tab:unseen}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Method & Techmap (3,397) & Gates (2,190) & Pooled \% \\
+\midrule
+PODEM & 1,457 & & \\
+\sm{CL} & 1,986 & 1,601 & 64.2 \\
+\sm{CL66} & 2,045 & 1,631 & 65.8 \\
+\sm{FZ-L} & 1,941 & 1,582 & 63.1 \\
+\sm{FZ} & 2,001 & 1,617 & 64.8 \\
+\sm{SP-L} & 2,046 $\pm$ 27 & 1,644 $\pm$ 5 & 66.1 \\
+\sm{SP} & 2,034 $\pm$ 34 & 1,703 $\pm$ 13 & 66.9 \\
+\sm{SP66} & \textbf{2,098 $\pm$ 19} & \textbf{1,749 $\pm$ 10} & \textbf{68.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:paired} gives the paired tests. Pooled over both flows, \sm{SP}
+beats \sm{CL} by a majority vote of 345/168 ($p = 4{\times}10^{-15}$), and each
+seed is significant on its own. \sm{SP66} beats \sm{CL66} 282/90
+($p = 4{\times}10^{-24}$). The circuit-level tests agree. The Wilcoxon $p$ is
+0.015 for \sm{SP} and 0.00056 for \sm{SP66}, and the circuit bootstrap interval
+lies above zero for all three adapted methods. The seed-to-seed spread is 5 to 34
+faults, a third to a sixth of the gap to \sm{CL}. The weakest case is \sm{SP} under
+techmap alone, which misses $p < 0.05$ in seed 1 ($p = 0.12$).
+
+\begin{table}[t]
+\centering
+\caption{Paired Tests on Hard Faults. Each Entry Is (Only $A$ Detects) / (Only
+$B$ Detects). The Frozen \sm{FZ} Has No Seeds.}
+\label{tab:paired}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+$A$ vs $B$ & Seed 0 & Seed 1 & Seed 2 & Majority & $p$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Tier 2, 23 unseen circuits, both flows (5,587 hard faults)}} \\
+\sm{SP} vs \sm{CL} & 369/167 & 342/227 & 332/199 & 345/168 & \pv{4}{-15} \\
+\sm{SP66} vs \sm{CL66} & 299/103 & 281/130 & 270/105 & 282/90 & \pv{4}{-24} \\
+\sm{SP-L} vs \sm{CL} & 379/242 & 365/290 & 344/246 & 364/228 & \pv{3}{-8} \\
+\sm{FZ} vs \sm{CL} & & & & 333/302 & 0.23 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Tier 3, 4 new designs, both flows (2,540 hard faults)}} \\
+\sm{SP} vs \sm{CL} (N1) & 328/184 & 290/218 & 281/221 & 291/192 & \pv{8}{-6} \\
+\sm{SP66} vs \sm{CL66} (N2) & 320/162 & 282/198 & 273/200 & 283/174 & \pv{4}{-7} \\
+\sm{FZ} vs \sm{CL} (N3) & & & & 245/284 & 0.098 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Adaptation also improves the network's own vectors. In the first
+adaptation run, the network's own vector detected 5.5\% of hard techmap faults
+before adaptation and 11.2\% after it, and with 32 flips 24.6\% and 36.4\%. None of
+these hard faults was in the adaptation data.
+
+\subsection{Four New Designs}
+Tier~3 asks whether the method works on designs that played no part in any
+decision. Three hypotheses were registered before any Tier~3 result was read, each
+at $p < 0.0167$. N1 says \sm{SP} beats \sm{CL}, N2 says \sm{SP66} beats \sm{CL66},
+and N3 says the frozen \sm{FZ} beats \sm{CL}. The bottom of Table~\ref{tab:paired}
+gives the outcome. N1 holds (291/192, $p = 8{\times}10^{-6}$) and N2 holds (283/174,
+$p = 4{\times}10^{-7}$), each in every seed. N2 wins in all 6 design-flows that have
+any discordant fault. N3 fails (245/284). On new designs the network helps only
+after adaptation.
+
+\begin{table}[t]
+\centering
+\caption{Tier 3: Sampled Hard Faults Detected per Design and Flow. Adapted
+Methods Show Seeds 0/1/2.}
+\label{tab:new}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Design, flow & Hard & PODEM & \sm{CL} & \sm{FZ} & \sm{SP} (seeds 0/1/2) \\
+\midrule
+b15\_1, techmap & 400 & 135 & 242 & 200 & 312 / 276 / 241 \\
+b17, techmap & 400 & 194 & 239 & 245 & 260 / 250 / 262 \\
+s35932, techmap & 400 & 19 & 19 & 19 & 19 / 19 / 19 \\
+s38417, techmap & 272 & 200 & 248 & 256 & 247 / 248 / 248 \\
+b15\_1, gates & 400 & 130 & 255 & 269 & 323 / 279 / 296 \\
+b17, gates & 400 & 163 & 241 & 222 & 232 / 249 / 247 \\
+s35932, gates & 47 & 47 & 47 & 47 & 47 / 47 / 47 \\
+s38417, gates & 221 & 139 & 209 & 203 & 204 / 204 / 200 \\
+\midrule
+Pooled & 2,540 & 1,027 & 1,500 & 1,461 & 1,644 / 1,572 / 1,560 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:new} shows where the gain lives. It sits in the ITC'99 designs:
+b15\_1 in both flows and b17 under techmap. On s38417 adaptation is flat to
+slightly negative. On s35932 every method finds exactly the same faults, and most
+of its hard faults look untestable (the screen had already proven 264 of its
+sampled techmap faults so). Seed spread is larger here than in Tier~2, mostly
+because seed 2 gains nothing on b15\_1 under techmap. Every seed still beats
+\sm{CL} when pooled. Because the new designs leave ten times more faults to
+escalation, adaptation adds 0.3 to 0.8 points of whole-design coverage, against
+0.02 to 0.1 in Tier~2.
+
+Fig.~\ref{fig:gain} puts Tiers~2 and~3 side by side. The frozen network stays
+within two points of \sm{CL} and falls below it on the new designs. The adapted
+network is above \sm{CL} in all four groups.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4.pdf}
+\caption{Hard faults detected beyond the classical twin \sm{CL}, in percentage
+points of each group's hard faults. Unseen is Tier~2 (3,397 and 2,190 hard
+faults), New is Tier~3 (1,472 and 1,068 sampled hard faults). Bars for the
+adapted network are means over three seeds, and whiskers show one standard
+deviation.}
+\label{fig:gain}
+\end{figure}
+
+\subsection{Cost}
+Adaptation is the main cost. Without it, the steered search with every network call
+included took 1.09 times (techmap) to 1.16 times (gates) the time of \sm{CL} over
+whole Tier~2 circuits. Our first adaptation recipe made the whole flow 2.1 to 3.4
+times \sm{CL}. Table~\ref{tab:cost} shows the ablation that cut it, run on the six
+Tier~2 techmap circuits that hold 2,333 of the 3,397 hard faults. Each
+configuration is scored by how many hard faults the adapted network's 33
+pre-search vectors detect (33-vec.) and by how many its single vector detects
+(1-shot), both before any search. The registered rule kept the cheapest
+configuration within 23 faults of the old recipe on both measures.
+
+\begin{table}[t]
+\centering
+\caption{Adaptation Cost Ablation on Six Techmap Circuits (2,333 Hard Faults,
+Seed 0)}
+\label{tab:cost}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l r l r r r@{}}
+\toprule
+Recipe & Steps & Det. & Time (s) & 1-shot & 33-vec. \\
+\midrule
+Earlier recipe & 300 & on & 4,565 & 290 & 984 \\
+Faster data path & 300 & on & 3,030 & 294 & 976 \\
+\textbf{Kept} & \textbf{300} & \textbf{off} & \textbf{2,020} & \textbf{316} & \textbf{976} \\
+Fewer steps & 100 & off & 681 & 365 & 887 \\
+ & 50 & off & 352 & 201 & 744 \\
+ & 25 & off & 189 & 181 & 715 \\
+No adaptation ($Z$) & 0 & & 0 & 139 & 640 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three facts came out of it. Keeping the screen's care masks makes data
+preparation almost free (4 to 6\,s per circuit against 125 to 412\,s for
+re-deriving cubes), and the new path reproduced the earlier adapted weights bit
+for bit. Deterministic GPU kernels (Det.\ in Table~\ref{tab:cost}) made training
+1.5 times slower and changed nothing that matters. The number of steps cannot be
+cut. At 100 steps the network loses about 97 detections, almost all on c6288 and
+c3540, even though its single vector looks better.
+
+With the kept recipe the whole flow costs 1.51 to 1.66 times \sm{CL} on Tier~2
+techmap and 1.61 to 1.68 times on gates, depending on the seed. On the new designs
+it costs 1.65 to 1.74 times under techmap and 1.47 to 1.59 times under gates. Our
+registered target of 1.35 to 1.5 times was not met. On b17 under techmap, 300
+steps took about 3,700\,s per seed, about 12\,s per step. Per extra hard fault
+detected, adaptation costs 13 to 90\,s on Tier~2.
+
+\subsection{Correctness}
+Over all runs of the adapted pipeline (103,721 method records) and every earlier
+SmartPODEM run, no fault was reported \sm{detected} by one method and
+\sm{untestable} by another, no search ended in an unresolved state, and every
+\sm{detected} cube passed the two-fill simulation check. Reruns of \sm{CL} and
+\sm{FZ-L} reproduced earlier records fault for fault, including search counts.
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+%=====================================================================
+\emph{Why steering works.} The level rule in PODEM selects among a gate's unassigned inputs without consideration for the logic values. On reconvergent logic full of exclusive-OR
+structure, such as c1355 (which is c499 with every XOR built from NAND gates),
+this leads it into partial assignments that conflict, and it undoes them one
+backtrack at a time. The network's vector is a single assignment that nearly
+satisfies all the requirements of the fault together. Steering toward it keeps
+the choices at different gates consistent. The random-$p$ control shows that
+consistency alone is not enough. The vector must also be close to a test.
+
+\emph{Why adaptation helps.} We think the network learns which inputs control
+which regions of this particular circuit. Easy and hard faults share most of their
+input cones, so cubes for easy faults teach the network the circuit's local
+structure. The doubling of the network's own hard-fault detection after
+adaptation, on faults it never trained on, supports this view. We do not
+understand why the strict filter is at least as good as the plain pool. Its gain
+does not appear where we expected it, on faults whose own wire was in the pool. It
+may be that the easy half of a hard wire teaches a misleading value, or the
+difference may be noise from a single early run. Three seeds show the strict
+recipe is stable. They do not explain it.
+
+\emph{Where it does not help.} On the ISCAS-89 designs s38417 and s35932,
+adaptation gave nothing. The gains on new designs come from the ITC'99 family,
+and b17 is built from three b15 cores, so two of our four new designs are one
+family. With 8 design-flows the circuit-level tests are weak. We would need more
+families of new designs to say how general the gain is.
+
+\emph{Cost.} Our PODEM is written in Python. A compiled ATPG engine is 10 to 100
+times faster per fault, which would make both the network calls and adaptation
+weigh more. Adaptation is slow because the encoder's sweeps run level by level,
+one small GPU step after another, so time grows with circuit depth and hardly
+depends on batch size. We can potentially lower these costs through untested methods like using larger batches with fewer steps, capturing GPU graphs, and reusing a single adaptation across multiple ATPG runs. 
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+A graph neural network that writes test vectors alone is a weak test generator
+on new circuits. Its vectors are still useful as a guide. SmartPODEM screens every
+fault with a cheap PODEM run, adapts the network to each circuit on the cubes that
+run produces, and lets the network's vector steer PODEM's backtrace on the faults
+that remain. Every answer stays exact. On circuits the network knows, it solves
+almost every hard fault at PODEM's speed. On 23 unseen circuits and on four new
+designs it detects significantly more hard faults than a matched classical flow,
+reproducibly across seeds, while the frozen network does not. The price today is
+1.5 to 1.7 times the classical run time. Reducing that cost, and testing on more
+families of designs, are the next steps.
+
+
+\section*{Acknowledgment}
+The experiments ran on free cloud machines with two NVIDIA T4 GPUs.
+\fillin{AI-use disclosure, required by IEEE. Edit to match what was actually
+done, for example:} The authors used Claude (Anthropic), an AI assistant, to help
+write and edit the text of all sections, draw the figures and write parts of the
+experiment code. The authors checked every result, number and reference and take
+full responsibility for the content.
+
+\begin{thebibliography}{99}
+\itemsep 0pt
+
+\bibitem{roth1966}
+J. P. Roth, ``Diagnosis of automata failures: A calculus and a method,''
+\emph{IBM J. Res. Develop.}, vol.~10, no.~4, pp.~278--291, Jul.~1966.
+
+\bibitem{ibarra1975}
+O. H. Ibarra and S. K. Sahni, ``Polynomially complete fault detection
+problems,'' \emph{IEEE Trans. Comput.}, vol.~C-24, no.~3, pp.~242--249,
+Mar.~1975.
+
+\bibitem{goel1980}
+P. Goel, ``An implicit enumeration algorithm to generate tests for
+combinational logic circuits,'' in \emph{Proc. 10th IEEE Int. Symp.
+Fault-Tolerant Computing (FTCS-10)}, Kyoto, Japan, Oct.~1980, pp.~145--151.
+
+\bibitem{fujiwara1983}
+H. Fujiwara and T. Shimono, ``On the acceleration of test generation
+algorithms,'' in \emph{Proc. 13th IEEE Int. Symp. Fault-Tolerant Computing
+(FTCS-13)}, Milan, Italy, Jun.~1983, pp.~98--105.
+
+\bibitem{schulz1987}
+M. H. Schulz, E. Trischler, and T. M. Sarfert, ``SOCRATES: A highly efficient
+automatic test pattern generation system,'' in \emph{Proc. IEEE Int. Test
+Conf. (ITC)}, Washington, DC, USA, Sep.~1987, pp.~1016--1026.
+
+\bibitem{kunz1992}
+W. Kunz and D. K. Pradhan, ``Recursive learning: An attractive alternative to
+the decision tree for test generation in digital circuits,'' in \emph{Proc.
+IEEE Int. Test Conf. (ITC)}, Baltimore, MD, USA, Sep.~1992, pp.~816--825.
+
+\bibitem{larrabee1989}
+T. Larrabee, ``Efficient generation of test patterns using Boolean
+difference,'' in \emph{Proc. IEEE Int. Test Conf. (ITC)}, Washington, DC,
+USA, Aug.~1989, pp.~795--801.
+
+\bibitem{silva1996}
+J. P. Marques-Silva and K. A. Sakallah, ``GRASP: A new search algorithm for
+satisfiability,'' in \emph{Proc. IEEE/ACM Int. Conf. Computer-Aided Design
+(ICCAD)}, San Jose, CA, USA, Nov.~1996, pp.~220--227.
+
+\bibitem{moskewicz2001}
+M. W. Moskewicz, C. F. Madigan, Y. Zhao, L. Zhang, and S. Malik, ``Chaff:
+Engineering an efficient SAT solver,'' in \emph{Proc. 38th ACM/IEEE Design
+Automation Conf. (DAC)}, Las Vegas, NV, USA, Jun.~2001, pp.~530--535.
+
+\bibitem{lin2018}
+L. Y.-Z. Lin and C. H.-P. Wen, ``Unleashing parallelism with minimal test
+inflation in multi-threaded test pattern generation,'' \emph{IEEE Access},
+vol.~6, pp.~49269--49281, 2018.
+
+\bibitem{lin2019}
+L. Y.-Z. Lin, C. C.-H. Hsu, and C. H.-P. Wen, ``P4-TPG: Accelerating
+deterministic parallel test pattern generation by preemptive, proactive, and
+preventive schedulings,'' \emph{IEEE Access}, vol.~7, pp.~6816--6830, 2019.
+
+\bibitem{ma2019}
+Y. Ma, H. Ren, B. Khailany, H. Sikka, L. Luo, K. Natarajan, and B. Yu,
+``High performance graph convolutional networks with applications in
+testability analysis,'' in \emph{Proc. 56th ACM/IEEE Design Automation Conf.
+(DAC)}, Las Vegas, NV, USA, Jun.~2019, pp.~1--6.
+
+\bibitem{li2022deepgate}
+M. Li, S. Khan, Z. Shi, N. Wang, H. Yu, and Q. Xu, ``DeepGate: Learning
+neural representations of logic gates,'' in \emph{Proc. 59th ACM/IEEE Design
+Automation Conf. (DAC)}, San Francisco, CA, USA, Jul.~2022, pp.~1--6.
+
+\bibitem{roy2020}
+S. Roy, S. K. Millican, and V. D. Agrawal, ``Machine intelligence for
+efficient test pattern generation,'' in \emph{Proc. IEEE Int. Test Conf.
+(ITC)}, Washington, DC, USA, Nov.~2020, pp.~1--5.
+
+\bibitem{li2023ats}
+W. Li, H. Lyu, S. Liang, T. Wang, P. Tian, and H. Li, ``Intelligent automatic
+test pattern generation for digital circuits based on reinforcement
+learning,'' in \emph{Proc. IEEE 32nd Asian Test Symp. (ATS)}, Beijing, China,
+Oct.~2023, pp.~1--6.
+
+\bibitem{li2024smartatpg}
+W. Li, H. Lyu, S. Liang, T. Wang, and H. Li, ``SmartATPG: Learning-based
+automatic test pattern generation with graph convolutional network and
+reinforcement learning,'' in \emph{Proc. 61st ACM/IEEE Design Automation
+Conf. (DAC)}, San Francisco, CA, USA, Jun.~2024, pp.~1--6.
+
+\bibitem{ye2023}
+Y. Ye, Z. Wang, Z. Xue, Z. Wang, Y. Gao, and H. Yan, ``FPGNN-ATPG: An
+efficient fault parallel automatic test pattern generator,'' in \emph{Proc.
+Great Lakes Symp. VLSI (GLSVLSI)}, Knoxville, TN, USA, Jun.~2023, pp.~1--6.
+
+\bibitem{goldstein1979}
+L. H. Goldstein, ``Controllability/observability analysis of digital
+circuits,'' \emph{IEEE Trans. Circuits Syst.}, vol.~26, no.~9, pp.~685--693,
+Sep.~1979.
+
+\bibitem{chakradhar1988}
+S. T. Chakradhar, M. L. Bushnell, and V. D. Agrawal, ``Automatic test
+generation using neural networks,'' in \emph{Proc. IEEE Int. Conf.
+Computer-Aided Design (ICCAD)}, Santa Clara, CA, USA, Nov.~1988,
+pp.~416--419.
+
+\bibitem{firouzi2026}
+F. Firouzi, P. Sharma, A. Seth, P. Domanski, B. Farahani, S. Banerjee,
+J. Talukdar, and K. Chakrabarty, ``Focus session: Do agentic LLMs change the
+paradigm of hardware test generation?,'' in \emph{Proc. Design, Automation \&
+Test in Europe Conf. (DATE)}, 2026, pp.~1--6.
+
+\bibitem{chandradevi2026}
+S. Thangaganesan Chandradevi and D. Ramachandran, ``SAT-inspired feature
+engineering with stacking ensemble learning for fault detection in digital logic
+circuits,'' \emph{Sci. Rep.}, vol.~16, Art. no.~20600, May~2026.
+
+\bibitem{ashapon2025}
+S. Asha Pon and V. Jeyalakshmi, ``Test pattern optimization scheme based on
+hybrid ant colony optimization,'' \emph{Sci. Rep.}, vol.~15, Art. no.~34453,
+Oct.~2025.
+
+\bibitem{muthukrishnan2024}
+P. Muthukrishnan and S. Sathasivam, ``Compact pattern set generation for
+accelerated small delay defect testing,'' \emph{Results Eng.}, vol.~23,
+Art. no.~102810, Sep.~2024.
+
+\bibitem{biscontini2024}
+A. Biscontini, E. Popovici, and A. Temko, ``Machine learning for FPGA
+electronic design automation,'' \emph{IEEE Access}, vol.~12,
+pp.~182640--182662, 2024.
+
+\bibitem{selsam2019}
+D. Selsam, M. Lamm, B. B\"{u}nz, P. Liang, L. de Moura, and D. L. Dill,
+``Learning a SAT solver from single-bit supervision,'' in \emph{Proc. 7th
+Int. Conf. Learning Representations (ICLR)}, New Orleans, LA, USA, May~2019.
+
+\bibitem{chang2024}
+W. Chang, M. Guo, and J. Luo, ``Predicting the satisfiability of Boolean
+formulas by incorporating gated recurrent unit (GRU) in the Transformer
+framework,'' \emph{PeerJ Comput. Sci.}, vol.~10, Art. no.~e2169, Aug.~2024.
+
+\bibitem{selsam2019sat}
+D. Selsam and N. Bj{\o}rner, ``Guiding high-performance SAT solvers with
+unsat-core predictions,'' in \emph{Proc. 22nd Int. Conf. Theory and
+Applications of Satisfiability Testing (SAT)}, Lisbon, Portugal, Jul.~2019,
+pp.~336--353.
+
+\bibitem{yun2025}
+S. Yun and X. Wang, ``Multi-step partitioning combined with SOM neural
+network-based clustering technique effectively improves SAT solver
+performance,'' \emph{PeerJ Comput. Sci.}, vol.~11, Art. no.~e3076, Aug.~2025.
+
+\bibitem{sun2020}
+Y. Sun, X. Wang, Z. Liu, J. Miller, A. A. Efros, and M. Hardt, ``Test-time
+training with self-supervision for generalization under distribution
+shifts,'' in \emph{Proc. 37th Int. Conf. Machine Learning (ICML)}, Jul.~2020,
+pp.~9229--9248.
+
+\bibitem{wang2019hgat}
+X. Wang, H. Ji, C. Shi, B. Wang, Y. Ye, P. Cui, and P. S. Yu, ``Heterogeneous
+graph attention network,'' in \emph{Proc. World Wide Web Conf. (WWW)},
+San Francisco, CA, USA, May~2019, pp.~2022--2032.
+
+\bibitem{velickovic2018}
+P. Veli\v{c}kovi\'{c}, G. Cucurull, A. Casanova, A. Romero, P. Li\`{o}, and
+Y. Bengio, ``Graph attention networks,'' in \emph{Proc. 6th Int. Conf.
+Learning Representations (ICLR)}, Vancouver, BC, Canada, Apr.~2018.
+
+\bibitem{brglez1985}
+F. Brglez and H. Fujiwara, ``A neutral netlist of 10 combinational benchmark
+circuits and a target translator in Fortran,'' in \emph{Proc. IEEE Int. Symp.
+Circuits and Systems (ISCAS)}, Kyoto, Japan, Jun.~1985, pp.~695--698.
+
+\bibitem{schulman2015}
+J. Schulman, S. Levine, P. Abbeel, M. Jordan, and P. Moritz, ``Trust region
+policy optimization,'' in \emph{Proc. 32nd Int. Conf. Machine Learning
+(ICML)}, Lille, France, Jul.~2015, pp.~1889--1897.
+
+\bibitem{engstrom2020}
+L. Engstrom, A. Ilyas, S. Santurkar, D. Tsipras, F. Janoos, L. Rudolph, and
+A. Madry, ``Implementation matters in deep policy gradients: A case study on
+PPO and TRPO,'' in \emph{Proc. 8th Int. Conf. Learning Representations
+(ICLR)}, Addis Ababa, Ethiopia, Apr.~2020.
+
+\bibitem{loshchilov2019}
+I. Loshchilov and F. Hutter, ``Decoupled weight decay regularization,'' in
+\emph{Proc. 7th Int. Conf. Learning Representations (ICLR)}, New Orleans, LA,
+USA, May~2019.
+
+\bibitem{wolf2013}
+C. Wolf, J. Glaser, and J. Kepler, ``Yosys: A free Verilog synthesis
+suite,'' in \emph{Proc. 21st Austrian Workshop on Microelectronics
+(Austrochip)}, Linz, Austria, Oct.~2013.
+
+\bibitem{brglez1989}
+F. Brglez, D. Bryan, and K. Kozminski, ``Combinational profiles of sequential
+benchmark circuits,'' in \emph{Proc. IEEE Int. Symp. Circuits and Systems
+(ISCAS)}, Portland, OR, USA, May~1989, pp.~1929--1934.
+
+\bibitem{corno2000}
+F. Corno, M. Sonza Reorda, and G. Squillero, ``RT-level ITC'99 benchmarks
+and first ATPG results,'' \emph{IEEE Design \& Test of Computers}, vol.~17,
+no.~3, pp.~44--53, Jul.~2000.
+
+\bibitem{mcnemar1947}
+Q. McNemar, ``Note on the sampling error of the difference between correlated
+proportions or percentages,'' \emph{Psychometrika}, vol.~12, no.~2,
+pp.~153--157, Jun.~1947.
+
+\bibitem{wilcoxon1945}
+F. Wilcoxon, ``Individual comparisons by ranking methods,'' \emph{Biometrics
+Bulletin}, vol.~1, no.~6, pp.~80--83, Dec.~1945.
+
+\end{thebibliography}
+
+\begin{IEEEbiographynophoto}{Ansh Vivek}
+is pursuing the B.Tech. degree in VLSI design and technology at the School of
+Electronics Engineering, Vellore Institute of Technology, Vellore, India, which
+began in 2024. Research interests include VLSI testing, automatic test pattern generation
+and machine learning for electronic design automation.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{P Manoj Kumar}
+is pursuing the B.Tech. degree in VLSI design and technology at the School of
+Electronics Engineering, Vellore Institute of Technology, Vellore, India, which
+began in 2024. Research interests include VLSI testing, automatic test pattern generation
+and machine learning for electronic design automation.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Keshav Mohta}
+is pursuing the B.Tech. degree in VLSI design and technology at the School of
+Electronics Engineering, Vellore Institute of Technology, Vellore, India, which
+began in 2024. Research interests include VLSI testing, automatic test pattern generation
+and machine learning for electronic design automation.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Sakthivel R}
+is with the School of Electronics Engineering, Vellore Institute of Technology,
+Vellore, India. \fillin{Degrees with year and institution, present position,
+research interests. To be written by Sakthivel R.}
+\end{IEEEbiographynophoto}
+
+\EOD
+
+\end{document}

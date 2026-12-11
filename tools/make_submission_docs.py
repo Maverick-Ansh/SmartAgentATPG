@@ -119,8 +119,10 @@ table(g, ["Folder / file", "What it is"], [
      "Draft cover letter. Fill in the red parts."],
     ["02_Figures/", "Figs. 1 to 4 as vector PDF and 600 dpi PNG. IEEE may ask for "
      "separate figure files after acceptance."],
-    ["03_Course_Version_IEEEtran/", "The course version in the IEEE conference "
-     "format (.docx, .pdf and LaTeX). Do not upload this to a journal."],
+    ["03_IEEE_Paper_Normal_Format/", "The normal paper in the IEEE conference format, "
+     "as before but with the fixes in Section 3. SmartPODEM_IEEE_Paper.docx and its PDF "
+     "(9 pages), plus LaTeX/ with the source and its PDF (10 pages). Use this wherever a "
+     "normal IEEE paper is asked for. For IEEE Access, upload the files in 01."],
     ["04_Official_IEEE_Access_Templates/", "The official IEEE Access LaTeX template "
      "(13 May 2026) and Word template, downloaded from the IEEE Access site."],
     ["Code, data, simulation results", "Not copied. They stay in the course folder: "
@@ -162,35 +164,38 @@ para(g, "If IEEE Access rejects the paper, read the reviews, improve the paper, 
         "and then go to the next journal in the table with that journal's template.")
 
 g.add_heading("3. Format check: does the paper match IEEE Access?", 1)
-para(g, "The course version used the IEEE conference template. It did not match "
-        "IEEE Access. A separate IEEE Access version was built from the same LaTeX "
-        "master. This table compares both against the IEEE Access rules.")
-table(g, ["IEEE Access rule", "Course version", "IEEE Access version"], [
-    ["Official IEEE Access template, two columns", "No (conference template)",
+para(g, "The normal paper uses the IEEE conference template. Its abstract (288 words "
+        "with a formula), keyword order, undefined acronyms and one table that ran past "
+        "its column broke general IEEE rules. These are now fixed in the Word and LaTeX "
+        "copies in 03. The IEEE Access version is built from the same LaTeX master and "
+        "also uses the official IEEE Access template. This table checks both against "
+        "the IEEE Access rules.")
+table(g, ["IEEE Access rule", "Normal IEEE paper (fixed)", "IEEE Access version"], [
+    ["Official IEEE Access template, two columns", "No. IEEE conference template, by design",
      "Yes. ieeeaccess.cls of 13 May 2026"],
-    ["Source file plus a PDF that matches it exactly", "No",
+    ["Source file plus a PDF that matches it exactly", "Yes. Word or LaTeX, each with its PDF",
      "Yes. Zip and PDF from the same source"],
     ["Abstract 150 to 250 words, one paragraph, no equations, tables or references",
-     "No. 284 words with an equation", "Yes. 249 words"],
-    ["Abstract free of unexplained abbreviations", "No",
+     "Yes. Fixed, 249 words, no math", "Yes. 249 words"],
+    ["Abstract free of unexplained abbreviations", "Yes. Fixed",
      "Yes. PODEM is spelled out"],
-    ["Keywords (index terms) in alphabetical order", "No",
+    ["Keywords (index terms) in alphabetical order", "Yes. Fixed",
      "Yes. 7 keywords"],
     ["Every acronym defined at its first use in the body",
-     "No. PODEM, SAT, SCOAP not defined", "Yes"],
+     "Yes. Fixed (PODEM, SAT, SCOAP)", "Yes"],
     ["Author names, affiliation, e-mails, corresponding author line",
-     "No corresponding author line", "Yes"],
-    ["Short biography of every author below the references", "No",
+     "Not used in this format", "Yes"],
+    ["Short biography of every author below the references", "Not used in this format",
      "Partly. Student bios drafted. Sakthivel R's bio is red text"],
-    ["Use of AI tools disclosed in the Acknowledgment", "No",
+    ["Use of AI tools disclosed in the Acknowledgment", "No. Add it if this copy goes to an IEEE venue",
      "Partly. Drafted in red, must be confirmed"],
-    ["Length under 20 pages (no hard limit)", "Yes (9 to 10 pages)",
+    ["Length under 20 pages (no hard limit)", "Yes. 9 pages (Word), 10 (LaTeX)",
      "Yes. 10 pages"],
     ["Figure captions below, table titles above, figures as vector art",
      "Yes", "Yes"],
     ["References in IEEE style, numbered in order of first citation",
      "Yes (40)", "Yes (40)"],
-    ["Compiles cleanly, nothing past the margins", "Yes",
+    ["Compiles cleanly, nothing past the margins", "Yes. Table 4 overflow fixed",
      "Yes. The few warnings left also appear in IEEE's own sample, so they come "
      "from the class"],
 ], [6.6, 4.2, 5.8], status_col=2)

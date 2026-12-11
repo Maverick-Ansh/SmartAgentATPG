@@ -85,32 +85,29 @@ rsakthivel@vit.ac.in}
 \maketitle
 
 \begin{abstract}
-A manufactured chip can contain defects, so every chip is tested before it is
-sold. Automatic test pattern generation (ATPG) finds the input patterns that
-expose these defects. The classic PODEM method tries inputting choices one by one, backpedaling whenever it hits a dead end.
-On hard faults it
-can use up its search budget and give up. We ask whether a graph neural network
-can make this search succeed more often without changing its answers. Our
-network reads a circuit and a target fault and proposes one complete input
-vector. On circuits it was not trained on, this vector alone detects only 38\%
-to 44\% of faults, so we keep the search and use the vector as a guide.
-SmartPODEM combines three ideas. A quick PODEM run with a 10-backtrack limit clears out most faults, leaving only the tough ones for the neural network. The network's vector then guides PODEM's search toward promising inputs. Because PODEM still tracks every branch, the final answers remain perfectly accurate.
- Finally, the network is
-fine-tuned on each new circuit using the test cubes that the cheap run has
-already found. The circuit supplies its own labels. On circuits the network
-was trained on, SmartPODEM raises fault coverage from 92.59\% to 99.64\%, loses
-no fault, and runs in 0.92 times PODEM's time. On 23 unseen circuits with
-281,188 faults, adapted SmartPODEM detects more hard faults than a matched
-classical flow in each of three adaptation seeds (345 against 168 discordant
-faults, $p = 4{\times}10^{-15}$). On four new designs of up to 50,281 nodes it
-confirms two pre-registered hypotheses. Without adaptation the network gives
-no gain on new circuits. The adapted flow costs 1.5 to 1.7 times the classical
-run time.
+Manufactured chips can contain defects, so each chip is tested.
+Automatic test pattern generation finds input patterns that expose these
+defects. The classic path-oriented decision making (PODEM) search sets inputs
+one by one and backtracks at dead ends, so it can give up on hard faults. We ask whether a graph neural network can make this search
+succeed more often without changing its answers. Our network reads a circuit
+and a target fault and proposes one complete input vector. On unseen circuits
+this vector alone detects only 38\% to 44\% of faults, so we use it as a guide.
+SmartPODEM combines three ideas. A cheap PODEM run with a 10-backtrack limit
+settles most faults. On the hard faults that remain, the network's vector
+steers the backtrace of PODEM, and every answer stays exact because PODEM still
+explores every branch. Finally, the network is fine-tuned on each new circuit
+with test cubes the cheap run already found, so the circuit supplies
+its own labels. On circuits seen in training, SmartPODEM raises fault coverage
+from 92.59\% to 99.64\%, loses no fault, and runs in 0.92 times the time of
+PODEM. On 23 unseen circuits with 281,188 faults, adapted SmartPODEM detects
+more hard faults than a matched classical flow in each of three adaptation
+seeds, and on four new designs of up to 50,281 nodes it confirms two
+pre-registered hypotheses. Without adaptation the network gives no gain on new
+circuits. The adapted flow costs 1.5 to 1.7 times the classical run time.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Automatic test pattern generation, PODEM, stuck-at faults, SCOAP, graph neural
-networks, test-time adaptation, self-supervised learning.
+Automatic test pattern generation, graph neural networks, PODEM, SCOAP, self-supervised learning, stuck-at faults, test-time adaptation.
 \end{IEEEkeywords}
 
 %=====================================================================
@@ -125,11 +122,11 @@ ATPG must find a pattern for each one or prove that none exists.
 
 Finding a test for one fault is NP-complete \cite{ibarra1975}. In practice the
 classic solvers handle most faults quickly and struggle on a small remainder.
-PODEM \cite{goel1980} is the best known of them. It sets primary inputs one by one, simulates the downstream effects, and backtracks the moment it hits a contradiction. Each undo is called a backtrack. Every
+Path-oriented decision making (PODEM) \cite{goel1980} is the best known of them. It sets primary inputs one by one, simulates the downstream effects, and backtracks the moment it hits a contradiction. Each undo is called a backtrack. Every
 fault gets a backtrack budget, and when the budget runs out the fault is
 aborted and stays untested. Most of the lost coverage comes from these hard
 faults. FAN \cite{fujiwara1983}, SOCRATES \cite{schulz1987}, recursive learning
-\cite{kunz1992} and SAT-based ATPG \cite{larrabee1989,silva1996,moskewicz2001}
+\cite{kunz1992} and ATPG based on Boolean satisfiability (SAT) \cite{larrabee1989,silva1996,moskewicz2001}
 all improve how this search chooses and prunes. Parallel ATPG splits the fault
 list across many processor threads to cut the run time \cite{lin2018,lin2019}.
 
@@ -291,7 +288,8 @@ poor input, it builds a partial assignment that later conflicts with another
 objective, and it pays one backtrack at a time to undo it.
 
 \subsection{SCOAP}
-SCOAP \cite{goldstein1979} gives a better measure of difficulty. The
+The Sandia controllability/observability analysis program (SCOAP)
+\cite{goldstein1979} gives a better measure of difficulty. The
 0-controllability $CC_0(s)$ of a wire $s$ estimates how many wires must be set to
 force $s$ to 0, and $CC_1(s)$ does the same for 1. A PI costs 1. An AND gate with
 inputs $a$ and $b$ outputs 1 only when both inputs are 1, so its $CC_1$ is
@@ -738,7 +736,7 @@ network.
 Counted Against PODEM. Times Come from One Pass.}
 \label{tab:dev}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{}l r r r r@{}}
 \toprule
 Method & Coverage \% & Hard \% & Gained/lost & Time (s) \\

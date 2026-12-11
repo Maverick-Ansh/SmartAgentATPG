@@ -31,17 +31,12 @@ WIDTH = {1: "[width=\\columnwidth]", 2: "", 3: "", 4: "[width=\\columnwidth]"}
 for i, p in enumerate(pics, 1):
     body = body.replace(p, f"\\includegraphics{WIDTH[i]}{{fig{i}.pdf}}", 1)
 
-# Access rule: define every acronym at its first use in the body
-for old, new in [
-        ("PODEM \\cite{goel1980} is the best known",
-         "Path-oriented decision making (PODEM) \\cite{goel1980} is the best known"),
-        ("and SAT-based ATPG \\cite{larrabee1989",
-         "and ATPG based on Boolean satisfiability (SAT) \\cite{larrabee1989"),
-        ("SCOAP \\cite{goldstein1979} gives a better measure",
-         "The Sandia controllability/observability analysis program (SCOAP)\n"
-         "\\cite{goldstein1979} gives a better measure")]:
-    assert body.count(old) == 1, old
-    body = body.replace(old, new)
+# Access rule: every acronym is defined at its first use in the body.
+# The master already does this (PODEM, SAT, SCOAP), so check it stays so.
+for must in ("Path-oriented decision making (PODEM)",
+             "Boolean satisfiability (SAT)",
+             "observability analysis program (SCOAP)"):
+    assert must in body, must
 
 # drop-cap on the first paragraph, as the Access template does
 first = "Every chip that leaves a factory may carry defects."

@@ -20,13 +20,32 @@
 \usepackage{array}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{circuitikz}               % real IEEE gate symbols in Figs. 1 and 3
+\ctikzset{logic ports=ieee}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \usepackage{balance}
 
 \definecolor{frozen}{HTML}{C9822F}   % validated pair (dataviz validator, light mode)
 \definecolor{adapted}{HTML}{2B5C9E}
+\definecolor{dpath}{HTML}{C8323C}    % fault effect D
+\definecolor{sidein}{HTML}{1E8A6E}   % side inputs held non-controlling
+\definecolor{actin}{HTML}{2B5C9E}    % activation inputs
+\definecolor{nettone}{HTML}{6A4C9C}  % network steps in Fig. 2
+\definecolor{adapttone}{HTML}{C9822F}
+\definecolor{oktone}{HTML}{2E7D32}
+\definecolor{cltone}{HTML}{2B5C9E}
+\colorlet{chk}{black!60}
+
+% second row of authors
+\makeatletter
+\newcommand{\linebreakand}{%
+  \end{@IEEEauthorhalign}
+  \hfill\mbox{}\par
+  \mbox{}\hfill\begin{@IEEEauthorhalign}
+}
+\makeatother
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\sm}[1]{\textsc{#1}}      % method names
@@ -39,25 +58,28 @@ Automatic Test Pattern Generation}
 
 \author{
 \IEEEauthorblockN{Ansh Vivek}
-\IEEEauthorblockA{\textit{B.Tech, VLSI Design and Technology} \\
-\textit{School of Electronics Engineering} \\
+\IEEEauthorblockA{\textit{School of Electronics Engineering} \\
 \textit{Vellore Institute of Technology} \\
 Vellore, India \\
-anshvivek2003@gmail.com}
-\and
-\IEEEauthorblockN{Keshav Mohta}
-\IEEEauthorblockA{\textit{B.Tech, VLSI Design and Technology} \\
-\textit{School of Electronics Engineering} \\
-\textit{Vellore Institute of Technology} \\
-Vellore, India \\
-keshav.mohta@TODO}
+ansh.vivek2024@vitstudent.ac.in}
 \and
 \IEEEauthorblockN{P Manoj Kumar}
-\IEEEauthorblockA{\textit{B.Tech, VLSI Design and Technology} \\
-\textit{School of Electronics Engineering} \\
+\IEEEauthorblockA{\textit{School of Electronics Engineering} \\
 \textit{Vellore Institute of Technology} \\
 Vellore, India \\
-p.manojkumar@TODO}
+pragallapati.manoj2024@vitstudent.ac.in}
+\and
+\IEEEauthorblockN{Keshav Mohta}
+\IEEEauthorblockA{\textit{School of Electronics Engineering} \\
+\textit{Vellore Institute of Technology} \\
+Vellore, India \\
+keshav.mohta2024@vitstudent.ac.in}
+\linebreakand
+\IEEEauthorblockN{Sakthivel R}
+\IEEEauthorblockA{\textit{School of Electronics Engineering} \\
+\textit{Vellore Institute of Technology} \\
+Vellore, India \\
+rsakthivel@vit.ac.in}
 }
 
 \maketitle
@@ -65,17 +87,15 @@ p.manojkumar@TODO}
 \begin{abstract}
 A manufactured chip can contain defects, so every chip is tested before it is
 sold. Automatic test pattern generation (ATPG) finds the input patterns that
-expose these defects. The classic method, PODEM, sets the chip's inputs one at
-a time and undoes a choice when it leads to a contradiction. On hard faults it
+expose these defects. The classic PODEM method tries inputting choices one by one, backpedaling whenever it hits a dead end.
+On hard faults it
 can use up its search budget and give up. We ask whether a graph neural network
 can make this search succeed more often without changing its answers. Our
 network reads a circuit and a target fault and proposes one complete input
 vector. On circuits it was not trained on, this vector alone detects only 38\%
 to 44\% of faults, so we keep the search and use the vector as a guide.
-SmartPODEM combines three ideas. A cheap PODEM run with 10 backtracks settles
-most faults, and only the rest reach the network. The network's vector then
-steers PODEM's backtrace toward inputs that already look right, while PODEM
-keeps every branch, so every answer stays exact. Finally, the network is
+SmartPODEM combines three ideas. A quick PODEM run with a 10-backtrack limit clears out most faults, leaving only the tough ones for the neural network. The network's vector then guides PODEM's search toward promising inputs. Because PODEM still tracks every branch, the final answers remain perfectly accurate.
+ Finally, the network is
 fine-tuned on each new circuit using the test cubes that the cheap run has
 already found. The circuit supplies its own labels. On circuits the network
 was trained on, SmartPODEM raises fault coverage from 92.59\% to 99.64\%, loses
@@ -97,9 +117,7 @@ networks, test-time adaptation, self-supervised learning.
 \section{Introduction}
 %=====================================================================
 Every chip that leaves a factory may carry defects. A metal line may be broken,
-or two lines may touch. Before a chip is sold, a tester applies input patterns
-and compares the chip's outputs with the outputs a good chip would give. A
-pattern that makes the two differ exposes the defect. Automatic test pattern
+or two lines may touch. Before a chip ships, testers apply input patterns and compare the results against a known good chip. If the outputs do not match, the defect is exposed. Automatic test pattern
 generation (ATPG) is the task of finding such patterns. Each defect is modeled
 as a stuck-at fault, a single wire whose value is frozen at 0 or at 1
 \cite{roth1966}. A design with a million wires has two million such faults, and
@@ -107,14 +125,13 @@ ATPG must find a pattern for each one or prove that none exists.
 
 Finding a test for one fault is NP-complete \cite{ibarra1975}. In practice the
 classic solvers handle most faults quickly and struggle on a small remainder.
-PODEM \cite{goel1980} is the best known of them. It assigns the primary inputs
-one at a time, works out what follows from each choice, and undoes the latest
-choice when it reaches a contradiction. Each undo is called a backtrack. Every
+PODEM \cite{goel1980} is the best known of them. It sets primary inputs one by one, simulates the downstream effects, and backtracks the moment it hits a contradiction. Each undo is called a backtrack. Every
 fault gets a backtrack budget, and when the budget runs out the fault is
 aborted and stays untested. Most of the lost coverage comes from these hard
 faults. FAN \cite{fujiwara1983}, SOCRATES \cite{schulz1987}, recursive learning
 \cite{kunz1992} and SAT-based ATPG \cite{larrabee1989,silva1996,moskewicz2001}
-all improve how this search chooses and prunes.
+all improve how this search chooses and prunes. Parallel ATPG splits the fault
+list across many processor threads to cut the run time \cite{lin2018,lin2019}.
 
 Recent work adds machine learning. Graph neural networks estimate testability
 \cite{ma2019} or learn gate representations \cite{li2022deepgate}. Learned
@@ -152,9 +169,7 @@ labels come from outside the circuit.
 
 We test SmartPODEM on three tiers: circuits the network was trained on, 23
 unseen circuits in two synthesis flows, and four new designs of up to 50,281
-nodes. Hypotheses were registered before the runs that test them, and every
-adapted result is repeated with three seeds. We also report where the method
-does not help and what it costs.
+nodes. We pre-registered our hypotheses before conducting the experimental runs and validated all adapted results across three random seeds. To ensure full transparency, we also report the method's limitations and computational overhead.
 
 %=====================================================================
 \section{Background}
@@ -186,34 +201,50 @@ whatever the faulty wire does, and the difference is lost.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[scale=0.80, transform shape,
-  gate/.style={draw, minimum width=9mm, minimum height=7mm, inner sep=1pt,
-               font=\footnotesize, rounded corners=1pt},
-  every node/.style={font=\footnotesize}]
-  \node (a) at (0,1.75) {$a{=}1$};
-  \node (b) at (0,1.05) {$b{=}1$};
-  \node (c) at (0,-0.45) {$c{=}1$};
-  \node (d) at (0,-1.15) {$d{=}X$};
-  \node[gate] (g1) at (1.75,1.40) {AND};
-  \node[gate] (g2) at (1.75,-0.80) {OR};
-  \node[gate] (g3) at (4.10,0.30) {AND};
-  \node[gate] (g4) at (6.30,0.30) {OR};
-  \node (y)  at (7.75,0.30) {$Y{=}D$};
-  \node (e)  at (5.05,-1.25) {$e{=}0$};
-  \draw[->] (a) -- (g1); \draw[->] (b) -- (g1);
-  \draw[->] (c) -- (g2); \draw[->] (d) -- (g2);
-  \draw[->] (g1) -- node[above,pos=0.80] {$s{=}D$} (3.55,1.40) |- ($(g3.west)+(0,0.16)$);
-  \draw[->] (g2) -- node[below,pos=0.55] {$1$} (3.55,-0.80) |- ($(g3.west)-(0,0.16)$);
-  \draw[->] (g3) -- node[above] {$D$} (g4);
-  \draw[->] (e) -- (5.80,-1.25) |- ($(g4.west)-(0,0.16)$);
-  \draw[->] (g4) -- (y);
-  \draw[dashed,thick] (2.50,1.40) circle (2.2mm);
-  \node at (2.50,1.95) {fault $s/0$};
+\begin{tikzpicture}[font=\footnotesize, scale=0.86, transform shape,
+  dw/.style={line width=1.5pt, draw=dpath},
+  aw/.style={line width=1.0pt, draw=actin},
+  sw/.style={line width=1.0pt, draw=sidein},
+  xw/.style={line width=0.6pt, draw=black!45, densely dashed},
+  gl/.style={font=\tiny\sffamily, text=black!60}]
+  \ctikzset{logic ports/scale=0.62}
+  \node[and port, number inputs=2, fill=actin!8] (g1) at (2.0,1.25) {};
+  \node[or port,  number inputs=2, fill=sidein!8] (g2) at (2.0,-0.75) {};
+  \node[and port, number inputs=2, fill=dpath!7] (g3) at (4.45,0.25) {};
+  \node[or port,  number inputs=2, fill=dpath!7, anchor=in 1] (g4) at ($(g3.out)+(1.25,0)$) {};
+  \node[gl] at ($(g1.center)+(-0.04,0)$) {AND};
+  \node[gl] at ($(g2.center)+(0.04,0)$) {OR};
+  \node[gl] at ($(g3.center)+(-0.04,0)$) {AND};
+  \node[gl] at ($(g4.center)+(0.04,0)$) {OR};
+  % primary inputs
+  \draw[aw] (g1.in 1) -- ++(-1.05,0) node[left, text=actin] {$a{=}1$};
+  \draw[aw] (g1.in 2) -- ++(-1.05,0) node[left, text=actin] {$b{=}1$};
+  \draw[sw] (g2.in 1) -- ++(-1.05,0) node[left, text=sidein] {$c{=}1$};
+  \draw[xw] (g2.in 2) -- ++(-1.05,0) node[left, text=black!55] {$d{=}X$};
+  % wires
+  \draw[dw] (g1.out) -- ++(0.95,0) coordinate (k1) |- (g3.in 1);
+  \node[right, text=dpath] at ($(k1)+(0,-0.32)$) {$s{=}D$};
+  \draw[sw] (g2.out) -- node[below, text=sidein, pos=0.45] {$1$} ++(0.95,0) |- (g3.in 2);
+  \draw[dw] (g3.out) -- node[above, text=dpath] {$D$} (g4.in 1);
+  \draw[sw] (g4.in 2) -- ++(-0.55,0) -- ++(0,-0.75) node[below, text=sidein] {$e{=}0$};
+  \draw[dw, -{Latex[length=2.2mm]}] (g4.out) -- ++(0.75,0) node[right, text=dpath] {$Y{=}D$};
+  % fault marker on wire s
+  \node[circle, draw=dpath, fill=white, line width=0.9pt, inner sep=0.5pt,
+        font=\scriptsize\bfseries, text=dpath] (fx) at ($(g1.out)+(0.32,0)$) {$\times$};
+  \node[above=0pt of fx, text=dpath, font=\scriptsize] {fault $s/0$};
+  % legend
+  \begin{scope}[shift={(-0.05,-1.8)}, font=\scriptsize]
+    \draw[aw] (0,0) -- (0.45,0) node[right, text=black] {activation};
+    \draw[dw] (2.05,0) -- (2.5,0) node[right, text=black] {fault effect $D$};
+    \draw[sw] (4.55,0) -- (5.0,0) node[right, text=black] {side input};
+    \draw[xw] (6.45,0) -- (6.9,0) node[right, text=black] {don't care};
+  \end{scope}
 \end{tikzpicture}
-\caption{A test for the fault $s/0$. Activation needs $s{=}1$, so $a{=}b{=}1$.
-Propagation needs the side input of the AND gate at 1 (here $c{=}1$) and the
-side input of the OR gate at 0 ($e{=}0$). $D$ marks a wire that is 1 in the good
-circuit and 0 in the faulty one. Input $d$ is a don't-care.}
+\caption{A test for the fault $s/0$. Activation needs $s{=}1$, so $a{=}b{=}1$
+(blue wires). Propagation needs the side inputs (green wires) at their
+non-controlling values, 1 on the second AND gate (here $c{=}1$) and 0 on the OR
+gate ($e{=}0$). $D$ marks a wire that is 1 in the good circuit and 0 in the
+faulty one, and the red wires carry it to the output. Input $d$ is a don't-care.}
 \label{fig:detect}
 \end{figure}
 
@@ -236,8 +267,7 @@ PODEM \cite{goel1980} makes decisions only on primary inputs. It repeats four
 steps.
 \begin{enumerate}
 \item \emph{Objective.} If the fault is not yet active, the objective is to set
-$s$ to the opposite of its stuck value. Otherwise it is to set a side input of a
-D-frontier gate to its non-controlling value.
+$s$ to the opposite of its stuck value. The alternative is to set the D-frontier gate's side input to its non-controlling value.
 \item \emph{Backtrace.} PODEM walks from the objective backward through gates
 whose outputs are still $X$ until it reaches a PI. At each gate it chooses one
 $X$ input to follow and flips the needed value at inverting gates. The PI and
@@ -256,9 +286,7 @@ when the backtrack count passes the budget.
 The choice in step 2 matters a great deal. Some gate outputs can be produced by a
 single input, for example an AND gate that must output 0. There PODEM follows the
 easiest input. Other outputs need every input set, for example an AND gate that
-must output 1. There PODEM follows the hardest input first, so that a doomed
-branch fails early. Plain PODEM measures difficulty by an input's \emph{level},
-its distance from the PIs. Level says nothing about the logic. When PODEM picks a
+must output 1. PODEM targets the hardest inputs first so that hopeless paths fail early. Standard PODEM measures difficulty based on an input's level, which is simply its distance from the primary inputs (PIs). However, this level tells us nothing about the actual logic. When PODEM picks a
 poor input, it builds a partial assignment that later conflicts with another
 objective, and it pays one backtrack at a time to undo it.
 
@@ -280,10 +308,21 @@ Hopfield network built from the circuit \cite{chakradhar1988}. Later methods
 learn testability \cite{ma2019}, gate embeddings \cite{li2022deepgate},
 backtrace choices by supervised learning \cite{roy2020} or by reinforcement
 learning \cite{li2023ats,li2024smartatpg}, and engine dispatch \cite{ye2023}.
-Large language models have been tried as ATPG agents \cite{firouzi2026}. In
-satisfiability solving, NeuroSAT learned to predict whether a formula can be
-satisfied \cite{selsam2019}, and network predictions have guided the branching of
-a classical SAT solver \cite{selsam2019sat}. Our work belongs with the guided
+Large language models have been tried as ATPG agents \cite{firouzi2026}.
+Learning and search also appear around the test flow, outside the search for a
+single fault. A stacking ensemble, which combines the votes of several
+classifiers, detects faults in digital logic circuits from features inspired by
+SAT solving \cite{chandradevi2026}. Ant colony optimization orders and trims
+test patterns to lower the power drawn during test \cite{ashapon2025}, and a
+feedback-driven choice of test clock keeps pattern sets compact for small delay
+defects \cite{muthukrishnan2024}. A recent survey covers machine learning across
+the design automation flow for FPGAs \cite{biscontini2024}. In satisfiability
+solving, NeuroSAT learned to predict whether a formula can be satisfied
+\cite{selsam2019}, and a later model adds Transformer and recurrent layers to the
+same prediction \cite{chang2024}. Network predictions have also guided the
+branching of a classical SAT solver \cite{selsam2019sat}, and a self-organizing
+map network clusters the structure of a SAT problem so that it can be split into
+parts and solved faster \cite{yun2025}. Our work belongs with the guided
 solvers. It differs in two ways. The network proposes one whole vector per fault
 and is called only on hard faults. And it is adapted to each circuit before use.
 This is a form of test-time training \cite{sun2020}, in which a model keeps
@@ -323,8 +362,7 @@ only, since an $X$ bit has no correct value:
 \label{eq:care}
 \end{equation}
 where $t_i$ is bit $i$ of the cube and $c_i$ is 1 for a care bit and 0 for an $X$.
-A second term, weighted 0.1, simulates the circuit with probabilities in place
-of bits and rewards a high chance of detection. The training set holds six
+A second term, weighted at 0.1, uses probability-based simulation instead of binary bits to reward inputs that offer a high probability of detection. The training set holds six
 ISCAS-85 circuits \cite{brglez1985} (c17, c432, c499, c880, c1355, c1908) and 26
 generated circuits from eight families, such as adders, multipliers, comparators
 and parity trees. Half of the generated examples use a second synthesis flow, so
@@ -363,8 +401,7 @@ Topological encoder (this section) & 68.8 & 30.3 \\
 \end{table}
 
 Two changes moved transfer to new circuits. The topological encoder lets every PI
-see its whole cone. Generated circuits add structural variety, and a control with
-the same number of examples did just as well, so the gain came from variety. The
+see its whole cone. Because the generated circuits introduce structural variety, and a control group with the same number of examples performed equally well, we can conclude that this variety drove the performance gains. The
 amount of data did not matter. The final model $Z$ detects 38.1\% of held-out faults (mean
 of four reinforcement-learning runs). Faults that a random vector detects with
 probability below 1\% stay at 2\% to 7\% for every version.
@@ -403,30 +440,49 @@ they meet has been adapted to their circuit.
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
-              text width=37mm, inner sep=3pt},
-  side/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
-              text width=24mm, inner sep=3pt, fill=black!6},
-  done/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
-              text width=21mm, inner sep=3pt},
-  ar/.style={-{Latex[length=1.8mm]}, thick},
+  base/.style={draw, rounded corners=3pt, align=center, font=\footnotesize,
+               inner sep=3pt, line width=0.8pt},
+  cl/.style={base, text width=37mm, fill=cltone!9, draw=cltone!80!black},
+  nn/.style={base, text width=37mm, fill=nettone!10, draw=nettone!85!black},
+  ad/.style={base, text width=23mm, fill=adapttone!16, draw=adapttone!85!black},
+  ok/.style={base, text width=21mm, fill=oktone!10, draw=oktone!85!black},
+  vf/.style={base, text width=37mm, fill=black!5, draw=black!60},
+  badge/.style={circle, inner sep=0pt, minimum size=3.6mm, font=\scriptsize\bfseries\sffamily, text=white},
+  ar/.style={-{Latex[length=2mm]}, line width=0.9pt, draw=black!70},
   lab/.style={font=\scriptsize}]
-  \node[box] (s)  at (0,0)    {\textbf{1. Screen}\\ PODEM with 10 backtracks\\ on every fault};
-  \node[box] (n)  at (0,-2.2) {\textbf{3. One forward pass}\\ adapted network gives $p$, $v$};
-  \node[box] (p)  at (0,-3.8) {\textbf{4. Pre-search}\\ $v$ and 32 single flips,\\ exact bit-parallel simulation};
-  \node[box] (g)  at (0,-5.6) {\textbf{5. Guided PODEM}\\ steered backtrace, rest of\\ the 200-backtrack budget};
-  \node[box] (vf) at (0,-7.3) {\textbf{6. Verify}\\ cube with $X{=}0$ and $X{=}1$};
-  \node[done] (d1) at (4.35,0)    {resolved\\ (about 98\%)};
-  \node[side] (a)  at (4.35,-2.2) {\textbf{2. Adaptation}\\ strict pool,\\ 300 steps,\\ once per circuit};
-  \node[done] (d2) at (4.35,-3.8) {detected with\\ 0 backtracks};
-  \draw[ar] (s) -- node[lab,right] {escalated (hard)} (n);
-  \draw[ar] (s) -- (d1);
-  \draw[ar] (d1) -- node[lab,right] {cubes} (a);
-  \draw[ar] (a) -- node[lab,above] {weights} (n);
+  \node[cl] (s)  at (0,0)    {\textbf{Screen}\\ PODEM with 10 backtracks\\ on every fault};
+  \node[nn] (n)  at (0,-2.2) {\textbf{One forward pass}\\ adapted network gives $p$, $v$};
+  \node[nn] (p)  at (0,-3.55) {\textbf{Pre-search}\\ $v$ and 32 single flips,\\ exact bit-parallel simulation};
+  \node[cl] (g)  at (0,-5.05) {\textbf{Guided PODEM}\\ steered backtrace, rest of\\ the 200-backtrack budget};
+  \node[vf] (vf) at (0,-6.45) {\textbf{Verify}\\ cube with $X{=}0$ and $X{=}1$};
+  \node[ok] (d1) at (4.6,0)    {\textbf{Resolved}\\ (about 98\%)};
+  \node[ad] (a)  at (4.6,-2.2) {\textbf{Adaptation}\\ strict pool,\\ 300 steps,\\ once per circuit};
+  \node[ok] (d2) at (4.6,-3.55) {\textbf{Detected}\\ with 0 backtracks};
+  % badges
+  \foreach \nd/\k/\c in {s/1/cltone, a/2/adapttone, n/3/nettone, p/4/nettone, g/5/cltone, vf/6/black!60}
+    \node[badge, fill=\c] at (\nd.north west) {\k};
+  % background panel for hard faults
+  \begin{scope}[on background layer]
+    \node[draw=dpath!70, dashed, rounded corners=4pt, fill=dpath!3, inner xsep=6pt, inner ysep=5pt,
+          fit=(n)(p)(g)(vf)] (hard) {};
+  \end{scope}
+    \draw[ar] (s) -- node[lab, right, text=dpath, pos=0.4] {escalated (hard)} (n);
+  \draw[ar, draw=oktone] (s) -- (d1);
+  \draw[ar, draw=adapttone!90!black] (d1) -- node[lab, right, text=adapttone!80!black] {cubes} (a);
+  \draw[ar, draw=adapttone!90!black] (a) -- node[lab, above, text=adapttone!80!black, pos=0.42] {weights} (n);
   \draw[ar] (n) -- (p);
-  \draw[ar] (p) -- node[lab,above] {hit} (d2);
-  \draw[ar] (p) -- node[lab,right] {miss} (g);
+  \draw[ar, draw=oktone] (p) -- node[lab, above, text=oktone] {hit} (d2);
+  \draw[ar, draw=dpath] (p) -- node[lab, right, text=dpath] {miss} (g);
   \draw[ar] (g) -- (vf);
+  % legend
+  \begin{scope}[shift={(-1.75,-7.5)}, font=\scriptsize]
+    \foreach \x/\y/\c/\t in {0/0/cltone/classical PODEM, 2.65/0/nettone/network step, 5.15/0/adapttone/adaptation,
+                             0/-0.42/oktone/fault finished, 2.65/-0.42/chk/final check}
+      { \node[draw=\c!85!black, fill=\c!14, minimum width=3mm, minimum height=2.2mm, inner sep=0pt, rounded corners=0.8pt] at (\x,\y) {};
+        \node[right] at (\x+0.12,\y) {\t}; }
+    \node[draw=dpath!70, dashed, fill=dpath!3, minimum width=3mm, minimum height=2.2mm, inner sep=0pt, rounded corners=0.8pt] at (5.15,-0.42) {};
+    \node[right] at (5.27,-0.42) {hard faults only};
+  \end{scope}
 \end{tikzpicture}
 \caption{The SmartPODEM flow. The screen settles most faults and its detected
 faults supply the cubes for adaptation. Hard faults get one network pass, a
@@ -439,9 +495,7 @@ same flow with 33 random vectors in step 4 and SCOAP-guided PODEM in step 5.}
 PODEM with a budget of 10 backtracks runs on every fault. On our 23 unseen
 circuits it resolves 98.1\% of faults in one synthesis flow and 97.9\% in the
 other. A resolved fault is finished. The rest are \emph{escalated}, and we call
-them hard faults. A hard fault receives what is left of the same 200-backtrack
-budget, so SmartPODEM never searches more than PODEM with a budget of 200.
-
+them hard faults. When a hard fault occurs, it only gets whatever is left from the original 200-backtrack limit. Because of this, SmartPODEM never searches through more steps than standard PODEM operating with a strict 200-backtrack budget.
 \subsection{Pre-Search}
 One forward pass gives $p$ and the vector $v$. We form 32 more vectors, each with
 one PI of $v$ flipped. The flipped PIs are the ones that can influence the fault,
@@ -460,8 +514,7 @@ it scores each input $u$ that is still $X$ with the pair
 \mathrm{key}(u) = \big(\, [\,\hat{v}(u) \ne w\,],\; CC_w(u) \,\big).
 \label{eq:key}
 \end{equation}
-Pairs are compared on the first entry, and the second entry breaks ties. Where one
-input is enough, PODEM takes the smallest key. It prefers an input that the
+We first compare pairs by their first value. If there is a tie, we look at the second value to decide. If only one input is needed, PODEM just grabs the smallest key. It prefers an input that the
 network's vector already sets to $w$, and among those the one SCOAP rates
 easiest. Where every input must be set, PODEM takes the largest key. It first
 pursues an input that the vector sets wrong, since that requirement is the most
@@ -483,28 +536,31 @@ works through both kinds of gate.
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[font=\footnotesize,
-  gate/.style={draw, minimum width=10mm, minimum height=10mm, rounded corners=1pt},
-  pick/.style={line width=1.8pt, draw=adapted},
-  ar/.style={-{Latex[length=1.6mm]}}]
-  \foreach \y/\t/\need/\ca/\cb/\note in {
-    0/{(a) AND gate that must output 0. One input is enough.}/0/{$\hat v{=}1$, $CC_0{=}2$}/{$\hat v{=}0$, $CC_0{=}6$}/{SCOAP alone follows $u_1$. Keys $(1,2)$ and $(0,6)$, so the minimum is $u_2$.},
-    -2.35/{(b) AND gate that must output 1. Every input must be set.}/1/{$\hat v{=}1$, $CC_1{=}4$}/{$\hat v{=}0$, $CC_1{=}3$}/{SCOAP alone follows $u_1$. Keys $(0,4)$ and $(1,3)$, so the maximum is $u_2$.}}
+  pick/.style={line width=2.0pt, draw=adapted},
+  other/.style={line width=0.7pt, draw=black!45},
+  ar/.style={-{Latex[length=1.8mm]}, line width=0.8pt}]
+  \ctikzset{logic ports/scale=0.62}
+  \foreach \y/\t/\need/\ca/\cb/\ka/\kb/\rule in {
+    0/{\textbf{(a)} AND gate that must output 0. One input is enough.}/0/{$\hat v{=}1$, $CC_0{=}2$}/{$\hat v{=}0$, $CC_0{=}6$}/{(1,\,2)}/{(0,\,6)}/{minimum key},
+    -2.15/{\textbf{(b)} AND gate that must output 1. Every input must be set.}/1/{$\hat v{=}1$, $CC_1{=}4$}/{$\hat v{=}0$, $CC_1{=}3$}/{(0,\,4)}/{(1,\,3)}/{maximum key}}
   {
-    \node[anchor=west] at (0,\y+0.95) {\t};
-    \node[gate] (G) at (4.6,\y) {AND};
-    \node[anchor=east] at (3.0,\y+0.25) {$u_1$: \ca};
-    \node[anchor=east] at (3.0,\y-0.25) {$u_2$: \cb};
-    \draw (3.0,\y+0.25) -- ($(G.west)+(0,0.25)$);
-    \draw[pick] (3.0,\y-0.25) -- ($(G.west)+(0,-0.25)$);
-    \draw[ar] (G.east) -- ++(0.55,0) node[right] {need \need};
-    \node[anchor=west, font=\scriptsize] at (0,\y-0.85) {\note};
+    \node[anchor=west, font=\footnotesize] at (-0.15,\y+0.9) {\t};
+    \node[and port, number inputs=2, fill=adapted!6] (G) at (4.75,\y) {};
+    \draw[other] (G.in 1) -- (2.55,\y|-G.in 1) node[left, text=black!70] {$u_1$: \ca};
+    \draw[pick]  (G.in 2) -- (2.55,\y|-G.in 2) node[left, text=adapted] {$u_2$: \cb};
+    \node[font=\scriptsize, text=black!55, above] at ($(G.in 1)+(-0.55,0.02)$) {key \ka};
+    \node[font=\scriptsize, text=adapted, below] at ($(G.in 2)+(-0.55,-0.02)$) {key \kb};
+    \draw[ar] (G.out) -- ++(0.55,0) node[right] {need \need};
+    \node[anchor=west, font=\scriptsize, align=left] at (-0.15,\y-0.85)
+      {\textcolor{black!60}{SCOAP alone follows $u_1$.}\ \textcolor{adapted}{Steered rule takes the \rule: $u_2$.}};
   }
 \end{tikzpicture}
 \caption{The steered backtrace at one gate. $\hat v$ is the input's value when the
 network's vector is simulated, and $CC$ is its SCOAP cost for the needed value.
-The thick wire is the input the steered backtrace follows. In (a) it follows the
-input the vector already sets to 0. In (b) it first follows the input the vector
-sets wrong.}
+The thick blue wire is the input the steered backtrace follows, and the
+thin gray wire is the input SCOAP alone would follow. In (a) it follows the input
+that the vector has already set to 0. In (b) it first follows the input that the
+vector sets wrong.}
 \label{fig:key}
 \end{figure}
 
@@ -963,8 +1019,7 @@ SmartPODEM run, no fault was reported \sm{detected} by one method and
 \section{Discussion}
 \label{sec:discussion}
 %=====================================================================
-\emph{Why steering works.} PODEM's level rule chooses among a gate's open inputs
-without regard to the logic. On reconvergent logic full of exclusive-OR
+\emph{Why steering works.} The level rule in PODEM selects among a gate's unassigned inputs without consideration for the logic values. On reconvergent logic full of exclusive-OR
 structure, such as c1355 (which is c499 with every XOR built from NAND gates),
 this leads it into partial assignments that conflict, and it undoes them one
 backtrack at a time. The network's vector is a single assignment that nearly
@@ -993,11 +1048,7 @@ families of new designs to say how general the gain is.
 times faster per fault, which would make both the network calls and adaptation
 weigh more. Adaptation is slow because the encoder's sweeps run level by level,
 one small GPU step after another, so time grows with circuit depth and hardly
-depends on batch size. Larger batches with fewer steps, captured GPU graphs, and
-reusing one adaptation across the many ATPG runs a design goes through are
-untested ways to lower it. We also did not compare against simply giving the
-classical flow a larger budget for the same time.
-
+depends on batch size. We can potentially lower these costs through untested methods like using larger batches with fewer steps, capturing GPU graphs, and reusing a single adaptation across multiple ATPG runs. 
 %=====================================================================
 \section{Conclusion}
 %=====================================================================
@@ -1062,6 +1113,16 @@ M. W. Moskewicz, C. F. Madigan, Y. Zhao, L. Zhang, and S. Malik, ``Chaff:
 Engineering an efficient SAT solver,'' in \emph{Proc. 38th ACM/IEEE Design
 Automation Conf. (DAC)}, Las Vegas, NV, USA, Jun.~2001, pp.~530--535.
 
+\bibitem{lin2018}
+L. Y.-Z. Lin and C. H.-P. Wen, ``Unleashing parallelism with minimal test
+inflation in multi-threaded test pattern generation,'' \emph{IEEE Access},
+vol.~6, pp.~49269--49281, 2018.
+
+\bibitem{lin2019}
+L. Y.-Z. Lin, C. C.-H. Hsu, and C. H.-P. Wen, ``P4-TPG: Accelerating
+deterministic parallel test pattern generation by preemptive, proactive, and
+preventive schedulings,'' \emph{IEEE Access}, vol.~7, pp.~6816--6830, 2019.
+
 \bibitem{ma2019}
 Y. Ma, H. Ren, B. Khailany, H. Sikka, L. Luo, K. Natarajan, and B. Yu,
 ``High performance graph convolutional networks with applications in
@@ -1112,16 +1173,46 @@ J. Talukdar, and K. Chakrabarty, ``Focus session: Do agentic LLMs change the
 paradigm of hardware test generation?,'' in \emph{Proc. Design, Automation \&
 Test in Europe Conf. (DATE)}, 2026, pp.~1--6.
 
+\bibitem{chandradevi2026}
+S. Thangaganesan Chandradevi and D. Ramachandran, ``SAT-inspired feature
+engineering with stacking ensemble learning for fault detection in digital logic
+circuits,'' \emph{Sci. Rep.}, vol.~16, Art. no.~20600, May~2026.
+
+\bibitem{ashapon2025}
+S. Asha Pon and V. Jeyalakshmi, ``Test pattern optimization scheme based on
+hybrid ant colony optimization,'' \emph{Sci. Rep.}, vol.~15, Art. no.~34453,
+Oct.~2025.
+
+\bibitem{muthukrishnan2024}
+P. Muthukrishnan and S. Sathasivam, ``Compact pattern set generation for
+accelerated small delay defect testing,'' \emph{Results Eng.}, vol.~23,
+Art. no.~102810, Sep.~2024.
+
+\bibitem{biscontini2024}
+A. Biscontini, E. Popovici, and A. Temko, ``Machine learning for FPGA
+electronic design automation,'' \emph{IEEE Access}, vol.~12,
+pp.~182640--182662, 2024.
+
 \bibitem{selsam2019}
 D. Selsam, M. Lamm, B. B\"{u}nz, P. Liang, L. de Moura, and D. L. Dill,
 ``Learning a SAT solver from single-bit supervision,'' in \emph{Proc. 7th
 Int. Conf. Learning Representations (ICLR)}, New Orleans, LA, USA, May~2019.
+
+\bibitem{chang2024}
+W. Chang, M. Guo, and J. Luo, ``Predicting the satisfiability of Boolean
+formulas by incorporating gated recurrent unit (GRU) in the Transformer
+framework,'' \emph{PeerJ Comput. Sci.}, vol.~10, Art. no.~e2169, Aug.~2024.
 
 \bibitem{selsam2019sat}
 D. Selsam and N. Bj{\o}rner, ``Guiding high-performance SAT solvers with
 unsat-core predictions,'' in \emph{Proc. 22nd Int. Conf. Theory and
 Applications of Satisfiability Testing (SAT)}, Lisbon, Portugal, Jul.~2019,
 pp.~336--353.
+
+\bibitem{yun2025}
+S. Yun and X. Wang, ``Multi-step partitioning combined with SOM neural
+network-based clustering technique effectively improves SAT solver
+performance,'' \emph{PeerJ Comput. Sci.}, vol.~11, Art. no.~e3076, Aug.~2025.
 
 \bibitem{sun2020}
 Y. Sun, X. Wang, Z. Liu, J. Miller, A. A. Efros, and M. Hardt, ``Test-time

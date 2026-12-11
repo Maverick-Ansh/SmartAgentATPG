@@ -100,9 +100,8 @@ para(g, [("Prepared: ", {"bold": True}), ("11 December 2026. Fees and rules "
           "change, so check the journal pages again on the day you submit.", {})])
 para(g, [("Short answer: ", {"bold": True}),
          ("submit to IEEE Access first. The upload-ready files are in "
-          "01_IEEE_Access_Upload. Before uploading, replace the red text "
-          "(AI-use statement and Sakthivel R's biography) and do the to-do list "
-          "in Section 4.", {})])
+          "01_IEEE_Access_Upload. The paper has no red text left. Before uploading, "
+          "do the to-do list in Section 4.", {})])
 
 g.add_heading("1. What is in this folder", 1)
 table(g, ["Folder / file", "What it is"], [
@@ -110,7 +109,8 @@ table(g, ["Folder / file", "What it is"], [
     ["01_IEEE_Access_Upload/SmartPODEM_IEEE_Access.pdf",
      "The paper in the official IEEE Access format. 10 pages. Upload this as the manuscript PDF."],
     ["01_IEEE_Access_Upload/SmartPODEM_IEEE_Access_LaTeX_source.zip",
-     "The LaTeX source for that PDF (paper, 4 figure PDFs, IEEE Access class and fonts). "
+     "The LaTeX source for that PDF (paper, 4 figure PDFs, author photos, IEEE Access "
+     "class and fonts). "
      "Upload this as the source file. It compiles on its own with pdfLaTeX."],
     ["01_IEEE_Access_Upload/LaTeX_source/",
      "The same files unzipped. Edit SmartPODEM_IEEE_Access.tex here, then rebuild "
@@ -186,9 +186,10 @@ table(g, ["IEEE Access rule", "Normal IEEE paper (fixed)", "IEEE Access version"
     ["Author names, affiliation, e-mails, corresponding author line",
      "Not used in this format", "Yes"],
     ["Short biography of every author below the references", "Not used in this format",
-     "Partly. Student bios drafted. Sakthivel R's bio is red text"],
+     "Yes. All four written. Photos for three authors (photos are optional at "
+     "submission)"],
     ["Use of AI tools disclosed in the Acknowledgment", "No. Add it if this copy goes to an IEEE venue",
-     "Partly. Drafted in red, must be confirmed"],
+     "Yes. Figures and parts of the code"],
     ["Length under 20 pages (no hard limit)", "Yes. 9 pages (Word), 10 (LaTeX)",
      "Yes. 10 pages"],
     ["Figure captions below, table titles above, figures as vector art",
@@ -200,17 +201,21 @@ table(g, ["IEEE Access rule", "Normal IEEE paper (fixed)", "IEEE Access version"
      "from the class"],
 ], [6.6, 4.2, 5.8], status_col=2)
 para(g, [("Verdict: ", {"bold": True}),
-         ("the IEEE Access version matches the format. Only the red text is left "
-          "to fill in.", {})])
+         ("the IEEE Access version matches the format and has no red text left.", {})])
 
 g.add_heading("4. Before you submit (to-do list)", 1)
 bullets(g, [
-    [("Replace the red text ", {"bold": True}),
-     ("in LaTeX_source/SmartPODEM_IEEE_Access.tex: the AI-use statement in the "
-      "Acknowledgment and Sakthivel R's biography (degrees with year and institution, "
-      "present position, research interests). Then rebuild. Easiest: upload the zip to "
-      "Overleaf as a new project, compiler pdfLaTeX, and download the PDF and source "
-      "zip. Or run pdflatex twice in the folder.", {})],
+    [("Check the biographies. ", {"bold": True}),
+     ("Sakthivel R's biography was written from the LinkedIn profile (Ph.D. 2014, "
+      "at VIT since 2004, Associate Dean, visiting professor at Tor Vergata). Ask "
+      "Sakthivel R to confirm the Ph.D. institution and the research interests.", {})],
+    [("Add P Manoj Kumar's photo (optional). ", {"bold": True}),
+     ("Save a head-and-shoulders photo, cropped to 4:5 portrait, as "
+      "photo_p_manoj_kumar.jpg in LaTeX_source, change that biography in "
+      "SmartPODEM_IEEE_Access.tex to the photo form used by the other three, and "
+      "rebuild. Easiest: upload the zip to Overleaf as a new project, compiler "
+      "pdfLaTeX, and download the PDF and source zip. Or run pdflatex three times "
+      "in the folder.", {})],
     [("Confirm the affiliation and corresponding author. ", {"bold": True}),
      ("Sakthivel R is listed under the School of Electronics Engineering. Check this. "
       "Ansh Vivek is set as the corresponding author. In many student papers the "

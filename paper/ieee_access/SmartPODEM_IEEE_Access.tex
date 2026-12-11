@@ -13,6 +13,21 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
 
+% The class puts "plus 1fil" glue before every biography, so on a short last
+% page the bios spread out with large white gaps. Remove that stretch, and
+% shrink the fixed 4-line gap above each biography to 2 lines.
+\usepackage{etoolbox}
+\expandafter\patchcmd\csname\string\IEEEbiography\endcsname
+  {plus 1fil}{plus 0pt}{}{\errmessage{bio photo patch failed}}
+\patchcmd{\IEEEbiographynophoto}
+  {4\baselineskip plus 1fil}{2\baselineskip plus 0pt}{}{\errmessage{bio nophoto patch failed}}
+\makeatletter
+\def\@IEEEBIOskipN{2\baselineskip}
+\makeatother
+
+\vol{14}
+\year{2026}
+
 \begin{document}
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
 \doi{10.1109/ACCESS.2026.DOI}
@@ -886,11 +901,9 @@ families of designs, are the next steps.
 
 \section*{Acknowledgment}
 The experiments ran on free cloud machines with two NVIDIA T4 GPUs.
-\fillin{AI-use disclosure, required by IEEE. Edit to match what was actually
-done, for example:} The authors used Claude (Anthropic), an AI assistant, to help
-write and edit the text of all sections, draw the figures and write parts of the
-experiment code. The authors checked every result, number and reference and take
-full responsibility for the content.
+The authors used Claude (Anthropic), an AI assistant, to help draw the figures
+and write parts of the experiment code. The authors checked every result, number
+and reference and take full responsibility for the content.
 
 \begin{thebibliography}{99}
 \itemsep 0pt
@@ -1103,32 +1116,23 @@ Bulletin}, vol.~1, no.~6, pp.~80--83, Dec.~1945.
 
 \end{thebibliography}
 
-\begin{IEEEbiographynophoto}{Ansh Vivek}
-is pursuing the B.Tech. degree in VLSI design and technology at the School of
-Electronics Engineering, Vellore Institute of Technology, Vellore, India, which
-began in 2024. Research interests include VLSI testing, automatic test pattern generation
-and machine learning for electronic design automation.
-\end{IEEEbiographynophoto}
+\raggedbottom
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{photo_ansh_vivek.jpg}}]{Ansh Vivek}
+has been pursuing the B.Tech. degree in VLSI design and technology at the School of Electronics Engineering, Vellore Institute of Technology (VIT), Vellore, India, since 2024. Research interests include VLSI testing, automatic test pattern generation and machine learning for electronic design automation.
+\end{IEEEbiography}
 
 \begin{IEEEbiographynophoto}{P Manoj Kumar}
-is pursuing the B.Tech. degree in VLSI design and technology at the School of
-Electronics Engineering, Vellore Institute of Technology, Vellore, India, which
-began in 2024. Research interests include VLSI testing, automatic test pattern generation
-and machine learning for electronic design automation.
+has been pursuing the B.Tech. degree in VLSI design and technology at the School of Electronics Engineering, Vellore Institute of Technology (VIT), Vellore, India, since 2024. Research interests include VLSI testing, automatic test pattern generation and machine learning for electronic design automation.
 \end{IEEEbiographynophoto}
 
-\begin{IEEEbiographynophoto}{Keshav Mohta}
-is pursuing the B.Tech. degree in VLSI design and technology at the School of
-Electronics Engineering, Vellore Institute of Technology, Vellore, India, which
-began in 2024. Research interests include VLSI testing, automatic test pattern generation
-and machine learning for electronic design automation.
-\end{IEEEbiographynophoto}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{photo_keshav_mohta.jpg}}]{Keshav Mohta}
+has been pursuing the B.Tech. degree in VLSI design and technology at the School of Electronics Engineering, Vellore Institute of Technology (VIT), Vellore, India, since 2024. Research interests include VLSI testing, automatic test pattern generation and machine learning for electronic design automation.
+\end{IEEEbiography}
 
-\begin{IEEEbiographynophoto}{Sakthivel R}
-is with the School of Electronics Engineering, Vellore Institute of Technology,
-Vellore, India. \fillin{Degrees with year and institution, present position,
-research interests. To be written by Sakthivel R.}
-\end{IEEEbiographynophoto}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{photo_sakthivel_r.jpg}}]{Sakthivel R}
+received the Ph.D. degree from the School of Electronics Engineering, Vellore Institute of Technology (VIT), Vellore, India, in 2014, for work on efficient VLSI architectures for computational applications. Sakthivel R has taught at VIT since 2004 and is currently Associate Dean of the School of Electronics Engineering, VIT Vellore. Sakthivel R is also a Visiting Professor at the University of Rome Tor Vergata, Italy, and has worked on a VIT project on the design of ultra-low-power integrated circuits through logic optimization and synthesis. Research interests include VLSI design for testability, low-power VLSI design and neuromorphic computing.
+\end{IEEEbiography}
 
 \EOD
 

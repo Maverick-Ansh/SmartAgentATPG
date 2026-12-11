@@ -93,6 +93,21 @@ HEAD = r"""\documentclass{ieeeaccess}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
 
+% The class puts "plus 1fil" glue before every biography, so on a short last
+% page the bios spread out with large white gaps. Remove that stretch, and
+% shrink the fixed 4-line gap above each biography to 2 lines.
+\usepackage{etoolbox}
+\expandafter\patchcmd\csname\string\IEEEbiography\endcsname
+  {plus 1fil}{plus 0pt}{}{\errmessage{bio photo patch failed}}
+\patchcmd{\IEEEbiographynophoto}
+  {4\baselineskip plus 1fil}{2\baselineskip plus 0pt}{}{\errmessage{bio nophoto patch failed}}
+\makeatletter
+\def\@IEEEBIOskipN{2\baselineskip}
+\makeatother
+
+\vol{14}
+\year{2026}
+
 \begin{document}
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
 \doi{10.1109/ACCESS.2026.DOI}
@@ -129,50 +144,56 @@ rsakthivel@vit.ac.in)}
 
 """
 
+STUDENT = (r"has been pursuing the B.Tech. degree in VLSI design and technology at the "
+           "School of Electronics Engineering, Vellore Institute of Technology (VIT), "
+           "Vellore, India, since 2024. Research interests include VLSI testing, "
+           "automatic test pattern generation and machine learning for electronic "
+           "design automation.")
+
+# (name, photo file, biography). A photo is used when the file is in OUTDIR,
+# otherwise the biography is set without one (drop the file in and rebuild).
+BIOS = [
+    ("Ansh Vivek", "photo_ansh_vivek.jpg", STUDENT),
+    ("P Manoj Kumar", "photo_p_manoj_kumar.jpg", STUDENT),
+    ("Keshav Mohta", "photo_keshav_mohta.jpg", STUDENT),
+    ("Sakthivel R", "photo_sakthivel_r.jpg",
+     r"received the Ph.D. degree from the School of Electronics Engineering, "
+     "Vellore Institute of Technology (VIT), Vellore, India, in 2014, for work on "
+     "efficient VLSI architectures for computational applications. Sakthivel R "
+     "has taught at VIT since 2004 and is currently Associate Dean of the School "
+     "of Electronics Engineering, VIT Vellore. Sakthivel R is also a Visiting "
+     "Professor at the University of Rome Tor Vergata, Italy, and has worked on a "
+     "VIT project on the design of ultra-low-power integrated circuits through "
+     "logic optimization and synthesis. Research interests include VLSI design "
+     "for testability, low-power VLSI design and neuromorphic computing."),
+]
+
+
+def bio(name, photo, text):
+    if (outdir / photo).exists():
+        return (f"\\begin{{IEEEbiography}}[{{\\includegraphics[width=1in,height=1.25in,"
+                f"clip,keepaspectratio]{{{photo}}}}}]{{{name}}}\n{text}\n"
+                f"\\end{{IEEEbiography}}\n")
+    print("no photo for", name, "->", photo)
+    return f"\\begin{{IEEEbiographynophoto}}{{{name}}}\n{text}\n\\end{{IEEEbiographynophoto}}\n"
+
+
 TAIL = r"""
 \section*{Acknowledgment}
 The experiments ran on free cloud machines with two NVIDIA T4 GPUs.
-\fillin{AI-use disclosure, required by IEEE. Edit to match what was actually
-done, for example:} The authors used Claude (Anthropic), an AI assistant, to help
-write and edit the text of all sections, draw the figures and write parts of the
-experiment code. The authors checked every result, number and reference and take
-full responsibility for the content.
+The authors used Claude (Anthropic), an AI assistant, to help draw the figures
+and write parts of the experiment code. The authors checked every result, number
+and reference and take full responsibility for the content.
 
-""" + bib + r"""
-
-\begin{IEEEbiographynophoto}{Ansh Vivek}
-is pursuing the B.Tech. degree in VLSI design and technology at the School of
-Electronics Engineering, Vellore Institute of Technology, Vellore, India, which
-began in 2024. Research interests include VLSI testing, automatic test pattern generation
-and machine learning for electronic design automation.
-\end{IEEEbiographynophoto}
-
-\begin{IEEEbiographynophoto}{P Manoj Kumar}
-is pursuing the B.Tech. degree in VLSI design and technology at the School of
-Electronics Engineering, Vellore Institute of Technology, Vellore, India, which
-began in 2024. Research interests include VLSI testing, automatic test pattern generation
-and machine learning for electronic design automation.
-\end{IEEEbiographynophoto}
-
-\begin{IEEEbiographynophoto}{Keshav Mohta}
-is pursuing the B.Tech. degree in VLSI design and technology at the School of
-Electronics Engineering, Vellore Institute of Technology, Vellore, India, which
-began in 2024. Research interests include VLSI testing, automatic test pattern generation
-and machine learning for electronic design automation.
-\end{IEEEbiographynophoto}
-
-\begin{IEEEbiographynophoto}{Sakthivel R}
-is with the School of Electronics Engineering, Vellore Institute of Technology,
-Vellore, India. \fillin{Degrees with year and institution, present position,
-research interests. To be written by Sakthivel R.}
-\end{IEEEbiographynophoto}
-
+""" + bib + "\n\n\\raggedbottom\n\n" + "\n".join(bio(*b) for b in BIOS) + r"""
 \EOD
 
 \end{document}
 """
 
 out = outdir / "SmartPODEM_IEEE_Access.tex"
-out.write_text(HEAD + body + TAIL, encoding="utf8", newline="\n")
+full = HEAD + body + TAIL
+assert "\\fillin{" not in full.split("\\begin{document}")[1], "red placeholder text left"
+out.write_text(full, encoding="utf8", newline="\n")
 print("abstract words:", words)
 print("wrote", out)

@@ -116,7 +116,7 @@ table(g, ["Folder / file", "What it is"], [
      "The same files unzipped. Edit SmartPODEM_IEEE_Access.tex here, then rebuild "
      "the PDF and the zip."],
     ["01_IEEE_Access_Upload/Cover_Letter_IEEE_Access.docx",
-     "Draft cover letter. Fill in the red parts."],
+     "Cover letter, dated 12 December 2026. Upload it with the paper."],
     ["02_Figures/", "Figs. 1 to 4 as vector PDF and 600 dpi PNG. IEEE may ask for "
      "separate figure files after acceptance."],
     ["03_IEEE_Paper_Normal_Format/", "The normal paper in the IEEE conference format, "
@@ -234,8 +234,9 @@ bullets(g, [
       "and the overlap must stay under 35%. A course report that was never published "
       "is not a prior publication. A preprint (for example on arXiv) is allowed.", {})],
     [("Cover letter. ", {"bold": True}),
-     ("Fill in the date and check every declaration in "
-      "Cover_Letter_IEEE_Access.docx (funding, conflicts, prior publication).", {})],
+     ("Dated 12 December 2026. If you submit on another day, change the date. Check "
+      "every declaration in Cover_Letter_IEEE_Access.docx (funding, conflicts, prior "
+      "publication).", {})],
     [("English check. ", {"bold": True}),
      ("Run the IEEE grammar checker that the portal offers. Poor English is a "
       "common reason for rejection at the first check.", {})],
@@ -309,7 +310,7 @@ g.save(out / "00_READ_ME_FIRST_Submission_Guide.docx")
 
 # ---------------------------------------------------------- cover letter
 c = base_doc()
-para(c, [("[Date of submission]", {"color": RED})], space_after=10)
+para(c, "12 December 2026", space_after=10)
 para(c, "The Editor-in-Chief\nIEEE Access", space_after=10)
 para(c, [("Subject: ", {"bold": True}),
          ("Submission of a Research Article, \"SmartPODEM: Self-Supervised Circuit "
@@ -344,8 +345,7 @@ for t in [
     [("all four authors have read and approved the manuscript and agree to its "
       "submission.", {})],
     [("the authors have no conflicts of interest to declare.", {})],
-    [("the work received no external funding. ", {}),
-     ("[Check. If there was funding, name it here and in the paper.]", {"color": RED})],
+    [("the work received no external funding. ", {})],
     [("the use of AI tools in preparing the manuscript is disclosed in the "
       "Acknowledgment, as IEEE requires.", {})],
 ]:
@@ -353,8 +353,7 @@ for t in [
 para(c, "", space_after=2)
 para(c, [("Corresponding author: ", {"bold": True}),
          ("Ansh Vivek, School of Electronics Engineering, Vellore Institute of "
-          "Technology, Vellore 632014, India. E-mail: ansh.vivek2024@vitstudent.ac.in", {}),
-         (" [change if Sakthivel R is the corresponding author]", {"color": RED})],
+          "Technology, Vellore 632014, India. E-mail: ansh.vivek2024@vitstudent.ac.in", {})],
      space_after=8)
 para(c, "Thank you for considering our manuscript.", space_after=8)
 para(c, "Sincerely,\nAnsh Vivek, on behalf of all authors\n"

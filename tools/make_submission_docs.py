@@ -10,6 +10,8 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 out, course = Path(sys.argv[1]), sys.argv[2]
+LETTER_DATE = "15 December 2026"   # cover letter date = the day of submission
+CORR_NAME, CORR_MAIL = "Sakthivel R", "rsakthivel@vit.ac.in"   # corresponding author
 RED = RGBColor(0xC0, 0x00, 0x00)
 GREEN = RGBColor(0x2E, 0x7D, 0x32)
 AMBER = RGBColor(0xB2, 0x6A, 0x00)
@@ -96,7 +98,7 @@ para(g, [("Paper: ", {"bold": True}),
 para(g, [("Authors: ", {"bold": True}),
          ("Ansh Vivek, P Manoj Kumar, Keshav Mohta, Sakthivel R "
           "(School of Electronics Engineering, VIT Vellore)", {})])
-para(g, [("Prepared: ", {"bold": True}), ("11 December 2026. Fees and rules "
+para(g, [("Prepared: ", {"bold": True}), (LETTER_DATE + ". Fees and rules "
           "change, so check the journal pages again on the day you submit.", {})])
 para(g, [("Short answer: ", {"bold": True}),
          ("submit to IEEE Access first. The upload-ready files are in "
@@ -116,7 +118,8 @@ table(g, ["Folder / file", "What it is"], [
      "The same files unzipped. Edit SmartPODEM_IEEE_Access.tex here, then rebuild "
      "the PDF and the zip."],
     ["01_IEEE_Access_Upload/Cover_Letter_IEEE_Access.docx",
-     "Cover letter, dated 12 December 2026. Upload it with the paper."],
+     "Cover letter, dated " + LETTER_DATE + ", from the corresponding author "
+     + CORR_NAME + ". Upload it with the paper."],
     ["02_Figures/", "Figs. 1 to 4 as vector PDF and 600 dpi PNG. IEEE may ask for "
      "separate figure files after acceptance."],
     ["03_IEEE_Paper_Normal_Format/", "The normal paper in the IEEE conference format, "
@@ -184,7 +187,7 @@ table(g, ["IEEE Access rule", "Normal IEEE paper (fixed)", "IEEE Access version"
     ["Every acronym defined at its first use in the body",
      "Yes. Fixed (PODEM, SAT, SCOAP)", "Yes"],
     ["Author names, affiliation, e-mails, corresponding author line",
-     "Not used in this format", "Yes"],
+     "Not used in this format", "Yes. Corresponding author Sakthivel R"],
     ["Short biography of every author below the references", "Not used in this format",
      "Yes. All four written, each with a photo"],
     ["Use of AI tools disclosed in the Acknowledgment", "No. Add it if this copy goes to an IEEE venue",
@@ -211,15 +214,18 @@ bullets(g, [
       "To change any text, edit LaTeX_source/SmartPODEM_IEEE_Access.tex and rebuild. "
       "Easiest: upload the zip to Overleaf as a new project, compiler pdfLaTeX, and "
       "download the PDF and source zip. Or run pdflatex three times in the folder.", {})],
-    [("Confirm the affiliation and corresponding author. ", {"bold": True}),
-     ("Sakthivel R is listed under the School of Electronics Engineering. Check this. "
-      "Ansh Vivek is set as the corresponding author. In many student papers the "
-      "faculty guide is the corresponding author instead. Decide this together.", {})],
+    [("Corresponding author: Sakthivel R. ", {"bold": True}),
+     ("Set in the paper (first-page footnote, e-mail rsakthivel@vit.ac.in) and in the "
+      "cover letter, which Sakthivel R signs on behalf of all authors. IEEE sends the "
+      "editor's e-mails, the decision, the open access licence form and the APC "
+      "invoice to the corresponding author, so Sakthivel R must watch that inbox. "
+      "Sakthivel R is listed under the School of Electronics Engineering. Check this.", {})],
     [("All four authors read and approve the final PDF. ", {"bold": True}),
      ("The author list cannot change easily after submission.", {})],
     [("ORCID iD. ", {"bold": True}),
      ("The submitting author must have one, filled in and public (orcid.org, free). "
-      "It is good if every author has one.", {})],
+      "Sakthivel R, as corresponding author, should have one linked to the IEEE "
+      "account. It is good if every author has one.", {})],
     [("Plan the fee. ", {"bold": True}),
      ("US$2,160 plus tax, due only after acceptance. Ask Sakthivel R whether VIT pays "
       "or reimburses APCs. IEEE members get 5% off and members of an IEEE society 20% "
@@ -234,7 +240,7 @@ bullets(g, [
       "and the overlap must stay under 35%. A course report that was never published "
       "is not a prior publication. A preprint (for example on arXiv) is allowed.", {})],
     [("Cover letter. ", {"bold": True}),
-     ("Dated 12 December 2026. If you submit on another day, change the date. Check "
+     ("Dated " + LETTER_DATE + ". If you submit on another day, change the date. Check "
       "every declaration in Cover_Letter_IEEE_Access.docx (funding, conflicts, prior "
       "publication).", {})],
     [("English check. ", {"bold": True}),
@@ -247,12 +253,16 @@ bullets(g, [
     "Open the IEEE Author Portal for IEEE Access: "
     "https://publishingportal.ieee.org/app/publication-venue?id=J-6287639 "
     "(also linked from the IEEE Access submission guidelines page).",
-    "Sign in or create a free IEEE account. Link your ORCID iD.",
+    "Sign in or create a free IEEE account. Link your ORCID iD. Simplest: "
+    "Sakthivel R submits from their own account. A student may submit instead, "
+    "as long as Sakthivel R is selected as the corresponding author in the next "
+    "steps and sees every e-mail from the journal.",
     "Choose the article type Research Article.",
     "Enter the title, the abstract (copy it from the PDF) and 3 to 10 keywords. "
     "The keywords are used to pick the Associate Editor.",
     "Add the four authors in the same order as the PDF, with e-mails and "
-    "affiliations. Mark the corresponding author.",
+    "affiliations. Select Sakthivel R (rsakthivel@vit.ac.in) as the corresponding "
+    "author. The portal allows only one.",
     "Upload the files: SmartPODEM_IEEE_Access.pdf (manuscript), "
     "SmartPODEM_IEEE_Access_LaTeX_source.zip (source) and the cover letter.",
     "Answer the questions: prior publication or preprint, use of AI (describe it as "
@@ -310,7 +320,7 @@ g.save(out / "00_READ_ME_FIRST_Submission_Guide.docx")
 
 # ---------------------------------------------------------- cover letter
 c = base_doc()
-para(c, "12 December 2026", space_after=10)
+para(c, LETTER_DATE, space_after=10)
 para(c, "The Editor-in-Chief\nIEEE Access", space_after=10)
 para(c, [("Subject: ", {"bold": True}),
          ("Submission of a Research Article, \"SmartPODEM: Self-Supervised Circuit "
@@ -352,11 +362,12 @@ for t in [
     para(c, t, style="List Bullet", space_after=2)
 para(c, "", space_after=2)
 para(c, [("Corresponding author: ", {"bold": True}),
-         ("Ansh Vivek, School of Electronics Engineering, Vellore Institute of "
-          "Technology, Vellore 632014, India. E-mail: ansh.vivek2024@vitstudent.ac.in", {})],
+         (CORR_NAME + ", School of Electronics Engineering, Vellore Institute of "
+          "Technology, Vellore 632014, India. E-mail: " + CORR_MAIL, {})],
      space_after=8)
 para(c, "Thank you for considering our manuscript.", space_after=8)
-para(c, "Sincerely,\nAnsh Vivek, on behalf of all authors\n"
-        "Ansh Vivek, P Manoj Kumar, Keshav Mohta and Sakthivel R")
+para(c, "Sincerely,\n" + CORR_NAME + ", on behalf of all authors\n"
+        "School of Electronics Engineering, Vellore Institute of Technology\n"
+        "Authors: Ansh Vivek, P Manoj Kumar, Keshav Mohta and Sakthivel R")
 c.save(out / "01_IEEE_Access_Upload" / "Cover_Letter_IEEE_Access.docx")
 print("ok")

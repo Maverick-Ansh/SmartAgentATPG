@@ -128,7 +128,7 @@ rsakthivel@vit.ac.in)}
 {Vivek \headeretal: SmartPODEM: Self-Supervised Circuit Adaptation for Neural-Guided ATPG}
 {Vivek \headeretal: SmartPODEM: Self-Supervised Circuit Adaptation for Neural-Guided ATPG}
 
-\corresp{Corresponding author: Ansh Vivek (e-mail: ansh.vivek2024@vitstudent.ac.in).}
+\corresp{Corresponding author: Sakthivel R (e-mail: rsakthivel@vit.ac.in).}
 
 \begin{abstract}
 """ + ABSTRACT + r"""

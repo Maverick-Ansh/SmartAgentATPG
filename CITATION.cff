@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "SmartPODEM: Self-Supervised Circuit Adaptation for Neural-Guided Automatic Test Pattern Generation (code and data)"
+type: software
+authors:
+  - given-names: Ansh
+    family-names: Vivek
+    affiliation: Vellore Institute of Technology
+  - given-names: P Manoj
+    family-names: Kumar
+    affiliation: Vellore Institute of Technology
+  - given-names: Keshav
+    family-names: Mohta
+    affiliation: Vellore Institute of Technology
+  - given-names: Sakthivel
+    family-names: R
+    affiliation: Vellore Institute of Technology
+    email: rsakthivel@vit.ac.in
+repository-code: "https://github.com/Maverick-Ansh/SmartAgentATPG"
+keywords:
+  - automatic test pattern generation
+  - graph neural networks
+  - PODEM
+  - SCOAP
+  - self-supervised learning
+  - stuck-at faults
+  - test-time adaptation

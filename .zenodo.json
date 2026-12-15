@@ -1,0 +1,20 @@
+{
+  "title": "SmartPODEM: Self-Supervised Circuit Adaptation for Neural-Guided Automatic Test Pattern Generation (code and data)",
+  "upload_type": "software",
+  "description": "Code, benchmark circuits, experiment protocols and results for the paper \"SmartPODEM: Self-Supervised Circuit Adaptation for Neural-Guided Automatic Test Pattern Generation\". SmartPODEM runs a cheap PODEM screen, then on the hard faults lets a graph neural network's predicted input vector steer the PODEM backtrace, and fine-tunes the network on each new circuit with the test cubes the screen already found. Every reported test is exact and verified by fault simulation.",
+  "creators": [
+    {"name": "Vivek, Ansh", "affiliation": "Vellore Institute of Technology"},
+    {"name": "Kumar, P Manoj", "affiliation": "Vellore Institute of Technology"},
+    {"name": "Mohta, Keshav", "affiliation": "Vellore Institute of Technology"},
+    {"name": "R, Sakthivel", "affiliation": "Vellore Institute of Technology"}
+  ],
+  "keywords": [
+    "automatic test pattern generation",
+    "graph neural networks",
+    "PODEM",
+    "SCOAP",
+    "self-supervised learning",
+    "stuck-at faults",
+    "test-time adaptation"
+  ]
+}

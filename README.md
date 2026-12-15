@@ -1,5 +1,28 @@
 # SmartAgentATPG
 
+## SmartPODEM: code and data for the paper
+
+**SmartPODEM: Self-Supervised Circuit Adaptation for Neural-Guided Automatic Test
+Pattern Generation.** Ansh Vivek, P Manoj Kumar, Keshav Mohta and Sakthivel R,
+School of Electronics Engineering, Vellore Institute of Technology. Corresponding
+author: Sakthivel R (rsakthivel@vit.ac.in).
+
+| Path | What it is |
+|---|---|
+| `paper/ieee_access/` | The paper in IEEE Access format (`.tex` and `.pdf`) |
+| `paper/smartpodem.tex` | LaTeX master of the paper (IEEE conference format) |
+| `prototype/src/hybrid_podem.py` | SmartPODEM: PODEM whose backtrace is steered by the network's predicted vector. Every reported test is verified by fault simulation |
+| `prototype/src/podem.py` | The classical PODEM baseline |
+| `prototype/src/hgat.py`, `prototype/src/topo_encoder.py` | The graph encoders |
+| `prototype/Stage13.md`, `Stage14.md`, `Stage15_18.md` | Experiment reports behind the paper's results (protocols and verdicts in `prototype/results/stage13` to `stage15_18`) |
+| `prototype/circuits/` | ISCAS-85 and the other benchmark netlists used |
+
+Run the tests with `cd prototype && python -m pytest tests -q` (requirements in
+[`prototype/README.md`](prototype/README.md#requirements)). Everything below
+describes the earlier survey and the build stages that led to SmartPODEM.
+
+---
+
 Survey paper and proposed architecture for **learning-based Automatic Test
 Pattern Generation (ATPG)**.
 

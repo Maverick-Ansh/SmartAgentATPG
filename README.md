@@ -1,5 +1,7 @@
 # SmartAgentATPG
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25236543.svg)](https://doi.org/10.5281/zenodo.25236543)
+
 ## SmartPODEM: code and data for the paper
 
 **SmartPODEM: Self-Supervised Circuit Adaptation for Neural-Guided Automatic Test
@@ -16,6 +18,8 @@ author: Sakthivel R (rsakthivel@vit.ac.in).
 | `prototype/src/hgat.py`, `prototype/src/topo_encoder.py` | The graph encoders |
 | `prototype/Stage13.md`, `Stage14.md`, `Stage15_18.md` | Experiment reports behind the paper's results (protocols and verdicts in `prototype/results/stage13` to `stage15_18`) |
 | `prototype/circuits/` | ISCAS-85 and the other benchmark netlists used |
+
+Archived on Zenodo: DOI [10.5281/zenodo.25236543](https://doi.org/10.5281/zenodo.25236543) (v1.0.0).
 
 Run the tests with `cd prototype && python -m pytest tests -q` (requirements in
 [`prototype/README.md`](prototype/README.md#requirements)). Everything below

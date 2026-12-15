@@ -16,6 +16,9 @@ authors:
     family-names: R
     affiliation: Vellore Institute of Technology
     email: rsakthivel@vit.ac.in
+doi: 10.5281/zenodo.25236543
+version: 1.0.0
+date-released: "2026-12-15"
 repository-code: "https://github.com/Maverick-Ansh/SmartAgentATPG"
 keywords:
   - automatic test pattern generation
